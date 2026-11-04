@@ -786,7 +786,11 @@ replaces each with a fastened joint. Also open:
 - the thread, insert, clamp and collet values, which the joint coupon in `950-Tooling` sets once it is
   printed and measured on the machine that prints the robot;
 - J1 and J2 backlash once their motors are bolted rather than bonded;
-- the Front Panel the Diff Keeper holds, which has no model source.
+- the Front Panel the Diff Keeper holds, which has no model source;
+- a bench check of the Roll Driver's solid drive bosses (register #32) at the roll XL-320's stall torque
+  and under a crash load;
+- a bench check that each silicone grip tube (#35, #36) neither slides nor rolls off at full grip, and a
+  measure of its friction on a test object.
 
 **Definition of done:** every register row names a fastened joint, or records why it stays as it is;
 each joint is drawn in its group assembly and passes that assembly's clash check; [008](008-Assembly.md)

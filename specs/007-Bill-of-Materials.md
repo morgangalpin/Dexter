@@ -300,23 +300,26 @@ previous version's Motor Control PCB ([DC-7](009-Design-Completion.md#motor-cont
 | #660-002 | M3 nuts | Off the shelf | 3 | |
 | #911-001 | Roll Body | 3D print | 1 | |
 | #911-002 | Roll Driver | 3D print | 1 | |
-| #680-001 | 1″ #19 finishing nails | Off the shelf | 5 | Satin pins: 4 in the Roll Driver, 1 clipped as the reamer (008.11 steps 5–6) |
 | #620-003 | 6703 bearing | Off the shelf | 2 | |
 | #641-001 | M2 × 12 mm bolts | Off the shelf | 2 | |
-| #641-003 | M2 × 20 mm bolts | Off the shelf | 4 | |
+| #641-003 | M2 × 20 mm bolts | Off the shelf | 2 | Roll Body to the roll XL-320's tab (008.11 step 22) |
+| — | M2 × 20 mm countersunk bolts | Off the shelf | 4 | The roll bolts ([C-622](007.1-Parts-Catalog.md#6-fasteners)) |
 | #660-001 | M2 nuts | Off the shelf | 6 | |
-| #670-001 | M2 washers | Off the shelf | 6 | |
+| #670-001 | M2 washers | Off the shelf | 2 | |
 | #912-001 | Span Mount | 3D print | 1 | |
 | #912-002 | Span Driver | 3D print | 1 | |
 | #912-003 | 28 × 5.6 × 2.5 mm CF strake | Fabricate | 1 | Cut from [C-502](007.1-Parts-Catalog.md#c-502--carbon-fibre-strip-092--220) — .092″ × .220″ stock |
+| #912-004 | Strake Pad | 3D print | 1 | The strake's pinch, under the span XL-320 |
+| — | M2 × 4 mm set screw (grub, flat point) | Off the shelf | 1 | Drives the Strake Pad ([C-623](007.1-Parts-Catalog.md#6-fasteners)) |
+| #660-001 | M2 nut | Off the shelf | 1 | The set screw's thread |
 | #920-001 | Static Finger | 3D print | 1 | Parallel gripper ([DC-20](009-Design-Completion.md#gripper-design)) |
 | #920-002 | Dynamic Finger | 3D print | 1 | Rack finger, in the Static Finger's T-slot |
 | #920-005 | Pinion Gear | 3D print | 1 | |
 | #920-006 | Pinion Bearing EXT | 3D print | 1 | |
 | #920-004 | MR128 bearing | Off the shelf | 2 | On the Pinion Bearing EXT, in the Static Finger |
 | — | M3 × 16 mm bolts | Off the shelf | 1 | Pinion Bearing EXT to Pinion Gear |
-| #660-002 | M3 nuts | Off the shelf | 1 | In the Pinion Gear |
-| #680-001 | 1″ #19 finishing nails | Off the shelf | 2 | Satin pins in the Pinion Gear (008.11 steps 38–39); the reamer is reused |
+| — | M3 thin nut | Off the shelf | 1 | In the Pinion Gear ([C-624](007.1-Parts-Catalog.md#6-fasteners)) |
+| — | Silicone grip tubing, 15 mm ID | Off the shelf | 2 × 30 mm | One per finger ([C-809](007.1-Parts-Catalog.md#8-consumables-and-tooling)) |
 
 Optional alternate (baseline build qty 0): the **claw gripper**, in place of the parallel gripper's
 parts from #920-001 down and its Span Driver, on the same tool interface, built with two fingers or with four
@@ -339,11 +342,17 @@ parts from #920-001 down and its Span Driver, on the same tool interface, built 
 | #930-012 | Claw Pinion, 4-finger | 3D print | 0 | 1 | On the span XL-320's spline, in the Span Driver's place |
 | #920-004 | MR128 bearing | Off the shelf | 5 | 5 | Two per axle, one for the pinion |
 | — | M2.6 × 10 mm bolt | Off the shelf | 1 | 1 | Pinion to the spline, the Span Driver's (008.11 step 37) |
-| — | M3 × 10 mm bolts | Off the shelf | 4 | 4 | Claw Cap to the body ([C-609](007.1-Parts-Catalog.md#6-fasteners)) |
+| — | M3 × 60 mm bolts | Off the shelf | 0 | 2 | Claw Cap to the body, upper pair ([C-626](007.1-Parts-Catalog.md#6-fasteners)) |
+| — | M3 × 30 mm bolts | Off the shelf | 2 | 2 | Claw Cap to the body: the 2-finger's upper pair, the 4-finger's lower ([C-625](007.1-Parts-Catalog.md#6-fasteners)) |
+| — | M3 × 16 mm bolts | Off the shelf | 2 | 0 | Claw Cap to the body, the 2-finger's lower pair ([C-620](007.1-Parts-Catalog.md#6-fasteners)) |
+| #660-002 | M3 nuts | Off the shelf | 7 | 9 | Four for the cap bolts, one per set screw ([C-612](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M3 × 16 mm set screws (grub, cup point) | Off the shelf | 3 | 5 | One per finger, one for the Claw Gear ([C-621](007.1-Parts-Catalog.md#6-fasteners)) |
+| — | Silicone grip tubing, 7 mm ID | Off the shelf | 2 × 26 mm | 4 × 26 mm | One per finger ([C-810](007.1-Parts-Catalog.md#8-consumables-and-tooling)) |
 
 Other optional alternates (baseline build qty 0): 3-Prong fingers, A6 Torque Link, skin/board
-brackets, gripper wire cover. Two pieces of yoga mat provide the finger grip pads.
+brackets, gripper wire cover.
+
+Consumables: a small zip tie (008.11 step 34).
 
 ---
 
@@ -361,13 +370,16 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 
 | Part | Total | Catalog |
 |---|---|---|
-| M2 nuts | 41 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 nuts | 66 | [C-612](007.1-Parts-Catalog.md#6-fasteners) |
-| M2 washers | 19 | [C-605](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 nuts | 42 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 nuts | 65 | [C-612](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 thin nuts | 1 | [C-624](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 washers | 15 | [C-605](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 washers | 16 | [C-613](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 12 mm bolts | 2 | [C-601](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 16 mm bolts | 22 | [C-602](007.1-Parts-Catalog.md#6-fasteners) |
-| M2 × 20 mm bolts | 17 | [C-603](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 × 20 mm bolts | 15 | [C-603](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 × 20 mm countersunk bolts | 4 | [C-622](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 × 4 mm set screws | 1 | [C-623](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 4 mm set screws | 3 | [C-618](007.1-Parts-Catalog.md#6-fasteners) |
 | Fan screws, Ø5 × 10 mm self-tapping | 4 | [C-619](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 6 mm set screws | 9 | [C-606](007.1-Parts-Catalog.md#6-fasteners) |
@@ -379,7 +391,7 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | M6 × 18 mm bolts | 8 | [C-616](007.1-Parts-Catalog.md#6-fasteners) |
 | M6 bolt + 2 washers + nut sets | 4 | [C-615](007.1-Parts-Catalog.md#6-fasteners) |
 | #6 washers | 17 | [C-614](007.1-Parts-Catalog.md#6-fasteners) |
-| 1" #19 finishing nail | 18 | [C-617](007.1-Parts-Catalog.md#6-fasteners) |
+| 1" #19 finishing nail | 11 | [C-617](007.1-Parts-Catalog.md#6-fasteners) |
 | 6703 bearing (17 × 23 × 4) | 11 (+2 glue rig) | [C-404](007.1-Parts-Catalog.md#4-bearings) |
 | 6705 bearing (25 × 32 × 4) | 1 | [C-403](007.1-Parts-Catalog.md#4-bearings) |
 | 6807 bearing (35 × 47 × 7) | 2 | [C-402](007.1-Parts-Catalog.md#4-bearings) |
@@ -394,7 +406,7 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | Dynamixel XL-320 servo | 2 | [C-102](007.1-Parts-Catalog.md#c-102--dynamixel-xl-320-smart-servo) |
 | Optical Board | 5 | [C-703](007.1-Parts-Catalog.md#7-electronics-and-wiring) |
 | 6-pin connector | 10 | [C-708](007.1-Parts-Catalog.md#7-electronics-and-wiring) |
-| 3D printed parts | 109 pieces / 71 distinct | [007.2](007.2-Printed-Parts.md#totals) |
+| 3D printed parts | 110 pieces / 72 distinct | [007.2](007.2-Printed-Parts.md#totals) |
 
 ## Sourcing notes
 

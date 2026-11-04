@@ -368,8 +368,8 @@ Parts: [007.11](007-Bill-of-Materials.md#00711-tool-interface--gripper).
    crush ribs, until each seats at its bolt hole. Check each with an M3 × 10 mm bolt and take the bolt out
    again. No glue: the ribs hold the nuts, and the arm's tool socket closes the slots' mouths.
 4. Press 2 6703 bearings into the Roll Body, one into each side.
-5. *Removed (CR-3A21).* The Roll Driver takes no satin pins: its drive bosses are solid, and DC-B3-1
-   checks their crash torque on the bench.
+5. *Removed (CR-3A21).* The Roll Driver takes no satin pins: its drive bosses are solid, and
+   [DC-22](009-Design-Completion.md#fastened-joints) checks their crash torque on the bench.
 6. *Removed (CR-3A21),* with step 5.
 7. Thread the 4 M2 × 20 mm countersunk bolts (ISO 14581 or ISO 7046) into the Roll Driver from its flange
    side, each head into its countersink, leaving 2 diagonally-opposite bolts ~2 mm proud to engage the Span

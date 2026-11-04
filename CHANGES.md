@@ -1633,7 +1633,16 @@ anything version 3 does not independently specify
 - **Affects:** [004 § Materials and construction methods](specs/004-Mechanical-Architecture.md#materials-and-construction-methods),
   [004.1](specs/004.1-Joints.md) (new),
   [specs/README.md § Document ownership](specs/README.md#document-ownership),
-  [009 § Fastened joints](specs/009-Design-Completion.md#fastened-joints).
+  [009 § Fastened joints](specs/009-Design-Completion.md#fastened-joints);
+  B3: [007 § 007.11](specs/007-Bill-of-Materials.md#00711-tool-interface--gripper),
+  [007.1 §6](specs/007.1-Parts-Catalog.md#6-fasteners) and [§8](specs/007.1-Parts-Catalog.md#8-consumables-and-tooling),
+  [007.2](specs/007.2-Printed-Parts.md), [008.5](specs/008-Assembly.md#0085-arm-body) step 7,
+  [008.11](specs/008-Assembly.md#00811-tool-interface--gripper),
+  [`Hardware/Models/PART-INDEX.md`](Hardware/Models/PART-INDEX.md); the parts `belt_director.scad`
+  (`#210-001`, `#210-004`, `#210-005`), `#900-001`, `#911-001`, `#911-002`, `#912-001`, `#912-004` Strake
+  Pad (new), `#920-001`, `#920-002`, `#920-005`, `grip_tube.scad` (new), `#930-001` to `#930-003`,
+  `#930-005` to `#930-007`, `#930-009` to `#930-011` and `claw_params.scad`, and the tool, gripper and
+  claw assemblies.
 - **Was:** 36 interfaces held by adhesive: 28 epoxy bonds (CF tubes in sockets, strakes in slots, motors
   in their end caps, end caps on the Main Pivot, the elbow halves, nuts in traps, pulleys on rods), 5
   cyanoacrylate and 3 hot glue. Tube lengths were set in glue rigs, and replacing a motor, bearing or link
@@ -1643,6 +1652,12 @@ anything version 3 does not independently specify
   together; tubes are held in clamp collars or threaded collet unions that absorb their cut length.
   [004.1 § Connection register](specs/004.1-Joints.md#connection-register) names every interface and its
   joint.
+
+  **B3, the tool end and the belt directors** (register #13 and #30–#36b): every adhesive at the tool end
+  and in the belt directors is gone. The Belt Director caps screw in, the satin pins are dropped, the claw's
+  screws run into captured nuts instead of tap pilots, and silicone grip tubes replace the glued pads; the
+  register rows name each joint. The roll bolts become countersunk so that the Roll Driver keeps its wall
+  under its bearing, and the Pinion Gear takes a thin nut so that its bolt clears the Span Driver's.
 - **Driver:** serviceability: a robot that is maintained has to come apart.
 - **Status:** `[TBD]` until every register row is fastened
   ([DC-22](specs/009-Design-Completion.md#fastened-joints)).

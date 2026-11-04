@@ -44,7 +44,7 @@
 // and nothing relies on the fit to hold the shaft. N1 stands in the roll XL-320's horn holes, a bought part: fit_pin of
 // ../c102_servo.scad's c102_hole_d() at FIT_PRESS. The rest keep the reference's sizes: B1 is tapped by
 // the M2 x 20 bolts (step 7), and W1 carries wires. The reference's P1 took glued satin pins; the
-// revised bosses carry the horn's torque in solid print, which DC-B3-1 checks on the bench.
+// revised bosses carry the horn's torque in solid print, which DC-22 checks on the bench.
 //
 // COUNTERSINKS (revised). The reference's C1 takes a socket head (Ø3.8 x 2) down to z 9.3, inside the
 // lower 6703's bore (z 8 .. 12), where on r 6 it leaves 0.5 of wall to the shaft's face (0.45 at the
