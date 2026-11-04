@@ -1,15 +1,17 @@
 // Joint library: the fasteners and fastened joints the printed parts draw, so that every joint comes
 // apart for service and none waits on a cure (CR-3A21). It owns:
 //
-//   - the fastener table, fastener(): the M2, M2.5, M2.6 and M3 screws, nuts and washers, and the
-//     heat-set inserts' pilots, each read through an accessor;
-//   - the cutters a part subtracts: bolt_hole, nut_trap, insert_hole, tap_pilot, bolted_joint,
-//     arc_slot, clip_groove, thread_lock_screw;
+//   - the fastener table, fastener(): the M2, M2.5, M2.6 and M3 screws (socket, button and countersunk
+//     heads, set screws' points), nuts (regular and thin) and washers, and the heat-set inserts' pilots,
+//     each read through an accessor;
+//   - the cutters a part subtracts: bolt_hole, csk_hole and csk_seat, nut_trap, insert_hole, tap_pilot,
+//     bolted_joint, arc_slot, clip_groove, thread_lock_screw, drift_notch;
 //   - the positives a part unions, each with its cutter: insert_boss, clamp_ears, the clamp sleeves
-//     (square_tube_clamp, tube_lap_collar, shaft_clamp_hub), strake_pinch and strake_retainer;
+//     (square_tube_clamp, tube_lap_collar, shaft_clamp_hub, flanged_tube_clamp), strake_pinch,
+//     strake_retainer and strake_band;
 //   - printed threads at the thread fit: thread_fit, thread_union, collet_union;
-//   - the hardware solids an assembly draws for its clash check: screw, nut, insert, washer, and
-//     bolted_joint_hardware.
+//   - the hardware solids an assembly draws for its clash check: screw, set_screw, nut, insert, washer,
+//     bolted_joint_hardware, flanged_tube_clamp_hardware and strake_band_hardware.
 //
 // Which joint an interface takes is specs/004.1-Joints.md's, and the classes' values and policy are
 // print_fit.scad's and specs/007.2 § Print fits'. Each feature below names the class it is drawn at:
@@ -31,6 +33,8 @@
 //     drawn in one frame mate.
 //   - A hardware solid stands on the face it bears on at z = 0: a screw's head seat (the head on +z, the
 //     shank on -z), a nut's or a washer's bearing face (the body on +z), an insert's top (the body on -z).
+//     A countersunk screw bears on its cone, so it stands on the face its seat opens on instead: its
+//     head's top at z = 0, flush, and the whole screw on -z; a set screw's drive end is at z = 0.
 //
 // WALLS. Every module that computes a wall asserts it is at least JOINT_MIN_WALL (1.0 mm).
 
@@ -50,34 +54,55 @@ JOINT_FLUTE        = 0.600;   // a union nut's finger flutes, deep
 
 // --- Fastener table ----------------------------------------------------------------------------------
 // One row per size: name, nominal d, pitch, socket head [d, h], button head [d, h], hex nut [AF, m],
-// flat washer [id, od, h], heat-set insert [pilot d, length, od]. Sources:
+// flat washer [id, od, h], heat-set insert [pilot d, length, od], countersunk head [d, h], thin nut m,
+// set screw points [flat point d, cup point d]. Sources:
 //   - socket head ISO 4762 (DIN 912), button head ISO 7380-1, hex nut ISO 4032 (DIN 934), washer
 //     ISO 7089 (DIN 125-A), each at its nominal (the largest the standard allows for a head);
+//   - countersunk head ISO 7046-1 (cross recess) or ISO 14581 (hexalobular), 90 deg: the head's actual
+//     diameter (not the theoretical sharp-edged one) and its height, so a cylindrical rim
+//     fastener_csk_rim() high stands above the cone;
+//   - thin nut DIN 439 / ISO 4035, the hex nut's width across flats;
+//   - set screw points at their largest: flat ISO 4026 (DIN 913), cup ISO 4029 (DIN 916);
 //   - M2.6, which is not an ISO size (the XL-320's horn screw, C-102): JIS B 1176 head and JIS B 1181
 //     style 1 nut; its button head and washer are taken as M2.5's. To be measured on the bought screw;
 //   - the inserts: short brass heat-set inserts as the common vendor lines (CNC Kitchen, Ruthex) size
 //     them, M2 x 3 x 3.5 OD and M3 x 4 x 5.0 OD on a 3.2 and a 4.0 pilot, M2.5 x 4 x 4.0 OD on 3.6. These
 //     are assumptions until the catalogue's insert line (007.1 § 6) is chosen; its datasheet replaces
-//     them. No insert is listed for M2.6.
+//     them. No insert, countersunk head, thin nut or set screw is listed for M2.6.
 JOINT_FASTENERS = [
-    ["M2",   2.0, 0.40, [3.8, 2.0], [3.5, 1.30], [4.0, 1.6], [2.2, 5.0, 0.3], [3.2, 3.0, 3.5]],
-    ["M2.5", 2.5, 0.45, [4.5, 2.5], [4.7, 1.50], [5.0, 2.0], [2.7, 6.0, 0.5], [3.6, 4.0, 4.0]],
-    ["M2.6", 2.6, 0.45, [4.5, 2.6], [4.7, 1.50], [5.0, 2.0], [2.8, 6.0, 0.5], undef],
-    ["M3",   3.0, 0.50, [5.5, 3.0], [5.7, 1.65], [5.5, 2.4], [3.2, 7.0, 0.5], [4.0, 4.0, 5.0]],
+    ["M2",   2.0, 0.40, [3.8, 2.0], [3.5, 1.30], [4.0, 1.6], [2.2, 5.0, 0.3], [3.2, 3.0, 3.5], [3.8, 1.20], 1.2, [1.0, 1.0]],
+    ["M2.5", 2.5, 0.45, [4.5, 2.5], [4.7, 1.50], [5.0, 2.0], [2.7, 6.0, 0.5], [3.6, 4.0, 4.0], [4.7, 1.50], 1.6, [1.5, 1.2]],
+    ["M2.6", 2.6, 0.45, [4.5, 2.6], [4.7, 1.50], [5.0, 2.0], [2.8, 6.0, 0.5], undef,           undef,        undef, undef],
+    ["M3",   3.0, 0.50, [5.5, 3.0], [5.7, 1.65], [5.5, 2.4], [3.2, 7.0, 0.5], [4.0, 4.0, 5.0], [5.5, 1.65], 1.8, [2.0, 1.4]],
 ];
 
 function fastener(size) = let(r = [for (f = JOINT_FASTENERS) if (f[0] == size) f])
     assert(len(r) == 1, str("joints.scad has no fastener ", size)) r[0];
 function fastener_d(size) = fastener(size)[1];
 function fastener_pitch(size) = fastener(size)[2];
-// A head's [d, h]: "socket", "button", or "none" (a set screw, no wider than its thread).
+// A head's [d, h]: "socket", "button", "csk" (countersunk), or "none" (a set screw, no wider than its
+// thread).
 function fastener_head(size, head = "socket") =
     head == "socket" ? fastener(size)[3] : head == "button" ? fastener(size)[4]
+    : head == "csk" ? fastener_csk(size)
     : assert(head == "none", str("unknown head ", head)) [fastener_d(size), 0];
 function fastener_head_d(size, head = "socket") = fastener_head(size, head)[0];
 function fastener_head_h(size, head = "socket") = fastener_head(size, head)[1];
+function fastener_csk(size) = let(c = fastener(size)[8])
+    assert(!is_undef(c), str("no countersunk head is catalogued for ", size)) c;
+// The countersunk head's cylindrical rim above its 90 deg cone, which runs from the head's d to the thread's.
+function fastener_csk_rim(size) = let(c = fastener_csk(size), rim = c[1] - (c[0] - fastener_d(size)) / 2)
+    assert(rim >= 0, str("the ", size, " countersunk head is too short for its cone")) rim;
 function fastener_nut_af(size) = fastener(size)[5][0];
-function fastener_nut_h(size) = fastener(size)[5][1];
+// A nut's height, m: the hex nut's, or with thin = true the thin nut's (the same width across flats).
+function fastener_nut_h(size, thin = false) = thin ? fastener_thin_nut_h(size) : fastener(size)[5][1];
+function fastener_thin_nut_h(size) = let(m = fastener(size)[9])
+    assert(!is_undef(m), str("no thin nut is catalogued for ", size)) m;
+// A set screw's point diameter: point "flat" or "cup".
+function fastener_set_point_d(size, point = "flat") = let(p = fastener(size)[10])
+    assert(!is_undef(p), str("no set screw is catalogued for ", size))
+    assert(point == "flat" || point == "cup", str("unknown set screw point ", point))
+    point == "flat" ? p[0] : p[1];
 function fastener_washer_id(size) = fastener(size)[6][0];
 function fastener_washer_od(size) = fastener(size)[6][1];
 function fastener_washer_h(size) = fastener(size)[6][2];
@@ -94,7 +119,7 @@ function fastener_clear_d(size) = fit_bore(fastener_d(size), FIT_SLIP);
 function fastener_tap_d(size) = fit_pin(fastener_d(size), FIT_TAP);
 function fastener_cbore_d(size, head = "socket") = fit_bore(fastener_head_d(size, head), FIT_SLIP);
 function nut_trap_af(size) = fit_bore(fastener_nut_af(size), FIT_SLIP);
-function nut_trap_depth(size) = fastener_nut_h(size) + FIT_SLIP;
+function nut_trap_depth(size, thin = false) = fastener_nut_h(size, thin) + FIT_SLIP;
 function insert_hole_depth(size) = fastener_insert_l(size) + JOINT_INSERT_EXTRA;
 // A hex's circumradius, from its width across flats.
 function joint_hex_r(af) = af / sqrt(3);
@@ -117,6 +142,25 @@ module bolt_hole(size, l, head = "socket", cbore_depth = 0, teardrop = false) {
     joint_prism(-l - JOINT_EPS, JOINT_EPS) joint_hole_2d(fastener_clear_d(size), teardrop);
     if (head != "none" && cbore_depth > 0)
         joint_prism(-cbore_depth, JOINT_EPS) joint_hole_2d(fastener_cbore_d(size, head), teardrop);
+}
+
+// A countersunk head's seat, from the face at z = 0: the head's top `sink` under the face, its rim and
+// 90 deg cone grown `fit` radially (so the cone's faces stand fit x cos 45 off the head's), the cone run
+// on down to the clearance hole's radius. csk_hole() adds the clearance hole, l deep. screw(..., "csk")
+// drawn at z = -sink sits in it. csk_seat_r() is the seat's radius `depth` below the face, for a part's
+// wall checks; csk_seat_depth() is where its cone meets the clearance hole.
+function csk_seat_r(size, fit = FIT_SLIP, sink = 0, depth = 0) =
+    let(r = fastener_csk(size)[0] / 2 + fit, top = sink + fastener_csk_rim(size))
+    depth <= top ? r : max(r - (depth - top), fastener_clear_d(size) / 2);
+function csk_seat_depth(size, fit = FIT_SLIP, sink = 0) =
+    sink + fastener_csk_rim(size) + fastener_csk(size)[0] / 2 + fit - fastener_clear_d(size) / 2;
+module csk_seat(size, fit = FIT_SLIP, sink = 0) let(r = csk_seat_r(size, fit), top = sink + fastener_csk_rim(size), tip = csk_seat_depth(size, fit, sink)) {
+    joint_prism(-top, JOINT_EPS) circle(r = r);
+    translate([0, 0, -tip]) cylinder(h = tip - top + JOINT_LAP, r1 = fastener_clear_d(size) / 2, r2 = r);
+}
+module csk_hole(size, l, fit = FIT_SLIP, sink = 0) {
+    bolt_hole(size, l, head = "none");
+    csk_seat(size, fit, sink);
 }
 
 // The crush ribs a nut is pressed past, each standing joint_rib_reach() in from the trap's wall, so
@@ -185,12 +229,30 @@ module clip_groove(d, w, depth, internal = false) let(r = d / 2, a = internal ? 
 
 // A radial lock screw through a wall that runs from r_in to r_out about the Z axis, along +X at
 // z = 0: a set screw's clearance hole through the wall and its nut in a side-slot trap at mid-wall,
-// the slot running `slot` along +Z to the wall's end face. The screw is driven from outside, through
-// the nut, onto the part inside the wall; its thrust pushes the nut outward onto the trap's outer face.
-module thread_lock_screw(size, r_in, r_out, slot) let(n = nut_trap_depth(size), x = (r_in + r_out) / 2) {
+// the slot running `slot` along `dir` (default +Z) to the wall's end face. The screw is driven from
+// outside, through the nut, onto the part inside the wall; its thrust pushes the nut outward onto the
+// trap's outer face. dir is any direction square to the screw (its x is 0): [0, 0, -1] runs the slot
+// down, [0, ±1, 0] along a bridge; the whole feature turns about the screw's axis to it.
+function thread_lock_turn(dir) =
+    assert(abs(dir.x) < 1e-9 && norm(dir) > 0, str("a lock screw's slot runs square to the screw, not along ", dir))
+    atan2(-dir.y, dir.z);
+module thread_lock_screw(size, r_in, r_out, slot, dir = [0, 0, 1]) let(n = nut_trap_depth(size), x = (r_in + r_out) / 2)
+    rotate([thread_lock_turn(dir), 0, 0]) {
     assert(r_out - r_in >= n + 2 * JOINT_MIN_WALL, str("the lock screw's nut leaves ", (r_out - r_in - n) / 2, " of wall"));
     translate([r_out, 0, 0]) rotate([0, 90, 0]) bolt_hole(size, r_out - r_in + 1, head = "none");
     translate([x + n / 2, 0, 0]) rotate([0, 90, 0]) rotate(180) nut_trap(size, n, slot + JOINT_EPS);
+}
+
+// Drift notches: n slots w wide in a bearing seat's shoulder, from inside the shoulder's bore (bore_d)
+// out to ring_d on the face of the outer ring pressed against it, so a drift reaches the ring past the
+// shoulder and drives it out. ring_d lies inside the ring's OD, so the seat's wall is not cut. FRAME: z = 0
+// the shoulder's face the ring seats on, the ring on +z, the shoulder on -z; the notches run h into it,
+// the first on a0 deg. A notch's wall to the part's other features is the part's to assert.
+module drift_notch(bore_d, ring_d, w, h, n = 3, a0 = 0) {
+    assert(ring_d > bore_d, str("a drift notch to Ø", ring_d, " does not reach past the shoulder's Ø", bore_d));
+    assert(w > 0 && h > 0, "a drift notch needs a width and a depth");
+    for (i = [0 : n - 1]) rotate(a0 + 360 * i / n) translate([bore_d / 2 - 1, -w / 2, -h])
+        cube([(ring_d - bore_d) / 2 + 1, w, h + JOINT_EPS]);
 }
 
 // --- Positives ---------------------------------------------------------------------------------------
@@ -250,17 +312,81 @@ module tube_lap_collar(od, len, wall, gap, size = "M3", n = 1, part = "all")
 module shaft_clamp_hub(d, len, size = "M3", wall = 2.0, gap = 1.0, part = "all")
     clamp_sleeve(d, len, wall, gap, size, 1, part);
 
+// A flanged tube clamp: a one-piece slit collar that holds a bought tube's end to a mating face. The
+// tube slides through it; the flange, the 2D child's outline flange_t thick, is screwed to the mate by
+// hole_size screws through clearance holes at `holes` ([x, y] each); the sleeve, clamp_sleeve() on
+// `section` at `fit`, from the flange's front face to len overall, is closed on the tube by n `size`
+// screws across clamp ears, which stand clear of the flange. The slit is carried on through the flange
+// to y = slit_y (past its +Y edge), which makes the flange a C hinged below the bore, so it closes with
+// the sleeve; its holes at FIT_SLIP let it. Undoing the ear screws frees the tube; the flange stays on.
+// FRAME, the clamp sleeve's: the tube on +Z, z = 0 the flange's back face (on the mate), the sleeve out
+// to z = len, the slit and ears on +Y. The flange's walls to the bore and the slit are asserted; its
+// walls to its own outline are the caller's (flanged_tube_clamp_hole_wall() gives the bore's).
+function flanged_tube_clamp_sleeve_half(section, wall, fit = FIT_PRESS) = clamp_section_y(section) + fit + wall;
+// The ear screws' axis, y, and their z in the clamp's frame.
+function flanged_tube_clamp_ear_y(section, wall, size = "M3", fit = FIT_PRESS) =
+    flanged_tube_clamp_sleeve_half(section, wall, fit) - JOINT_MIN_WALL + clamp_ear_bolt_y(size);
+function flanged_tube_clamp_ear_zs(len, n = 2, flange_t = 3) =
+    [for (z = clamp_ear_zs(len - flange_t + JOINT_LAP, n)) flange_t - JOINT_LAP + z];
+// The wall between a flange hole at p and the bore: the bore's rounded square or circle at fit, less the
+// hole's clearance radius.
+function flanged_tube_clamp_hole_wall(section, p, hole_size = "M2", fit = FIT_PRESS) =
+    let(r = fastener_clear_d(hole_size) / 2)
+    is_list(section)
+        ? let(rc = section[1] + fit, h = section[0] / 2 + fit - rc, q = [abs(p.x) - h, abs(p.y) - h])
+          norm([max(q.x, 0), max(q.y, 0)]) + min(max(q.x, q.y), 0) - rc - r
+        : norm(p) - fit_bore(section, fit) / 2 - r;
+module flanged_tube_clamp(section, len, wall, gap, size = "M3", n = 2, flange_t = 3, holes = [], hole_size = "M2", fit = FIT_PRESS, slit_y = 100) {
+    assert(flange_t >= JOINT_MIN_WALL, str("the clamp's flange is ", flange_t, " thick"));
+    assert(len - flange_t >= n * fastener_head_d(size), str("the sleeve is too short for its ", n, " clamp screws"));
+    for (h = holes) let(r = fastener_clear_d(hole_size) / 2) {
+        assert(flanged_tube_clamp_hole_wall(section, h, hole_size, fit) >= JOINT_MIN_WALL, str("the flange hole at ", h, " leaves under 1 to the bore"));
+        assert(h.y <= -r - JOINT_MIN_WALL || abs(h.x) - r - gap / 2 >= JOINT_MIN_WALL, str("the flange hole at ", h, " leaves under 1 to the slit"));
+    }
+    difference() {
+        union() {
+            joint_prism(0, flange_t) children();
+            translate([0, 0, flange_t - JOINT_LAP]) clamp_sleeve(section, len - flange_t + JOINT_LAP, wall, gap, size, n, "body", fit);
+        }
+        translate([0, 0, flange_t - JOINT_LAP]) clamp_sleeve(section, len - flange_t + JOINT_LAP, wall, gap, size, n, "cut", fit);
+        joint_prism(-JOINT_EPS, flange_t + JOINT_EPS) clamp_section_2d(section, fit);
+        translate([-gap / 2, 0, -JOINT_EPS]) cube([gap, slit_y, flange_t + 2 * JOINT_EPS]);
+        for (h = holes) translate([h.x, h.y, flange_t]) bolt_hole(hole_size, flange_t);
+    }
+}
+// Its screws and nuts, for an assembly's clash check: a hole_size x hole_l socket head screw on the
+// flange's front face at each hole, and its nut's bearing face at z = nut_z in the mate (undef for an
+// insert, which the mate draws), turned nut_turn about its axis; and the n size x clamp_l screws and
+// nuts across the ears.
+module flanged_tube_clamp_hardware(section, len, wall, gap, size = "M3", n = 2, flange_t = 3, holes = [], hole_size = "M2", fit = FIT_PRESS,
+                                   hole_l = 20, clamp_l = 10, nut_z = undef, nut_turn = 0) {
+    assert(is_undef(nut_z) || hole_l >= flange_t - nut_z + fastener_nut_h(hole_size),
+           str("an ", hole_size, " x ", hole_l, " does not reach through its nut"));
+    for (h = holes) translate([h.x, h.y, 0]) {
+        translate([0, 0, flange_t]) screw(hole_size, hole_l);
+        if (!is_undef(nut_z)) translate([0, 0, nut_z]) mirror([0, 0, 1]) rotate(nut_turn) nut(hole_size);
+    }
+    let(y0 = clamp_section_y(section) + fit + wall - JOINT_MIN_WALL, x = gap / 2 + clamp_ear_t(size),
+        y = y0 + clamp_ear_bolt_y(size), l = len - flange_t + JOINT_LAP)
+        for (z = clamp_ear_zs(l, n)) translate([x, y, flange_t - JOINT_LAP + z]) rotate([0, 90, 0]) rotate(90)
+            bolted_joint_hardware(size, 2 * x - nut_trap_depth(size), clamp_l);
+}
+
 // A strake pinch: a bought strake of `section` [w, t] in its slot on Z (t along X, w along Y, centred on
 // the origin), pressed onto the slot's -X wall by a printed pad behind it, which a set screw along +X
 // drives through a nut. The nut's trap opens into the pad's pocket, so the screw's thrust seats the
-// nut on the trap's outer face. `face` is the host's outer face, x; `pad` [length along z, thickness];
-// slot_l > 0 also cuts the strake's slot, at FIT_PRESS, over z in ±slot_l / 2. part: "cut" or "pad".
+// nut on the trap's outer face. `face` is the host's outer face, x; `pad` [length along z, thickness]
+// or [length, thickness, width along y], the width the strake's own by default: a pad narrower than the
+// strake keeps its pocket's walls in a narrow column. slot_l > 0 also cuts the strake's slot, at
+// FIT_PRESS, over z in ±slot_l / 2, at the strake's width. part: "cut" or "pad".
 function strake_pad_back(section, pad) = section[1] / 2 + FIT_PRESS + pad[1] + FIT_SLIP;
-module strake_pinch(section, size = "M3", pad = [8, 2], face = 10, slot_l = 0, part = "cut") let(x = strake_pad_back(section, pad), n = nut_trap_depth(size)) {
+function strake_pad_w(section, pad) = len(pad) > 2 ? pad[2] : section[0];
+module strake_pinch(section, size = "M3", pad = [8, 2], face = 10, slot_l = 0, part = "cut") let(x = strake_pad_back(section, pad), n = nut_trap_depth(size), w = strake_pad_w(section, pad)) {
     assert(face - x - n >= JOINT_MIN_WALL, str("the pinch's nut leaves ", face - x - n, " of wall"));
-    if (part == "pad") translate([section[1] / 2 + FIT_PRESS, -section[0] / 2, -pad[0] / 2]) cube([pad[1], section[0], pad[0]]);
+    assert(w > 0, str("the pinch's pad is ", w, " wide"));
+    if (part == "pad") translate([section[1] / 2 + FIT_PRESS, -w / 2, -pad[0] / 2]) cube([pad[1], w, pad[0]]);
     if (part == "cut") {
-        translate([section[1] / 2, -section[0] / 2 - FIT_SLIP, -pad[0] / 2 - FIT_SLIP]) cube([x - section[1] / 2, section[0] + 2 * FIT_SLIP, pad[0] + 2 * FIT_SLIP]);
+        translate([section[1] / 2, -w / 2 - FIT_SLIP, -pad[0] / 2 - FIT_SLIP]) cube([x - section[1] / 2, w + 2 * FIT_SLIP, pad[0] + 2 * FIT_SLIP]);
         translate([x, 0, 0]) rotate([0, -90, 0]) nut_trap(size, n);
         translate([face, 0, 0]) rotate([0, 90, 0]) bolt_hole(size, face - x, head = "none");
         if (slot_l > 0) joint_prism(-slot_l / 2, slot_l / 2) square([fit_bore(section[1], FIT_PRESS), fit_bore(section[0], FIT_PRESS)], center = true);
@@ -279,6 +405,46 @@ module strake_retainer(section, size = "M2", plate_t = 2.0, head = "button", par
         hull() for (p = [[0, 0], [x, 0]]) translate(p) joint_prism(0, plate_t) circle(r = max(r, section[0] / 2 + JOINT_MIN_WALL));
         translate([x, 0, plate_t]) bolt_hole(size, plate_t, head = "none");
     }
+}
+
+// A strake band: a printed ring round a square body (a stepper motor), half-side `half`, its corners
+// turned to corner_r, that holds a strake strake_t thick on each of the body's four flats. At each strake
+// a size x l set screw through a nut trapped mid-wall (thread_lock_screw(), its slot open to the +Z face)
+// presses the strake onto its flat. The ring's outside is outer_r, h tall; its bore clears the body's
+// turned corners at FIT_SLIP and is cut back to four flat pads FIT_SLIP outside the strakes' faces, so a
+// strake slides in under each pad. The set screw stops inside outer_r. FRAME: the body's axis on +Z, the
+// mid-plane at z = 0, a strake and its screw on +X and the others at 90 deg k.
+function strake_band_pad_r(half, strake_t) = half + strake_t + FIT_SLIP;
+// The lock nut's bearing face (the trap's outer face), the set screw's outer end, and the nut's vertex's
+// wall over the bottom face.
+function strake_band_nut_r(half, strake_t, outer_r, size = "M3") = (strake_band_pad_r(half, strake_t) + outer_r) / 2 + nut_trap_depth(size) / 2;
+function strake_band_screw_end(half, strake_t, l = 4) = half + strake_t + l;
+function strake_band_floor(h, size = "M3") = h / 2 - joint_hex_r(nut_trap_af(size));
+// A pad's flat, across: where the pad's line cuts the bore's circle; the strake's width must fit in it.
+function strake_band_pad_w(half, strake_t, corner_r) = let(r = corner_r + FIT_SLIP, p = strake_band_pad_r(half, strake_t))
+    assert(r > p, "the band's bore never reaches its pads") 2 * sqrt(r * r - p * p);
+module strake_band_2d(half, strake_t, corner_r, outer_r) difference() {
+    circle(r = outer_r);
+    intersection() {
+        circle(r = corner_r + FIT_SLIP);
+        square(2 * strake_band_pad_r(half, strake_t), center = true);
+    }
+}
+module strake_band(half, strake_t, corner_r, outer_r, h, size = "M3", l = 4) {
+    assert(strake_band_floor(h, size) >= JOINT_MIN_WALL, str("the lock nut leaves ", strake_band_floor(h, size), " over the bottom face"));
+    assert(strake_band_screw_end(half, strake_t, l) >= strake_band_nut_r(half, strake_t, outer_r, size), "the set screw does not reach through its nut");
+    assert(strake_band_screw_end(half, strake_t, l) <= outer_r, "the set screw stands out of the band");
+    assert(strake_band_pad_w(half, strake_t, corner_r) > 0);
+    difference() {
+        joint_prism(-h / 2, h / 2) strake_band_2d(half, strake_t, corner_r, outer_r);
+        for (a = [0 : 90 : 270]) rotate(a) thread_lock_screw(size, strake_band_pad_r(half, strake_t), outer_r, h / 2);
+    }
+}
+// Its hardware, for an assembly's clash check: each set screw from its strake's face out, and its nut on
+// the trap's outer face.
+module strake_band_hardware(half, strake_t, outer_r, size = "M3", l = 4, point = "flat") for (a = [0 : 90 : 270]) rotate(a) {
+    translate([strake_band_screw_end(half, strake_t, l), 0, 0]) rotate([0, 90, 0]) set_screw(size, l, point);
+    translate([strake_band_nut_r(half, strake_t, outer_r, size), 0, 0]) rotate([0, -90, 0]) nut(size);
 }
 
 // --- Threads ------------------------------------------------------------------------------------------
@@ -470,11 +636,30 @@ module collet_union(tube, grip = 12, part = "collet", taper = 10, tip_wall = 1.2
 //   - an insert at its pilot's diameter, the plastic it displaces taken to flow round it;
 //   - a nut in an axial crush-rib trap (ribbed = true) notched where the ribs bed into its flats.
 
+// head = "csk": l is the overall length, as ISO 7046-1 gives it, and the head's top is at z = 0 (FRAMES).
 module screw(size, l, head = "socket", tapped = false) let(d = tapped ? fastener_tap_d(size) : fastener_d(size)) {
-    joint_prism(-l, head == "none" ? 0 : JOINT_LAP) circle(d = d);
-    if (head != "none") joint_prism(0, fastener_head_h(size, head)) circle(d = fastener_head_d(size, head));
+    if (head == "csk") joint_csk_screw(size, l, d);
+    else {
+        joint_prism(-l, head == "none" ? 0 : JOINT_LAP) circle(d = d);
+        if (head != "none") joint_prism(0, fastener_head_h(size, head)) circle(d = fastener_head_d(size, head));
+    }
 }
-module nut(size, ribbed = false) joint_prism(0, fastener_nut_h(size)) difference() {
+// A countersunk screw: the rim below the head's top at z = 0, the 90 deg cone under it, and the shank,
+// at d, on down to z = -l.
+module joint_csk_screw(size, l, d) let(c = fastener_csk(size), rim = fastener_csk_rim(size)) {
+    assert(l > c[1], str("an ", size, " x ", l, " countersunk screw is all head"));
+    joint_prism(-rim, 0) circle(d = c[0]);
+    translate([0, 0, -c[1]]) cylinder(h = c[1] - rim + JOINT_LAP, d1 = fastener_d(size), d2 = c[0]);
+    joint_prism(-l, -c[1] + JOINT_LAP) circle(d = d);
+}
+// A set screw (grub), l long overall, its drive end at z = 0 and its point at z = -l: point "flat"
+// (ISO 4026, DIN 913) or "cup" (ISO 4029, DIN 916), drawn as its envelope, the thread at its nominal d
+// chamfered 45 deg down to the point's diameter; the cup's recess and the socket lie inside it.
+module set_screw(size, l, point = "flat") let(r = fastener_d(size) / 2, p = fastener_set_point_d(size, point) / 2, c = r - p) {
+    assert(l > c, str("an ", size, " x ", l, " set screw is all point"));
+    rotate_extrude() polygon([[0, 0], [r, 0], [r, -l + c], [p, -l], [0, -l]]);
+}
+module nut(size, ribbed = false, thin = false) joint_prism(0, fastener_nut_h(size, thin)) difference() {
     joint_hex_2d(fastener_nut_af(size));
     circle(d = fastener_d(size));
     if (ribbed) joint_ribs_2d(size);

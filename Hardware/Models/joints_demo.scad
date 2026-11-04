@@ -15,13 +15,22 @@
 //              215  strake_retainer C-502, M2: block below z = 0, the plate 0.5 above it
 //              245  clip_groove Ø8 x 2 x 0.5 at z 5 on a rod
 //              265  bolt_hole M3 x 10 teardrop along +Y at z 5, its roof on +Z: block 10 x 10 x 10
+//              290  csk_hole M3 x 8 at FIT_SLIP: block 10 x 10 x 8
+//              310  nut_trap M3 at the thin nut's depth, over an M3 hole: block 10 x 10 x 6
+//              330  thread_lock_screw M3 at z 5, slot down (dir -Z): ring r 4 .. 9 x 10
+//              360  drift_notch ×3 to Ø24 in a shoulder Ø20 under a Ø26 seat: disc r 16 x 8, shoulder face z 4
+//              400  flanged_tube_clamp 12 x 12 R1 x 16, wall 2, gap 1, 2 M3; flange 30 x 30 x 3 with 4 M2
+//              440  strake_pinch C-502 (face 10) with a pad 4 wide, its slot through, and its pad in place
+//              480  strake_band on a 20 square body turned to r 14, 2.337 strakes, r 19 x 10, M3 x 5
 //   show = "threads"   the threads, each pair in one frame:
 //            x   0  thread_fit Ø16 x 2 x 8, male in its female ring (Ø24)
 //               40  thread_union Ø20 x 2 x 8, M3 lock: male and female
 //               80  collet_union on a Ø8 tube, grip 8: seat stub, collet, and the nut a pitch above home
 //              120  thread_fit Ø12 x 1.5 x 6 left-hand, male alone
 //   show = "hardware"  the hardware solids: screw, nut (ribbed), washer, insert, and
-//                      bolted_joint_hardware in station 0's frame
+//                      bolted_joint_hardware in station 0's frame; a countersunk screw, set screws
+//                      (cup and flat), a thin nut, and the hardware of stations 400 and 480 in their
+//                      frames
 //   clash = [a, b]     two names from demo_part(): their intersection, for a clash check
 //
 // FRAME. Each station's block stands on z = 0, centred on (x, 0).
@@ -82,8 +91,46 @@ module demo_teardrop() translate([265, 0, 0]) difference() {
     translate([-5, -5, 0]) cube(10);
     translate([0, -5, 5]) rotate([90, 0, 0]) bolt_hole("M3", 10, teardrop = true);
 }
+module demo_csk() translate([290, 0, 0]) difference() {
+    translate([-5, -5, 0]) cube([10, 10, 8]);
+    translate([0, 0, 8]) csk_hole("M3", 8);
+}
+function demo_thin_depth() = nut_trap_depth("M3", thin = true);
+module demo_thin() translate([310, 0, 0]) difference() {
+    translate([-5, -5, 0]) cube([10, 10, 6]);
+    translate([0, 0, 6]) { nut_trap("M3", demo_thin_depth()); bolt_hole("M3", 6); }
+}
+module demo_lock() translate([330, 0, 0]) difference() {
+    cylinder(r = 9, h = 10);
+    translate([0, 0, -JOINT_EPS]) cylinder(r = 4, h = 10 + 2 * JOINT_EPS);
+    translate([0, 0, 5]) thread_lock_screw("M3", 4, 9, 5, dir = [0, 0, -1]);
+}
+module demo_drift() translate([360, 0, 0]) difference() {
+    cylinder(r = 16, h = 8);
+    translate([0, 0, -JOINT_EPS]) cylinder(d = 20, h = 4 + 2 * JOINT_EPS);
+    translate([0, 0, 4]) cylinder(d = 26, h = 4 + JOINT_EPS);
+    translate([0, 0, 4]) drift_notch(20, 24, 3, 4);
+}
+DEMO_FLANGED = [[12, 1], 16, 2, 1];              // section, len, wall, gap
+DEMO_FLANGE_HOLES = [for (x = [-11, 11], y = [-11, 11]) [x, y]];
+module demo_flanged() translate([400, 0, 0])
+    flanged_tube_clamp(DEMO_FLANGED[0], DEMO_FLANGED[1], DEMO_FLANGED[2], DEMO_FLANGED[3], holes = DEMO_FLANGE_HOLES)
+        offset(r = 2) square(26, center = true);
+module demo_flanged_hw() translate([400, 0, 0])
+    flanged_tube_clamp_hardware(DEMO_FLANGED[0], DEMO_FLANGED[1], DEMO_FLANGED[2], DEMO_FLANGED[3], holes = DEMO_FLANGE_HOLES, hole_l = 6);
+module demo_pinch_w() translate([440, 0, 6]) {
+    difference() {
+        translate([-4, -6, -6]) cube([14, 12, 12]);
+        strake_pinch(C502, pad = [8, 2, 4], face = 10, slot_l = 12 + 2 * JOINT_EPS);
+    }
+    strake_pinch(C502, pad = [8, 2, 4], part = "pad");
+}
+DEMO_BAND = [10, 2.337, 14, 19];                 // half, strake_t, corner_r, outer_r
+module demo_band() translate([480, 0, 5]) strake_band(DEMO_BAND[0], DEMO_BAND[1], DEMO_BAND[2], DEMO_BAND[3], 10, l = 5);
+module demo_band_hw() translate([480, 0, 5]) strake_band_hardware(DEMO_BAND[0], DEMO_BAND[1], DEMO_BAND[3], l = 5);
 module demo_cutters() {
     demo_bolted(); demo_insert(); demo_tap(); demo_arc(); demo_clamps(); demo_strakes(); demo_groove(); demo_teardrop();
+    demo_csk(); demo_thin(); demo_lock(); demo_drift(); demo_flanged(); demo_pinch_w(); demo_band();
 }
 
 module demo_threads() {
@@ -105,15 +152,31 @@ module demo_hardware() {
     translate([40, 0, 0]) washer("M2.5");
     translate([50, 0, 0]) insert("M2");
     translate([60, 0, 0]) screw("M2.6", 6, "none");
+    demo_csk_screw();
+    translate([300, 0, 0]) set_screw("M3", 4, "cup");
+    translate([305, 0, 0]) set_screw("M2", 4);
+    demo_thin_nut();
+    demo_flanged_hw();
+    demo_band_hw();
 }
+module demo_csk_screw() translate([290, 0, 8]) screw("M3", 8, "csk");
+module demo_thin_nut() translate([310, 0, 6 - demo_thin_depth()]) nut("M3", ribbed = true, thin = true);
 
 // The pairs a clash check takes: station 0's block and the screw and nut it was cut for; the insert's
-// boss and an insert seated in it.
+// boss and an insert seated in it; and each later station with the hardware drawn for it.
 module demo_part(name) {
     if (name == "bolted_block") demo_bolted();
     if (name == "bolted_hw") translate([0, 0, demo_h()]) bolted_joint_hardware("M3", 6, 10, head_cbore = 3);
     if (name == "insert_boss") demo_insert();
     if (name == "insert") translate([20, 0, 8]) insert("M3");
+    if (name == "csk_block") demo_csk();
+    if (name == "csk_screw") demo_csk_screw();
+    if (name == "thin_block") demo_thin();
+    if (name == "thin_nut") demo_thin_nut();
+    if (name == "flanged") demo_flanged();
+    if (name == "flanged_hw") demo_flanged_hw();
+    if (name == "band") demo_band();
+    if (name == "band_hw") demo_band_hw();
 }
 
 if (clash != []) intersection() { demo_part(clash[0]); demo_part(clash[1]); }

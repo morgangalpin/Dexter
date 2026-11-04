@@ -12,12 +12,9 @@
 // sleeve out to z = len, the slit and the clamp ears on +Y. On the Arm Body the collar's +Y is the
 // part's +Z (up) at either socket, its z the socket's outward ±Y.
 //
-// CONSTRUCTION. The flange: the box's front face outline (the box's half-width, between its two cones,
-// inset FLANGE_INSET), FLANGE_T thick, with the four M2 clearance holes. The sleeve: joints.scad's
-// clamp_sleeve() on the tube's square section at FIT_PRESS, from the flange's front face to len, so the
-// clamp screws stand clear of the flange. The slit is carried on through the flange, which makes the
-// flange a C hinged below the bore; its M2 holes at FIT_SLIP let it close with the sleeve. The bore runs
-// through both.
+// CONSTRUCTION. joints.scad's flanged_tube_clamp(), whose header owns it, on the tube's square section at
+// FIT_PRESS, with this flange: the box's front face outline (the box's half-width, between its two
+// cones, inset FLANGE_INSET), FLANGE_T thick, with the four M2 clearance holes on the M1 tie holes.
 //
 // SIZES. The sleeve's wall (WALL) is set by the M2 screws' heads: at 1.6 each head stands HEAD_CLEAR
 // off the sleeve's corner (asserted). The flange's walls round the M2 holes are asserted at
@@ -85,38 +82,15 @@ module flange_2d() let(w = flange_half_w(), n = 40)
         polygon(concat([for (i = [0 : n]) let(x = -w + 2 * w * i / n) [x, -flange_half_h(x)]],
                        [for (i = [n : -1 : 0]) let(x = -w + 2 * w * i / n) [x, flange_half_h(x)]]));
 
-module sleeve(len, part) translate([0, 0, FLANGE_T - JOINT_LAP])
-    clamp_sleeve(C504, len - FLANGE_T + JOINT_LAP, WALL, GAP, "M3", BOLTS, part, FIT_PRESS);
-
-// The collar, len long overall.
-module tube_collar(len) {
-    assert(len - FLANGE_T >= 2 * fastener_head_d("M3"), "the sleeve is too short for its two clamp screws");
-    difference() {
-        union() {
-            joint_prism(0, FLANGE_T) flange_2d();
-            sleeve(len, "body");
-        }
-        sleeve(len, "cut");
-        joint_prism(-JOINT_EPS, FLANGE_T + JOINT_EPS) clamp_section_2d(C504, FIT_PRESS);
-        translate([-GAP / 2, 0, -JOINT_EPS]) cube([GAP, 40, FLANGE_T + 2 * JOINT_EPS]);
-        for (h = tie_holes()) translate([h.x, h.y, FLANGE_T]) bolt_hole(TIE_SCREW, FLANGE_T);
-    }
-}
+// The collar, len long overall; the slit is cut to y 40, past the flange's edge.
+module tube_collar(len)
+    flanged_tube_clamp(C504, len, WALL, GAP, "M3", BOLTS, FLANGE_T, tie_holes(), TIE_SCREW, FIT_PRESS, slit_y = 40) flange_2d();
 
 // The collar's screws and nuts, for an assembly's clash check: the four M2 screws on the flange, their
 // nuts on the N2 traps' outer ends, turned so the hex's corners lie on ±Y as the traps' do; and the two
 // M3 screws and nuts across the ears.
-module tube_collar_hardware(len) {
-    assert(TIE_SCREW_L >= FLANGE_T + BOX_FACE - NUT_END + fastener_nut_h(TIE_SCREW),
-           str("an ", TIE_SCREW, " x ", TIE_SCREW_L, " does not reach through its N2 nut"));
-    for (h = tie_holes()) translate([h.x, h.y, 0]) {
-        translate([0, 0, FLANGE_T]) screw(TIE_SCREW, TIE_SCREW_L);
-        translate([0, 0, NUT_END - BOX_FACE]) mirror([0, 0, 1]) rotate(90) nut(TIE_SCREW);
-    }
-    let(y0 = clamp_section_y(C504) + FIT_PRESS + WALL - JOINT_MIN_WALL, x = GAP / 2 + clamp_ear_t("M3"),
-        y = y0 + clamp_ear_bolt_y("M3"), l = len - FLANGE_T + JOINT_LAP)
-        for (z = clamp_ear_zs(l, BOLTS)) translate([x, y, FLANGE_T - JOINT_LAP + z]) rotate([0, 90, 0]) rotate(90)
-            bolted_joint_hardware("M3", 2 * x - nut_trap_depth("M3"), CLAMP_SCREW_L);
-}
+module tube_collar_hardware(len)
+    flanged_tube_clamp_hardware(C504, len, WALL, GAP, "M3", BOLTS, FLANGE_T, tie_holes(), TIE_SCREW, FIT_PRESS,
+                                hole_l = TIE_SCREW_L, clamp_l = CLAMP_SCREW_L, nut_z = NUT_END - BOX_FACE, nut_turn = 90);
 
 echo(tube_collar_head_clear = head_clear());
