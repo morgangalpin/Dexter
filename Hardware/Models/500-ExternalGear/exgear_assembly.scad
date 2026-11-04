@@ -30,6 +30,13 @@
 //      face 23.500 mm beyond that. The Wave Gen Coupler (#630-004, revised)
 //      on the motor's shaft, its stub in the wave generator's bore.
 //
+//      The motor's three strakes (#511-003, C-501) lie on its flats in the
+//      End Cap's notches at 90, 180 and 270 deg, from the floor's underside
+//      up through the Mount's S1 slots, the cap and the lower 6810's bore to
+//      the Attach's notches; the End Cap's three lock screws press them onto
+//      the flats (#511-001's strake pinch), which holds the motor in the cap
+//      and keys it to the Mount.
+//
 //   2. The output (turns). The End Cap and the Attach each carry a Ø50.000
 //      land, the journals for the External Gear's two 6810s: the lower one
 //      stands on the floor bosses around the End Cap's land, and the gear's
@@ -82,6 +89,14 @@
 // endcap_screw_head_proud is how far each head stands below the floor's
 // underside: a DIN 912 head is 3.0 tall, the M1 counterbore 2.0 deep.
 //
+// THE SPACER. The spacer tube (#520-006) bottoms on the Arm Body's -Y socket
+// floor and is clamped there by #200-008, drawn here with the tube as
+// neighbours: the Arm Body's box face stands SPAN behind the column's back
+// face. The Ex Gear Tube Collar (#520-007) butts #200-008's sleeve, and two
+// jack screws hold the Mount `gap` off its flange, four draw bolts locking it
+// (520-007_ExGearTubeCollar.scad). `gap` runs over ex_gear_collar_gap();
+// the clash manifest checks its ends as well as its nominal.
+//
 // THE COUPLER. The Wave Gen Coupler (#630-004, revised) is pressed on the
 // motor's shaft with its bottom wgc_above_motor() over the motor face, where
 // the 008.3 step 10 tool sets it, and its grub screw on the shaft's flat. It
@@ -115,6 +130,10 @@ use <511-001_ExGearMotorEndCap.scad>
 use <511-002_ExGearStatorHolder.scad>
 use <520-002_ExGearMountTop.scad>
 use <520-003_ExGearNutHold.scad>
+use <520-007_ExGearTubeCollar.scad>
+use <../200-ArmBody/tube_collar.scad>
+use <../200-ArmBody/200-008_SpacerTubeCollar.scad>
+use <../joints.scad>
 use <../print_fit.scad>
 use <../600-StrainWave/630-004_WaveGenCoupler.scad>
 use <../600-StrainWave/630-005_FlexSplineAttach.scad>
@@ -125,6 +144,7 @@ use <../c101_motor.scad>
 part    = "all";    // "all", or one name from PARTS for per-part export
 section = false;    // true cuts the model on the XZ plane to show the stack
 clash   = [];       // two names from PARTS: render their intersection
+gap     = ex_gear_collar_gap()[1];   // the Mount's gap off its collar's flange: the jacks' setting
 
 // The parts' own resolution: a coarser one here reaches every `use`d part
 // and turns their 0.05 fits into facet-deep false contacts.
@@ -164,6 +184,10 @@ CBORE_FLOOR      = mount_cbore_floor();        // #520-001 M1 counterbores' floo
 SHAFT_LEN        = 24.000;                     // C-101 shaft beyond the mounting face (007.1)
 M2_SCREW         = [2.000, 3.800, 2.000, 16.000];  // the hub screws: shank Ø, head Ø, head height, length under the head
 RUN              = fit_clearances("revised")[2];   // the running clearance
+STRAKE_L         = 73.000;                     // #511-003: C-501 cut to length (007.8)
+STRAKE_CHAMFER   = 0.800;                      // its long edges, 45 deg: the outer clear of the 6810s' Ø50 bores, the inner of the Attach's notch fillets
+SPACER_LEN       = 68.000;                     // #520-006: C-504 cut to length (007.8)
+C504_ID          = 26.213;                     // C-504 (007.1): 1.032 in inside
 
 // --- Placement --------------------------------------------------------------
 ENDCAP_Z = BOSS_TOP + ENDCAP_TOP;              // End Cap flipped: world = ENDCAP_Z - z
@@ -192,6 +216,13 @@ ROD_FOOT = NUT_Z;
 ROD_TOP  = ROD_FOOT + ROD[1];
 LOCKNUT_Z = mount_top_z()[1];                  // the locknuts' underside, on the Mount Top's face
 ENDCAP_NUT_Z = ENDCAP_Z - end_cap_trap_floor("revised");  // the End Cap's nuts' underside, on their traps' floor
+BRIDGE_TOP = ENDCAP_Z - end_cap_lug_end();     // the End Cap's strake bridges' end, the lugs', under the gear's cone
+PINCH_W  = ENDCAP_Z - end_cap_pinch_z();       // the lock screws' axis
+// The spacer: the Arm Body's box face from the column's back face, and the
+// Mount's back face, as the collars and the jacks' gap set them.
+BACK_X   = mount_back_x();
+SPAN     = ex_gear_collar_len() + spacer_collar_len() + gap;
+BOX_X    = BACK_X - SPAN;
 
 assert(abs(CS_NOM - CS_FACE) < 1e-9, "the drive does not close between its motor and its holder");
 assert(BRG_UP > MOTOR_F, "upper 6810 inner race passes below the motor face");
@@ -208,6 +239,12 @@ assert(MOUNT_NEAR_R > ROTOR_R, "the External Gear or the Stator Holder reaches t
 assert(HOLDER_END - HUB_F >= RUN - 1e-9, "the Stator Holder comes within the running clearance of the Attach's hub face");
 assert(HOLDER_RIM < BRG_TOP, "the Stator Holder's rim reaches the Mount Top's 6810");
 assert(CS_FACE > BRG_TOP, "the circular spline does not reach the Mount Top's 6810");
+assert(mount_boss_reach() > B6810[0] / 2 + 1, "the floor bosses do not reach under the lower 6810's inner race");
+assert(mount_boss_reach() < 54.5 / 2, "the floor bosses reach past the lower 6810's inner race");   // its outside, as bearing_race() draws it
+assert(gear_cone_r(BRIDGE_TOP - GEAR_C) - end_cap_bridge_r() >= RUN, "the End Cap's strake bridges come within the running clearance of the gear's cone");
+assert(STRAKE_L <= HOLDER_END - RUN, "the strakes reach the turning Stator Holder");
+assert(let(s = end_cap_strake(), r = end_cap_strake_r()) norm([r, s[1] / 2 - STRAKE_CHAMFER]) < B6810[0] / 2,
+       "the strakes' chamfered corners reach the 6810s' bores");
 
 // Named, so scripts and the section viewer (exgear_assembly.view.json) read
 // them; every length is mm.
@@ -234,6 +271,11 @@ echo(rod_above_locknuts = ROD_TOP - LOCKNUT_Z - 2 * M3_NUT[1]);  // all-thread p
 echo(endcap_screw_past_nut = CBORE_FLOOR + SCREW[1] - ENDCAP_NUT_Z - M3_NUT[1]);  // < 0: the screw stops inside its nut
 echo(endcap_screw_below_motor = MOTOR_Z0 - CBORE_FLOOR - SCREW[1]);  // the screw's tip under the motor's rear face
 echo(endcap_screw_head_proud = SCREW[3] - CBORE_FLOOR);  // the head below the Mount floor's underside
+echo(boss_under_6810 = mount_boss_reach() - B6810[0] / 2);  // the floor bosses' reach under the lower 6810's inner race
+echo(bridge_inside_gear = gear_cone_r(BRIDGE_TOP - GEAR_C) - end_cap_bridge_r());  // the strake bridges' end inside the gear's cone, radial
+echo(strakes_under_stator = HOLDER_END - STRAKE_L);       // the strakes' top under the Stator Holder's counterbore
+echo(spacer_span = SPAN);                                 // the Arm Body's box face to the column's back face
+echo(spacer_in_k1 = BOX_X + tube_collar_floor_z() + SPACER_LEN - BACK_X);  // the spacer's end inside K1
 
 // --- Parts ------------------------------------------------------------------
 module mount()     color("#9aa7b4") ex_gear_mount("revised");
@@ -271,6 +313,34 @@ module endcap_screws() color("#7d7d7d") for (a = SCREW_AXES) translate([a.x, a.y
 module endcap_nuts() color("#7d7d7d") for (a = SCREW_AXES)
   translate([a.x, a.y, ENDCAP_NUT_Z]) rotate(atan2(a.y, a.x) + 30) hex_nut(M3_NUT[1]);
 
+// The strakes on the motor's flats in the End Cap's notches, all four long edges
+// chamfered, from the floor's underside; and the End Cap's lock screws, each
+// with its nut on its trap's outer face, its point on its strake.
+module each_strake() for (a = end_cap_strake_angles()) rotate(a) children();
+module strakes() color("#303030") let(s = end_cap_strake(), r = end_cap_strake_r(), c = STRAKE_CHAMFER)
+  each_strake() linear_extrude(STRAKE_L) polygon([[r - s[0], c - s[1] / 2], [r - s[0] + c, -s[1] / 2], [r - c, -s[1] / 2], [r, c - s[1] / 2],
+                                                  [r, s[1] / 2 - c], [r - c, s[1] / 2], [r - s[0] + c, s[1] / 2], [r - s[0], s[1] / 2 - c]]);
+module pinch_screws() color("#7d7d7d") let(z = end_cap_pinch_size(), r = end_cap_strake_r())
+  each_strake() translate([0, 0, PINCH_W]) {
+    translate([r, 0, 0]) rotate([0, 90, 0]) joint_prism(0, 4) circle(d = fastener_d(z), $fn = 24);   // M2 x 4 (C-623)
+    translate([(end_cap_bridge_in() + end_cap_bridge_r()) / 2 + nut_trap_depth(z) / 2, 0, 0]) rotate([0, -90, 0])
+      nut(z, $fn = 24);
+  }
+
+// The spacer and its collars: the Arm Body's side in #200-008's frame (the
+// tube on +Z from the box face, its slit up), the Mount's in #520-007's (the
+// tube on +Z toward the Arm Body from the flange's face, its slit on +y).
+module arm_side() multmatrix([[0, 0, 1, BOX_X], [1, 0, 0, 0], [0, 1, 0, mount_tube_z()], [0, 0, 0, 1]]) children();
+module collar_side() multmatrix([[0, 0, -1, BACK_X - gap], [0, 1, 0, 0], [1, 0, 0, mount_tube_z()], [0, 0, 0, 1]]) children();
+module spacer() color("#202020") arm_side() let(t = tube_collar_tube())
+  translate([0, 0, tube_collar_floor_z()]) linear_extrude(SPACER_LEN) difference() {
+    offset(r = t[1]) square(t[0] - 2 * t[1], center = true);
+    square(C504_ID, center = true);
+  }
+module arm_collar() color("#e3b060") arm_side() tube_collar(spacer_collar_len(), $fn = 96);
+module collar()     color("#c98a3a") collar_side() ex_gear_tube_collar($fn = 96);
+module collar_hw(p) color("#7d7d7d") collar_side() ex_gear_collar_hardware(gap, part = p, $fn = 24);
+
 module coupler() color("#e3b060") translate([0, 0, COUPLER_Z]) wave_gen_coupler("revised");
 // The coupler's M3 x 4 grub screw and its nut, in the coupler's frame.
 module grub_screw()  color("#6f7782") translate([0, 0, COUPLER_Z]) wgc_grub_screw();
@@ -307,7 +377,8 @@ module wave_gen() color("#a0a0a0") translate([0, 0, CS_FACE]) wave_generator_env
 PARTS = ["mount", "mount_top", "end_cap", "motor", "attach", "fs_cap", "flexspline",
          "circular_spline", "wave_gen", "coupler", "grub_screw", "coupler_nut", "bearing_lower", "bearing_upper", "bearing_top",
          "gear", "stator", "nut_holder_a", "nut_holder_b", "trap_nuts", "rods", "locknuts",
-         "endcap_screws", "endcap_nuts", "hub_screws"];
+         "endcap_screws", "endcap_nuts", "hub_screws", "strakes", "pinch_screws",
+         "spacer", "arm_collar", "collar", "draw_bolts", "jacks", "collar_clamp"];
 RACE_PARTS = [for (b = BEARINGS, r = RACES) str(b, "_", r)];   // `part` only, not in PARTS
 
 module draw(p) {
@@ -335,6 +406,14 @@ module draw(p) {
   if (p == "locknuts")        locknuts();
   if (p == "endcap_screws")   endcap_screws();
   if (p == "endcap_nuts")     endcap_nuts();
+  if (p == "strakes")         strakes();
+  if (p == "pinch_screws")    pinch_screws();
+  if (p == "spacer")          spacer();
+  if (p == "arm_collar")      arm_collar();
+  if (p == "collar")          collar();
+  if (p == "draw_bolts")      collar_hw("draw");
+  if (p == "jacks")           collar_hw("jack");
+  if (p == "collar_clamp")    collar_hw("clamp");
 }
 
 module assembly() {

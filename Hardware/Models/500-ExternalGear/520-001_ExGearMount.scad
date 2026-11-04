@@ -97,15 +97,38 @@
 //     M1, H2, G2's Ø3 part, on M3 screws and all-threads (Ø3.0)   slip
 //     N1, on the Nut Holder's 8.0 width and its flat end (printed) slip
 //     G1 in P3, on the motor's Ø22 pilot                          press
+//     K1, on #520-006 (C-504, tube_collar.scad's section)         press
+//     S1, on a C-501 strake as it lies on the motor's flat        press
+//         (#511-001's: the reference's slot is centred 0.08 nearer the
+//         axis, so its outer wall stood 0.02 into the strake)
 //
-// Drawn wider than their class already, so kept: S1 (3.3 x 12.8 over the
-// C-501 strake's 3.175 x 12.7, bonded: press), G1 in P2 (Ø23), the
-// counterbores, N1's height (4.0 over the holder's 3.5), K1 (29.0 over
-// #520-006's 28.753 outside, C-504's 1.032" bore and two .050" walls: 0.124
-// per side, over the press clearance a bonded tube takes), and the bore (R38
+// Drawn wider than their class already, so kept: G1 in P2 (Ø23), the
+// counterbores, N1's height (4.0 over the holder's 3.5), and the bore (R38
 // over the gear's 36.977, more than running).
+//
+// REVISED ONLY, besides the fits (specs/004.1 rows 12 and 12a):
+//
+//   - THE COLLAR'S JOINT. The spacer's collar (#520-007) stands off the
+//     column's back face on two jack screws, whose washers sit in two seats
+//     on the face on y = 0, and is drawn onto them by four M3 bolts into
+//     nuts in the column. Each nut sits in a side-slot trap DRAW_NUT in from
+//     the face, its slot opening into K1 inside the tube's width, so the
+//     nut goes in through K1 before the tube and the tube closes the slot.
+//     This file owns where they go; 520-007_ExGearTubeCollar.scad owns the
+//     screws and the gap they span, and asserts that they fit these holes.
+//   - THE BOSSES' TOPS grow to BOSS_TOP_REV, so the lower 6810's inner race
+//     rests on them; in the reference they stop short of its bore.
+//   - TWO SEAMS CLOSED, so the mesh is a solid a renderer takes (render.rs
+//     --meshes, pinch). The underside's Minkowski flank stood exactly on the
+//     column's side, y +-20, and touched it along an edge: its slab is
+//     lapped LAP past. The plate blend's coarse ($fn 96) bore met the true
+//     one in edges four faces shared: the blend's pieces are drawn
+//     BLEND_INSET inside the bore and the true bore is cut again through the
+//     blends.
 
-include <../print_fit.scad>
+include <../joints.scad>
+use <../200-ArmBody/tube_collar.scad>
+use <511-001_ExGearMotorEndCap.scad>
 
 /* [Configuration] */
 // Parameter set: previous (reference) or revised
@@ -165,6 +188,17 @@ M3       = 3.000;             // the M3 screws' and all-threads' diameter
 PILOT_D  = 22.000;            // the motors' pilot
 HOLDER_W = 8.000;             // the Nut Holder's width
 
+// Revised only (see the header).
+TUBE_Z      = (CHANNEL[1] + CHANNEL[2]) / 2;   // K1's and the tube's axis, 41.255
+DRAW        = [11.000, 20.000];   // the draw bolts at y +-DRAW[0], z TUBE_Z +-DRAW[1]
+DRAW_SIZE   = "M3";
+DRAW_NUT    = 9.000;          // each nut's face toward its bolt's head, from the back face
+DRAW_DEPTH  = 18.000;         // the bolts' holes, from the back face
+JACK_DZ     = 19.745;         // the jack screws on y = 0, z TUBE_Z +-JACK_DZ
+JACK_SEAT   = fastener_washer_h(DRAW_SIZE);   // their washers' seats, deep: the washers sit flush
+BOSS_TOP_REV = 4.600;         // the bosses' top radius: reaches r 26.52 about the axis
+BLEND_INSET = 0.050;          // the plate blend's pieces, inside the bore
+
 // The fitted sizes in the configuration being drawn.
 function prev() = $mount_cfg == "previous";
 function slip() = fit_clearances($mount_cfg)[0];
@@ -186,6 +220,23 @@ function mount_nut_slot_z() = NUT_SLOT[3];
 function mount_rod_axes() = [[ROD_C.x, ROD_C.y], [ROD_C.x, -ROD_C.y]];
 function mount_screw_axes() = MOTOR_SCREWS;
 function mount_cbore_floor() = FLOOR_Z[1];
+// The lower 6810 stands on the bosses' tops: their reach about the axis.
+function mount_boss_reach(cfg = "revised") = norm(MOTOR_SCREWS[0]) + (cfg == "previous" ? BOSS[1] : BOSS_TOP_REV);
+// For the collar (#520-007) and the assembly: the back face's x, the tube's
+// axis z, the back face's extent (its half-width, foot and top), the draw
+// bolts' and jack screws' axes as [y, z], the nuts' faces from the back face,
+// the holes' depth, and the jack washers' seat depth.
+function mount_back_x() = BACK_X;
+function mount_tube_z() = TUBE_Z;
+function mount_back_face() = [COL_W, COL_BOT, COL_SLANT[0].y];
+function mount_draw_axes() = [for (s = [-1, 1], t = [-1, 1]) [s * DRAW[0], TUBE_Z + t * DRAW[1]]];
+function mount_jack_axes() = [for (t = [-1, 1]) [0, TUBE_Z + t * JACK_DZ]];
+function mount_draw_size() = DRAW_SIZE;
+function mount_draw_nut() = DRAW_NUT;
+function mount_draw_depth() = DRAW_DEPTH;
+function mount_jack_seat() = JACK_SEAT;
+// K1's half-width in the configuration drawn.
+function k1_half() = prev() ? CHANNEL[0] : tube_collar_tube()[0] / 2 + press();
 
 module mirror_y() { children(); mirror([0, 1, 0]) children(); }
 module bore_2d(r = BORE_R) translate(BORE_C) circle(r = r);
@@ -200,8 +251,11 @@ module floor_outline_2d() {
     }
 }
 
-module slots_2d() for (a = [0 : 90 : 270]) rotate(a)
-    translate([SLOT[2], -SLOT[0] / 2]) square([SLOT[1], SLOT[0]]);
+// S1: in revised, the strake on the motor's flat (#511-001's) at press.
+function slot_rw() = prev() ? [SLOT[2], SLOT[1], SLOT[0]]
+    : let(s = end_cap_strake(), c = press()) [end_cap_strake_r() - s[0] - c, s[0] + 2 * c, s[1] + 2 * c];
+module slots_2d() let(s = slot_rw()) for (a = [0 : 90 : 270]) rotate(a)
+    translate([s[0], -s[2] / 2]) square([s[1], s[2]]);
 
 module floor_lower_2d() difference() {
     floor_outline_2d();
@@ -237,7 +291,7 @@ module floor_part() {
 }
 
 module bosses() for (p = MOTOR_SCREWS) translate(p) difference() {
-    translate([0, 0, BOSS[2] - LAP]) cylinder(r1 = BOSS[0], r2 = BOSS[1], h = BOSS[3] - BOSS[2] + LAP, $fn = 96);
+    translate([0, 0, BOSS[2] - LAP]) cylinder(r1 = BOSS[0], r2 = prev() ? BOSS[1] : BOSS_TOP_REV, h = BOSS[3] - BOSS[2] + LAP, $fn = 96);
     translate([0, 0, BOSS[2] - 1]) cylinder(d = screw_d(), h = 4, $fn = 96);
 }
 
@@ -267,10 +321,10 @@ module underside_xz() {
 
 // The underside swept across the column, its edges onto the column's sides
 // rounded R3: a ball rolled round the underside shrunk by R3.
-module underside_rounded() {
+module underside_rounded() let(w = COL_W - CORNER_R + (prev() ? 0 : LAP)) {
     minkowski() {
-        rotate([90, 0, 0]) translate([0, 0, -(COL_W - CORNER_R)])
-            linear_extrude(2 * (COL_W - CORNER_R)) offset(delta = -CORNER_R) underside_xz();
+        rotate([90, 0, 0]) translate([0, 0, -w])
+            linear_extrude(2 * w) offset(delta = -CORNER_R) underside_xz();
         // OpenSCAD's sphere has no ring on its equator: scaled so its widest
         // rings reach R3, the sides stand at y +-20
         scale(1 / cos(180 / 48)) sphere(r = CORNER_R, $fn = 48);
@@ -431,9 +485,42 @@ module front_s_cutter() {
     }
 }
 
+// Revised only: the collar's draw bolts' holes and nut traps, the slots
+// toward K1, and the jack washers' seats; all along +x from the back face.
+module from_back(y, z) translate([BACK_X, y, z]) rotate([0, -90, 0]) children();
+module collar_cuts() let(h = k1_half()) {
+    for (a = mount_draw_axes()) {
+        from_back(a[0], a[1]) bolt_hole(DRAW_SIZE, DRAW_DEPTH);
+        // the trap's slot runs along its +X, here toward K1
+        from_back(a[0], a[1]) translate([0, 0, -DRAW_NUT]) mirror([a[1] > TUBE_Z ? 1 : 0, 0, 0])
+            nut_trap(DRAW_SIZE, side_slot = abs(a[1] - TUBE_Z) - h + JOINT_EPS);
+    }
+    for (a = mount_jack_axes()) from_back(a[0], a[1])
+        joint_prism(-JACK_SEAT, JOINT_EPS) circle(d = fit_bore(fastener_washer_od(DRAW_SIZE), FIT_SLIP));
+}
+
+// The collar's walls: the lower nuts' over the underside, the upper nuts'
+// under the slant, the slots inside the tube's width, the hole's end short of
+// the Nut Holder slots, and the washers' seats on the face.
+function draw_nut_r() = joint_hex_r(nut_trap_af(DRAW_SIZE));
+function slant_z(x) = COL_SLANT[0].y + (x - BACK_X) * (COL_SLANT[1].y - COL_SLANT[0].y) / (COL_SLANT[1].x - BACK_X);
+assert(TUBE_Z - DRAW[1] - draw_nut_r() - COL_BOT >= JOINT_MIN_WALL, "a lower draw nut leaves under 1 over the underside");
+assert(slant_z(BACK_X + DRAW_NUT) - TUBE_Z - DRAW[1] - draw_nut_r() >= JOINT_MIN_WALL, "an upper draw nut leaves under 1 under the slant");
+assert(DRAW[0] + nut_trap_af(DRAW_SIZE) / 2 < tube_collar_tube()[0] / 2, "a draw nut's slot opens past the tube's side, which no longer closes it");
+assert(BACK_X + DRAW_DEPTH < NUT_SLOT[0] - JOINT_MIN_WALL, "a draw bolt's hole reaches the Nut Holder slots");
+assert(TUBE_Z + JACK_DZ + fit_bore(fastener_washer_od(DRAW_SIZE), FIT_SLIP) / 2 < COL_SLANT[0].y, "the upper jack washer's seat runs off the back face");
+assert(TUBE_Z - JACK_DZ - fit_bore(fastener_washer_od(DRAW_SIZE), FIT_SLIP) / 2 > COL_BOT, "the lower jack washer's seat runs off the back face");
+
 module cuts() {
     // the CF tube channel
-    translate([BACK_X - 5, -CHANNEL[0], CHANNEL[1]]) cube([40, 2 * CHANNEL[0], CHANNEL[2] - CHANNEL[1]]);
+    if (prev()) translate([BACK_X - 5, -CHANNEL[0], CHANNEL[1]]) cube([40, 2 * CHANNEL[0], CHANNEL[2] - CHANNEL[1]]);
+    else translate([BACK_X - 5, -k1_half(), TUBE_Z - k1_half()]) cube([40, 2 * k1_half(), 2 * k1_half()]);
+    if (!prev()) {
+        collar_cuts($fn = 48);
+        // the bore cut again through the blends, so the plate blend's coarse
+        // bore, drawn inside it, meets the true one nowhere
+        translate([BORE_C.x, BORE_C.y, BRIDGE[0] - FILLET_R - 1]) cylinder(r = BORE_R, h = BRIDGE[1] - BRIDGE[0] + FILLET_R + 1 + LAP);
+    }
     // the wire channel under the floor
     translate([-80, -CHANNEL_W / 2, -1]) cube([80, CHANNEL_W, FLOOR_Z[1] + 1]);
     slant_cut();
@@ -506,16 +593,17 @@ module plate_zone() translate(PLATE_ZONE[0]) cube(PLATE_ZONE[1] - PLATE_ZONE[0])
 
 module plate_zone_pieces() {
     fn = 96;
+    br = BORE_R - (prev() ? 0 : BLEND_INSET);
     // the column: R38 face, R3 corner, side y 20, up past the plate
     translate([0, 0, BRIDGE[1] - 8]) linear_extrude(PLATE_LOW[2] + 16 - BRIDGE[1])
         offset(r = CORNER_R, $fn = 24) offset(delta = -CORNER_R) difference() {
             translate([-60, -10]) square([50, 10 + COL_W]);
-            translate(BORE_C) circle(r = BORE_R, $fn = fn);
+            translate(BORE_C) circle(r = br, $fn = fn);
         }
     // the bridge below the plate, R38 face across
     translate([0, 0, BRIDGE[1] - 8]) linear_extrude(8 + LAP) difference() {
         translate([-60, -10]) square([50, 50]);
-        translate(BORE_C) circle(r = BORE_R, $fn = fn);
+        translate(BORE_C) circle(r = br, $fn = fn);
     }
     // the plate, its front turned to the S profile across the column's corner too
     intersection() {
