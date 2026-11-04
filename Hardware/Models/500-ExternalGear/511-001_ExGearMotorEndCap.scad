@@ -72,9 +72,31 @@
 // channel's sides are rounded into the bore, as its ceiling is, from the
 // ceiling down to the seat (end_cap_channel.scad, round_sides). The reference
 // meets them sharp.
+//
+// THE STRAKE PINCH, revised only (specs/004.1 rows 20 and 12a). The motor's
+// three strakes (#511-003, C-501) lie on its flats in the notches at 90, 180
+// and 270 deg; the +x notch is the wires'. Across each of those notches,
+// outside its strake, a bridge joins the two lugs from the ring's face to the
+// lugs' end, and carries a lock screw (../joints.scad thread_lock_screw()):
+// an M2 x 4 flat-point set screw (C-623) through an M2 nut in a side-slot
+// trap that opens on the lugs' end face. Driven from outside, it presses the
+// strake onto the motor's flat, which holds the motor in the cap and the
+// strake in both, and takes the play out of the strake's key in the Mount's
+// S1 slot. The screws are reached before the External Gear goes on: the gear
+// turns round the bridges, and its lower cone, less the running clearance,
+// is what sets their outer radius (exgear_assembly.scad asserts it). The
+// bridge's face on the ring's level carries the lower 6810's inner race on
+// round the notch; its outer edge there is chamfered 45 deg from BRIDGE_LIP,
+// past the race, so it prints top face down with a short overhang.
+//
+//     bridge                flat inner face FIT_SLIP off the strake's face,
+//                           outer face R BRIDGE_R, BRIDGE_HALF either side
+//                           of the notch's centre line     -7.2 .. 0
+//     lock screw            on the notch's centre line     z PINCH_Z
 
-include <../print_fit.scad>
+include <../joints.scad>
 use <../end_cap_channel.scad>
+use <../c101_motor.scad>
 
 /* [Configuration] */
 // Parameter set: previous (reference) or revised
@@ -112,6 +134,30 @@ TRAP_REV      = 4.000;             // revised traps' depth above the seat
 LEAD_IN       = [6.000, 8.000, 6.000];   // Ø at its floor, Ø at the top, floor z
 
 M3_D          = 3.000;     // the motor screws' nominal diameter
+
+// The strake pinch, revised only (see the header).
+STRAKE        = [3.175, 12.700];   // C-501 (007.1), radial x tangential
+STRAKE_ANGLES = [90, 180, 270];    // the notches the strakes lie in
+PINCH_SIZE    = "M2";
+BRIDGE_R      = 28.250;    // the bridge's outer face
+BRIDGE_LIP    = 27.500;    // its face on the ring's level, out to here, then 45 deg
+BRIDGE_HALF   = 9.000;     // either side of the notch's centre line: 2.5 onto each lug
+PINCH_Z       = -4.200;    // the lock screw's axis
+
+// For the assembly: the strakes' notches, the strake's section, the radius
+// the strake's outer face lies on (on the motor's flat), and the lock screws' axis height and outer
+// end (the bridge's face they are driven from).
+function end_cap_strake_angles() = STRAKE_ANGLES;
+function end_cap_strake() = STRAKE;
+function end_cap_strake_r() = c101_half() + STRAKE[0];
+function end_cap_pinch_z() = PINCH_Z;
+function end_cap_pinch_size() = PINCH_SIZE;
+function end_cap_bridge_r() = BRIDGE_R;
+function end_cap_bridge_in() = end_cap_strake_r() + FIT_SLIP;
+function end_cap_lug_end() = LUG_Z;
+// The lock screw's nut: its trap's radial span, as thread_lock_screw() puts
+// it at mid-wall.
+function pinch_nut_r() = let(x = (end_cap_bridge_in() + BRIDGE_R) / 2, n = nut_trap_depth(PINCH_SIZE)) [x - n / 2, x + n / 2];
 
 function end_cap_top() = TOP;
 function end_cap_seat(cfg = config, raise = seat_raise) = cfg == "previous" ? SEAT : SEAT + raise;
@@ -294,14 +340,47 @@ module cuts(s, cfg) {
             motor_pocket_2d(LUG_FLAT + c, NOTCH[0] - NARROWER, LUG_EDGE, RING_R);
 }
 
+// --- The strake pinch (revised) ----------------------------------------------
+// A bridge in plan, in its notch's frame (the notch on +x): inside R BRIDGE_R,
+// BRIDGE_HALF either side, from a flat inner face FIT_SLIP off the strake's
+// flat outer face.
+module strake_bridge_2d() intersection() {
+    circle(r = BRIDGE_R);
+    translate([end_cap_bridge_in(), -BRIDGE_HALF]) square([BRIDGE_R, 2 * BRIDGE_HALF]);
+}
+
+// The bridges from the lugs' end to the ring's face, the outer edge there
+// chamfered, each less its lock screw: the nut's slot runs down to the lugs'
+// end face.
+module strake_bridges() for (a = STRAKE_ANGLES) rotate(a) difference() {
+    translate([0, 0, LUG_Z]) linear_extrude(-LUG_Z) strake_bridge_2d();
+    rotate_extrude() polygon([[BRIDGE_LIP, epsilon], [BRIDGE_R + 1, epsilon], [BRIDGE_R + 1, BRIDGE_LIP - BRIDGE_R - 1]]);
+    translate([0, 0, PINCH_Z]) mirror([0, 0, 1])
+        thread_lock_screw(PINCH_SIZE, end_cap_bridge_in(), BRIDGE_R, PINCH_Z - LUG_Z, $fn = 48);
+}
+
+// The pinch's walls besides thread_lock_screw()'s radial ones: the nut's
+// vertex under the ring's face, its outer face's top corner inside the
+// chamfer, and the bridge on the lugs.
+function pinch_hex_r() = joint_hex_r(nut_trap_af(PINCH_SIZE));
+assert(-PINCH_Z - pinch_hex_r() >= JOINT_MIN_WALL, "the pinch nut leaves under 1 under the ring's face");
+assert((BRIDGE_LIP - pinch_nut_r()[1] - (PINCH_Z + pinch_hex_r())) / sqrt(2) >= JOINT_MIN_WALL,
+       "the pinch nut leaves under 1 inside the bridge's chamfer");
+assert(PINCH_Z - pinch_hex_r() > LUG_Z, "the pinch nut runs past the lugs' end");
+assert(BRIDGE_HALF - NOTCH[0] >= 2, "the bridge stands under 2 on each lug");
+assert(sqrt(BRIDGE_R * BRIDGE_R - BRIDGE_HALF * BRIDGE_HALF) - end_cap_bridge_in() >= JOINT_MIN_WALL,
+       "the bridge leaves under 1 at its ends");
+
 // The root fillets go on last: the cuts would take them with the deeper
-// pocket, and the channel where they run up onto its seat rounds.
+// pocket, and the channel where they run up onto its seat rounds. The
+// bridges go on after them, over the deeper pocket's notches.
 module ex_gear_motor_end_cap(cfg = config, raise = seat_raise) {
     s = end_cap_seat(cfg, raise);
     assert(s + trap_depth(cfg) < LEAD_IN[2], "nut traps would reach the lead-ins");
     union() {
         difference() { body(s, press(cfg)); cuts(s, cfg); }
         root_fillets(s, cfg);
+        if (cfg != "previous") strake_bridges();
     }
 }
 

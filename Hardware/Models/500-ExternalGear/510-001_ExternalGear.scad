@@ -127,6 +127,8 @@ function gear_rotor_r() = 73.954 / 2;
 
 function seat_r(cfg) = (cfg == "previous" ? SEAT_D : fit_bore(OUTER_D, fit_clearances(cfg)[1])) / 2;
 function bore_r(cfg) = cfg == "previous" ? BORE_R : fit_bore(INNER_D, fit_clearances(cfg)[2]) / 2;
+// B2's cone, under the bore: its radius at gear z (along the axis), in cfg.
+function gear_cone_r(z, cfg = "revised") = let (p = body_profile(cfg), a = p[3], b = p[4]) a[0] + (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]);
 
 // The body's [r, z] profile, the bore up and the outside down, with the seats
 // and the bore in configuration cfg. B4 above the bearing keeps SEAT_D.

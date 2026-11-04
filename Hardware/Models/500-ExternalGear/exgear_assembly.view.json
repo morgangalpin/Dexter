@@ -11,7 +11,16 @@
       {"id": "attach", "name": "Flex Spline Attach", "pn": "#630-005", "color": "#e3b060"},
       {"id": "fs_cap", "name": "Flex Spline Cap", "pn": "#630-006", "color": "#c98a3a"},
       {"id": "nut_holder_a", "name": "Nut Holder A", "pn": "#520-003", "color": "#d99a45"},
-      {"id": "nut_holder_b", "name": "Nut Holder B", "pn": "#520-004", "color": "#d99a45"}]},
+      {"id": "nut_holder_b", "name": "Nut Holder B", "pn": "#520-004", "color": "#d99a45"},
+      {"id": "strakes", "name": "Motor strakes ×3", "pn": "#511-003", "color": "#303030"},
+      {"id": "pinch_screws", "name": "End Cap lock screws, M2 × 4, and nuts", "pn": "C-623", "color": "#7d7d7d"}]},
+    {"name": "Spacer", "role": "fixed: the Mount on the arm", "parts": [
+      {"id": "spacer", "name": "Spacer tube", "pn": "#520-006", "color": "#202020"},
+      {"id": "collar", "name": "Ex Gear Tube Collar", "pn": "#520-007", "color": "#c98a3a"},
+      {"id": "draw_bolts", "name": "Draw bolts, 4 × M3 × 20, and nuts", "pn": "C-611", "color": "#7d7d7d"},
+      {"id": "jacks", "name": "Jack screws, 2 × M3 × 12 hex, nuts and washers", "color": "#6f7782"},
+      {"id": "collar_clamp", "name": "Collar clamp, 2 × M3 × 10, and nuts", "pn": "C-609", "color": "#7d7d7d"},
+      {"id": "arm_collar", "name": "Spacer Tube Collar (Arm Body)", "pn": "#200-008", "color": "#e3b060"}]},
     {"name": "Fasteners", "role": "fixed", "parts": [
       {"id": "rods", "name": "M3 × 46 all-threads", "pn": "#520-005", "color": "#7d7d7d"},
       {"id": "trap_nuts", "name": "M3 nuts in the Nut Holders", "pn": "C-612", "color": "#7d7d7d"},
@@ -77,6 +86,17 @@
        {"text": "End Cap screw past its nut", "value": "{endcap_screw_past_nut}"},
        {"text": "End Cap screw tip under the motor", "value": "{endcap_screw_below_motor}"},
        {"text": "End Cap screw head below the floor's underside", "value": "{endcap_screw_head_proud}"}]},
+    {"heading": "The strakes and the motor",
+     "text": "The motor's three strakes (#511-003) lie on its flats, from the Mount's S1 slots up through the End Cap's notches to the Attach's. Across each notch a bridge of the End Cap carries an M2 × 4 set screw in a captured nut that presses the strake onto the flat: that holds the motor in the cap and the strakes in both. The screws are driven before the External Gear goes on; the gear's cone turns round the bridges.",
+     "rows": [
+       {"text": "Floor bosses under the lower 6810's inner race", "value": "{boss_under_6810}"},
+       {"text": "Strake bridges inside the gear's cone, radial", "value": "{bridge_inside_gear}"},
+       {"text": "Strakes' top under the Stator Holder", "value": "{strakes_under_stator}"}]},
+    {"heading": "The spacer",
+     "text": "The spacer tube bottoms in the Arm Body and is clamped there by #200-008. The Ex Gear Tube Collar (#520-007) butts #200-008's sleeve; two jack screws in its flange hold the Mount off it and four draw bolts lock the Mount on them. The gap sets the centre distance of all four belts; the belts' pull goes collar to collar into the Arm Body.",
+     "rows": [
+       {"text": "Arm Body box face to the Mount's back face", "value": "{spacer_span}"},
+       {"text": "Spacer's end inside K1", "value": "{spacer_in_k1}"}]},
     {"heading": "Not drawn",
      "items": [
        "Angle and rotate motors in the Mount's front pockets",

@@ -334,27 +334,38 @@ Parts: [007.7](007-Bill-of-Materials.md#0077-end-arm-hub).
 26. Epoxy the concave inner face of a Diff Keeper and join it to the Front Panel.
 
 ## 008.8 External Gear
-Parts: [007.8](007-Bill-of-Materials.md#0078-external-gear). Builds the 3rd strain-wave drive (J3) — follow
-[008.3](#0083-harmonic-drive-motors) steps 1–11 for the drive, then the steps below.
-[009.1 § 3.3](009.1-Performance-Characterization-Protocol.md#test-33-j3-drive-stack) is taken between steps 6
-and 13, while the drive is open.
+Parts: [007.8](007-Bill-of-Materials.md#0078-external-gear) and
+[007.9](007-Bill-of-Materials.md#0079-external-gear-mount--differential-motors). Builds the 3rd strain-wave
+drive (J3) — follow [008.3](#0083-harmonic-drive-motors) steps 1–11 for the drive, then the steps below.
+Nothing is bonded: the motor, its strakes and the Mount's place on the spacer are held by screws, and come
+apart for service (below). [009.1 § 3.3](009.1-Performance-Characterization-Protocol.md#test-33-j3-drive-stack)
+is taken between steps 9 and 13, while the drive is open. Each part's header owns its screws and where they
+go; the joints are rows 12, 12a and 20 of [004.1](004.1-Joints.md).
 
-1. Place 4 M3 nuts into the hex nut holders on the Ex Gear Motor End Cap.
-2. Screw M3 × 10 mm bolts into those nuts from the underside.
-3. Feed the motor wires through the End Cap.
-4. Epoxy the motor bottom and End Cap top and join, aligning the notch with the wire exit; then pull the
-   bolts away from the End Cap so the nuts seat inward.
-5. Press one 6810 ~38 mm into the External Gear; press the second 6810 into the top. The upper one's inner
-   race runs free on the Flex Spline Attach's land.
-6. Replace the temporary bolts one at a time with M3 × 12 mm socket-head bolts and #6 washers, cross-pattern.
-7. Mount the strain-wave top in the Ex Gear Stator Holder ([008.3](#0083-harmonic-drive-motors) step 12).
-   This holder has no recess: the spline's flange stands on its boss, centred by the step in the pilot.
-8. Slide the Ex Gear Stator Holder onto the External Gear, its eight keys in the gear's slots, pressing while
-   rotating the shaft until the keys bottom in the slots.
-9. Place M3 nuts into Nut Holder A/B, slide into the Ex Gear Mount (curvature sets orientation), seated to
-   accept the all-thread.
-10. Feed the motor wires through the Ex Gear Mount hole, slide onto the strake holes, press hand-tight.
-11. Install 4× M3 × 10 mm socket-head bolts to secure the External Gear.
+1. Press an M3 nut into each of the four traps in the Ex Gear Motor End Cap's seat. The motor's rear closes
+   them.
+2. Slide an M2 nut into each of the End Cap's three strake bridges through the slot in the lugs' end face,
+   and start an M2 × 4 flat-point set screw in each from the bridge's outer face, short of the notch.
+3. Feed the motor wires through the End Cap's wire notch, and set the motor on the seat between the lugs,
+   its wires toward that notch.
+4. Slide a strake (#511-003, chamfered edges as cut) along the motor's flat in each of the other three
+   notches, up into the Flex Spline Attach's notch, until its lower end stands 6.0 mm past the End Cap's
+   mounting face (the face that goes on the Mount's bosses).
+5. Hold each strake on its flat and tighten its set screw. The three strakes now hold the motor in the cap
+   and key it there; this is the last time the set screws can be reached until the gear comes off.
+6. Press a 6810's inner race onto the End Cap's land from the mounting face until it stops on the ring.
+7. Place M3 nuts into Nut Holder A/B, slide them into the Ex Gear Mount (curvature sets orientation), seated
+   to accept the all-thread.
+8. Feed the motor wires through the Ex Gear Mount's hole and set the stack on the Mount's floor: the End Cap
+   on the four bosses, the 6810 on their tops, the strakes' ends in the floor's three slots. Fit 4 × M3 × 10
+   socket-head screws up through the floor into the End Cap's nuts and tighten them cross-pattern.
+9. Press the second 6810 into the External Gear's top seat. Lower the gear over the stack: the upper 6810's
+   inner race slides onto the Attach's land, where it runs free, and the gear's lower seat presses onto the
+   lower 6810's outer race, which the bosses back.
+10. Mount the strain-wave top in the Ex Gear Stator Holder ([008.3](#0083-harmonic-drive-motors) step 12).
+    This holder has no recess: the spline's flange stands on its boss, centred by the step in the pilot.
+11. Slide the Ex Gear Stator Holder onto the External Gear, its eight keys in the gear's slots, pressing while
+    rotating the shaft until the keys bottom in the slots.
 12. Thread 2 M3 nuts onto one end of an M3 × 46 mm all-thread, tightened together.
 13. Press a 6810 into the Ex Gear Mount Top's bearing seat from the underside until it stops on the seat's
     shoulder. Fit the Mount Top over the External Gear, insert the all-thread, and tighten.
@@ -362,6 +373,34 @@ and 13, while the drive is open.
     shaft.
 15. Place M3 washers on 4× M3 × 8 mm bolts, insert through the mount front, tighten cross-pattern until each
     motor seats fully (no aluminum body exposed) — do not over-tighten the aluminum receivers.
+
+**On the spacer.** The spacer (#520-006) bottoms in the Arm Body and is clamped there by the Spacer Tube
+Collar ([008.1](#0081-glue-rig-assembly) steps 2–4). The Ex Gear Tube Collar (#520-007) butts that collar,
+and the Mount stands off it on two jack screws, which set the four belts' tension in
+[008.9](#0089-belts).
+
+16. From inside the Mount's K1 channel, slide an M3 nut into each of the four draw-bolt traps in the column's
+    back through its side slot until it stops; the spacer closes the slots. Press an M3 washer flush into
+    each of the two jack seats on the column's back face.
+17. Press an M3 nut into each of the Tube Collar's two jack traps, on the flange's face toward the Mount, and
+    run an M3 × 12 hex-head jack screw in from the boss on the far side until its point stands 2.0 mm past
+    that face. Press an M3 nut into each of the far clamp ear's two traps.
+18. Slide the Tube Collar onto the spacer, flange last and clamp ears on Nut Holder A's side, until its
+    sleeve's end butts the Spacer Tube Collar's. Tighten its two M3 × 10 screws across its slit, each into
+    its nut.
+19. Slide the Mount's K1 over the spacer's end until the column's back face meets both jacks' points. Fit
+    4 × M3 × 20 socket-head screws through the flange into the column's nuts, and tighten them cross-pattern
+    until the back face bears on both jacks. The flange now stands 2.0 mm off the column: the nominal span.
+
+**Service: J3 motor replacement.** The spacer joint is not touched and nothing is cut.
+1. Loosen the two locknut pairs and lift the Mount Top off; lift the Stator Holder and circular spline off
+   the gear's keys.
+2. Lift the gear straight up. Its lower seat leaves the lower 6810, which stays on the End Cap's land, and
+   its upper 6810 slides off the Attach's land; the gear's bore clears the strake bridges.
+3. Take the 4 × M3 × 10 out from under the floor and lift the stack off the Mount; the strakes leave the
+   floor's slots.
+4. On the bench, take out the 4 Attach screws, loosen the 3 set screws, and slide the strakes and the motor
+   out. Build back from step 3.
 
 ## 008.9 Belts
 Parts: GT2 belts/pulleys from [007.7](007-Bill-of-Materials.md#0077-end-arm-hub) and
@@ -377,9 +416,20 @@ calibration regardless.
 1. Slide the 2 16T × 5 mm GT2 pulleys onto the external motors.
 2. Before tightening the set screws, confirm the belts line up with the belt directors above.
 3. Tighten one set screw against the flat of each motor shaft.
-4. Fit the two 1140 mm belts to the External pulleys and the two 940 mm belts to the differential inputs.
-   Confirm each against its measured centre distance before committing — 20 mm of belt is 10 mm of centre
-   distance, so a wrong length is not tensionable.
+4. Fit the two 1320 mm belts to the External Gear's bands, the two 1140 mm belts to the External pulleys and
+   the two 940 mm belts to the differential inputs. Confirm each against its measured centre distance before
+   committing. The Mount's jacks move the first four belts' centre distance 2 mm either way from the nominal
+   span (4 mm of belt), so a belt further off than that is not tensionable; nothing adjusts the 940 mm belts.
+5. **Tension.** One setting of the Mount's jacks tensions J3's two belts and J4/J5's two stage-1 belts
+   together ([DC-B6-1](009-Design-Completion.md)). Tension J3's belts first: they carry the larger load.
+   1. Loosen the four M3 × 20 draw bolts on the Tube Collar's flange ([008.8](#0088-external-gear) step 19)
+      a full turn each.
+   2. Drive both jack screws toward the Mount by the same amount, half a turn at a time, with a 5.5 mm
+      spanner on their heads, until J3's two belts are taut. Each turn moves the Mount 0.5 mm. Keep the
+      flange's gap off the column between 0 and 4 mm.
+   3. Tighten the four draw bolts cross-pattern until the column bears on both jacks again.
+   4. Check J4/J5's two 1140 mm belts at this setting. If either is slack or over-tight while J3's are right,
+      record it against DC-B6-1; do not move the Mount for them.
 
 ## 008.10 Wire Harness
 Parts: [007.10](007-Bill-of-Materials.md#00710-wire-harness). Uses the previous version's Motor Control Board
