@@ -5,7 +5,9 @@
   "groups": [
     {"name": "Main Pivot", "role": "J1's turning body", "parts": [
       {"id": "pivot", "name": "Main Pivot, revised", "pn": "#300-001", "color": "#d4ad6b"},
-      {"id": "code_disk", "name": "Pivot Code Disk", "pn": "#300-002", "color": "#2f6db5"}]},
+      {"id": "code_disk", "name": "Pivot Code Disk", "pn": "#300-002", "color": "#2f6db5"},
+      {"id": "disk_screws", "name": "Code disk screws, 2 × M2 × 12, through its pegs", "pn": "C-601", "color": "#6f7782"},
+      {"id": "disk_nuts", "name": "Code disk screws' M2 nuts, in the pivot's traps", "pn": "C-604", "color": "#8a929b"}]},
     {"name": "J1 end", "role": "the Base's drive hangs below the pivot", "parts": [
       {"id": "j1_cap", "name": "Base Motor End Cap", "pn": "#311-001", "color": "#e0a458"},
       {"id": "j1_cap_screws", "name": "Cap screws, 4 × M3 × 16", "pn": "C-620", "color": "#6f7782"},
@@ -48,7 +50,7 @@
   ],
   "notes": [
     {"heading": "Provisional placements", "emphasis": true,
-     "text": "No spec fixes the Pivot Code Disk's turn about J2 or the Base cap's turn about J1: 008.4 step 6 leaves the Base cap's free, and the disk keeps its own frame's. The Pivot cap's wire channel is turned {cable_turn}° about J2 toward H2, the cable hole that opens in the end face: the turn nearest H2 that puts its motor holes on the pivot's H5. The Base cap is turned 180° about J1 from base_assembly.scad's frame, which turns the pivot 180° to put it in the Pivot Skirt. Spec 009 tracks these as DC-16."},
+     "text": "No spec fixes the Base cap's turn about J1: 008.4 step 6 leaves it free. The Pivot Code Disk is turned {disk_turn}° about J2 from its own frame, so its pegs and their M2 screws stand on the pivot's +X face (008.4 step 5). The Pivot cap's wire channel is turned {cable_turn}° about J2 toward H2, the cable hole that opens in the end face: the turn nearest H2 that puts its motor holes on the pivot's H5. The Base cap is turned 180° about J1 from base_assembly.scad's frame, which turns the pivot 180° to put it in the Pivot Skirt. Spec 009 tracks these as DC-16."},
     {"heading": "Not drawn",
      "items": [
        "The Base Long and the Arm Body that hold the 6810s' outer races",

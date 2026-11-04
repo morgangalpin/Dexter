@@ -95,6 +95,8 @@
 //     H4, H5 on the cap screws' M3       slip: fastener_clear_d()
 //     T1, T2, P1 traps on the M3 nut     slip: nut_trap() (../joints.scad)
 //     P1 holes on the M3 set screw       slip
+//     T3 traps on the M2 nut, holes on   slip: nut_trap(), bolt_hole()
+//     the M2 screw
 //
 // H8 keeps its size, since 008.4 puts nothing in it.
 //
@@ -123,6 +125,10 @@
 //                         the short ones (#300-006), and every strake bottoms
 //                         on its slot's floor. P1 at z 6 holds them as the
 //                         others.
+//     T3  code disk nuts  an M2 nut DISK_NUT_SEAT in from the +X face on each of
+//                         the Pivot Code Disk's peg axes (#300-002 FASTENING),
+//                         slid in along a side slot from the +Y side face; the
+//                         disk's M2 × 12 screws run through the pegs into them
 //
 // Each wall these leave is asserted to JOINT_MIN_WALL: the lock screws' by
 // thread_lock_screw(), the traps' floors by fastening_walls().
@@ -133,6 +139,7 @@ include <../joints.scad>
 use <../100-Base/100-002_BaseCodeDisc.scad>
 use <../100-Base/100-003_PivotSkirt.scad>
 use <pivot_hardware.scad>
+use <300-002_PivotCodeDisk.scad>
 
 /* [Configuration] */
 // Parameter set: previous (reference) or revised
@@ -209,6 +216,7 @@ TOP_HOLE_SLOPE = 22.181;               // the outer two's floors rise at 45° be
 RELIEF    = [25.250, 0.300];           // R1, R2: radius, depth; outside the caps' top faces (r 24.95),
                                        // inside the 6810's inner race (r 25 .. 27.25)
 PINCH_Z   = 6.000;                     // P1's screws above D1's face
+DISK_NUT_SEAT = 2.000;                 // T3's nuts' bearing faces below the +X face
 
 function cone_r(x) = CONE[0] - CONE[1] * (X_FACE - x);
 
@@ -283,13 +291,26 @@ module strake_pinches(cfg) for (a = [0 : 90 : 270]) rotate(a) up(PINCH_Z) mirror
 
 // The traps' floors: T1's over D2's underside, which stands outside D1, and
 // T2's behind R2.
-function fastening_walls(cfg) = [J1_WINDOW[0] - land_h(cfg), J2_WINDOW[0] - RELIEF[1]];
+function fastening_walls(cfg) = [J1_WINDOW[0] - land_h(cfg), J2_WINDOW[0] - RELIEF[1], DISK_NUT_SEAT];
+
+// T3: the Pivot Code Disk's screws (#300-002 FASTENING) into the +X face on its pegs' axes, the disk
+// turned as pivot_hardware.scad's PH_DISK turns it: an M2 hole past each screw's end, and an M2 nut
+// DISK_NUT_SEAT in, its side slot running out through the +Y side face. The +X face's frame has +Z
+// along -X into the body, its origin on J2 in the face, and 0 deg up.
+module x_face_frame() translate([X_FACE, 0, J2_Z]) rotate([0, -90, 0]) children();
+function disk_screw_depth() = ph_disk()[4] - code_disk_hub_h();
+module disk_nut_traps() x_face_frame() for (a = disk_screw_angles()) rotate(a) translate([code_disk_peg_r(), 0, 0]) {
+    mirror([0, 0, 1]) bolt_hole("M2", disk_screw_depth() + 1, head = "none");
+    rotate(90 - a) translate([0, 0, DISK_NUT_SEAT + nut_trap_depth("M2")])
+        nut_trap("M2", side_slot = $side - code_disk_peg_r() * sin(a) + 1);
+}
 
 // The stations pivot_hardware.scad draws the assemblies' hardware at, in its
 // order, and whether its own agree with them.
 function pinch_nut_r(a, cfg) = (pinch_r_in(a, cfg) + pinch_r_out(a)) / 2 + nut_trap_depth("M3") / 2;
 function hardware_stations(cfg) = [[J2_Z, J2_END_X], J1_PIN[0], [J1_WINDOW[0], J2_WINDOW[0]], PINCH_Z,
-    [for (a = [0 : 90 : 270]) pinch_nut_r(a, cfg)], [s1_top(0, cfg), s1_top(90, cfg)], J2_END_X - J2_SLOT_X];
+    [for (a = [0 : 90 : 270]) pinch_nut_r(a, cfg)], [s1_top(0, cfg), s1_top(90, cfg)], J2_END_X - J2_SLOT_X,
+    X_FACE, [ph_disk()[0], code_disk_peg_r(), code_disk_hub_h(), DISK_NUT_SEAT, ph_disk()[4]], code_disk_peg_angles()];
 function flat_list(v) = [for (x = v) each (is_list(x) ? x : [x])];
 function pivot_hardware_agrees(cfg) = let (a = flat_list(hardware_stations(cfg)), b = flat_list(pivot_hardware_stations()))
     len(a) == len(b) && max([for (i = [0 : len(a) - 1]) abs(a[i] - b[i])]) < 0.001;
@@ -760,6 +781,7 @@ module main_pivot(cfg = config) {
         }
         j1_cuts(cfg);
         j2_cuts(cfg);
+        if (cfg == "revised") disk_nut_traps();                                   // T3
         cable_cuts();
         side_holes(cfg);
     }

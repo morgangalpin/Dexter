@@ -21,8 +21,8 @@
 //     run on into the pivot's H5, so the turn is 45° + k·90°, 6.2° short of H2's direction.
 //     The channel still opens into the Ø12 hole.
 //   - The Pivot Code Disk on the J2 drum, its hub's top on the pivot's X_FACE and its flat face
-//     away from the body (008.4 step 5). Nothing fixes its turn about J2, so it keeps its own
-//     frame's, its first slit toward the world's +Z.
+//     away from the body (008.4 step 5), turned ph_disk()[0] about J2 from its own frame, so that
+//     its pegs stand on the +X face over the T3 nuts (#300-002 FASTENING), its M2 screws in them.
 //   - Each 6810 on its cap's land, flush with the cap's top face; each C-101's rear on its cap's
 //     seat, its body beyond it.
 //   - Each end's strakes, cap nuts and J1's pinches where pivot_hardware.scad puts them in the
@@ -70,9 +70,10 @@ CABLE_TURN   = 45 + 90 * round((H2_TURN - 45) / 90);      // the channel nearest
 // Each cap's own frame carried onto the pivot: the top face on the pivot's face, the cap beyond it.
 module j1_cap_frame() translate([0, 0, -CAP_TOP]) rotate(BASE_TURN) children();
 module j2_cap_frame() translate([J2_END_X + CAP_TOP, 0, J2_Z]) rotate([CABLE_TURN, 0, 0]) rotate([0, -90, 0]) children();
-module disk_frame()   translate([X_FACE + HUB_HEIGHT, 0, J2_Z]) rotate([0, -90, 0]) children();
+module disk_frame()   translate([X_FACE + HUB_HEIGHT, 0, J2_Z]) rotate([0, -90, 0]) rotate(ph_disk()[0]) children();
 
 echo(cable_turn = CABLE_TURN, h2_turn = round(H2_TURN * 10) / 10);
+echo(disk_turn = ph_disk()[0]);
 echo(j2_motor_rear_x = J2_END_X + CAP_TOP - CAP_SEAT);
 
 // Each cap screw reaches through its nut: from its head's seat through the cap, then the nut's seat
@@ -80,6 +81,12 @@ echo(j2_motor_rear_x = J2_END_X + CAP_TOP - CAP_SEAT);
 function cap_screw_past_nut(end) = cap_screw_l() - (CAP_TOP - cap_screw_seat("revised")) - cap_nut_seat(end) - fastener_nut_h("M3");
 for (e = ["j1", "j2"]) assert(cap_screw_past_nut(e) >= 0, str("the ", e, " cap screw stops inside its nut"));
 echo(cap_screw_past_nut = [cap_screw_past_nut("j1"), cap_screw_past_nut("j2")]);
+
+// Each code disk screw reaches through its nut: from its head on the disk's flat face through the disk
+// and its peg, then the nut's seat in the pivot and the nut.
+function disk_screw_past_nut() = ph_disk()[4] - ph_disk()[2] - ph_disk()[3] - fastener_nut_h("M2");
+assert(disk_screw_past_nut() >= 0, "the code disk screw stops inside its nut");
+echo(disk_screw_past_nut = disk_screw_past_nut());
 
 // --- Parts ------------------------------------------------------------------
 module printed(id) import(str("out/asm/", id, ".stl"), convexity = 10);
@@ -128,7 +135,7 @@ module bearing(b) color("#dcdcdc") for (r = RACES) bearing_in(b, r);
 HARDWARE = ["strakes", "cap_screws", "cap_nuts", "band", "band_screws", "band_nuts"];
 HARDWARE_PARTS = concat([for (e = ["j1", "j2"], k = HARDWARE) str(e, "_", k)], ["j1_pinch_screws", "j1_pinch_nuts"]);
 
-PARTS = concat(["pivot", "code_disk", "j1_cap", "j2_cap", "j1_motor", "j2_motor", "bearing_j1", "bearing_j2"], HARDWARE_PARTS);
+PARTS = concat(["pivot", "code_disk", "disk_screws", "disk_nuts", "j1_cap", "j2_cap", "j1_motor", "j2_motor", "bearing_j1", "bearing_j2"], HARDWARE_PARTS);
 
 module draw_hardware(end, k) {
   if (k == "strakes")     strakes(end);
@@ -142,6 +149,8 @@ module draw_hardware(end, k) {
 module draw(p) {
   if (p == "pivot")      pivot();
   if (p == "code_disk")  code_disk();
+  if (p == "disk_screws") color("#6f7782") disk_screws();
+  if (p == "disk_nuts")   color("#8a929b") disk_nuts();
   if (p == "j1_cap")     j1_cap();
   if (p == "j2_cap")     j2_cap();
   if (p == "j1_motor")   j1_motor();

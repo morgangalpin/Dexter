@@ -31,7 +31,7 @@
      ]},
     {"kind": "fits", "id": "fits-300-001", "part": "300-001 (revised)",
      "stl": "out/revised/300-001.stl", "after": ["render-300-001"],
-     "note": "The revised #300-001's print fits. The slip fits under the skirt's collar, each from the collar's inner face (apothem 32.5), clear of the pads. The press fit of the C-501 strip (3.175 x 12.7) in S1's tight slot on 180 deg at z 30, on the strip's outer face and one side. The slip fit of the M3 nut (5.5 across flats) on a flat of the H6 traps on 180 deg (flats level), 135 deg and the -Y face's at x -8.462, 2 in from the face. The joints' (FASTENING): the cap screws in H4 on 45 deg at z 10 and in H5 on +Z 10 in from the end face; a flat of T1's trap on 45 deg and of T2's on +Z, mid-pocket; P1's set screw between its nut and D2's face, and a flat of its nut's trap, on 0 deg. The fits drawn wider than their class are probes-300-001-wide's.",
+     "note": "The revised #300-001's print fits. The slip fits under the skirt's collar, each from the collar's inner face (apothem 32.5), clear of the pads. The press fit of the C-501 strip (3.175 x 12.7) in S1's tight slot on 180 deg at z 30, on the strip's outer face and one side. The slip fit of the M3 nut (5.5 across flats) on a flat of the H6 traps on 180 deg (flats level), 135 deg and the -Y face's at x -8.462, 2 in from the face. The joints' (FASTENING): the cap screws in H4 on 45 deg at z 10 and in H5 on +Z 10 in from the end face; a flat of T1's trap on 45 deg and of T2's on +Z, mid-pocket; P1's set screw between its nut and D2's face, and a flat of its nut's trap, on 0 deg; T3's M2 screw in its hole and a flat of its nut's trap, on 60 deg. The fits drawn wider than their class are probes-300-001-wide's.",
      "probes": [
        {"label": "-X face under the collar", "at": [-32.5, -8.0, 19.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
        {"label": "+Y face under the collar", "at": [10.0, 32.5, 19.0], "toward": [0.0, 1.0, 0.0], "fit": "slip"},
@@ -47,11 +47,13 @@
        {"label": "T1 trap 45 deg, a flat", "at": [13.5555, 17.4445, 6.0], "toward": [0.7071, -0.7071, 0.0], "fit": "slip"},
        {"label": "T2 trap on +Z, a flat", "at": [50.4, 2.75, 59.42], "toward": [0.0, -1.0, 0.0], "fit": "slip"},
        {"label": "P1 0 deg, the set screw's hole", "at": [31.0, 0.0, 7.5], "toward": [0.0, 0.0, -1.0], "fit": "slip"},
-       {"label": "P1 0 deg, its nut trap's flat", "at": [28.474, 2.75, 6.0], "toward": [0.0, -1.0, 0.0], "fit": "slip"}
+       {"label": "P1 0 deg, its nut trap's flat", "at": [28.474, 2.75, 6.0], "toward": [0.0, -1.0, 0.0], "fit": "slip"},
+       {"label": "T3 60 deg, the M2 screw's hole", "at": [34.5, 27.2798, 54.25], "toward": [0.0, 0.0, -1.0], "fit": "slip"},
+       {"label": "T3 60 deg, its M2 nut trap's flat", "at": [32.625, 27.2798, 55.25], "toward": [0.0, 0.0, -1.0], "fit": "slip"}
      ]},
     {"kind": "probes", "id": "probes-300-001-fastening", "part": "300-001 (revised)",
      "stl": "out/revised/300-001.stl", "after": ["render-300-001"],
-     "note": "The revised #300-001's joints (FASTENING): T1 and T2, the cap screws' nut traps under H4 and H5, their side slots open to the drums' faces where D3 and E2 were; R1 and R2, the faces stood back 0.3 inside r 25.25, the race's ring outside it; P1, J1's strake pinches at z 6, the hole open to D2's face, or at 90 deg to N1, the nut's slot open down to D1's face; S3, S1 at 90 and 270 deg ending at z 15 under S2, while S1 at 0 deg keeps its z 60. The J2 frame's points are given in world coordinates: J2 along +X at z 37.5, the end face at x 55.",
+     "note": "The revised #300-001's joints (FASTENING): T1 and T2, the cap screws' nut traps under H4 and H5, their side slots open to the drums' faces where D3 and E2 were; R1 and R2, the faces stood back 0.3 inside r 25.25, the race's ring outside it; P1, J1's strake pinches at z 6, the hole open to D2's face, or at 90 deg to N1, the nut's slot open down to D1's face; S3, S1 at 90 and 270 deg ending at z 15 under S2, while S1 at 0 deg keeps its z 60; T3, the code disk's M2 nuts 2 in from the +X face on its pegs' axes at 60 and 120 deg from up, their slots open to the +Y face. The J2 frame's points are given in world coordinates: J2 along +X at z 37.5, the end face at x 55.",
      "items": [
        {"label": "T1 45 deg: slot open at D2's face", "at": [21.92, 21.92, 6.0], "solid": false},
        {"label": "T1 45 deg: floor at z 4.8", "at": [21.92, 21.92, 4.7], "solid": true},
@@ -72,7 +74,13 @@
        {"label": "S3 90 deg: slot open below its top at z 15", "at": [0.0, 22.797, 14.5], "solid": false},
        {"label": "S3 90 deg: slot's top, material above z 15", "at": [0.0, 22.797, 15.5], "solid": true},
        {"label": "S3 270 deg: slot's top, material above z 15", "at": [0.0, -22.797, 15.5], "solid": true},
-       {"label": "S1 0 deg: slot still runs to z 60", "at": [22.797, 0.0, 59.5], "solid": false}
+       {"label": "S1 0 deg: slot still runs to z 60", "at": [22.797, 0.0, 59.5], "solid": false},
+       {"label": "T3 60 deg: hole open 1 in from the +X face", "at": [34.5, 27.2798, 53.25], "solid": false},
+       {"label": "T3 60 deg: nut's trap open", "at": [32.625, 27.2798, 53.25], "solid": false},
+       {"label": "T3 60 deg: side slot open toward the +Y face", "at": [32.625, 31.5, 53.25], "solid": false},
+       {"label": "T3 60 deg: wall between the nut and the +X face", "at": [34.5, 29.0798, 53.25], "solid": true},
+       {"label": "T3 60 deg: solid past the hole's end", "at": [28.2, 27.2798, 53.25], "solid": true},
+       {"label": "T3 120 deg: nut's trap open", "at": [32.625, 27.2798, 21.75], "solid": false}
      ]},
     {"kind": "probes", "id": "probes-300-001-wide", "part": "300-001 (revised)",
      "stl": "out/revised/300-001.stl", "after": ["render-300-001"],
@@ -102,9 +110,20 @@
      "scad": "300-002_PivotCodeDisk.scad", "out": "out/revised/300-002.stl"},
     {"kind": "fits", "id": "fits-300-002", "part": "300-002 (revised)",
      "stl": "out/revised/300-002.stl", "after": ["render-300-002"],
-     "note": "The revised #300-002's print fit: B1 on the Main Pivot's Ø53 J2 drum, on +X inside the hub, mid-height.",
+     "note": "The revised #300-002's print fit: B1 on the Main Pivot's Ø53 J2 drum, on +X inside the hub, mid-height; P2 on the M2 screw (FASTENING), at 30 deg.",
      "probes": [
-       {"label": "B1 bore", "at": [26.5, 0.0, 4.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"}
+       {"label": "B1 bore", "at": [26.5, 0.0, 4.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
+       {"label": "P2 30 deg on the M2 screw", "at": [28.1458, 16.25, 4.0], "toward": [-0.866025, -0.5, 0.0], "fit": "slip"}
+     ]},
+    {"kind": "probes", "id": "probes-300-002", "part": "300-002 (revised)",
+     "stl": "out/revised/300-002.stl", "after": ["render-300-002"],
+     "note": "The revised #300-002's pegs (FASTENING), moved in to r 31.5 on their spokes at 30 and 90 deg, each with its M2 hole through; nothing left at the reference's r 35.822.",
+     "items": [
+       {"label": "P2 30 deg: M2 hole open through the peg", "at": [27.2798, 15.75, 4.0], "solid": false},
+       {"label": "P2 30 deg: open through the disc", "at": [27.2798, 15.75, 0.8], "solid": false},
+       {"label": "P1 30 deg: peg beside its hole", "at": [29.0119, 16.75, 4.0], "solid": true},
+       {"label": "P1 90 deg: peg beside its hole", "at": [0.0, 33.5, 4.0], "solid": true},
+       {"label": "no peg left at r 35.822, 30 deg", "at": [31.0227, 17.911, 4.0], "solid": false}
      ]},
     {"kind": "counts", "id": "counts-300-002", "after": ["render-300-002"],
      "note": "The revised #300-002's encoder track and windows, counted on the section mid-upper-layer: the dist gate would pass a disk a few slits short. The windows are counted as the spokes' radius peaks: their band also holds the pegs' Ø1 holes, and its loop count varies with the tessellation.",

@@ -6,7 +6,9 @@
 //   config = "previous" — a faithful recreation of the reference mesh
 //                         (../Reference/meshes/300-Pivot/), in that mesh's
 //                         frame.
-//   config = "revised"  — the same part with its print fit on the bore.
+//   config = "revised"  — the same part with its print fit on the bore, and its
+//                         pegs moved in to take the screws that fasten it
+//                         (FASTENING).
 //
 // FRAME. The axis is on +Z through the origin, the flat face at z = 0 and the
 // hub rising from the other face. The first code slit and the first window
@@ -47,11 +49,21 @@
 // FITS (../print_fit.scad), revised only:
 //
 //     B1, on the Main Pivot's Ø53 J2 drum     slip
+//     P2, on the M2 screw                      slip: fastener_clear_d()
 //
 // The reference's own bore stands 0.1 off the drum per side.
+//
+// FASTENING (../joints.scad), revised only. The pegs stand at PEG_R_REVISED,
+// still on their spokes and merged with the hub, so that both land on the
+// Main Pivot's +X face. Each takes an M2 × 12 screw from the flat face, its
+// head on the spoke, into an M2 nut trapped in that face (#300-001 T3). The
+// reference's pegs, at r 35.822, cannot both land there at any turn. The
+// pegs set the disk's turn about J2: pivot_hardware.scad's PH_DISK. The 180
+// slits are evenly spaced and the disk carries no index mark, so that turn
+// moves no slit off the track's pattern.
 
 include <BOSL2/std.scad>
-include <../print_fit.scad>
+include <../joints.scad>
 
 /* [Configuration] */
 // Parameter set: previous (reference) or revised
@@ -80,6 +92,7 @@ PEG       = [35.822, 3.000, 6.200, 1.000, 1.000];   // P1: centre radius, radius
 WINDOWS = [6, 0];
 SLITS   = [180, 0];
 PEGS    = [2, 30, 60];                 // count, angle of the first, pitch
+PEG_R_REVISED = 31.500;                // P1 moved in, revised: the pegs over the Main Pivot's +X face (FASTENING)
 
 SLIP = fit_clearances(config)[0];
 
@@ -115,11 +128,16 @@ module groove_2d() {
 // The bore's radius in this configuration: the reference's, or the drum's plus the slip fit.
 function bore_r() = fit_bore(config == "previous" ? BORE_D : JOURNAL_D, SLIP) / 2;
 
+// P1's radius and P2's Ø in this configuration: the reference's, or moved in onto the face and opened
+// to the M2 screw's slip fit.
+function peg_r() = config == "previous" ? PEG[0] : PEG_R_REVISED;
+function peg_hole_d() = config == "previous" ? PEG[4] : fastener_clear_d("M2");
+
 module peg_places() {
-    for (k = [0 : PEGS[0] - 1]) rotate(PEGS[1] + PEGS[2] * k) right(PEG[0]) children();
+    for (k = [0 : PEGS[0] - 1]) rotate(PEGS[1] + PEGS[2] * k) right(peg_r()) children();
 }
 
-module peg_holes_2d() peg_places() circle(d = PEG[4], $fn = 48);
+module peg_holes_2d() peg_places() circle(d = peg_hole_d(), $fn = 48);
 
 module lower_2d() {
     difference() {
@@ -165,6 +183,12 @@ module pegs() {
     }
 }
 
+// What the Main Pivot's T3 traps (#300-001) are placed from: the revised pegs' radius, their angles in
+// this frame, and the hub's height, which the pegs' tops share.
+function code_disk_peg_r() = PEG_R_REVISED;
+function code_disk_peg_angles() = [for (k = [0 : PEGS[0] - 1]) PEGS[1] + PEGS[2] * k];
+function code_disk_hub_h() = HUB[1];
+
 module pivot_code_disk() {
     difference() {
         union() {
@@ -173,7 +197,7 @@ module pivot_code_disk() {
             hub();
             pegs();
         }
-        peg_places() down(1) cylinder(d = PEG[4], h = PEG[2] + 2, $fn = 48);
+        peg_places() down(1) cylinder(d = peg_hole_d(), h = PEG[2] + 2, $fn = 48);
     }
 }
 

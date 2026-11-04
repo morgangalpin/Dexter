@@ -2,6 +2,8 @@
   "parts": [
     {"id": "pivot",               "kind": "printed", "side": "turning"},
     {"id": "code_disk",           "kind": "printed", "side": "turning"},
+    {"id": "disk_screws",         "kind": "fastener", "side": "turning"},
+    {"id": "disk_nuts",           "kind": "fastener", "side": "turning"},
     {"id": "j1_cap",              "kind": "printed", "side": "turning"},
     {"id": "j2_cap",              "kind": "printed", "side": "turning"},
     {"id": "j1_motor",            "kind": "bought",  "side": "turning"},
@@ -27,7 +29,7 @@
     {"id": "j2_band_screws",      "kind": "fastener", "side": "turning"},
     {"id": "j2_band_nuts",        "kind": "fastener", "side": "turning"}
   ],
-  "engaged": [["j1_cap_screws", "j1_cap_nuts"], ["j2_cap_screws", "j2_cap_nuts"], ["j1_pinch_screws", "j1_pinch_nuts"],
+  "engaged": [["disk_screws", "disk_nuts"], ["j1_cap_screws", "j1_cap_nuts"], ["j2_cap_screws", "j2_cap_nuts"], ["j1_pinch_screws", "j1_pinch_nuts"],
               ["j1_band_screws", "j1_band_nuts"], ["j2_band_screws", "j2_band_nuts"]],
   "exceptions": [
     {"pair": ["bearing_j1_inner", "j1_strakes"], "at": [0, 0, -7], "radius": 30,
