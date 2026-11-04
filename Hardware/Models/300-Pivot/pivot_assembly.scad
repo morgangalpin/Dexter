@@ -1,7 +1,9 @@
 // 300-Pivot assembly — placement model.
 // Places the Main Pivot, the Pivot Code Disk on its J2 drum, the Base Motor End Cap on its J1 end
 // and the Pivot Motor End Cap on its J2 end, each cap with the 6810 on its land and the C-101 on
-// its seat, so the pivot can be reviewed for fit by looking at it.
+// its seat, so the pivot can be reviewed for fit by looking at it; and the joints that hold them
+// (300-001_MainPivot.scad, FASTENING): each end's strakes, the cap screws and their nuts, J1's
+// strake pinches, and the Motor Band (#300-005) round each motor with its set screws and nuts.
 //
 // FRAME. The Main Pivot's own (300-001_MainPivot.scad): J1 on +Z through the origin, its base face
 // at z = 0, J2 parallel to +X at z J2_Z, the J2 end face at x J2_END_X.
@@ -23,6 +25,10 @@
 //     frame's, its first slit toward the world's +Z.
 //   - Each 6810 on its cap's land, flush with the cap's top face; each C-101's rear on its cap's
 //     seat, its body beyond it.
+//   - Each end's strakes, cap nuts and J1's pinches where pivot_hardware.scad puts them in the
+//     pivot's frame; the cap screws in their caps' counterbores (#311-001 cap_screws()); each
+//     Motor Band on its motor, its mid-plane motor_band_station() from the motor's rear, its set
+//     screws on the strakes.
 //
 // GEOMETRY. The printed parts are the binary mesh cache `render.rs 300-Pivot --meshes` builds in
 // out/asm/, so run it first. A `use`d file keeps its own `config`. Vendor parts are envelopes at
@@ -36,6 +42,9 @@
 
 use <../c101_motor.scad>
 use <311-001_MotorEndCapBase.scad>
+use <300-005_MotorBand.scad>
+use <pivot_hardware.scad>
+use <../joints.scad>
 
 part = "all";   // "all", or one name from PARTS for per-part export
 
@@ -66,6 +75,12 @@ module disk_frame()   translate([X_FACE + HUB_HEIGHT, 0, J2_Z]) rotate([0, -90, 
 echo(cable_turn = CABLE_TURN, h2_turn = round(H2_TURN * 10) / 10);
 echo(j2_motor_rear_x = J2_END_X + CAP_TOP - CAP_SEAT);
 
+// Each cap screw reaches through its nut: from its head's seat through the cap, then the nut's seat
+// in the pivot and the nut. Echoed is how far its end stands past the nut.
+function cap_screw_past_nut(end) = cap_screw_l() - (CAP_TOP - cap_screw_seat("revised")) - cap_nut_seat(end) - fastener_nut_h("M3");
+for (e = ["j1", "j2"]) assert(cap_screw_past_nut(e) >= 0, str("the ", e, " cap screw stops inside its nut"));
+echo(cap_screw_past_nut = [cap_screw_past_nut("j1"), cap_screw_past_nut("j2")]);
+
 // --- Parts ------------------------------------------------------------------
 module printed(id) import(str("out/asm/", id, ".stl"), convexity = 10);
 
@@ -77,6 +92,17 @@ module j2_cap()     color("#c98a3a") j2_cap_frame() printed("312-001");
 module motor() translate([0, 0, CAP_SEAT]) rotate([180, 0, 0]) c101_motor_envelope(c101_len());
 module j1_motor() color("#50565c") j1_cap_frame() motor();
 module j2_motor() color("#50565c") j2_cap_frame() motor();
+
+// The joints' hardware. A band's frame in its cap's: its mid-plane motor_band_station() from the
+// motor's rear, toward the motor's face.
+module band_frame() translate([0, 0, CAP_SEAT - motor_band_station()]) children();
+module cap_frame(end) if (end == "j1") j1_cap_frame() children(); else j2_cap_frame() children();
+module strakes(end)     color("#29292e") pivot_strakes(end);
+module cap_screw_set(end) color("#6f7782") cap_frame(end) cap_screws();
+module cap_nut_set(end) color("#8a929b") cap_nuts(end);
+module band(end)        color("#7fb069") cap_frame(end) band_frame() printed("300-005");
+module band_screws(end) color("#6f7782") cap_frame(end) band_frame() motor_band_screws();
+module band_nuts(end)   color("#8a929b") cap_frame(end) band_frame() motor_band_nuts();
 
 module tube(od, id, h) difference() { cylinder(d = od, h = h); translate([0, 0, -1]) cylinder(d = id, h = h + 2); }
 
@@ -98,7 +124,20 @@ module bearing_in(b, race) {
 }
 module bearing(b) color("#dcdcdc") for (r = RACES) bearing_in(b, r);
 
-PARTS = ["pivot", "code_disk", "j1_cap", "j2_cap", "j1_motor", "j2_motor", "bearing_j1", "bearing_j2"];
+// The joints' hardware, one part per end and kind; J1 alone has pinches.
+HARDWARE = ["strakes", "cap_screws", "cap_nuts", "band", "band_screws", "band_nuts"];
+HARDWARE_PARTS = concat([for (e = ["j1", "j2"], k = HARDWARE) str(e, "_", k)], ["j1_pinch_screws", "j1_pinch_nuts"]);
+
+PARTS = concat(["pivot", "code_disk", "j1_cap", "j2_cap", "j1_motor", "j2_motor", "bearing_j1", "bearing_j2"], HARDWARE_PARTS);
+
+module draw_hardware(end, k) {
+  if (k == "strakes")     strakes(end);
+  if (k == "cap_screws")  cap_screw_set(end);
+  if (k == "cap_nuts")    cap_nut_set(end);
+  if (k == "band")        band(end);
+  if (k == "band_screws") band_screws(end);
+  if (k == "band_nuts")   band_nuts(end);
+}
 
 module draw(p) {
   if (p == "pivot")      pivot();
@@ -109,6 +148,9 @@ module draw(p) {
   if (p == "j2_motor")   j2_motor();
   if (p == "bearing_j1") bearing("bearing_j1");
   if (p == "bearing_j2") bearing("bearing_j2");
+  for (e = ["j1", "j2"], k = HARDWARE) if (p == str(e, "_", k)) draw_hardware(e, k);
+  if (p == "j1_pinch_screws") color("#6f7782") pinch_screws();
+  if (p == "j1_pinch_nuts")   color("#8a929b") pinch_nuts();
   for (b = BEARINGS, r = RACES) if (p == str(b, "_", r)) color("#dcdcdc") bearing_in(b, r);
 }
 

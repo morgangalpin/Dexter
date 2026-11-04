@@ -126,6 +126,7 @@ include <BOSL2/rounding.scad>
 include <../joints.scad>
 use <../100-Base/100-002_BaseCodeDisc.scad>
 use <../100-Base/100-003_PivotSkirt.scad>
+use <pivot_hardware.scad>
 
 /* [Configuration] */
 // Parameter set: previous (reference) or revised
@@ -263,12 +264,25 @@ module face_relief() down(epsilon) cylinder(r = RELIEF[0], h = RELIEF[1] + epsil
 // face, or at 90 deg to N1's floor; its nut's slot runs down to D1's face.
 function pinch_r_in(a, cfg) = let (s = strake_slot(a == 180 ? SLOT_TIGHT : SLOT, cfg)) s[0] + s[1] / 2;
 function pinch_r_out(a) = a == 90 ? NOTCH[0] - NOTCH[1] : drum_d() / 2;
-module strake_pinches(cfg) for (a = [0 : 90 : 270]) rotate(a) up(PINCH_Z) mirror([0, 0, 1])
+// At 90 deg the set screw's end stands out past N1's floor, so its hole runs
+// on out through N1's round.
+module strake_pinches(cfg) for (a = [0 : 90 : 270]) rotate(a) up(PINCH_Z) mirror([0, 0, 1]) {
     thread_lock_screw("M3", pinch_r_in(a, cfg), pinch_r_out(a), PINCH_Z);
+    translate([drum_d() / 2, 0, 0]) rotate([0, 90, 0]) bolt_hole("M3", drum_d() / 2 - pinch_r_out(a) + JOINT_EPS, head = "none");
+}
 
 // The traps' floors: T1's over D2's underside, which stands outside D1, and
 // T2's behind R2.
 function fastening_walls(cfg) = [J1_WINDOW[0] - land_h(cfg), J2_WINDOW[0] - RELIEF[1]];
+
+// The stations pivot_hardware.scad draws the assemblies' hardware at, in its
+// order, and whether its own agree with them.
+function pinch_nut_r(a, cfg) = (pinch_r_in(a, cfg) + pinch_r_out(a)) / 2 + nut_trap_depth("M3") / 2;
+function hardware_stations(cfg) = [[J2_Z, J2_END_X], J1_PIN[0], [J1_WINDOW[0], J2_WINDOW[0]], PINCH_Z,
+    [for (a = [0 : 90 : 270]) pinch_nut_r(a, cfg)], J1_SLOT_TOP, J2_END_X - J2_SLOT_X];
+function flat_list(v) = [for (x = v) each (is_list(x) ? x : [x])];
+function pivot_hardware_agrees(cfg) = let (a = flat_list(hardware_stations(cfg)), b = flat_list(pivot_hardware_stations()))
+    len(a) == len(b) && max([for (i = [0 : len(a) - 1]) abs(a[i] - b[i])]) < 0.001;
 
 // --- Part --------------------------------------------------------------------
 module body(cfg = config) {
@@ -718,6 +732,7 @@ function notch_round_section(w, v, d, reach, k = 16) = let (
 module main_pivot(cfg = config) {
     $side = side_apothem(cfg);
     for (w = fastening_walls(cfg)) assert(cfg == "previous" || w >= JOINT_MIN_WALL, str("a cap nut trap's floor is ", w, " thick"));
+    assert(cfg == "previous" || pivot_hardware_agrees(cfg), "pivot_hardware.scad's stations differ from this file's");
     difference() {
         union() {
             difference() {

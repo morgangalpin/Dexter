@@ -62,6 +62,8 @@
 //     lugs, on the motor's 42.3 body       press: they centre the motor
 //     seat, on the motor's rear face       press
 //     motor holes, on M3                   slip, over Ø3.0
+//     notches' floor fillets, off the      press: STRAKE_FILLET (notch_2d)
+//     strake on the motor's flat
 //
 // The revised seat stands SEAT_SHIFT (1.0) further up into the cap, with the
 // lugs and every feature drawn from the seat (the lugs' roots and bottom
@@ -113,6 +115,7 @@ OUTLINE_R     = 26.750;
 LAND_R        = 25.000;
 NOTCH         = [6.500, 20.996];   // half-width, floor radius
 NOTCH_FILLET  = 1.150;
+STRAKE_FILLET = 0.300;     // revised: the notches' floor fillets, clear of the strake on the motor's flat
 TOP_CHAMFER   = 0.400;     // land rim and notch top edges
 LUG_FLAT      = 21.146;    // lug inner faces: the motor's half-width
 LUG_CORNER    = 0.500;     // lugs' notch-side corners, and bottom inner edges
@@ -148,15 +151,22 @@ function counterbore(cfg) = cfg == "previous" ? COUNTERBORE : CAP_SCREW_CBORE;
 function counterbore_floor(cfg) = cfg == "previous" ? COUNTERBORE[1]
                                   : min(counterbore(cfg)[1] + shift(cfg), FOOT - COUNTERBORE_WEB);
 // The cap screws' head seat, and the counterbore's wall to the outline on the diagonal.
+CAP_SCREW_L   = 16.000;    // C-620, M3 x 16 socket cap screw
 function cap_screw_seat(cfg = config) = counterbore_floor(cfg);
+function cap_screw_l() = CAP_SCREW_L;
 function cbore_wall(cfg) = is_undef(counterbore(cfg)) ? undef : OUTLINE_R - MOTOR_PITCH / sqrt(2) - counterbore(cfg)[0] / 2;
 
 // --- 2D outlines -----------------------------------------------------------
 module convex_round(r) offset(r = r) offset(delta = -r) children();
 
 // One notch's void, on +x, its floor corners rounded: the floors' fillets.
-module notch_2d()
-    convex_round(NOTCH_FILLET) translate([NOTCH[1], -NOTCH[0]]) square([OUTLINE_R, 2 * NOTCH[0]]);
+// The strake stands on the motor's flat, 0.15 off the notch's floor and its
+// sides, so the reference's R1.15 would stand on its corners: the revised
+// fillets are STRAKE_FILLET, which clears them by more than the press
+// clearance.
+function notch_fillet(cfg) = cfg == "previous" ? NOTCH_FILLET : STRAKE_FILLET;
+module notch_2d(cfg)
+    convex_round(notch_fillet(cfg)) translate([NOTCH[1], -NOTCH[0]]) square([OUTLINE_R, 2 * NOTCH[0]]);
 
 module each_notch() for (a = [0 : 90 : 270]) rotate(a) children();
 
@@ -168,7 +178,7 @@ module section_2d(cfg) {
     hole_d = cfg == "previous" ? MOTOR_HOLE_D : fit_bore(M3_D, slip(cfg));
     difference() {
         circle(r = OUTLINE_R);
-        each_notch() notch_2d();
+        each_notch() notch_2d(cfg);
         circle(r = BORE_R);
         motor_holes() circle(d = hole_d, $fn = 48);
     }
@@ -179,7 +189,7 @@ module section_2d(cfg) {
 module lug_cut_2d(cfg)
     union() {
         motor_pocket_2d(lug_flat(cfg), NOTCH[0] - NARROWER, LUG_CORNER, OUTLINE_R);
-        each_notch() notch_2d();
+        each_notch() notch_2d(cfg);
     }
 
 // --- Solids ----------------------------------------------------------------
@@ -196,7 +206,7 @@ module root_fillets(cfg)
         rotate(a) mirror([0, m, 0])
             root_fillet(seat(cfg), a == 0 ? CHANNEL : undef, lug_flat(cfg),
                         NOTCH[0] - NARROWER + LUG_CORNER, LUG_CORNER, ROOT_FILLET, face_end(cfg),
-                        a == 0 ? [NOTCH[0], NOTCH[1], NOTCH_FILLET] : narrow_notch());
+                        a == 0 ? [NOTCH[0], NOTCH[1], notch_fillet(cfg)] : narrow_notch());
         translate([0, 0, seat(cfg) - 1]) linear_extrude(2) section_2d(cfg);
     }
 
@@ -289,9 +299,14 @@ module cuts(cfg) {
     edge_round(BORE_R, seat(cfg), BORE_ROUND);
     rotate_extrude() polygon([[land_r - TOP_CHAMFER - epsilon, TOP + epsilon], [land_r + 1, TOP + epsilon],
                               [land_r + 1, TOP - TOP_CHAMFER - 1 - 2 * epsilon]]);
-    each_notch() top_chamfer(TOP_CHAMFER) notch_2d();
+    each_notch() top_chamfer(TOP_CHAMFER) notch_2d(cfg);
     counterbores(cfg);
 }
+
+// The cap screws, for an assembly's clash check: each head on its
+// counterbore's floor, its shank up through the cap.
+module cap_screws(cfg = "revised")
+    motor_holes() translate([0, 0, cap_screw_seat(cfg)]) mirror([0, 0, 1]) screw("M3", CAP_SCREW_L);
 
 // The root fillets go on last: the cuts would take them with the motor's
 // pocket, and the channel where they run up onto its seat rounds.

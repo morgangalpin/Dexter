@@ -6,7 +6,8 @@
 //
 //   config = "previous" — a faithful recreation of the reference mesh
 //                         (../Reference/meshes/100-Base/), in that mesh's frame.
-//   config = "revised"  — the same part with print fits on its bearing bores.
+//   config = "revised"  — the same part with print fits on its bearing bores, and drift notches
+//                         over the lower 6810 (SERVICE).
 //
 // FRAME. J1's axis is +Z through the origin. The bottom face, which seats on the Base Mount Bottom's
 // top face, is at z = -28 and the top face at z = 68. The strake slots and the strake columns sit at
@@ -80,9 +81,16 @@
 //
 // K1 keeps its size: it clears the 12.6 × 3.2 strake by 0.2 per side already. H1 keeps its size: it
 // clears the M3 all-thread by 0.25 per side. B3, W1 and R1 mate with nothing.
+//
+// SERVICE, revised only. The lower 6810 is pressed into B1's seat against the shoulder at z 7. Three
+// drift notches N1 (DRIFT) cut the shoulder back to r DRIFT[1] over the outer race's top face, at
+// 15° + 120°k, between a strake slot and an all-thread hole, so a drift reaches the outer race from
+// above and drives it out downward. They stop DRIFT[3] above the shoulder, below the windows' rounds
+// on B3's face (BORE_ROUND_FLOOR). Their wall to the strake slots, drift_wall(), is asserted to
+// JOINT_MIN_WALL.
 
 include <BOSL2/std.scad>
-include <../print_fit.scad>
+include <../joints.scad>
 include <base_dodecagon.scad>
 include <120-001_BaseLong_rib.scad>
 use <window_round.scad>
@@ -120,6 +128,13 @@ BEARING_D  = 65.000;
 B3_D       = 60.000;
 SHOULDER_Z = [7.000, 61.000];
 SEAT_Z     = 0.000;   // B1's seat starts the 6810's width below its shoulder
+
+// N1, revised: [angle of the first, outer radius, width, height above the shoulder]. The outer race's
+// top face runs from r 30.25 out.
+DRIFT = [15.000, 31.600, 6.000, 6.000];
+
+// The notch's outer corner nearer the strake slot at 0°, and its wall to that slot.
+function drift_wall() = SLOT[0] - SLOT[1] / 2 - (DRIFT[1] * cos(DRIFT[0]) + DRIFT[2] / 2 * sin(DRIFT[0]));
 
 // R1: its half-width, top, and how far its sections are buried in the wall behind their feet.
 RIB_HALF = 6.400;
@@ -231,6 +246,13 @@ module bores() {
     up(SHOULDER_Z[1]) cylinder(d = fit_bore(BEARING_D, PRESS), h = Z1 - SHOULDER_Z[1] + 1);
 }
 
+// N1: the drift notches, from inside B3 out to DRIFT[1], up from just below the shoulder.
+module drift_notches() {
+    assert(drift_wall() >= JOINT_MIN_WALL, str("a drift notch leaves ", drift_wall(), " to its strake slot"));
+    for (k = [0 : 2]) zrot(DRIFT[0] + 120 * k) translate([B3_D / 2 - 1, -DRIFT[2] / 2, SHOULDER_Z[0] - epsilon])
+        cube([DRIFT[1] - B3_D / 2 + 1, DRIFT[2], DRIFT[3] + epsilon]);
+}
+
 // ---- The part
 
 module base_long() {
@@ -239,6 +261,7 @@ module base_long() {
         slots();
         holes();
         bores();
+        if (config == "revised") drift_notches();
     }
 }
 
