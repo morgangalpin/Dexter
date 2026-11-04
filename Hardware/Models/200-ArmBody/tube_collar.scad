@@ -82,6 +82,11 @@ module flange_2d() let(w = flange_half_w(), n = 40)
         polygon(concat([for (i = [0 : n]) let(x = -w + 2 * w * i / n) [x, -flange_half_h(x)]],
                        [for (i = [n : -1 : 0]) let(x = -w + 2 * w * i / n) [x, flange_half_h(x)]]));
 
+// The sleeve alone, from the flange's back face to len, as flanged_tube_clamp() draws it; part "body" or
+// "cut". #520-007 builds its own flange on it.
+module sleeve(len, part) translate([0, 0, FLANGE_T - JOINT_LAP])
+    clamp_sleeve(C504, len - FLANGE_T + JOINT_LAP, WALL, GAP, "M3", BOLTS, part, FIT_PRESS);
+
 // The collar, len long overall; the slit is cut to y 40, past the flange's edge.
 module tube_collar(len)
     flanged_tube_clamp(C504, len, WALL, GAP, "M3", BOLTS, FLANGE_T, tie_holes(), TIE_SCREW, FIT_PRESS, slit_y = 40) flange_2d();
