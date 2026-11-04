@@ -10,7 +10,8 @@
     {"id": "421-002", "scad": "421-002_InternalInnerPulley.scad"},
     {"id": "421-006", "scad": "421-006_PulleySpacer.scad"},
     {"id": "430-001", "scad": "430-001_ExternalOuterPulley.scad"},
-    {"id": "430-002", "scad": "430-002_ExternalInnerPulley.scad"}
+    {"id": "430-002", "scad": "430-002_ExternalInnerPulley.scad"},
+    {"id": "420-004", "scad": "420-004_L3PinchPad.scad", "configs": ["revised"]}
   ],
   "checks": [
     {"kind": "outline", "id": "outline-410-001-ring", "part": "410-001", "config": "previous",
@@ -116,13 +117,32 @@
      "scad": "420-001_EndArmHub.scad", "out": "out/revised/420-001.stl"},
     {"kind": "fits", "id": "fits-420-001", "part": "420-001 (revised)",
      "stl": "out/revised/420-001.stl", "after": ["render-420-001"],
-     "note": "The revised #420-001's print fits: the 6703's Ø23 OD in the seat on 22.5 deg, clear of the rod holes; the C-505 tube's 20.07 bore on the spigot's +Y face, and its 22.0 outside on the counterbore's bottom (its sides open into the belt channels above z -30); and the End Arm Hub Cap's Ø45 outline in the opening on -X.",
+     "note": "The revised #420-001's print fits: the 6703's Ø23 OD in the seat on 22.5 deg, clear of the rod holes; the C-505 tube's 20.07 bore on the spigot's +Y face, and its 22.0 outside on the counterbore's bottom beside the pad's pocket (its sides open into the belt channels above z -30); the End Arm Hub Cap's Ø45 outline in the opening on -X; and the L3 Pinch Pad (#420-004, 3.4 x 7.0 about x 30.5) in its pocket K1, at its -X end and its -Y side.",
      "probes": [
        {"label": "S1 6703 seat", "at": [10.6247, 4.4009, 2.0], "toward": [-0.9239, -0.3827, 0.0], "fit": "press"},
        {"label": "T2 spigot in the C-505 bore", "at": [38.0, 10.035, -25.0], "toward": [0.0, 1.0, 0.0], "fit": "press"},
-       {"label": "T1 counterbore's bottom under the C-505", "at": [30.5, 0.0, -36.0], "toward": [0.0, 0.0, 1.0], "fit": "press"},
-       {"label": "B1 cap opening on -X", "at": [-22.5, 0.0, -34.0], "toward": [1.0, 0.0, 0.0], "fit": "slip"}
+       {"label": "T1 counterbore's bottom under the C-505", "at": [30.5, 6.0, -36.0], "toward": [0.0, 0.0, 1.0], "fit": "press"},
+       {"label": "B1 cap opening on -X", "at": [-22.5, 0.0, -34.0], "toward": [1.0, 0.0, 0.0], "fit": "slip"},
+       {"label": "K1 pocket on the pad's -X end", "at": [28.8, 2.0, -36.5], "toward": [1.0, 0.0, 0.0], "fit": "slip"},
+       {"label": "K1 pocket on the pad's -Y side", "at": [30.5, -3.5, -36.5], "toward": [0.0, 1.0, 0.0], "fit": "slip"}
      ]},
+    {"kind": "probes", "id": "probes-420-001-pinch", "part": "420-001 (revised)",
+     "stl": "out/revised/420-001.stl", "after": ["render-420-001"],
+     "note": "The revised #420-001's pinch (the header's PINCH): the set screw's hole up the boss at x 30.5 into the pad's pocket; the M3 nut's trap under the bottom face, its side slot open out of the boss's +Y face; the boss's floor under the trap; the lip under the pocket; the pocket open through the front face; and the counterbore's floor at x 28.5 whole behind the pocket.",
+     "items": [
+       {"label": "screw hole open at the boss's face", "at": [30.5, 0.0, -41.4], "solid": false},
+       {"label": "nut trap open", "at": [31.95, 0.0, -39.3], "solid": false},
+       {"label": "side slot open at the boss's +Y face", "at": [30.5, 4.3, -39.3], "solid": false},
+       {"label": "boss's floor under the trap", "at": [28.45, 0.0, -41.0], "solid": true},
+       {"label": "boss beside the trap on -Y", "at": [30.5, -3.9, -39.3], "solid": true},
+       {"label": "lip under the pocket", "at": [29.45, 3.4, -37.5], "solid": true},
+       {"label": "pocket open at the front face", "at": [32.4, 0.0, -36.5], "solid": false},
+       {"label": "pocket open under the tube", "at": [30.5, 0.0, -36.5], "solid": false},
+       {"label": "datum floor behind the pocket", "at": [28.4, 0.0, -36.5], "solid": true}
+     ]},
+    {"kind": "render", "id": "render-420-004", "config": "revised",
+     "scad": "420-004_L3PinchPad.scad", "out": "out/revised/420-004.stl",
+     "note": "The L3 Pinch Pad, sized by the hub's PAD; its fit is the hub's K1, probed in fits-420-001."},
 
     {"kind": "outline", "id": "outline-410-003-lower", "part": "410-003", "config": "previous",
      "scad": "410-003_EndArmCodeDisk.scad", "out": "out/2d/410-003-lower.svg", "layer": "lower",

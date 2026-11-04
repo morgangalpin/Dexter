@@ -10,7 +10,8 @@
     {"id": "720-003", "scad": "720-003_DiffEndPulley.scad"},
     {"id": "720-004", "scad": "720-004_DiffShaftPulley.scad", "configs": ["revised"]},
     {"id": "730-001", "scad": "730-001_DiffBodyA.scad"},
-    {"id": "730-002", "scad": "730-002_DiffBodyB.scad"}
+    {"id": "730-002", "scad": "730-002_DiffBodyB.scad"},
+    {"id": "730-003", "scad": "730-003_L3LapCollar.scad", "configs": ["revised"]}
   ],
   "checks": [
     {"kind": "clone", "id": "clone-710-003", "part": "710-003", "config": "previous",
@@ -132,6 +133,20 @@
     {"kind": "render", "id": "render-revised-720-004", "config": "revised", "scad": "720-004_DiffShaftPulley.scad", "out": "out/revised/720-004.stl"},
     {"kind": "render", "id": "render-revised-730-001", "config": "revised", "scad": "730-001_DiffBodyA.scad", "out": "out/revised/730-001.stl"},
     {"kind": "render", "id": "render-revised-730-002", "config": "revised", "scad": "730-002_DiffBodyB.scad", "out": "out/revised/730-002.stl"},
+    {"kind": "render", "id": "render-revised-730-003", "config": "revised", "scad": "730-003_L3LapCollar.scad", "out": "out/revised/730-003.stl",
+     "note": "The L3 Lap Collar, joints.scad's clamp_sleeve() on the C-505 tube; the library asserts its walls."},
+    {"kind": "fits", "id": "fits-730-001-spigot", "part": "730-001 (revised)", "stl": "out/revised/730-001.stl", "after": ["render-revised-730-001"],
+     "note": "Body A's spigot in the C-505 tube's 20.07 bore at the slip clearance: L3's adjusting end, where the tube slides to the gauged span before the L3 Lap Collar clamps it (specs/004.1 row 21). Probed on its top face and its +Y face mid-lap, outside the belt slot's mouth.",
+     "probes": [
+       {"label": "spigot's top face", "at": [-45.0, 0.0, 21.035], "toward": [0.0, 0.0, 1.0], "fit": "slip"},
+       {"label": "spigot's +Y face", "at": [-45.0, 10.035, 11.0], "toward": [0.0, 1.0, 0.0], "fit": "slip"}
+     ]},
+    {"kind": "fits", "id": "fits-730-003", "part": "730-003 (revised)", "stl": "out/revised/730-003.stl", "after": ["render-revised-730-003"],
+     "note": "The L3 Lap Collar's bore on the C-505 tube's 22.0 outside at the press clearance, on the faces clear of the slit.",
+     "probes": [
+       {"label": "bore, -Y face", "at": [0.0, -11.0, 7.0], "toward": [0.0, 1.0, 0.0], "fit": "press"},
+       {"label": "bore, +X face", "at": [11.0, 0.0, 7.0], "toward": [-1.0, 0.0, 0.0], "fit": "press"}
+     ]},
 
     {"kind": "fits", "id": "fits-710-001", "part": "710-001 (revised)", "stl": "out/revised/710-001.stl", "after": ["render-revised-710-001"],
      "probes": [
@@ -187,8 +202,7 @@
     {"kind": "fits", "id": "fits-730-001", "part": "730-001 (revised)", "stl": "out/revised/730-001.stl", "after": ["render-revised-730-001"],
      "probes": [
        {"label": "6703 seat", "at": [0.0, 11.5, 2.5], "toward": [0.0, -1.0, 0.0], "fit": "press"},
-       {"label": "6705 seat", "at": [0.0, 16.0, 19.5], "toward": [0.0, -1.0, 0.0], "fit": "press"},
-       {"label": "arm spigot in the L3 tube", "at": [-45.0, 10.035, 11.0], "toward": [0.0, 1.0, 0.0], "fit": "press"}
+       {"label": "6705 seat", "at": [0.0, 16.0, 19.5], "toward": [0.0, -1.0, 0.0], "fit": "press"}
      ]},
     {"kind": "fits", "id": "fits-730-002", "part": "730-002 (revised)", "stl": "out/revised/730-002.stl", "after": ["render-revised-730-002"],
      "note": "Body B's J4 tunnel runs along X at (y, z) = (-21, 21); its column along Z at (x, y) = (21, -21).",

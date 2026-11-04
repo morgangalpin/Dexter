@@ -34,6 +34,8 @@ matches rest on naming convention alone. Check the geometry before committing fi
 | #200-002 | Pivot Stator Holder | 1 | `200-002_PivotStatorHolder.scad` | seats the C-201 spline in `revised`, its floor 0.3 deeper, where J2's drive closes on it (DC-19), and its body at the slip fit to the Arm Body's Ø65.1 bore |
 | #200-003 | Stator Balancer | 4 | `200-003_StatorBalancer.scad` | draws no fits of its own; the Arm Body's K1 and the holder's ear slot carry them |
 | #200-006 | Calibration Arrows | 2 | `200-006_CalibrationArrows.scad` | fits wait for the arm body's assembly |
+| #200-007 | L2 Tube Collar | 1 | `200-007_L2TubeCollar.scad` | `revised` only; `tube_collar.scad` owns the collar it and #200-008 share |
+| #200-008 | Spacer Tube Collar | 1 | `200-008_SpacerTubeCollar.scad` | `revised` only; as #200-007, shorter |
 | #210-001 | Belt Director Caps | 3 | `210-001_BeltDirectorCap.scad` | `revised` only: no reference mesh exists; Ø9.5 x 2.0 disc, 5.0 mm plug |
 | #210-002 | Belt Director Pulley | 1 | `210-002_BeltDirectorPulley.scad` | `revised` bores Ø8.1 for the MR85 |
 | #210-003 | Idler Plug | 1 | `210-003_IdlerPlug.scad` | `revised` is the tube the D column's through hole takes, Ø11 x 2.0 head; its reference mesh is `210-001_IdlerPlug.stl` |
@@ -61,8 +63,9 @@ matches rest on naming convention alone. Check the geometry before committing fi
 | #410-001 | Axis Intersection Half | 2 (+2 tooling) | `410-001_AxisIntersectionHalf.scad` | `revised` presses the 6807 pocket and the strake slots; the channel keeps the reference's size |
 | #410-002 | New Belt Pulley | 1 | `410-002_NewBeltPulley.scad` | `revised` presses the journals and the 6703 pockets and slips the rod holes and pegs |
 | #410-003 | End Arm Code Disk | 1 | `410-003_EndArmCodeDisk.scad` | `revised` slips the rod holes on the M3 all-thread |
-| #420-001 | End Arm Hub | 1 (+1 tooling) | `420-001_EndArmHub.scad` | ⚠️ `revised` presses the 6703 seat, the spigot and the tube's counterbore and slips the cap's opening |
+| #420-001 | End Arm Hub | 1 (+1 tooling) | `420-001_EndArmHub.scad` | ⚠️ `revised` presses the 6703 seat, the spigot and the tube's counterbore, slips the cap's opening, and pinches the L3 tube with a set screw and pad |
 | #420-002 | End Arm Hub Cap | 1 | `420-002_EndArmHubCap.scad` | `revised` presses the MR128 pocket and slips the rod holes |
+| #420-004 | L3 Pinch Pad | 1 | `420-004_L3PinchPad.scad` | `revised` only; the hub's file owns its size and place |
 | #421-001 | Internal Outer Pulley | 1 | `421-001_InternalOuterPulley.scad` | 40T in both configs; `revised` presses the bore on the tube and slips the nut slots and set-screw holes |
 | #421-002 | Internal Inner Pulley | 1 | `421-002_InternalInnerPulley.scad` | 40T in both configs; `revised` presses the journal and the MR128 pocket; the strake slots and bore already clear their mates |
 | #421-006 | Pulley Spacer | 2 | `421-006_PulleySpacer.scad` | `revised` is `previous`: the bore already stands the press clearance off the tube |
@@ -115,6 +118,7 @@ shared stem.
 | #720-004 | Diff Shaft Pulley | 1 | `720-004_DiffShaftPulley.scad` | rendered, `revised` only |
 | #730-001 | Diff Body A | 1 | `730-001_DiffBodyA.scad` | rendered; `dist`- and `outline`-gated |
 | #730-002 | Diff Body B | 1 | `730-002_DiffBodyB.scad` | rendered; `compare`-gated (not yet a faithful recreation) |
+| #730-003 | L3 Lap Collar | 1 | `730-003_L3LapCollar.scad` | `revised` only; clamps the L3 tube on Body A's spigot |
 
 ## 800-Harness — Wire harness
 
@@ -127,7 +131,7 @@ shared stem.
 | #800-003 | Main Pivot Plug A | 1 | `800-003_MainPivotPlugA.scad` | slip fit in the Main Pivot's H1 bore in `revised` |
 | #800-004 | Main Pivot Plug B | 1 | `800-004_MainPivotPlugB.scad` | `include`s #800-003's source and selects B, with the wire channel; slip fit as A's |
 | #800-005 | Fan Bracket | 1 | `800-005_FanBracket.scad` | press fit on the fan, and flush corner pads, countersunk for its four screws, in `revised`; `fan_hardware.scad` draws the fan and screws as stand-ins |
-| #800-006 | PCB Bracket | 2 | `800-006_PCBBracket.scad` |  |
+| #800-006 | PCB Bracket | 2 | `800-006_PCBBracket.scad` | `revised` opens the ring to the 28.75 tube at slip and pinches it with a set screw |
 | #800-007 | PCB Spacer | 4 | `800-007_PCBSpacer.scad` |  |
 | #810-001 | 6-pin strain relief, top | 10 | `810-001_6PinStrainReliefTop.scad` | comb shared with #810-002 (`strain_relief_comb.scad`) |
 | #810-002 | 6-pin strain relief, bottom | 10 | `810-002_6PinStrainReliefBottom.scad` | comb shared with #810-001 |
@@ -241,21 +245,17 @@ ship as two halves. **Both halves must be printed.** They are stored as `_A` and
 
 ## Glue-rig jigs
 
-`950-Tooling/` holds eight jig bodies shipped in the HD sets, every one a `.scad`:
+The HD sets shipped eight jig bodies for bonding the CF spans. The tubes are clamped now (CR-3A21), so the
+six span rigs are retired: `GlueRig_ArmBodyToEndArmHub_A/B/C`, `GlueRig_ArmBodyToExGear` and
+`GlueRig_EndArmHubToDiff_A/B`. Their meshes are in `Reference/superseded/`, and their `.scad` sources and
+the `l2_rig_joint.scad` and `l3_rig_joint.scad` they shared are in git history. The L3 rig's mesh there is
+the part corrected by [CR-3A17](../../CHANGES.md#cr-3a17-dc-11-resolved-to-a-coupon-print), 2.000 mm
+shorter than the shipped body, which is kept beside it as `GlueRig_EndArmHubToDiff_B_span309500.stl`.
 
-`GlueRig_ArmBodyToEndArmHub_A/B/C`, `GlueRig_ArmBodyToExGear`, `GlueRig_EndArmHubToDiff_A/B`,
-`GlueRig_EpoxyHolder`, `GlueRig_EpoxyPlunger`
-
-Each is a trough that holds both ends of one bonded CF span at its finished spacing. They are listed with
-the span each one jigs in
+`950-Tooling/` keeps `GlueRig_EpoxyHolder` and `GlueRig_EpoxyPlunger`, and holds the three span gauges that
+replace the rigs, `SpanGauge_L2`, `SpanGauge_ExGear` and `SpanGauge_L3`, with `span_gauge.scad`. They are
+listed with the span each one sets in
 [007.2's tooling section](../../specs/007.2-Printed-Parts.md#tooling--glue-rigs).
-
-Their meshes are in `Reference/meshes/950-Tooling/`. `GlueRig_EndArmHubToDiff_B` is the one that is not the
-shipped mesh. Its `.scad` is the source of record: it draws the part directly, with the specified L3 span
-([CR-3A17](../../CHANGES.md#cr-3a17-dc-11-resolved-to-a-coupon-print)) stated once as `L3_SPAN` in
-`l3_rig_joint.scad`. Its reference in `Reference/meshes/950-Tooling/` is the corrected part, 2.000 mm
-shorter than the shipped body, and the shipped mesh is kept as
-`Reference/superseded/GlueRig_EndArmHubToDiff_B_span309500.stl`, the record of the part as shipped.
 
 ## Print-fit coupon
 

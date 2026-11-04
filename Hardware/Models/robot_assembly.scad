@@ -92,15 +92,16 @@
 // set is missing, and the echoes report it rather than absorbing it.
 //
 // THE L3 JOINT, WHICH THE LANDING CLOSES. The forearm's far end was read as
-// open. The End Arm Hub's tube spigot and the 243 mm C-505 tube put the tube's
-// far face 36.000 mm short of the J4 station, and specs/009 DC-11(h) was opened
-// on the part that closes that span. There is no such part, and no longer cut
-// either: Body A's spigot tip stands 51.000 mm back from the J4 axis, so the
-// spigot crosses the whole 36.000 mm and reaches 15.000 mm inside the tube. Of
-// its 21.000 mm, 15.000 are lapped and 6.000 stand proud of the tube's end.
-// Both ends of C-505 are therefore female over the same 20 x 20 R4 male plug,
-// 16.0 mm of lap at the hub and 15.000 mm here, and nothing is drawn for the
-// span because nothing is missing from it.
+// open. The End Arm Hub's tube spigot and the then 243 mm C-505 tube put the
+// tube's far face 36.000 mm short of the J4 station, and specs/009 DC-11(h) was
+// opened on the part that closes that span. There is no such part, and no
+// longer cut either: Body A's spigot tip stands 51.000 mm back from the J4
+// axis, so the spigot crosses the whole 36.000 mm and reaches 15.000 mm inside
+// a tube cut stop to stop. C-505 is now cut 1.0 short of that (CR-3A21), so it
+// laps the spigot 14.000 mm, under the L3 Lap Collar. Both ends of C-505 are
+// therefore female over the same 20 x 20 R4 male plug, 16.0 mm of lap at the
+// hub and 14.000 mm here, and nothing is drawn for the span because nothing is
+// missing from it.
 //
 // RENDERING IT. A preview needs nothing but this file. A full render asks OpenSCAD
 // for a closed solid of everything drawn, the nine meshes 700-Differential/
@@ -137,6 +138,10 @@ use <100-Base/120-001_BaseLong.scad>
 use <100-Base/110-002_BaseStatorHolder.scad>
 use <300-Pivot/300-001_MainPivot.scad>
 use <200-ArmBody/200-001_ArmBody.scad>
+// The tube collars at the Arm Body, their frame and their hardware (tube_collar.scad).
+use <200-ArmBody/tube_collar.scad>
+use <200-ArmBody/200-007_L2TubeCollar.scad>
+use <200-ArmBody/200-008_SpacerTubeCollar.scad>
 
 /* [View] */
 // The differential subassembly, on the landing WRIST_BASIS states.
@@ -192,17 +197,18 @@ TOOL_STN = [54.815, 939.8440,  -2.000];   // Link6, the tool roll frame
 //
 //   - the J4 axis lands 307.500 mm from J3, the figure both specs/003 and the
 //     firmware hold, against 347.000 mm from the other station;
-//   - the specified 243.0 mm C-505 cut laps Body A's spigot by 15.000 mm,
+//   - a C-505 cut stop to stop, 243.0 mm, laps Body A's spigot by 15.000 mm,
 //     where the other station leaves it 24.500 mm short of the spigot's tip;
 //   - Body A falls inside ENV_L3_SKIN, where the other station overruns that
 //     box by 30.500 mm and carries the differential into ENV_GRIPPER;
-//   - 950-Tooling's End Arm Hub -> differential glue rig, which registers
+//   - 950-Tooling's End Arm Hub -> differential glue rig, retired since
+//     (CR-3A21) and kept in Reference/superseded/, which registered
 //     four Ø5.000 tubes in the hub's four Ø5.000 peg holes round its J3
 //     seat, and a Ø17.000 boss -- a 6703's bore, its Ø23 race seating in
 //     Body A -- at the far end. That measures J3 to J4 directly, and as
 //     exported it read 309.500 mm: it misses 347.000 by 37.500 mm and stood
 //     2.000 mm beyond 307.500. CR-3A17
-//     shortens the rig's B half by that residue, so it holds 307.500 now.
+//     shortened the rig's B half by that residue, so it held 307.500.
 //
 // WRIST_BASIS says where the differential frame's own x, y and z go in this
 // one. Its first row is the spigot's — that frame's -x runs back down the
@@ -262,29 +268,34 @@ function box_slack(a, b) =
 //
 // C-504, the L2 tube: 1.032 inch inside, .050 inch wall, so 28.75 mm outside.
 // Its near face bottoms in the Arm Body's 29.000 x 29.000 socket, whose floor
-// stands 37.513 mm from the J2 axis, and it is cut 264.0 mm. That lands its
-// far face 0.082 mm short of the Axis Intersection Half's blind channel at
-// 37.500 mm from the J3 axis, which is the residue C-504 records.
+// stands 37.513 mm from the J2 axis, the length datum, and it is cut 263.0 mm:
+// 1.0 short of the Axis Intersection Half's blind channel at 37.500 mm from the
+// J3 axis, the end that slides, so the span is set by SpanGauge_L2 and the
+// collars clamp it there (specs/004.1 rows 9 and 10, CR-3A21). The same stock,
+// cut 68.0 mm, is the External Gear spacer #520-006, on the -Y socket's floor.
 //
-// C-505, the L3 tube: 22.0 mm outside, 20.07 mm inside, cut 243.0 mm. It
+// C-505, the L3 tube: 22.0 mm outside, 20.07 mm inside, cut 242.0 mm. It
 // slides OVER the End Arm Hub's 20 x 20 R4 spigot and butts a counterbore
-// floor 28.500 mm from the J3 axis.
+// floor 28.500 mm from the J3 axis, the datum; its far end slides on Body A's
+// spigot to the span SpanGauge_L3 sets, 1.0 short of the spigot's step, and the
+// L3 Lap Collar #730-003 clamps it there (rows 18 and 21).
 // ---------------------------------------------------------------------------
 L2_TUBE_OD  = 28.75;
 L2_TUBE_ID  = 26.21;
-L2_TUBE_LEN = 264.0;
+L2_TUBE_LEN = 263.0;
+SPACER_TUBE_LEN = 68.0;                 // #520-006
 L2_TUBE_Y0  = J2_STN.y + 37.513;        // the Arm Body socket floor
 L2_TUBE_Z   = 89.750;                   // the socket's own centre, measured
 
 L3_TUBE_OD  = 22.00;
 L3_TUBE_ID  = 20.07;
-L3_TUBE_LEN = 243.0;
+L3_TUBE_LEN = 242.0;
 L3_TUBE_Y0  = J3_STN.y + 28.500;        // the End Arm Hub counterbore floor
 L3_TUBE_Z   = 36.000;                   // the hub's spigot axis, measured
 
 L3_TUBE_Y1  = L3_TUBE_Y0 + L3_TUBE_LEN; // 841.795
-L3_GAP      = J4_STN.y - L3_TUBE_Y1;    // 36.000: C-505's own figure
-L3_FAR_LAP  = L3_TUBE_Y1 - ARM_TIP_Y;   // 15.000 of tube over Body A's spigot
+L3_GAP      = J4_STN.y - L3_TUBE_Y1;    // 37.000: the 36.000 stop to stop, and C-505's 1.0 allowance
+L3_FAR_LAP  = L3_TUBE_Y1 - ARM_TIP_Y;   // 14.000 of tube over Body A's spigot, under the collar
 L3_LAP      = 16.0;                     // what C-505 laps the hub's plug by
 
 // ---------------------------------------------------------------------------
@@ -303,6 +314,7 @@ ENV_J3_COVER   = [[-45.346, 551.200,  65.996], [45.346, 616.842, 153.000]];
 PRINT_C  = [0.72, 0.74, 0.78];
 CARBON_C = [0.16, 0.16, 0.18];
 FRAME_C  = [0.90, 0.75, 0.20];
+STEEL_C  = [0.55, 0.60, 0.66];
 ENV_C    = [0.45, 0.55, 0.70, 0.22];
 
 // ---------------------------------------------------------------------------
@@ -372,8 +384,19 @@ module place_main_pivot() {
 //
 // The CAD body runs 23.4 mm further along the arm than the model. That end is
 // the cone-drive boss, which the printed part does not carry.
+module in_arm_body() { translate([0, J2_STN.y, 62.000]) children(); }
+
+// The collars on the box's two front faces, each in tube_collar.scad's frame.
 module place_arm_body() {
-    if (drawn("arm_body")) color(PRINT_C) translate([0, J2_STN.y, 62.000]) arm_body("revised");
+    if (drawn("arm_body")) color(PRINT_C) in_arm_body() arm_body("revised");
+    color(PRINT_C) in_arm_body() {
+        if (drawn("l2_collar"))     tube_collar_frame(1) tube_collar(l2_collar_len());
+        if (drawn("spacer_collar")) tube_collar_frame(-1) tube_collar(spacer_collar_len());
+    }
+    if (drawn("collar_fasteners")) color(STEEL_C) in_arm_body() {
+        tube_collar_frame(1) tube_collar_hardware(l2_collar_len());
+        tube_collar_frame(-1) tube_collar_hardware(spacer_collar_len());
+    }
 }
 
 // End Arm group. The End Arm Hub's own frame carries the group: its origin is
@@ -406,7 +429,10 @@ module place_end_arm() {
         if (drawn("spacer_b"))    spacer_frame(1) pulley_spacer();
         if (drawn("ext_inner"))   ext_inner_frame() external_inner_pulley();
         if (drawn("ext_outer"))   ext_outer_frame() external_outer_pulley();
+        // The spigot's pinch, which the hub's file places (420-001 § PINCH).
+        if (drawn("pinch_pad") && pinch_drawn()) translate(pinch_pad_at()) l3_pinch_pad();
     }
+    if (drawn("pinch_fasteners") && pinch_drawn()) color(STEEL_C) in_end_arm() pinch_hardware();
 }
 
 // The differential. The transform is the one wrist_matrix states and nothing
@@ -438,6 +464,9 @@ module place_stock() {
         // C-505, the L3 span.
         if (drawn("l3_tube")) translate([0, L3_TUBE_Y0, L3_TUBE_Z]) xrot(-90)
             square_tube(L3_TUBE_OD, L3_TUBE_ID, L3_TUBE_LEN);
+        // #520-006, on the Arm Body's -Y socket floor, in its collar's frame.
+        if (drawn("spacer_tube")) in_arm_body() tube_collar_frame(-1) up(tube_collar_floor_z())
+            square_tube(L2_TUBE_OD, L2_TUBE_ID, SPACER_TUBE_LEN);
     }
 }
 
@@ -496,9 +525,10 @@ module place_envelopes() {
 BASE_PARTS    = ["base_mount", "base_clamp", "stator_holder", "base_long"];
 END_ARM_PARTS = ["hub", "ai_a", "ai_b", "belt_pulley", "code_disk", "cap",
                  "int_outer", "int_inner", "spacer_a", "spacer_b",
-                 "ext_inner", "ext_outer"];
-PRINTED_PARTS = concat(BASE_PARTS, ["main_pivot", "arm_body"], END_ARM_PARTS);
-STOCK_PARTS   = ["l2_tube", "l3_tube"];
+                 "ext_inner", "ext_outer", "pinch_pad", "pinch_fasteners"];
+ARM_BODY_PARTS = ["arm_body", "l2_collar", "spacer_collar", "collar_fasteners"];
+PRINTED_PARTS = concat(BASE_PARTS, ["main_pivot"], ARM_BODY_PARTS, END_ARM_PARTS);
+STOCK_PARTS   = ["l2_tube", "l3_tube", "spacer_tube"];
 ENV_PARTS     = ["env_diff_cover", "env_diff_cap", "env_gripper", "env_l3_skin",
                  "env_j3_cover"];
 DIFF_PARTS    = diff_parts();
@@ -538,7 +568,7 @@ UNPLACED = [
   ["600-StrainWave, the J2 and J3 stator holders, motor end caps",
    "the drives at J1, J2 and J3, but for the Base Stator Holder, which is in the base stack; no mating feature measured yet"],
   ["500-ExternalGear, 6 parts",
-   "the CAD body places the mount low on the base, well off the arm axis; the model's frame has not been matched to it. Two features will fix it: the Mount's four S1 strake slots (centre r 22.65 on 0 + 90k deg) take strakes on the Main Pivot's r 22.797 pattern (008.8 step 10), which puts the drive axis on that joint's, and its K1 channel bonds over #520-006 from the Arm Body (GlueRig_ArmBodyToExGear). Neither the height along the strakes nor the turn about the axis is measured"],
+   "the CAD body places the mount low on the base, well off the arm axis; the model's frame has not been matched to it. Two features will fix it: the Mount's four S1 strake slots (centre r 22.65 on 0 + 90k deg) take strakes on the Main Pivot's r 22.797 pattern (008.8 step 10), which puts the drive axis on that joint's, and its K1 channel takes #520-006 from the Arm Body, which is drawn. Neither the height along the strakes nor the turn about the axis is measured"],
   ["800-Harness, 14 part numbers (17 files)",
    "harness parts placed by 008.10 against parts not yet in this file: plugs in the Main Pivot's H1; PCB brackets on the L2 1\" tube 37.5 mm above the Arm Body joint; fan bracket on the Motor Control PCB; shrouds on each joint's code disk (#825's clip on Diff Body B's Ø31 shell); wire entry's mate open (DC-14)"],
   ["900-ToolInterface, 920-ParallelGripper, 930-ClawGripper, 950-Tooling",
@@ -588,8 +618,8 @@ for (e = [["ENV_DIFF_COVER", ENV_DIFF_COVER], ["ENV_DIFF_CAP", ENV_DIFF_CAP],
              ? str("inside by ", box_slack(BODY_A_W, e[1]), " mm")
              : str("NOT inside, worst face ", box_slack(BODY_A_W, e[1]), " mm")));
 
-assert(abs(L3_GAP - 36.000) < 0.001,
-       "the L3 gap is C-505's own figure; if it moved, a cut length moved with it");
+assert(abs(L3_GAP - 37.000) < 0.001,
+       "the L3 gap is C-505's stop-to-stop figure and its 1.0 allowance; if it moved, a cut length moved with it");
 // WRIST_C must lie on the J4 axis, at the J4 station. A frame edit that put it
 // on the J5 station instead would turn the differential about a line 39.500 mm
 // further out, stand its J4 axis 347.000 mm from J3 against specs/003's

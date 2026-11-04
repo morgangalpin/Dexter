@@ -15,6 +15,8 @@
       {"id": "code_disk", "name": "End Arm Code Disk", "pn": "#410-003", "color": "#5c8fd6"},
       {"id": "rods", "name": "M3 all-thread x4", "pn": "#410-006", "color": "#707070"},
       {"id": "l3_tube", "name": "L3 tube, its end", "pn": "C-505", "color": "#202020"},
+      {"id": "pinch_pad", "name": "L3 Pinch Pad, under the tube in the hub's pocket", "pn": "#420-004", "color": "#e3b060"},
+      {"id": "pinch_fasteners", "name": "Pinch set screw M3 × 4, flat point, and its nut", "color": "#6f7782"},
       {"id": "b6807_a", "name": "6807, lower", "pn": "6807", "color": "#dcdcdc"},
       {"id": "b6807_b", "name": "6807, upper", "pn": "6807", "color": "#dcdcdc"}]},
     {"name": "Inner channel", "role": "turns on the 6703s", "parts": [

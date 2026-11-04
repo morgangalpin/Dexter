@@ -9,7 +9,9 @@
     {"id": "210-003", "scad": "210-003_IdlerPlug.scad"},
     {"id": "210-002", "scad": "210-002_BeltDirectorPulley.scad"},
     {"id": "210-004", "scad": "210-004_SmallBeltDirector.scad"},
-    {"id": "210-005", "scad": "210-005_LargeBeltDirector.scad"}
+    {"id": "210-005", "scad": "210-005_LargeBeltDirector.scad"},
+    {"id": "200-007", "scad": "200-007_L2TubeCollar.scad", "configs": ["revised"]},
+    {"id": "200-008", "scad": "200-008_SpacerTubeCollar.scad", "configs": ["revised"]}
   ],
   "checks": [
     {"kind": "outline", "id": "outline-200-006-base", "part": "200-006",
@@ -118,6 +120,28 @@
        {"label": "S1's wall outside T1's root", "at": [3.0, 0.0, 22.4], "solid": true},
        {"label": "T1's crest (r 2.45, z 21.65)", "at": [2.5, 0.0, 21.65], "solid": true},
        {"label": "open inside T1's crest", "at": [2.4, 0.0, 21.65], "solid": false}
+     ]},
+    {"kind": "render", "id": "render-200-007", "config": "revised",
+     "scad": "200-007_L2TubeCollar.scad", "out": "out/revised/200-007.stl",
+     "note": "The L2 Tube Collar: tube_collar.scad's collar, 31 long. Its walls are asserted in the source."},
+    {"kind": "fits", "id": "fits-200-007", "part": "200-007 (revised)", "stl": "out/revised/200-007.stl", "after": ["render-200-007"],
+     "note": "The collar's bore on the C-504 tube (press), on three faces clear of the slit, in the flange and in the sleeve; and an M2 tie screw in its flange hole (slip).",
+     "probes": [
+       {"label": "bore, -Y face, in the sleeve", "at": [0.0, -14.375, 20.0], "toward": [0.0, 1.0, 0.0], "fit": "press"},
+       {"label": "bore, +X face, in the sleeve", "at": [14.375, 0.0, 20.0], "toward": [-1.0, 0.0, 0.0], "fit": "press"},
+       {"label": "bore, -X face, in the flange", "at": [-14.375, 0.0, 1.5], "toward": [1.0, 0.0, 0.0], "fit": "press"},
+       {"label": "M2 tie screw in the flange", "at": [18.25, 16.629, 1.5], "toward": [-1.0, 0.0, 0.0], "fit": "slip"}
+     ]},
+    {"kind": "render", "id": "render-200-008", "config": "revised",
+     "scad": "200-008_SpacerTubeCollar.scad", "out": "out/revised/200-008.stl",
+     "note": "The Spacer Tube Collar: tube_collar.scad's collar, 17 long. Its walls are asserted in the source."},
+    {"kind": "fits", "id": "fits-200-008", "part": "200-008 (revised)", "stl": "out/revised/200-008.stl", "after": ["render-200-008"],
+     "note": "As fits-200-007, on the shorter collar.",
+     "probes": [
+       {"label": "bore, -Y face, in the sleeve", "at": [0.0, -14.375, 10.0], "toward": [0.0, 1.0, 0.0], "fit": "press"},
+       {"label": "bore, +X face, in the sleeve", "at": [14.375, 0.0, 10.0], "toward": [-1.0, 0.0, 0.0], "fit": "press"},
+       {"label": "bore, -X face, in the flange", "at": [-14.375, 0.0, 1.5], "toward": [1.0, 0.0, 0.0], "fit": "press"},
+       {"label": "M2 tie screw in the flange", "at": [18.25, 16.629, 1.5], "toward": [-1.0, 0.0, 0.0], "fit": "slip"}
      ]}
   ]
 }

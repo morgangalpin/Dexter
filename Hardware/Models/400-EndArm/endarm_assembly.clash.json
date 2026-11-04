@@ -6,6 +6,8 @@
     {"id": "code_disk",         "kind": "printed",  "side": "l3"},
     {"id": "rods",              "kind": "fastener", "side": "l3"},
     {"id": "l3_tube",           "kind": "bought",   "side": "l3"},
+    {"id": "pinch_pad",         "kind": "printed",  "side": "l3"},
+    {"id": "pinch_fasteners",   "kind": "fastener", "side": "l3"},
     {"id": "ai_a",              "kind": "printed",  "side": "l2"},
     {"id": "ai_b",              "kind": "printed",  "side": "l2"},
     {"id": "strakes_ai",        "kind": "bought",   "side": "l2"},

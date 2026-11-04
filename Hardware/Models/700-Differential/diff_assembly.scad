@@ -142,10 +142,9 @@
 // Hub standoff, measured from Body A's z = 0 as a mating face. That was wrong,
 // and the correction is worth recording because the arithmetic looked sound.
 // The End Arm Hub (400-EndArm/420-001_EndArmHub.stl, CAD HDI-500-001) is at
-// the ELBOW, not the wrist: its glue rigs put it a whole L3 away from the
-// differential (950-Tooling/GlueRig_EndArmHubToDiff_A+B holds that span in x,
-// GlueRig_ArmBodyToEndArmHub_A+B holds L2's in y), and 004's own End Arm Hub
-// paragraph says the same in words. There is no face where the two parts meet,
+// the ELBOW, not the wrist: the L3 tube puts it a whole L3 away from the
+// differential (950-Tooling/SpanGauge_L3 sets that span in x, SpanGauge_L2
+// L2's in y), and 004's own End Arm Hub paragraph says the same in words. There is no face where the two parts meet,
 // so there was never a split to make there. The 29.000 mm the hub does carry
 // on its own axis — tube socket axis at z = -25.000 up to its top face at
 // z = +4.000 — is what the superseded table credited to it as "28.5 mm", and
@@ -194,6 +193,7 @@ use <720-003_DiffEndPulley.scad>
 use <720-004_DiffShaftPulley.scad>
 use <730-001_DiffBodyA.scad>
 use <730-002_DiffBodyB.scad>
+use <730-003_L3LapCollar.scad>
 
 /* [Assembly] */
 // Where the printed parts' geometry comes from — see COST OF A LOOK above.
@@ -307,6 +307,22 @@ function diff_end_pulley_box() =
 // The spigot's axis, on Body A's shell symmetry plane at ARM_Z.
 function diff_arm_axis() = [0, 0, ARM_Z];
 
+// The L3 Lap Collar's frame (730-003's header): its +Z out along the spigot
+// from the tip toward Body A's step, its z = 0 on the tip, and its slit and
+// ears (+Y) on Body A's -Z, which is up in the robot.
+module in_l3_collar()
+    multmatrix([[0, 0, 1, diff_body_a_box()[0].x], [-1, 0, 0, 0], [0, -1, 0, ARM_Z], [0, 0, 0, 1]]) children();
+
+// The L3 tube's end on the spigot, its end under the collar's inner end, for
+// the clash check alone (part = "l3_tube_end"): ../robot_assembly.scad draws
+// the whole tube, so PARTS does not list it.
+L3_END = [22.000, 20.070, 30.000];   // C-505: OD, ID, the stub drawn
+module l3_tube_end() color(CARBON_C) in_l3_collar() translate([0, 0, l3_collar_len() - L3_END[2]])
+    linear_extrude(L3_END[2]) difference() {
+        offset(r = 1) offset(delta = -1) square(L3_END[0], center = true);
+        offset(r = 0.5) offset(delta = -0.5) square(L3_END[1], center = true);
+    }
+
 // The ids `part` selects, for a parent's own section viewer: a -D override of
 // `part` reaches this file too, so diff_assembly() then draws that one id.
 function diff_parts() = PARTS;
@@ -373,6 +389,7 @@ module part(id) {
     else if (id == "720-004") diff_shaft_pulley();
     else if (id == "730-001") diff_body_a();
     else if (id == "730-002") diff_body_b();
+    else if (id == "730-003") l3_lap_collar();
     else assert(false, str("no such part: ", id));
 }
 
@@ -391,9 +408,9 @@ CARBON_C = [0.16, 0.16, 0.18];
 // section viewer (diff_assembly.view.json), so a bought set that goes in as a
 // unit — a seat's bearings, the thrust stack, the brads — is one id.
 PARTS = ["730-001", "730-002", "720-001", "720-004", "720-002", "720-003",
-         "710-001", "710-002", "710-004", "710-003",
+         "710-001", "710-002", "710-004", "710-003", "730-003",
          "cf_rod", "brg_body_a", "brg_body_b", "brg_shaft", "brg_split",
-         "thrust_stack", "brads", "strakes"];
+         "thrust_stack", "brads", "strakes", "l3_collar_screws"];
 
 // The assembly is a module rather than a run of top-level calls so that a
 // parent composition can place it: ../robot_assembly.scad reaches it with
@@ -403,13 +420,15 @@ PARTS = ["730-001", "730-002", "720-001", "720-004", "720-002", "720-003",
 module diff_assembly() {
     for (p = PARTS) if (part == "all" || part == p) draw(p);
     for (p = RACE_PARTS) if (part == p) draw(p);
+    if (part == "l3_tube_end") l3_tube_end();
 }
 
 // One id, in its assembled place. Body A alone is static: it is the wrist
 // frame the whole differential hangs on. Everything else is the carrier and
 // turns with J4.
 module draw(p) {
-    if (p == "730-001") color(BODY_C) placed(p);
+    if (p == "730-001" || p == "730-003") color(BODY_C) placed(p);
+    else if (p == "l3_collar_screws") { if (show_hardware) color(STEEL_C) in_l3_collar() l3_collar_hardware(); }
     else j4() {
         carried(p);
         if (show_hardware) { rod_and_stacks(p); bearings(p); }
@@ -555,6 +574,7 @@ module bearings(p) color(STEEL_C) {
 // caller's.
 module placed(id) {
     if (id == "730-001") part(id);
+    else if (id == "730-003") in_l3_collar() part(id);
     else if (id == "720-001" || id == "720-004") in_shaft() part(id);
     else if (id == "720-003") up(ROD_BOT + PULLEY_FROM_TIP) part(id);
     else assert(false, str("placed() does not place ", id));

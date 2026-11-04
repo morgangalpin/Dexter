@@ -13,6 +13,9 @@
     {"id": "cf_rod",                "kind": "bought",   "side": "in_a"},
     {"id": "brads",                 "kind": "fastener", "side": "out"},
     {"id": "strakes",               "kind": "bought",   "side": "out"},
+    {"id": "730-003",               "kind": "printed",  "side": "fixed"},
+    {"id": "l3_collar_screws",      "kind": "fastener", "side": "fixed"},
+    {"id": "l3_tube_end",           "kind": "bought",   "side": "fixed"},
     {"id": "brg_a_6703_inner",      "kind": "bought", "side": "in_b",    "bearing": "brg_a_6703", "race": "inner"},
     {"id": "brg_a_6703_outer",      "kind": "bought", "side": "fixed",   "bearing": "brg_a_6703", "race": "outer"},
     {"id": "brg_a_6703_shield",     "kind": "bought", "side": "fixed",   "bearing": "brg_a_6703", "race": "shield"},
@@ -52,6 +55,8 @@
     ["710-002", "720-001"], ["710-002", "720-002"]
   ],
   "exceptions": [
+    {"pair": ["730-003", "l3_collar_screws"], "at": [-47.5, 3.2, -6.399], "radius": 3.5, "reason": "the clamp ear's crush ribs bed into the M3 nut's flats line to line, as joints.scad draws a ribbed nut"},
+    {"pair": ["730-003", "l3_collar_screws"], "at": [-40.5, 3.2, -6.399], "radius": 3.5, "reason": "the clamp ear's crush ribs bed into the M3 nut's flats line to line, as joints.scad draws a ribbed nut"},
     {"pair": ["710-001", "710-002"], "at": [16.9, 0, 48.5], "radius": 20,
      "reason": "the Split Gear's two halves are one gear sawn on a 45-degree cone: 008.6 steps 8-9 press them face to face and lock them with brads, so the parting cone is a bonded joint, drawn DRAW_JOINT apart, and not a slip fit"},
     {"pair": ["710-001", "brads"], "at": [26.8, 0, 48.5], "radius": 18.5,

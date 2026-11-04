@@ -99,11 +99,12 @@ POST         = [8.0, RELIEF_R, RELIEF_R + 4.0];
 ARM_TIP      = -(BODY_A_LEN - TOP_D / 2);
 ARM_STEP_X   = -36.0;           // where the outer section meets the plates
 // [width y, height z, corner radius]. The section is the spigot the L3 tube
-// is bonded over: measured 20 x 20 against the tube's 20.07, and in
-// "revised" the tube's bore less the PRESS clearance per side, which leaves
-// the adhesive its gap.
+// slides over: measured 20 x 20 against the tube's 20.07. This is L3's
+// adjusting end (specs/004.1 row 21): in "revised" the spigot is the tube's
+// bore less the SLIP clearance per side, so the tube slides to the length the
+// span gauge sets, and the L3 Lap Collar (#730-003) then clamps the tube on it.
 ARM_FAR      = config == "previous" ? [20.0, 20.0, 4.0]
-             : [fit_pin(L3_TUBE_ID, PRESS), fit_pin(L3_TUBE_ID, PRESS), 4.0 - PRESS];
+             : [fit_pin(L3_TUBE_ID, SLIP), fit_pin(L3_TUBE_ID, SLIP), 4.0 - SLIP];
 ARM_FAR_Z    = 11.0;            // centre of the rounded section
 
 // Belt slot. The waist is the slot proper; over the boxy arm (x from the tip

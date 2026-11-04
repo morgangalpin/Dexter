@@ -12,8 +12,12 @@
     {"name": "Main Pivot", "role": "turns on J1, carries J2", "parts": [
       {"id": "main_pivot", "name": "Main Pivot, revised", "pn": "#300-001", "color": "#d4ad6b"}]},
     {"name": "Arm Body", "role": "turns on J2", "parts": [
-      {"id": "arm_body", "name": "Arm Body, revised", "pn": "#200-001", "color": "#5c8fd6"}]},
-    {"name": "L2 tube", "role": "bonded to the Arm Body and the Axis Intersection", "parts": [
+      {"id": "arm_body", "name": "Arm Body, revised", "pn": "#200-001", "color": "#5c8fd6"},
+      {"id": "l2_collar", "name": "L2 Tube Collar", "pn": "#200-007", "color": "#e3b060"},
+      {"id": "spacer_collar", "name": "Spacer Tube Collar", "pn": "#200-008", "color": "#e3b060"},
+      {"id": "collar_fasteners", "name": "Collar screws: 8 × M2 × 20 into the N2 nuts, 4 × M3 × 10 with nuts across the slits", "color": "#6f7782"},
+      {"id": "spacer_tube", "name": "External Gear spacer tube, 1 in CF square × 68", "pn": "#520-006", "color": "#202020"}]},
+    {"name": "L2 tube", "role": "clamped at the Arm Body, set to span by SpanGauge_L2", "parts": [
       {"id": "l2_tube", "name": "L2 tube, 1 in CF square", "pn": "#200-005", "color": "#202020"}]},
     {"name": "End Arm, L2 side", "role": "fixed to L2, carries J3", "parts": [
       {"id": "ai_a", "name": "Axis Intersection Half, lower", "pn": "#410-001", "color": "#9aa7b4"},
@@ -22,7 +26,9 @@
       {"id": "hub", "name": "End Arm Hub", "pn": "#420-001", "color": "#d4ad6b"},
       {"id": "cap", "name": "End Arm Hub Cap", "pn": "#420-002", "color": "#c98a3a"},
       {"id": "belt_pulley", "name": "New Belt Pulley", "pn": "#410-002", "color": "#2f6db5"},
-      {"id": "code_disk", "name": "End Arm Code Disk", "pn": "#410-003", "color": "#5c8fd6"}]},
+      {"id": "code_disk", "name": "End Arm Code Disk", "pn": "#410-003", "color": "#5c8fd6"},
+      {"id": "pinch_pad", "name": "L3 Pinch Pad, under the L3 tube (config revised)", "pn": "#420-004", "color": "#e3b060"},
+      {"id": "pinch_fasteners", "name": "Pinch set screw M3 × 4 and its nut (config revised)", "color": "#6f7782"}]},
     {"name": "End Arm, inner channel", "role": "turns on its own bearings", "parts": [
       {"id": "int_inner", "name": "Internal Inner Pulley", "pn": "#421-002", "color": "#7fb069"},
       {"id": "ext_inner", "name": "External Inner Pulley", "pn": "#430-002", "color": "#6a9d58"}]},
@@ -31,11 +37,13 @@
       {"id": "ext_outer", "name": "External Outer Pulley", "pn": "#430-001", "color": "#d08c3a"},
       {"id": "spacer_a", "name": "Pulley Spacer, internal", "pn": "#421-006", "color": "#e8c87a"},
       {"id": "spacer_b", "name": "Pulley Spacer, external", "pn": "#421-006", "color": "#e8c87a"}]},
-    {"name": "L3 tube", "role": "bonded to the End Arm Hub and Diff Body A", "parts": [
+    {"name": "L3 tube", "role": "pinched at the End Arm Hub, clamped on Diff Body A's spigot", "parts": [
       {"id": "l3_tube", "name": "L3 tube, 0.75 in CF square", "pn": "#420-003", "color": "#202020"}]},
     {"name": "Differential, Body A", "role": "static, the wrist frame", "parts": [
       {"id": "730-001", "name": "Diff Body A", "pn": "#730-001", "color": "#9aa3ad"},
-      {"id": "brg_body_a", "name": "J4 pivot, 6703 and 6705", "color": "#8c99a8"}]},
+      {"id": "brg_body_a", "name": "J4 pivot, 6703 and 6705", "color": "#8c99a8"},
+      {"id": "730-003", "name": "L3 Lap Collar, on the spigot", "pn": "#730-003", "color": "#9aa3ad"},
+      {"id": "l3_collar_screws", "name": "Collar screws, 2 × M3 × 10 with nuts", "color": "#6f7782"}]},
     {"name": "Differential, Body B", "role": "the carrier, turns on J4", "parts": [
       {"id": "730-002", "name": "Diff Body B", "pn": "#730-002", "color": "#b8bdc7"},
       {"id": "brg_body_b", "name": "Tunnel and column, three 6703", "color": "#8c99a8"}]},
@@ -65,7 +73,7 @@
       {"id": "env_gripper", "name": "Gripper cover envelope", "color": "#7389b3", "shown": false}]}
   ],
   "labels": [
-    {"at": [0, 188.2, 89.75], "text": "Arm Body #200-001's second Q1 socket, facing the base: takes spacer tube #520-006 (not placed)"},
+    {"at": [0, 188.2, 89.75], "text": "Spacer tube #520-006 in Arm Body #200-001's second Q1 socket, facing the base, near face on the floor, under Spacer Tube Collar #200-008"},
     {"at": [0, 274.2, 89.75], "text": "L2 tube #200-005 in Arm Body #200-001's Q1 socket, near face on the floor at y {l2_tube_y0}"},
     {"at": [0, 528.7, 89.75], "text": "L2 tube #200-005 in Axis Intersection Half #410-001's channel, far face at y {l2_tube_y1}"},
     {"at": [0, 606.8, 36], "text": "L3 tube #420-003 on End Arm Hub #420-001's spigot, {l3_lap} mm lap, near face on the counterbore at y {l3_tube_y0}"},
@@ -81,11 +89,11 @@
   ],
   "notes": [
     {"heading": "Tube joint labels", "emphasis": true,
-     "text": "Each label marks one end of a CF tube on its axis, midway along the length the tube shares with the part it is bonded to, and names that part and its feature. Show the labels from the side panel, then cut on X: the tube presets look square onto that cut, so the tube shows in section inside the socket or channel, or over the spigot. Positions along the arm are y, in mm from the base mount's foot."},
+     "text": "Each label marks one end of a CF tube on its axis, midway along the length the tube shares with the part it is joined to, and names that part and its feature. Show the labels from the side panel, then cut on X: the tube presets look square onto that cut, so the tube shows in section inside the socket or channel, or over the spigot. Positions along the arm are y, in mm from the base mount's foot."},
     {"heading": "Not placed",
      "text": "These have no mating feature measured in this model yet, so the assembly leaves them out rather than drawing them at a guess (robot_assembly.scad § UNPLACED):",
      "items": [
-       "Spacer tube #520-006 and the External Gear stack, with Ex Gear Mount #520-001's K1 channel the tube bonds into",
+       "The External Gear stack, with Ex Gear Mount #520-001's K1 channel that spacer tube #520-006 enters",
        "The J1, J2 and J3 drives and motor end caps, the J2 motor among them; of these, only the Base Stator Holder is drawn",
        "The harness, PCB Bracket #800-006 on the L2 tube included",
        "The code disks #100-002 and #300-002",
