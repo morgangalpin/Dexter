@@ -50,17 +50,37 @@ apply to every step below and are not repeated per step.
 ---
 
 ## 008.1 Glue Rig Assembly
-Parts: [007.1](007-Bill-of-Materials.md#0071-glue-rig-assembly). Prints the epoxy jigs (tooling, not robot
-parts) that hold each bonded span at its finished spacing while adhesive cures. The jigs and the span each
-one holds are listed in [007.2 § Tooling](007.2-Printed-Parts.md#tooling--glue-rigs).
+Parts: [007.1](007-Bill-of-Materials.md#0071-glue-rig-assembly). Joins each carbon tube to the parts at
+its two ends ([004.1](004.1-Joints.md) rows 9 to 12, 18 and 21). Nothing is bonded: each tube bottoms on a
+datum at one end and slides at the other, where a span gauge sets the span before a clamp closes. The gauges
+and the span each one sets are listed in [007.2 § Tooling](007.2-Printed-Parts.md#tooling--glue-rigs); each
+part's header owns its screws and where they go. Every joint here comes apart for service, and a span can
+be re-gauged on the finished arm.
 
-1. Lap each rig's `_A` and `_B` halves into one jig. Glue up one span at a time.
-2. Clear all mating surfaces of first-layer print residue before gluing.
-3. Dry-fit every part on the rig before applying epoxy.
-4. Use a CF strake to lock the Axis Intersection so it cannot shift while curing.
-5. Apply epoxy to both mating surfaces of each joint; do not over-apply — wipe excess before cure.
-6. Confirm parts sit flush and level; weight them if needed.
-7. Cure per the epoxy manufacturer's time before removing.
+1. Push an M2 nut into each of the Arm Body's eight N2 traps from its bore, before
+   [008.5](#0085-arm-body) closes the bore.
+2. Slide the L2 tube (#200-005) into the Arm Body's +Y socket and the External Gear spacer (#520-006) into
+   its -Y socket, each until it bottoms on the socket's floor.
+3. Slide the L2 Tube Collar (#200-007) onto the L2 tube and the Spacer Tube Collar (#200-008) onto the
+   spacer, flange first and clamp ears toward the Arm Body's top, until each flange sits on the box's
+   face. Screw four M2 × 20 screws through each flange and the box's tie holes into the N2 nuts.
+4. Hold each tube on its floor and tighten the collar's two M3 × 10 screws across its slit, each into an
+   M3 nut pressed into the far ear's trap.
+5. Lay SpanGauge_L2 beside the L2 tube, level with its axis, its near end on the L2 Tube Collar's flange.
+   Slide the Axis Intersection halves along the tube until their collar's flange meets the gauge's far end,
+   and clamp that collar (004.1 row 10). Set the External Gear Mount on the spacer the same way, with
+   SpanGauge_ExGear (row 12).
+6. At the End Arm Hub, slide an M3 nut into K2 through the boss's side slot, and thread an M3 × 4
+   flat-point set screw up through it from below until its point is level with the pad pocket's floor.
+   Slide the L3 Pinch Pad (#420-004) into the pocket from the hub's front face.
+7. Slide the L3 tube (#420-003) over the hub's spigot until it bottoms on the counterbore's floor, and
+   tighten the set screw onto the pad.
+8. Slide the L3 Lap Collar (#730-003) onto the tube's far end, ears up, then Diff Body A's spigot into the
+   tube. Lay SpanGauge_L3 beside the tube, level with its axis, its flat end on the hub's front face, and
+   slide Body A until its top plate meets the gauge's arc.
+9. Slide the collar until its end is flush with the tube's end, and tighten its two M3 × 10 screws, each
+   into an M3 nut in the far ear's trap. Their key crosses the stage-2 belts' lane, so this comes before
+   [008.9](#0089-belts).
 
 ## 008.2 Base
 Parts: [007.2](007-Bill-of-Materials.md#0072-base).
@@ -331,7 +351,10 @@ Parts: [007.10](007-Bill-of-Materials.md#00710-wire-harness). Uses the previous 
 3. Slide the microSD into the FPGA board until it locks (press again to release).
 4. Align the PCB spacers with the bolt holes; feed 4× M3 × 20 mm bolts through the FPGA board, spacers, and
    out the back of the Motor Control Board.
-5. Epoxy the bottom PCB bracket 37.5 mm up from the Arm Body joint — this sets the top bracket position too.
+5. Slide an M3 nut into the bottom PCB bracket's arm trap and start an M3 × 5 flat-point set screw in it.
+   Lay SpanGauge_L2 on the L2 tube as in [008.1](#0081-glue-rig-assembly), on the side away from the board,
+   slide the bracket onto the tube through its open side until it meets the gauge's tab, 37.5 mm up from the
+   Arm Body joint, and tighten the set screw. This sets the top bracket position too.
 6. Hold the Motor Control Board with the brackets on the opposite side of the 1" CF tube and screw in the
    M3 × 20 mm bolts without over-tightening (an M3 nut can back up a stripped hole).
 7. Fit exactly one opto-supply jumper — `W1` or `W2` — before any opto board is connected

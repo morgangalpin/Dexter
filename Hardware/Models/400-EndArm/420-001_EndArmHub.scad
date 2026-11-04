@@ -198,6 +198,9 @@ function pinch_pad_at()   = [PINCH_X, 0, TUBE[3] - PAD[2]];
 function pinch_screw_at() = pinch_pad_at();
 function pinch_nut_at()   = [PINCH_X, 0, trap_top() - nut_trap_depth(PINCH_SCREW)];
 function pinch_drawn()    = config == "revised";   // only the revised hub has the pinch
+// The front face, for SpanGauge_L3: its x and half-width, and the bottom plate's z span below the cavity.
+function hub_front_face() = [OUTLINE[1], OUTLINE[2]];
+function hub_bottom_plate() = [Z[0], Z[1]];
 module l3_pinch_pad() translate([-PAD[0] / 2, -PAD[1] / 2, 0]) cube(PAD);   // #420-004, in its own frame
 module pinch_hardware() {
     translate(pinch_screw_at()) screw(PINCH_SCREW, PINCH_SET_L, head = "none");

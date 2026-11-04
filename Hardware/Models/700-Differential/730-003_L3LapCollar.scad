@@ -33,6 +33,7 @@ COLLAR_BOLTS  = 2;
 COLLAR_SCREW_L = 10;               // M3 x 10 across the ears
 
 function l3_collar_len() = COLLAR_LEN;
+function l3_collar_half() = clamp_section_y(C505) + FIT_PRESS + COLLAR_WALL;   // the sleeve's outside, from the axis
 
 module l3_lap_collar() clamp_sleeve(C505, COLLAR_LEN, COLLAR_WALL, COLLAR_GAP, "M3", COLLAR_BOLTS, "all", FIT_PRESS);
 

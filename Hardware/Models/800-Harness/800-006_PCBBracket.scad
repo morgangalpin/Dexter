@@ -115,6 +115,7 @@ module profile_2d() polygon(profile_points());
 // Revised: W1's half-width at the slip clearance, and the ring's outer half-width.
 function opening_half() = fit_bore(C504, FIT_SLIP) / 2;
 function ring_half()    = opening_half() + RING_WALL;
+function bracket_height() = HEIGHT;   // along the tube
 
 // Revised: the reference's profile, the ring grown to RING_WALL round W1, and
 // W1 redrawn, open on +x.

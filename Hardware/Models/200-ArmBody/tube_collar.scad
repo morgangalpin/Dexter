@@ -56,6 +56,12 @@ CLAMP_SCREW_L = 10;                   // M3 x 10 across the ears
 module tube_collar_frame(s) multmatrix([[-s, 0, 0, 0], [0, 0, s, s * BOX_FACE], [0, 1, 0, SOCKET_Z], [0, 0, 0, 1]]) children();
 function tube_collar_floor_z() = SOCKET_FLOOR - BOX_FACE;
 function tube_collar_tube()    = C504;
+// For the span gauges (950-Tooling/SpanGauge_*.scad): the box face's distance from J2, the flange's
+// thickness and half-width, and the sleeve's outside half-width.
+function tube_collar_box_face()     = BOX_FACE;
+function tube_collar_flange_t()     = FLANGE_T;
+function tube_collar_flange_half_w() = flange_half_w();
+function tube_collar_sleeve_half()  = collar_bore_half() + WALL;
 
 // The M2 holes in this frame, and the flange's half-height at x (the box face's cones, less the inset).
 function tie_holes() = [for (x = [-TIE[0], TIE[0]], z = TIE[1]) [x, z - SOCKET_Z]];
