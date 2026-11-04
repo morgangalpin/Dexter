@@ -48,11 +48,12 @@ committed but does not yet reproduce its reference geometry.
 | DC-19 | [Strain-wave drive spacing](#strain-wave-drive-spacing) | P2 | J1–J3 drives | — | `[Specified]` ✔ closed |
 | DC-20 | [Gripper design](#gripper-design) | P2 | Gripper printing, tool interface assembly | — | `[Specified]` ✔ closed |
 | DC-21 | [Span XL-320 spline seat](#span-xl-320-spline-seat) | P2 | Every gripper assembly's clash check | Measuring a servo with its horn off; deferred until one is bought | `[Provisional]` |
+| DC-22 | [Fastened joints](#fastened-joints) | P2 | Serviceable assembly; 008 without glue | Every bonded interface in the connection register; the joint coupon print | `[TBD]` |
 
 **Completion progress.** DC-1, DC-2, DC-3, DC-4, DC-5, DC-6, DC-8, DC-12, DC-13, DC-17, DC-19 and DC-20 are closed, and
 DC-18 is superseded by DC-19. Every
 other item has been narrowed to the gap named in the table above, and each of those gaps is one of two kinds
-of work: **design authored here** (DC-14, DC-15, DC-16), or **a check on a physical build** (DC-7, DC-9, DC-10, DC-11, DC-21).
+of work: **design authored here** (DC-14, DC-15, DC-16, DC-22), or **a check on a physical build** (DC-7, DC-9, DC-10, DC-11, DC-21).
 DC-11 owes the model set neither a part nor a link, and all that is left of it is a coupon printed on the
 machine that will print the robot. DC-2 — the largest single piece of work in
 the set — is authored as parametric OpenSCAD source; all seven recreated parts now render as one clean
@@ -775,3 +776,19 @@ tip and root diameters and its height above the front face, the diameter and dep
 the key's width and height, and where the connector of step 31 sits at the tab end; `c102_servo.scad` and
 the drivers' spline ends taken from those values; and every gripper assembly's clash check passing.
 Deferred until a servo is bought. `[Provisional]`.
+
+## Fastened joints
+**DC-22 · P2 · Requirement: serviceability · Specified in [004.1](004.1-Joints.md)**
+
+**Open:** every interface the [connection register](004.1-Joints.md#connection-register) still names as
+bonded or as a press fit that cannot be undone. [004.1 § Joint policy](004.1-Joints.md#joint-policy)
+replaces each with a fastened joint. Also open:
+- the thread, insert, clamp and collet values, which the joint coupon in `950-Tooling` sets once it is
+  printed and measured on the machine that prints the robot;
+- J1 and J2 backlash once their motors are bolted rather than bonded;
+- the Front Panel the Diff Keeper holds, which has no model source.
+
+**Definition of done:** every register row names a fastened joint, or records why it stays as it is;
+each joint is drawn in its group assembly and passes that assembly's clash check; [008](008-Assembly.md)
+builds the robot with no adhesive step; and the coupon's measured values are in `print_fit.scad` and
+`joints.scad`. `[TBD]`.

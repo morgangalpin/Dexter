@@ -1627,3 +1627,23 @@ anything version 3 does not independently specify
   and `cargo test` in `render-check/`. Run `render.rs <group> --verify` after editing a part, and
   `assembly-clash.rs` on each `.clash.json`, with `--set OPEN=<value>` at closed, half open and fully
   open for the gripper assemblies. Print each converted part from `config="revised"`.
+
+### CR-3A21: Bonded joints replaced with fasteners
+
+- **Affects:** [004 § Materials and construction methods](specs/004-Mechanical-Architecture.md#materials-and-construction-methods),
+  [004.1](specs/004.1-Joints.md) (new),
+  [specs/README.md § Document ownership](specs/README.md#document-ownership),
+  [009 § Fastened joints](specs/009-Design-Completion.md#fastened-joints).
+- **Was:** 36 interfaces held by adhesive: 28 epoxy bonds (CF tubes in sockets, strakes in slots, motors
+  in their end caps, end caps on the Main Pivot, the elbow halves, nuts in traps, pulleys on rods), 5
+  cyanoacrylate and 3 hot glue. Tube lengths were set in glue rigs, and replacing a motor, bearing or link
+  meant cutting the robot apart.
+- **Now:** [004.1 § Joint policy](specs/004.1-Joints.md#joint-policy): every joint is fastened and
+  serviceable. Captured nuts or heat-set inserts give loaded screws their thread; printed parts may thread
+  together; tubes are held in clamp collars or threaded collet unions that absorb their cut length.
+  [004.1 § Connection register](specs/004.1-Joints.md#connection-register) names every interface and its
+  joint.
+- **Driver:** serviceability: a robot that is maintained has to come apart.
+- **Status:** `[TBD]` until every register row is fastened
+  ([DC-22](specs/009-Design-Completion.md#fastened-joints)).
+- **Re-derive:** 007, 007.1 §6 and §8, 007.2, and 008 as each interface is replaced.

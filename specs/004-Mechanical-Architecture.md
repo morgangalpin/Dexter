@@ -49,7 +49,7 @@ wrist; a two-axis tool interface acts at the end. Structural link spans L1–L5 
 | Reduction J4–J5 | GT2 timing belts + printed/bonded pulleys driving a differential |
 | Bearings | Standard metric ball bearings (trade sizes 68xx, 67xx, MRxxx) at every rotating interface |
 | Fastening | M2/M3 hardware; threadlocker on structural threads; cross-pattern tightening on all multi-bolt joints |
-| Bonding | Two-part epoxy (CF-to-printed structure), cyanoacrylate and hot glue (light captures) |
+| Joints | Every joint fastened and serviceable, with no adhesive: the policy and the connection register are [004.1](004.1-Joints.md); the interfaces still bonded are [DC-22](009-Design-Completion.md#fastened-joints)'s |
 
 **Construction conventions** (apply throughout [008](008-Assembly.md)): bond CF spans with epoxy on both
 mating surfaces; never tighten a multi-bolt interface sequentially — always cross/star pattern to seat parts
