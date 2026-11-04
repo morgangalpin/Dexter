@@ -1,13 +1,14 @@
 // #311-001 Motor End Cap (Base) — parametric source.
 // Caps the rear of J1's motor at the top of the Base Long. Its land is pressed
-// into the upper 6810's inner race, and its top face is epoxied to the Main
-// Pivot's base; eight lugs grip the motor body, and the motor's rear face
-// bears on the seat (008.4 steps 4, 6, 8).
+// into the upper 6810's inner race, and four cap screws through it bolt it to
+// the Main Pivot's base (FASTENING); eight lugs grip the motor body, and the
+// motor's rear face bears on the seat (008.4 steps 4, 6, 8).
 //
 //   config = "previous" — faithful recreation of the reference mesh
 //                         (../Reference/meshes/300-Pivot/).
 //   config = "revised"  — the print fits below drawn on the land, the lugs,
-//                         the seat and the screw holes.
+//                         the seat and the screw holes, and the cap screws'
+//                         counterbores on both caps.
 //
 // FRAME. The reference's own: the axis on +Z, the seat at z = -1.700 (the face
 // the motor's rear bears on), the land from z = 3.500 to the top face at
@@ -80,8 +81,18 @@
 // square, and they would stand on it. None is left along the faces; round
 // the corners what is left stands off the motor. The Ø22.5 bore over the
 // motor's Ø22 boss already clears by more and keeps its size.
+//
+// FASTENING, revised. Four M3 x 16 socket cap screws (C-620) stand in the
+// motor holes, heads down, their heads in counterbores from the lugs' foot
+// up to counterbore_floor() (CAP_SCREW_CBORE, #312-001's H1, now on both
+// caps); each runs on into the Main Pivot's H4 or H5 and an M3 nut trapped
+// there (300-001_MainPivot.scad, FASTENING). They clamp the 6810's inner race
+// between the ring's top face (FOOT) and the pivot's face, which stands back
+// inside the race, so the cap's own top face never takes the clamp. The heads
+// stand inside the cap above the motor's rear (DC-B2-1). The counterbore's
+// wall to the outline, cbore_wall(), is asserted to JOINT_MIN_WALL.
 
-include <../print_fit.scad>
+include <../joints.scad>
 use <../end_cap_channel.scad>
 
 /* [Configuration] */
@@ -114,6 +125,8 @@ BORE_ROUND    = 1.000;
 CHANNEL       = [5.980, 2.000, 1.000];   // half-width at mid-height, height above the seat, round radius
 MOTOR_PITCH   = 31.000;
 MOTOR_HOLE_D  = 3.200;
+CAP_SCREW_CBORE = [6.000, 2.300];   // #312-001's H1 as its reference draws it, 0.1 a side wider than the
+                                    // M3 head's slip counterbore; revised, both caps take it
 COUNTERBORE   = undef;     // [Ø, z of the floor]: the motor holes' counterbores from the seat; #312-001's
 
 COUNTERBORE_WEB = 0.200;   // revised: a counterbore's floor kept this far under the land's foot
@@ -131,8 +144,12 @@ function seat(cfg) = cap_seat(cfg) + press(cfg);
 function lug_z(cfg) = LUG_Z + shift(cfg);
 // A counterbore's floor moves up with the seat, but stays under the land's
 // foot: above it the Ø6 counterbore would stand 0.03 inside the land's face.
+function counterbore(cfg) = cfg == "previous" ? COUNTERBORE : CAP_SCREW_CBORE;
 function counterbore_floor(cfg) = cfg == "previous" ? COUNTERBORE[1]
-                                  : min(COUNTERBORE[1] + shift(cfg), FOOT - COUNTERBORE_WEB);
+                                  : min(counterbore(cfg)[1] + shift(cfg), FOOT - COUNTERBORE_WEB);
+// The cap screws' head seat, and the counterbore's wall to the outline on the diagonal.
+function cap_screw_seat(cfg = config) = counterbore_floor(cfg);
+function cbore_wall(cfg) = is_undef(counterbore(cfg)) ? undef : OUTLINE_R - MOTOR_PITCH / sqrt(2) - counterbore(cfg)[0] / 2;
 
 // --- 2D outlines -----------------------------------------------------------
 module convex_round(r) offset(r = r) offset(delta = -r) children();
@@ -255,9 +272,9 @@ module channel(cfg)
 // The motor holes' counterbores, from the lugs' foot up to their floor,
 // counterbore_floor(cfg).
 module counterbores(cfg)
-    if (!is_undef(COUNTERBORE))
+    if (!is_undef(counterbore(cfg)))
         motor_holes() translate([0, 0, lug_z(cfg) - 1])
-            cylinder(d = COUNTERBORE[0], h = counterbore_floor(cfg) - lug_z(cfg) + 1, $fn = 72);
+            cylinder(d = counterbore(cfg)[0], h = counterbore_floor(cfg) - lug_z(cfg) + 1, $fn = 72);
 
 module cuts(cfg) {
     land_r = LAND_R - press(cfg);
@@ -279,6 +296,7 @@ module cuts(cfg) {
 // The root fillets go on last: the cuts would take them with the motor's
 // pocket, and the channel where they run up onto its seat rounds.
 module motor_end_cap_base(cfg = config)
+    assert(cfg == "previous" || cbore_wall(cfg) >= JOINT_MIN_WALL, str("the cap screw's counterbore leaves ", cbore_wall(cfg), " of wall"))
     union() {
         difference() { body(cfg); cuts(cfg); channel(cfg); }
         if (cfg == "previous") root_fillets(cfg);
