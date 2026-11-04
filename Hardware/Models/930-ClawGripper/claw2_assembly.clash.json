@@ -37,6 +37,8 @@
     {"id": "drive_front_shield",   "kind": "bought",  "side": "roll",   "bearing": "drive_front", "race": "shield"},
     {"id": "follow_axle",          "kind": "printed", "side": "follow"},
     {"id": "follow_finger",        "kind": "printed", "side": "follow"},
+    {"id": "drive_tube",           "kind": "bought",  "side": "drive"},
+    {"id": "follow_tube",          "kind": "bought",  "side": "follow"},
     {"id": "follow_screws",        "kind": "fastener", "side": "follow"},
     {"id": "follow_rear_inner",    "kind": "bought",  "side": "follow", "bearing": "follow_rear", "race": "inner"},
     {"id": "follow_rear_outer",    "kind": "bought",  "side": "roll",   "bearing": "follow_rear", "race": "outer"},
@@ -48,6 +50,7 @@
   "engaged": [["roll_fasteners", "roll_driver"],
               ["roll_servo", "roll_horn"], ["span_servo", "span_spline"],
               ["pinion", "drive_gear"], ["drive_finger", "follow_finger"],
+              ["drive_tube", "drive_finger"], ["follow_tube", "follow_finger"],
               ["drive_screws", "drive_finger"], ["follow_screws", "follow_finger"], ["drive_screws", "drive_gear"],
               ["cap_fasteners", "claw_body"]],
   "exceptions": [

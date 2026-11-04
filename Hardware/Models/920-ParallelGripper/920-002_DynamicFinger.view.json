@@ -11,6 +11,7 @@
       {"id": "revised", "name": "config=\"revised\"", "color": "#d99a45", "stl": "out/revised/920-002.stl", "shown": false}]}
   ],
   "labels": [
+    {"at": [-18.272, -3.257, 57], "text": "Q1 revised: grip grooves ×2 round F1, 0.5 deep, 2 wide, at z 57 and 39, under the silicone grip tube"},
     {"at": [-8, -12, 9], "text": "P1 plan, y −15.757–9.243, R10.561 corners"},
     {"at": [-18.272, -3.257, 50], "text": "F1 finger, face x −18.272, z 7–65.5, tapered on +X"},
     {"at": [-5.772, -3.257, 34], "text": "L1 lug, bore Ø21, outer R15.5, y −5.196 to −1.318"},

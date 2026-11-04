@@ -1,11 +1,13 @@
 {
   "scad": "gripper_assembly.scad",
   "title": "Parallel gripper",
-  "subtitle": "gripper_assembly.scad · the parallel gripper on the tool interface stack: the Static Finger on the Span Mount, the pinion on two MR128s in its hub, the Dynamic Finger's rack in its T-slot · the Roll Body's frame, roll axis on +Z, the span axis along X",
+  "subtitle": "gripper_assembly.scad · the parallel gripper on the tool interface stack: the Static Finger on the Span Mount, the pinion on two MR128s in its hub, the Dynamic Finger's rack in its T-slot · closed on its grip tubes · the Roll Body's frame, roll axis on +Z, the span axis along X",
   "groups": [
     {"name": "Fingers", "role": "the gripper's jaws: the Dynamic Finger slides in the Static Finger's T-slot", "parts": [
       {"id": "static_finger", "name": "Static Finger, revised", "pn": "#920-001", "color": "#c98a3a"},
-      {"id": "dynamic_finger", "name": "Dynamic Finger, revised, its rack on the pinion", "pn": "#920-002", "color": "#6b8f3a"}]},
+      {"id": "dynamic_finger", "name": "Dynamic Finger, revised, its rack on the pinion", "pn": "#920-002", "color": "#6b8f3a"},
+      {"id": "static_tube", "name": "Grip tube on the Static Finger, silicone 15 × 18, 30 long, over its two grooves", "pn": "Silicone tube 15 × 18", "color": "#e4e4dc"},
+      {"id": "dynamic_tube", "name": "Grip tube on the Dynamic Finger, silicone 15 × 18, 30 long, over its two grooves", "pn": "Silicone tube 15 × 18", "color": "#e4e4dc"}]},
     {"name": "Pinion", "role": "turned by the span servo through the Span Driver; drives the rack", "parts": [
       {"id": "pinion_gear", "name": "Pinion Gear, revised", "pn": "#920-005", "color": "#3a6b8f"},
       {"id": "pinion_ext", "name": "Pinion Bearing EXT, revised, its nose in the pinion's recess", "pn": "#920-006", "color": "#8f3a6b"},
@@ -24,8 +26,8 @@
       {"id": "roll_bearings", "name": "Bearings: the two 6703s, in the Roll Body's seats", "pn": "6703", "color": "#dcdcdc"},
       {"id": "roll_servo", "name": "Roll XL-320's case, its front face on the Roll Body's bosses", "pn": "C-102", "color": "#3c4250"},
       {"id": "roll_horn", "name": "Roll XL-320's horn, on the Roll Driver's drive bosses", "pn": "C-102", "color": "#9aa3ad"},
-      {"id": "roll_fasteners", "name": "M2 × 20 bolts, washers and nuts, on the roll bolt circle", "pn": "M2 × 20, M2 washer, M2 nut", "color": "#8a8f94"},
-      {"id": "roll_pins", "name": "Satin pins, trimmed flush with the drive bosses", "pn": "#19 satin pin", "color": "#c0c0c0"}]}
+      {"id": "roll_fasteners", "name": "M2 × 20 bolts on the roll bolt circle, into nuts in the Span Mount's hex traps", "pn": "M2 × 20, M2 nut", "color": "#8a8f94"},
+      {"id": "rb_fasteners", "name": "M2 × 20 bolts through the Roll Body and the roll XL-320's tab, into nuts", "pn": "M2 × 20, M2 nut", "color": "#8a8f94"}]}
   ],
   "labels": [
     {"at": [0.9, 0, 41.7], "text": "Static Finger's socket ceiling on the Span Mount's column top"},
@@ -58,8 +60,8 @@
        "The roll XL-320's horn against the revised Roll Driver, and the span bolts, as ../900-ToolInterface/tool_assembly.view.json gives"]},
     {"heading": "Not drawn",
      "items": [
-       "The grip pads, and the M2.6 × 10 bolt that holds the Span Driver on the spline",
-       "The pinion's two satin pins: the Pinion Gear's STEP has no holes for them, as gripper_assembly.scad's header gives",
+       "The M2.6 × 10 bolt that holds the Span Driver on the spline",
+       "The pinion's two satin pins, which are dropped (CR-3A21), as gripper_assembly.scad's header gives",
        "The Tool Interface Body and the Roll Body's bolts, as ../900-ToolInterface/tool_assembly.view.json gives"]}
   ]
 }

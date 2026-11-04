@@ -45,6 +45,8 @@
 //                              y -1.5 .. 7.5, z 3.25 .. 4.75
 //     G1  rack teeth ×12       module 1.75, 20 deg, pitch line z 0, tips z -2, roots z 2; tooth 0's
 //                              +X flank crosses the pitch line at x 0
+//     Q1  grip grooves ×2      revised: 0.5 deep, 2 wide round F1, centred at z 57 and 39, under the grip
+//                              tube (grip_tube.scad, CR-3A21)
 //
 // FITS (revised). R1 slides in T1, a printed part. The STEP leaves 0.5 a side across Y, at the core and
 // at the tongues; the faces it draws line to line are the tongues' tops against T1's wide part's
@@ -56,7 +58,7 @@
 // which leaves the gripper 0.32 of play along X and keeps the pinion as drawn. The gripping face takes a glued pad (specs/008-Assembly.md step 48), and L1's bore takes
 // nothing: neither is a fit.
 
-include <../print_fit.scad>
+include <grip_tube.scad>
 
 /* [Configuration] */
 // Parameter set: previous (reference) or revised
@@ -288,6 +290,14 @@ module web(cfg) let(d = bearing(cfg)[2], w = WEB[0], r = RAIL[0], z0 = RAIL[3], 
     }
 }
 
+// --- grip tube (CR-3A21) -----------------------------------------------------------------------
+
+// F1 within its x span at z, for grip_tube.scad's grooves (revised) and the tube the assembly draws.
+module dynamic_grip_grooves() grip_grooves(TOP, function (z) [FACE_X, taper_x(z)]) plan_2d();
+module dynamic_grip_tube() grip_tube(TOP, function (z) [FACE_X, taper_x(z)]) plan_2d();
+assert(grip_groove_wall(taper_x(grip_groove_z(TOP)[0] + grip_groove()[1] / 2) - FACE_X) >= JOINT_MIN_WALL,
+       "a grip groove leaves F1 under JOINT_MIN_WALL at the tip");
+
 // --- the part -----------------------------------------------------------------------------------
 
 module dynamic_finger(cfg = config) difference() {
@@ -297,6 +307,7 @@ module dynamic_finger(cfg = config) difference() {
         rack(cfg);
     }
     lug_bore();
+    if (cfg == "revised") dynamic_grip_grooves();
 }
 
 // P1's section at PLAN_Z, where F1's taper bounds it; L1's section at its mid-plane.

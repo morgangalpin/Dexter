@@ -373,6 +373,28 @@
        {"label": "P1's fillet, inside", "at": [14.139, 19.569, 7.5], "solid": true},
        {"label": "P1's fillet, the corner cut", "at": [14.139, 20.469, 6.6], "solid": false}
      ]},
+    {"kind": "probes", "id": "probes-930-001-grooves", "part": "930-001 (revised)",
+     "stl": "out/revised/930-001.stl", "after": ["render-930-001"],
+     "note": "The grip tube's two grooves round the blade's arc (claw_params.scad, GRIP TUBES), 0.5 deep and 2 wide, centred 10.98 and 59.17 deg about the arc's centre, on the mid-plane: the inner (grip) face's groove and its floor, the outer face's at the tip end, and the inner face between them.",
+     "items": [
+       {"label": "Tip-end groove, inner face", "at": [-6.1492, 0.0, 72.7602], "solid": false},
+       {"label": "Tip-end groove's floor", "at": [-5.9259, 0.0, 73.0297], "solid": true},
+       {"label": "Tip-end groove, outer face", "at": [-2.0019, 0.0, 77.7652], "solid": false},
+       {"label": "Lower groove, inner face", "at": [1.266, 0.0, 57.7279], "solid": false},
+       {"label": "Lower groove's floor", "at": [1.6157, 0.0, 57.7411], "solid": true},
+       {"label": "Inner face between the grooves", "at": [-0.8254, 0.0, 66.0115], "solid": true}
+     ]},
+    {"kind": "probes", "id": "probes-930-007-grooves", "part": "930-007 (revised)",
+     "stl": "out/revised/930-007.stl", "after": ["render-930-007"],
+     "note": "The grip tube's two grooves round the blade's arc (claw_params.scad, GRIP TUBES), 0.5 deep and 2 wide, centred 10.98 and 59.17 deg about the arc's centre, on the mid-plane: the inner (grip) face's groove and its floor, the outer face's at the tip end, and the inner face between them.",
+     "items": [
+       {"label": "Tip-end groove, inner face", "at": [6.1492, 0.0, 72.7602], "solid": false},
+       {"label": "Tip-end groove's floor", "at": [5.9259, 0.0, 73.0297], "solid": true},
+       {"label": "Tip-end groove, outer face", "at": [2.0019, 0.0, 77.7652], "solid": false},
+       {"label": "Lower groove, inner face", "at": [-1.266, 0.0, 57.7279], "solid": false},
+       {"label": "Lower groove's floor", "at": [-1.6157, 0.0, 57.7411], "solid": true},
+       {"label": "Inner face between the grooves", "at": [0.8254, 0.0, 66.0115], "solid": true}
+     ]},
     {"kind": "render", "id": "render-930-008", "config": "revised",
      "scad": "930-008_ClawFingerWall.scad", "out": "out/revised/930-008.stl"},
     {"kind": "probes", "id": "probes-930-008", "part": "930-008 (revised)",

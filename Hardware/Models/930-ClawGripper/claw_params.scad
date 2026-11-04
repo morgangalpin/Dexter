@@ -33,6 +33,7 @@
 include <../joints.scad>
 use <../900-ToolInterface/span_socket.scad>
 use <../c102_servo.scad>
+use <../920-ParallelGripper/grip_tube.scad>
 
 // Sections in (x, z) stacked along y: sends 2D y to z and extrusion z to y.
 AXIS_Y = [[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0], [0, 0, 0, 1]];
@@ -355,6 +356,30 @@ function blade_upright_path(n = 48) = let(e = claw_base(), l = claw_shank_l(), r
            [for (i = [n : -1 : 0]) let(a = GRIP_ARC * i / n) c + (r - w) * [cos(a), sin(a)]],
            [[e - w, 0]]);
 
+
+// --- Grip tubes ------------------------------------------------------------------------------------
+// GRIP TUBES (CR-3A21, specs/004.1 rows 35 and 36). Each finger's arc takes a length of silicone tubing
+// (../920-ParallelGripper/grip_tube.scad owns its size and the grooves' section), pulled on over the tip
+// round to end where the round begins, and running back along the arc's centreline for its length. A
+// groove round the blade, GRIP_GROOVE_IN in from each of the tube's ends, takes it in. All of it stands
+// on the arc, far outside the housing at every opening.
+GRIP_GROOVE_IN = 3.000;                          // each groove's centre in from the tube's end, on the centreline
+// The tube's span on the arc, deg about the arc's centre from the shank's end, and its grooves' centres.
+function claw_tube_arc() = [GRIP_ARC - grip_tube_claw()[2] / rc() * 180 / PI, GRIP_ARC];
+function claw_groove_arcs() = let(a = claw_tube_arc(), d = GRIP_GROOVE_IN / rc() * 180 / PI) [a[0] + d, a[1] - d];
+// The blade's section across the arc, in (radius about the arc's centre, y), its edges R1, grown by r.
+module claw_blade_section_2d(r = 0) translate([rc(), 0])
+    offset(r = BLADE_F + r) square([BLADE_W - 2 * BLADE_F, BLADE_T - 2 * BLADE_F], center = true);
+// Children, a section in (radius, y), swept about the arc's centre from a[0] to a[1] deg, in finger s's own frame.
+module claw_on_arc(a, s = 1) let(l = claw_lean(), c0 = [claw_base() - rc(), claw_shank_l()],
+                                  c = [c0.x * cos(l) - c0.y * sin(l), c0.x * sin(l) + c0.y * cos(l)])
+    mirror([s > 0 ? 0 : 1, 0, 0]) translate([c.x, 0, c.y]) rotate([0, -(l + a[0]), 0]) rotate([90, 0, 0])
+        rotate_extrude(angle = a[1] - a[0], $fn = 360) children();
+// The grooves, to subtract from finger s, and the tube on it, its inside 0.02 off the blade.
+module claw_grip_grooves(s = 1) let(w = grip_groove()[1] / 2 / rc() * 180 / PI) for (g = claw_groove_arcs())
+    claw_on_arc([g - w, g + w], s) difference() { claw_blade_section_2d(1); claw_blade_section_2d(-grip_groove()[0]); }
+module claw_grip_tube(s = 1) claw_on_arc(claw_tube_arc(), s)
+    difference() { claw_blade_section_2d(grip_tube_wall(grip_tube_claw())); claw_blade_section_2d(0.02); }
 
 // --- Checks -----------------------------------------------------------------------------------------
 

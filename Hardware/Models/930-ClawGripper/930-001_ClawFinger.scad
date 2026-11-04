@@ -35,6 +35,8 @@
 //                        cross hole: blind on the blade's side, stopped 8.0 from the pivot along 120 deg
 //                        under B1, and open only through H1's far side on 300 deg, where the screw goes
 //                        in and comes out, on the bench
+//     Q1  grip grooves   0.5 deep, 2 wide round B1's arc, centred 10.98 and 59.17 deg about its centre,
+//                        under the grip tube (claw_params.scad, GRIP TUBES; CR-3A21)
 //
 // FITS (revised). X1 takes the seat, a printed part: every face grown by FIT_SLIP. G1 meshes with the
 // other finger's G1, a printed part: each gear's teeth are thinned by FIT_SLIP / cos 20 along the pitch
@@ -80,6 +82,7 @@ module claw_finger(cfg = config) let(c = fit_clearances(cfg), t = claw_blade_t()
     }
     slab(h, 1) claw_hex_2d(c[0]);
     screw_hole(cfg);
+    claw_grip_grooves(side());
 }
 
 if (layer == "part") claw_finger();

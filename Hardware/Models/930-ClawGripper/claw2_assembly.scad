@@ -70,6 +70,7 @@ SIDES = [["drive", 1], ["follow", -1]];
 function build_id(two, four) = claw_fingers() == 2 ? two : four;
 // A finger's name: the second pair's carries a 2.
 function pair_name(side, i) = str(side, "_finger", i == 0 ? "" : "2");
+function tube_name(side, i) = str(side, "_tube", i == 0 ? "" : "2");
 function pairs() = [0 : len(claw_pair_y()) - 1];
 // The finger on pivot s in pair i: the second pair is the first turned 180 deg about the roll axis, so each of
 // its fingers is the other pivot's part, turned about its own Z.
@@ -111,10 +112,11 @@ function bearings() = let(p = claw_pivot())
      ["pinion_bearing", span_axis(), claw_front_bearing_y()[0]]];
 
 // The part names: the body, finger wall, cap, pinion, gear, the cap's bolts and the bearings; per side its axle
-// and all of its set screws, and per pair its finger.
+// and all of its set screws, and per pair its finger and its grip tube.
 function claw_parts() = concat(tool_parts(), ["claw_body", "claw_wall", "claw_cap", "pinion", "drive_gear", "cap_fasteners", "claw_bearings"],
                                [for (sd = SIDES, t = ["axle", "screws"]) str(sd[0], "_", t)],
-                               [for (sd = SIDES, i = pairs()) pair_name(sd[0], i)]);
+                               [for (sd = SIDES, i = pairs()) pair_name(sd[0], i)],
+                               [for (sd = SIDES, i = pairs()) tube_name(sd[0], i)]);
 function claw_race_parts() = concat(tool_race_parts(), [for (b = bearings(), r = RACES) str(b[0], "_", r)]);
 
 module claw_draw(p, open) {
@@ -132,6 +134,8 @@ module claw_draw(p, open) {
         set_screw(s, (y == claw_gear_y() ? 1 : -1) * claw_screw_shift());
     for (i = pairs()) if (p == pair_name(sd[0], i))
       color("#3a6b8f") on_pivot(s, open) translate([0, claw_pair_y()[i], 0]) rotate(pair_turn(i)) printed(pair_part(s, i));
+    for (i = pairs()) if (p == tube_name(sd[0], i)) color("#e4e4dc") on_pivot(s, open) translate([0, claw_pair_y()[i], 0])
+      rotate(pair_turn(i)) claw_grip_tube(pair_part(s, i) == "930-001" ? 1 : -1);
   }
   if (p == "claw_bearings") color("#dcdcdc") for (b = bearings(), r = RACES) mr128(b[1], b[2], r);
   for (b = bearings(), r = RACES) if (p == str(b[0], "_", r)) color("#dcdcdc") mr128(b[1], b[2], r);

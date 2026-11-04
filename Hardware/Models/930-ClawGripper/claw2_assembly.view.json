@@ -6,6 +6,8 @@
     {"name": "Fingers", "role": "the claw's jaws: the drive finger turns the follower through their hubs' teeth, 1:1", "parts": [
       {"id": "drive_finger", "name": "Claw Finger, the drive's, on the gear's seat", "pn": "#930-001", "color": "#3a6b8f"},
       {"id": "follow_finger", "name": "Claw Follower Finger, on the follower axle's seat", "pn": "#930-007", "color": "#3a6b8f"},
+      {"id": "drive_tube", "name": "Grip tube on the drive finger's arc, silicone 7 × 10, 26 long, over its two grooves", "pn": "Silicone tube 7 × 10", "color": "#e4e4dc"},
+      {"id": "follow_tube", "name": "Grip tube on the follower finger's arc, silicone 7 × 10, 26 long, over its two grooves", "pn": "Silicone tube 7 × 10", "color": "#e4e4dc"},
       {"id": "drive_screws", "name": "M3 × 16 set screws, the drive axle's, through its fingers and the gear into nuts in its seat", "pn": "M3 × 16 set screw, M3 nut", "color": "#8a8f94"},
       {"id": "follow_screws", "name": "M3 × 16 set screws, the follower axle's, through its fingers into nuts in its seat", "pn": "M3 × 16 set screw, M3 nut", "color": "#8a8f94"}]},
     {"name": "Gears", "role": "the pinion drives the gear's sector 3.4:1", "parts": [
