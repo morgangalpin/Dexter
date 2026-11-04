@@ -154,16 +154,24 @@
      "config": "previous", "scad": "800-006_PCBBracket.scad", "out": "out/800-006.stl", "reference": "800-006_PCBBracket.stl", "tol": 0.15},
     {"kind": "render", "id": "render-800-006", "config": "revised",
      "scad": "800-006_PCBBracket.scad", "out": "out/revised/800-006.stl"},
-    {"kind": "probes", "id": "probes-800-006-wide", "part": "800-006 (revised)",
+    {"kind": "fits", "id": "fits-800-006", "part": "800-006 (revised)",
      "stl": "out/revised/800-006.stl", "after": ["render-800-006"],
-     "note": "The revised #800-006's 28 x 28 opening clears the bonded 25.4 tube (faces at 12.7) by 1.3 per side, wider than the press fit, which 007.2 lets it keep: open at 12.75 off the tube, open and then wall at the drawn 14.0 face, on +Y and -X. The H1 pilots are probed separately.",
+     "note": "The revised #800-006's opening W1 on the 28.75 L2 tube (C-504) at the slip clearance, on its three faces. The H1 pilots and the pinch are probed separately.",
+     "probes": [
+       {"label": "W1 -X face", "at": [-14.375, 0.0, 4.0], "toward": [1.0, 0.0, 0.0], "fit": "slip"},
+       {"label": "W1 +Y arm", "at": [0.0, 14.375, 4.0], "toward": [0.0, -1.0, 0.0], "fit": "slip"},
+       {"label": "W1 -Y arm", "at": [-5.0, -14.375, 4.0], "toward": [0.0, 1.0, 0.0], "fit": "slip"}
+     ]},
+    {"kind": "probes", "id": "probes-800-006-pinch", "part": "800-006 (revised)",
+     "stl": "out/revised/800-006.stl", "after": ["render-800-006"],
+     "note": "The revised #800-006's pinch in the -Y arm: the set screw's hole along y at x 8, z 4, open from the arm's face into W1; the nut's trap mid-wall, its side slot open out of the arm's +x end; and the arm's wall standing between the trap and W1 and above the trap.",
      "items": [
-       {"label": "opening +Y: open off the tube face", "at": [0.0, 12.75, 4.0], "solid": false},
-       {"label": "opening +Y: open at the drawn face", "at": [0.0, 13.9, 4.0], "solid": false},
-       {"label": "opening +Y: wall within 0.1", "at": [0.0, 14.1, 4.0], "solid": true},
-       {"label": "opening -X: open off the tube face", "at": [-12.75, 0.0, 4.0], "solid": false},
-       {"label": "opening -X: open at the drawn face", "at": [-13.9, 0.0, 4.0], "solid": false},
-       {"label": "opening -X: wall within 0.1", "at": [-14.1, 0.0, 4.0], "solid": true}
+       {"label": "screw hole open at the arm's outer face", "at": [8.0, -18.9, 4.0], "solid": false},
+       {"label": "screw hole open at W1", "at": [8.0, -14.7, 4.0], "solid": false},
+       {"label": "nut trap open at its middle", "at": [10.0, -16.825, 4.0], "solid": false},
+       {"label": "side slot open at the arm's end", "at": [18.9, -16.825, 4.0], "solid": false},
+       {"label": "wall between the trap and W1", "at": [12.0, -15.0, 4.0], "solid": true},
+       {"label": "wall above the trap", "at": [12.0, -16.825, 7.4], "solid": true}
      ]},
     {"kind": "probes", "id": "probes-800-006-tap", "part": "800-006 (revised)",
      "stl": "out/revised/800-006.stl", "after": ["render-800-006"],

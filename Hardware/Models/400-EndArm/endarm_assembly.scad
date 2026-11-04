@@ -22,6 +22,8 @@
 //   - The code disk's raised hub on the pulley's end face (z 51), its flat face out, so it turns
 //     with the hub past the halves (008.7 step 14).
 //   - The Cap in the hub's open end (z -38 .. -30), its flat to the opening's (008.7 step 20).
+//   - The L3 tube's end on the counterbore floor, the datum; the L3 Pinch Pad (#420-004) under it in
+//     the hub's K1 pocket, and K3's M3 set screw up through K2's nut onto the pad.
 //   - The Internal Inner Pulley's band in the hub's cavity, its journal up through the hub's 6703
 //     and the pulley's three 6703s; its boss's face on the hub 6703's inner race.
 //   - The External Inner Pulley's counterbore floor on that journal's end: the 81 mm C-503
@@ -42,6 +44,8 @@
 //
 // CLASH. assembly-clash.rs against endarm_assembly.clash.json. A bearing is three parts,
 // <bearing>_inner, _outer and _shield, which `part` draws one at a time and PARTS does not list.
+
+use <420-001_EndArmHub.scad>
 
 part = "all";   // "all", or one name from PARTS for per-part export
 
@@ -151,6 +155,10 @@ module square_tube(od, id, len) difference() {
     translate([0, 0, -1]) linear_extrude(len + 2) offset(r = 0.5) offset(delta = -0.5) square(id, center = true);
 }
 module l3_tube() color("#202020") translate([L3_TUBE[2], 0, L3_TUBE[3]]) rotate([0, 90, 0]) square_tube(L3_TUBE[0], L3_TUBE[1], L3_TUBE[4]);
+// The spigot's pinch (specs/004.1 row 12): #420-004 on the tube's bottom face in the hub's pocket,
+// the M3 set screw's flat point on the pad, its nut on the side-slot trap's floor. The hub owns where.
+module pinch_pad()      color("#e3b060") translate(pinch_pad_at()) printed("420-004");
+module pinch_fasteners() color("#6f7782") pinch_hardware();
 module l2_tube() color("#202020") translate([L2_TUBE[2], 0, L2_TUBE[3]]) rotate([0, -90, 0]) square_tube(L2_TUBE[0], L2_TUBE[1], L2_TUBE[4]);
 
 // --- Bearings ---------------------------------------------------------------------------------
@@ -193,7 +201,7 @@ module bearing(b) color("#dcdcdc") for (r = RACES) bearing_in(b, r);
 PARTS = ["hub", "cap", "ai_a", "ai_b", "belt_pulley", "code_disk", "int_outer", "int_inner",
          "spacer_a", "spacer_b", "ext_inner", "ext_outer", "shaft", "strakes_ai", "strakes_inner",
          "rods", "l3_tube", "l2_tube", "b6807_a", "b6807_b", "b6703_hub", "b6703_lower_a",
-         "b6703_lower_b", "b6703_upper", "mr128_cap", "mr128_inner"];
+         "b6703_lower_b", "b6703_upper", "mr128_cap", "mr128_inner", "pinch_pad", "pinch_fasteners"];
 
 module draw(p) {
   if (p == "hub")           hub();
@@ -214,6 +222,8 @@ module draw(p) {
   if (p == "rods")          rods();
   if (p == "l3_tube")       l3_tube();
   if (p == "l2_tube")       l2_tube();
+  if (p == "pinch_pad")     pinch_pad();
+  if (p == "pinch_fasteners") pinch_fasteners();
   for (b = BEARINGS) if (p == b) bearing(b);
   for (b = BEARINGS, r = RACES) if (p == str(b, "_", r)) color("#dcdcdc") bearing_in(b, r);
 }

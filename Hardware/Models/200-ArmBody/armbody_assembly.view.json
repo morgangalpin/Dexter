@@ -7,7 +7,12 @@
       {"id": "arm_body", "name": "Arm Body", "pn": "#200-001", "color": "#9aa7b4"},
       {"id": "holder", "name": "Pivot Stator Holder", "pn": "#200-002", "color": "#c65f4f"},
       {"id": "balancers", "name": "Stator Balancers ×4", "pn": "#200-003", "color": "#d99a45"},
-      {"id": "circular_spline", "name": "Circular spline, in the holder's recess", "pn": "C-201", "color": "#2a9d8f"}]},
+      {"id": "circular_spline", "name": "Circular spline, in the holder's recess", "pn": "C-201", "color": "#2a9d8f"},
+      {"id": "l2_tube", "name": "L2 tube, a 40 mm stub, on the +Y socket's floor", "pn": "#200-005", "color": "#202020"},
+      {"id": "spacer_tube", "name": "External Gear Mount spacer, on the -Y socket's floor", "pn": "#520-006", "color": "#202020"},
+      {"id": "l2_collar", "name": "L2 Tube Collar", "pn": "#200-007", "color": "#e3b060"},
+      {"id": "spacer_collar", "name": "Spacer Tube Collar", "pn": "#200-008", "color": "#e3b060"},
+      {"id": "collar_fasteners", "name": "Collar screws: 8 × M2 × 20 into the N2 nuts, 4 × M3 × 10 with nuts across the slits", "color": "#6f7782"}]},
     {"name": "Turns on J2", "role": "the Pivot's side of the joint", "parts": [
       {"id": "j2_cap", "name": "Pivot Motor End Cap", "pn": "#312-001", "color": "#e0a458"},
       {"id": "motor", "name": "J2 motor", "pn": "C-101", "color": "#50565c"},
@@ -49,7 +54,9 @@
     {"label": "J2 drive", "at": [0, 0, 45], "span": 120},
     {"label": "Spline in the holder", "at": [0, 0, 88], "span": 40},
     {"label": "Grub screw and nut", "at": [0, 4, 62.6], "span": 18, "from": [0.3, 1, 0.2]},
-    {"label": "Lower 6810", "at": [0, 0, -3], "span": 40}
+    {"label": "Lower 6810", "at": [0, 0, -3], "span": 40},
+    {"label": "L2 tube collar", "at": [0, 62, 30], "span": 60, "from": [1, 0.6, 0.5]},
+    {"label": "Spacer collar", "at": [0, -58, 30], "span": 50, "from": [1, -0.6, 0.5]}
   ],
   "notes": [
     {"heading": "Provisional placements", "emphasis": true,

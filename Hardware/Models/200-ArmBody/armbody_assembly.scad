@@ -39,10 +39,19 @@
 //   - The idler column D: the Idler Plug through both plates, its tube's end flush with the lower
 //     plate's face and its head on the upper plate's; the MR85 on the tube at the pulley's lower face,
 //     and the pulley centred in the gap between D's plates.
+//   - The tube ends (specs/004.1 rows 9 and 11, CR-3A21): the L2 tube (a 40 mm stub) in the +Y
+//     socket and the Ex Gear spacer (its whole 68 mm) in the -Y socket, each with its near face on
+//     the socket's floor, the length datum. Each tube's collar (#200-007, #200-008) stands with its
+//     flange's back face on the box's front face, turned so its slit and clamp ears are on +Z; its
+//     four M2 screws reach through the tie holes into nuts on the N2 traps' outer ends, and its two
+//     M3 screws cross the slit (tube_collar.scad owns both).
 //
 // GEOMETRY. The printed parts are the binary mesh cache `render.rs 200-ArmBody --meshes`
 // builds in out/asm/, so run it first. Vendor parts are envelopes at catalogue size.
 
+use <tube_collar.scad>
+use <200-007_L2TubeCollar.scad>
+use <200-008_SpacerTubeCollar.scad>
 use <200-002_PivotStatorHolder.scad>
 use <../print_fit.scad>
 use <../c101_motor.scad>
@@ -195,9 +204,28 @@ module idler_plug() color("#5b9be0") translate([COL_D[0], COL_D[1], PLUG_TIP_Z])
 module idler_bearing() color("#dcdcdc") translate([COL_D[0], COL_D[1], 0]) bearing(MR85, PULLEY_LOW);
 module pulley() color("#4f86c6") translate([COL_D[0], COL_D[1], PULLEY_Z]) printed("210-002");
 
+// The tube ends, each in its collar's frame (tube_collar.scad's tube_collar_frame): s = 1 is the +Y
+// socket, -1 the -Y.
+C504_ID      = 26.213;             // specs/007.1 C-504: 1.032 in inside
+L2_STUB      = 40.000;             // the L2 tube, drawn past its collar
+SPACER_LEN   = 68.000;             // #520-006, the External Gear Mount spacer
+module tube_stub(len) let(t = tube_collar_tube()) translate([0, 0, tube_collar_floor_z()]) linear_extrude(len) difference() {
+  offset(r = t[1]) square(t[0] - 2 * t[1], center = true);
+  square(C504_ID, center = true);
+}
+module l2_tube()       color("#202020") tube_collar_frame(1) tube_stub(L2_STUB);
+module spacer_tube()   color("#202020") tube_collar_frame(-1) tube_stub(SPACER_LEN);
+module l2_collar()     color("#e3b060") tube_collar_frame(1) printed("200-007");
+module spacer_collar() color("#e3b060") tube_collar_frame(-1) printed("200-008");
+module collar_fasteners() color("#6f7782") {
+  tube_collar_frame(1) tube_collar_hardware(l2_collar_len());
+  tube_collar_frame(-1) tube_collar_hardware(spacer_collar_len());
+}
+
 PARTS = ["arm_body", "holder", "balancers", "bearing_lower", "bearing_upper", "directors", "caps",
          "bearings_mr128", "idler_plug", "idler_bearing", "pulley", "j2_cap", "motor", "coupler", "grub_screw", "coupler_nut", "attach",
-         "hub_screws", "fs_cap", "flexspline", "wave_gen", "circular_spline"];
+         "hub_screws", "fs_cap", "flexspline", "wave_gen", "circular_spline",
+         "l2_tube", "spacer_tube", "l2_collar", "spacer_collar", "collar_fasteners"];
 
 module draw(p) {
   if (p == "arm_body")       arm_body();
@@ -223,6 +251,11 @@ module draw(p) {
   if (p == "idler_plug")     idler_plug();
   if (p == "idler_bearing")  idler_bearing();
   if (p == "pulley")         pulley();
+  if (p == "l2_tube")        l2_tube();
+  if (p == "spacer_tube")    spacer_tube();
+  if (p == "l2_collar")      l2_collar();
+  if (p == "spacer_collar")  spacer_collar();
+  if (p == "collar_fasteners") collar_fasteners();
 }
 
 for (p = PARTS) if (part == "all" || part == p) draw(p);

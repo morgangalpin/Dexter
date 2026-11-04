@@ -89,12 +89,37 @@
 //     T2, in the C-505 tube's 20.07 bore         press
 //     T1, round the C-505 tube's 22.0 OD         press
 //     B1, round the End Arm Hub Cap's outline    slip (two printed parts)
+//     K1, round the L3 Pinch Pad                 slip (two printed parts)
+//     K2, K3, the M3 nut and set screw           slip (joints.scad)
 //
 // P1 takes the New Belt Pulley's pegs: their slip fit is drawn on the pegs
 // (410-002), so the holes keep their size. H1 is tapped by the all-thread
 // (008.7 step 15): it keeps the reference's size.
+//
+// PINCH (revised only; specs/004.1 row 18). The counterbore's floor at x 28.5
+// is L3's length datum and does not move. The tube is held on the spigot by
+// one M3 x 4 flat-point set screw driven up from below, through an M3 nut,
+// onto the L3 Pinch Pad (#420-004), which presses the tube's bottom wall onto
+// the spigot. The tube's sides and top are the stage-2 belts' lanes (C2), so
+// below is the only side a screw reaches. Each piece is a joints.scad cutter:
+//
+//     K1  pad pocket   PAD at the slip clearance, under the counterbore, from
+//                      x 28.65 out through the front face, so the pad slides
+//                      in from the front; 1.0 of lip below it. It runs through
+//                      because an M3 screw at the slip clearance does not fit
+//                      between the datum floor and a 1.0 front wall
+//     K2  nut trap     nut_trap(), from the hub's bottom face down, its side
+//                      slot out of the boss's +Y face
+//     K3  screw hole   bolt_hole(), from the boss's face up into K1
+//     K4  boss         BOSS, below the bottom plate, 1.0 round K2; it stands
+//                      out 1.9 past the front face, under the tube
+//
+// The walls are asserted. The boss's face (z -41.56) stays 1.44 inside the
+// forearm skin's envelope (robot_assembly.scad ENV_L3_SKIN). The hub prints
+// with its top face (z 4) on the bed, so the boss is printed last; the
+// spigot needs support in either orientation.
 
-include <../print_fit.scad>
+include <../joints.scad>
 
 /* [Configuration] */
 // Parameter set: previous (reference) or revised
@@ -128,8 +153,56 @@ ROD_FN     = 48;                         // H1's facets
 C505       = [20.070, 22.000];           // the tube's ID and OD
 BEARING_OD = 23.000;                     // 6703
 LAP        = 0.005;                      // layers lap this far into each other
+PINCH_X    = 30.500;                     // the set screw's axis, along the tube
+PAD        = [3.400, 7.000, 0.800];      // #420-004: along X, across Y, thick
+BOSS       = [26.600, 34.400, 4.350, -41.560];
+                                         // K4: x from, x to, half-width, face z
+PINCH_SCREW = "M3";
+PINCH_SET_L = 4;                         // the set screw's length, flat point
 
 FITS = fit_clearances(config);
+
+// The pinch's cutters' extents: K1's x and z spans, and K2's top.
+function pocket_x()   = [PINCH_X - PAD[0] / 2 - FIT_SLIP, OUTLINE[1] + 1];
+function pocket_z()   = [TUBE[3] - (counterbore() - TUBE[2]) / 2 - PAD[2] - FIT_SLIP, TUBE[3] + 0.1];
+function trap_top()   = Z[0] - LAP;
+function pad_pocket_half_w() = PAD[1] / 2 + FIT_SLIP;
+
+module pinch_walls() let(af = nut_trap_af(PINCH_SCREW), n = nut_trap_depth(PINCH_SCREW)) {
+    assert(pocket_z()[0] - Z[0] >= JOINT_MIN_WALL, "the lip under the pad's pocket is under 1");
+    assert(pocket_x()[0] > TUBE[1], "the pad's pocket reaches the datum floor");
+    assert(PINCH_X - fastener_d(PINCH_SCREW) / 2 - FIT_SLIP >= pocket_x()[0] - 1e-9, "the set screw's tip is not clear inside the pad's pocket");
+    assert(PINCH_X - fastener_d(PINCH_SCREW) / 2 >= PINCH_X - PAD[0] / 2 && PINCH_X + PAD[0] / 2 <= OUTLINE[1],
+           "the pad does not cover the set screw's tip inside the front face");
+    assert(trap_top() - n - BOSS[3] >= JOINT_MIN_WALL, "the boss's floor under the nut is under 1");
+    assert(PINCH_X - af / 2 - BOSS[0] >= JOINT_MIN_WALL - 1e-9 && BOSS[1] - PINCH_X - af / 2 >= JOINT_MIN_WALL - 1e-9,
+           "the boss's wall beside the nut's flats is under 1");
+    assert(BOSS[2] - joint_hex_r(af) >= JOINT_MIN_WALL - 1e-9, "the boss's wall at the nut's corner is under 1");
+    assert(BOSS[2] >= pad_pocket_half_w(), "the boss does not floor the pad's pocket");
+}
+
+module boss_2d() translate([BOSS[0], -BOSS[2]])
+    offset(r = 1) offset(delta = -1) square([BOSS[1] - BOSS[0], 2 * BOSS[2]]);
+
+module pinch_cut() {
+    translate([pocket_x()[0], -pad_pocket_half_w(), pocket_z()[0]])
+        cube([pocket_x()[1] - pocket_x()[0], 2 * pad_pocket_half_w(), pocket_z()[1] - pocket_z()[0]]);
+    translate([PINCH_X, 0, trap_top()]) rotate(90) nut_trap(PINCH_SCREW, nut_trap_depth(PINCH_SCREW), BOSS[2] + 1);
+    translate([PINCH_X, 0, BOSS[3]]) mirror([0, 0, 1]) bolt_hole(PINCH_SCREW, pocket_z()[0] - BOSS[3], head = "none");
+}
+
+// Where #420-004 and the set screw sit, for the assembly: the pad on the tube's
+// bottom face, the screw's tip on the pad, the nut on the trap's floor.
+function pinch_pad()      = PAD;
+function pinch_pad_at()   = [PINCH_X, 0, TUBE[3] - PAD[2]];
+function pinch_screw_at() = pinch_pad_at();
+function pinch_nut_at()   = [PINCH_X, 0, trap_top() - nut_trap_depth(PINCH_SCREW)];
+function pinch_drawn()    = config == "revised";   // only the revised hub has the pinch
+module l3_pinch_pad() translate([-PAD[0] / 2, -PAD[1] / 2, 0]) cube(PAD);   // #420-004, in its own frame
+module pinch_hardware() {
+    translate(pinch_screw_at()) screw(PINCH_SCREW, PINCH_SET_L, head = "none");
+    translate(pinch_nut_at()) rotate(90) nut(PINCH_SCREW);
+}
 function seat_d()      = max(SEAT[0], fit_bore(BEARING_OD, FITS[1]));
 function spigot_w()    = min(SPIGOT[2], fit_pin(C505[0], FITS[1]));
 function counterbore() = max(TUBE[2], fit_bore(C505[1], FITS[1]));
@@ -250,7 +323,9 @@ module end_arm_hub() {
                     translate([0, 0, Z[0]]) linear_extrude(Z[1] - Z[0] + LAP) bottom_2d();
                     translate([0, 0, Z[1]]) linear_extrude(Z[2] - Z[1] + LAP) wall_2d();
                     translate([0, 0, Z[2]]) linear_extrude(Z[3] - Z[2]) top_2d();
+                    if (config == "revised") translate([0, 0, BOSS[3]]) linear_extrude(Z[0] - BOSS[3] + LAP) boss_2d();
                 }
+                if (config == "revised") { pinch_walls(); pinch_cut(); }
                 seat_cutter();
                 on_diagonals() translate([PEG_HOLE[0], 0, PEG_HOLE[2]])
                     cylinder(d = PEG_HOLE[1], h = Z[3] - PEG_HOLE[2] + 1, $fn = 60);

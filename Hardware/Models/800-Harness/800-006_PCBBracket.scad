@@ -1,11 +1,13 @@
 // #800-006 PCB Bracket — parametric source.
-// Two per robot. Each is epoxied to the C-504 1 inch (25.4) square carbon fibre
-// tube; the Motor Control Board bolts to its end blocks with M3 x 20 bolts
-// through the PCB spacers (008.10 steps 4 to 6).
+// Two per robot. Each clamps the L2 tube (#200-005, C-504: 28.75 square, not the
+// 1 inch the reference was drawn round); the Motor Control Board bolts to its
+// end blocks with M3 x 20 bolts through the PCB spacers (008.10 steps 4 to 6).
 //
 //   config = "previous" — faithful recreation of the reference mesh
 //                         (../Reference/meshes/800-Harness/).
-//   config = "revised"  — the print fit below drawn on the M3 pilots.
+//   config = "revised"  — the opening redrawn round the 28.75 tube and the tube
+//                         pinched by a set screw (REVISED, below), with the
+//                         print fits below.
 //
 // FRAME. The reference's own: the opening's centre on the origin, the arms
 // reaching out along +x, z 0 .. 8.
@@ -37,12 +39,28 @@
 //
 // FITS (../print_fit.scad), revised only, per side:
 //
-//     H1 holes, the M3 bolts' pilots      tap (Ø2.6)
+//     W1, round the 28.75 tube            slip (the bracket slides to its stop)
+//     K1, K2, the M3 set screw and nut    slip (joints.scad)
+//     H1 holes, the M3 bolts' pilots      tap (Ø2.6): the bracket carries only
+//                                         the board, so the bolts may cut their
+//                                         own thread (specs/004.1 § Joint policy)
 //
-// The 28 x 28 opening clears the 25.4 tube by 1.3 per side because the tube
-// is bonded, wider than the press fit, so it keeps its size.
+// REVISED (specs/004.1 row 29). The reference's 28 x 28 opening cannot take
+// the 28.75 tube. Revised draws W1 at the tube's side and the slip clearance,
+// open on +x as before, and grows the ring round it so each arm's wall is
+// RING_WALL, which a nut trap between two 1.0 walls needs. The bracket is
+// slid on from the side, through its open end, against the L2 span gauge's
+// stop (specs/008.10), and held by one M3 x 5 flat-point set screw:
+//
+//     K1  screw hole   bolt_hole() along +y through the -y arm, at PINCH_X
+//     K2  nut trap     nut_trap() mid-wall, its flats facing +-z (1.1 of wall
+//                      above and below in the 8.0 height), its side slot out
+//                      through the arm's +x end
+//
+// The walls are asserted. The screw's point bears on the tube's flat face and
+// pushes it onto the +y arm.
 
-include <../print_fit.scad>
+include <../joints.scad>
 
 /* [Configuration] */
 // Parameter set: previous (reference) or revised
@@ -58,6 +76,11 @@ HOLE_D   = fit_pin(3.0, fit_clearances(config)[3]);  // H1, the M3 bolt's pilot
 HOLE_Y   = 24.75;
 HOLE_Z   = 4.0;
 HOLE_X   = [9, 20];              // the cutter's span, past both faces of the blocks
+C504     = 28.75;                // the L2 tube's side
+RING_WALL = 4.60;                // revised: each arm's wall round W1
+RING_END = 19.0;                 // revised: the arms' +x end, the blocks' end
+PINCH_X  = 8.0;                  // revised: K1's axis, along x
+PINCH_SCREW = "M3";
 
 // Points of the arc about c, radius r, from angle a0 to a1 (degrees), ends included.
 function arc(c, r, a0, a1) =
@@ -89,16 +112,48 @@ function profile_points() = [for (a = ARCS) each arc(a[0], a[1], a[2], a[3])];
 
 module profile_2d() polygon(profile_points());
 
-// One bolt hole, across a block along x.
-module bolt_hole(y)
+// Revised: W1's half-width at the slip clearance, and the ring's outer half-width.
+function opening_half() = fit_bore(C504, FIT_SLIP) / 2;
+function ring_half()    = opening_half() + RING_WALL;
+
+// Revised: the reference's profile, the ring grown to RING_WALL round W1, and
+// W1 redrawn, open on +x.
+module revised_2d() difference() {
+    union() {
+        profile_2d();
+        translate([-ring_half(), -ring_half()])
+            offset(r = 2) offset(delta = -2) square([RING_END + ring_half(), 2 * ring_half()]);
+    }
+    translate([-opening_half(), -opening_half()])
+        offset(r = 2) offset(delta = -2) square([RING_END + opening_half() + 10, 2 * opening_half()]);
+}
+
+module plan_2d() if (config == "revised") revised_2d(); else profile_2d();
+
+// One bolt hole, across a block along x. (Not joints.scad's bolt_hole(): an M3
+// tap pilot, sized by HOLE_D.)
+module pcb_bolt_hole(y)
     translate([HOLE_X[0], y, HOLE_Z]) rotate([0, 90, 0])
         cylinder(d = HOLE_D, h = HOLE_X[1] - HOLE_X[0]);
 
+// K1 and K2 in the -y arm: rotate([90, 0, 0]) sends joints.scad's -z (into the
+// face) to +y and its side slot's +X to +x, with the nut's flats on +-z.
+module pinch_cut() let(n = nut_trap_depth(PINCH_SCREW), af = nut_trap_af(PINCH_SCREW),
+                       y_in = -opening_half(), y_out = -ring_half(), y_nut = (y_in + y_out) / 2 - n / 2) {
+    assert(y_nut - y_out >= JOINT_MIN_WALL && y_in - (y_nut + n) >= JOINT_MIN_WALL - 1e-9,
+           "the pinch's nut leaves under 1 of the arm's wall");
+    assert(HOLE_Z - af / 2 >= JOINT_MIN_WALL && HEIGHT - HOLE_Z - af / 2 >= JOINT_MIN_WALL,
+           "the pinch's nut leaves under 1 above or below it");
+    translate([PINCH_X, y_out, HOLE_Z]) rotate([90, 0, 0]) bolt_hole(PINCH_SCREW, RING_WALL + 1, head = "none");
+    translate([PINCH_X, y_nut, HOLE_Z]) rotate([90, 0, 0]) nut_trap(PINCH_SCREW, n, RING_END - PINCH_X + 1);
+}
+
 module pcb_bracket()
     difference() {
-        linear_extrude(HEIGHT) profile_2d();
-        for (s = [-1, 1]) bolt_hole(s * HOLE_Y);
+        linear_extrude(HEIGHT) plan_2d();
+        for (s = [-1, 1]) pcb_bolt_hole(s * HOLE_Y);
+        if (config == "revised") pinch_cut();
     }
 
-if (layer == "plate") profile_2d();
+if (layer == "plate") plan_2d();
 else pcb_bracket();
