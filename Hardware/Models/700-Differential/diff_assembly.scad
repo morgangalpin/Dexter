@@ -307,6 +307,10 @@ function diff_end_pulley_box() =
 // The spigot's axis, on Body A's shell symmetry plane at ARM_Z.
 function diff_arm_axis() = [0, 0, ARM_Z];
 
+// The ids `part` selects, for a parent's own section viewer: a -D override of
+// `part` reaches this file too, so diff_assembly() then draws that one id.
+function diff_parts() = PARTS;
+
 // ---------------------------------------------------------------------------
 // Frames. Each turns a part's own coordinates into this one, so every
 // placement below reads as the number the part states and nothing else.

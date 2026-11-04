@@ -40,7 +40,7 @@ path,group,bytes,stl_format_triangles,sha256
 700-Differential/720-004_DiffShaftPulley.scad,700-Differential,2072,,6a6c2e611e5949ddedaf6617a0785347e781d799d58b6978ea79cd49e574ba96
 700-Differential/730-001_DiffBodyA.scad,700-Differential,17610,,3d03286ff5c7093857e7c78a1f25b9576628f2ac8679c677c21f43feb4ddf472
 700-Differential/730-002_DiffBodyB.scad,700-Differential,54647,,e3b5d6d936073ee0a5219ec7fe26dabfd97cb85d30c6fd65927cf66a9dfbb3e1
-700-Differential/diff_assembly.scad,700-Differential,35666,,6bb037672531ef6fccd1486bb470354ae64c2199e8f7b12c190e53e6a062ecbb
+700-Differential/diff_assembly.scad,700-Differential,35853,,3de2c08e99399d27be41f1e7b3924408fabebd843249a2418cfcc2ef694a42b2
 700-Differential/diff_assembly.view.json,700-Differential,3647,,d5e2d27e829b7ad74cd05084f46e33411bca476e10d78f19bbd40d8baad5fa17
 700-Differential/diff_bevel.scad,700-Differential,13668,,0394afa291b05e724bdfffda58c8a89fc0b2bc7c30adf2fc6089170d79b33722
 700-Differential/diff_hardware.scad,700-Differential,6546,,316607c23c08ca9514265071baa83247a87e307beb48ab097a3918115056fed4
@@ -288,7 +288,7 @@ gt2_pulley.scad,(all),3111,,0d476ed9b53591d7bc5d5a72a62545798ccc41b0f1de9df08aa8
 print_fit.scad,(all),2290,,ebf0310f423264c8f7dc13509d01c6a6d55d80800870ff46d4d244d7c161b1e5
 render-check/Cargo.toml,(all),205,,42d9b47593b1c7d4932a6b342bec0fed421f94346634091272b8094ff9f76d10
 render-check/src/lib.rs,(all),19307,,780d0bdd2807f4e13bd08900d93de9516d6b46635c8e35882532d1872bfe2c8d
-robot_assembly.scad,(all),30961,,9ab4f0dabc71fc0629f339b81618645f2037395f677d503f9c69f499ac556d3a
+robot_assembly.scad,(all),33882,,05cc9d6f22f2710da570c0e2cbcea1b1a98206181e8cea11f17e493a8124d9ce
 100-Base/100-001_BaseClamp.scad,100-Base,4989,,0f5a97b6c8eebb1a4dc3b81052a062971dbf76fd0d1fd6a20f3a2be59bb62ca1
 100-Base/100-001_BaseClamp.view.json,100-Base,1939,,51dda268cb92c1e7ec6dbdd25dd3dd2306e2d036d2611d5a9a237cb7ef66b8e7
 100-Base/100-002_BaseCodeDisc.scad,100-Base,4867,,aa8e2f55d5bc801c264248643ef98c107f5e14f3643d7af81377dd47de3e0400
@@ -596,3 +596,4 @@ render-check/src/reuse.rs,(all),13002,,f6947ff76fb6fd450ceaefa93cef7cf89debc968c
 950-Tooling/joint_coupon.scad,950-Tooling,7000,,c8addfc6f04fc5de8285c9fd8392b8976dd6d115ba5bfc9ce4e653445ce49777
 joints.scad,(all),34055,,dc40d91bf0bb1d904641e706cf356847433a9440a8b34dd3499def6e7fd6a441
 joints_demo.scad,(all),5551,,4431874795687351af1b2bd421c57325d065d5763fba3ea67a0a25d21d35781b
+robot_assembly.view.json,(all),8046,,f7cd4ba879f570c43cc26620d3d9aca52b5531360db72a5b6443c81fe454290e

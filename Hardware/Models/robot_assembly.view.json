@@ -1,0 +1,96 @@
+{
+  "scad": "robot_assembly.scad",
+  "title": "Whole robot",
+  "subtitle": "robot_assembly.scad · L1 {l1_built} mm · L2 tube {l2_tube_len} mm, L3 tube {l3_tube_len} mm · drawn straight · orthographic",
+  "from": [1, 0, 0],
+  "groups": [
+    {"name": "Base stack", "role": "fixed, carries J1", "parts": [
+      {"id": "base_mount", "name": "Base Mount Bottom", "pn": "#110-001", "color": "#7f8a96"},
+      {"id": "base_clamp", "name": "Base Clamp", "pn": "#100-001", "color": "#9aa7b4"},
+      {"id": "stator_holder", "name": "Base Stator Holder, revised", "pn": "#110-002", "color": "#b0b8c2"},
+      {"id": "base_long", "name": "Base Long", "pn": "#120-001", "color": "#8795a3"}]},
+    {"name": "Main Pivot", "role": "turns on J1, carries J2", "parts": [
+      {"id": "main_pivot", "name": "Main Pivot, revised", "pn": "#300-001", "color": "#d4ad6b"}]},
+    {"name": "Arm Body", "role": "turns on J2", "parts": [
+      {"id": "arm_body", "name": "Arm Body, revised", "pn": "#200-001", "color": "#5c8fd6"}]},
+    {"name": "L2 tube", "role": "bonded to the Arm Body and the Axis Intersection", "parts": [
+      {"id": "l2_tube", "name": "L2 tube, 1 in CF square", "pn": "#200-005", "color": "#202020"}]},
+    {"name": "End Arm, L2 side", "role": "fixed to L2, carries J3", "parts": [
+      {"id": "ai_a", "name": "Axis Intersection Half, lower", "pn": "#410-001", "color": "#9aa7b4"},
+      {"id": "ai_b", "name": "Axis Intersection Half, upper", "pn": "#410-001", "color": "#8795a3"}]},
+    {"name": "End Arm Hub", "role": "turns on J3", "parts": [
+      {"id": "hub", "name": "End Arm Hub", "pn": "#420-001", "color": "#d4ad6b"},
+      {"id": "cap", "name": "End Arm Hub Cap", "pn": "#420-002", "color": "#c98a3a"},
+      {"id": "belt_pulley", "name": "New Belt Pulley", "pn": "#410-002", "color": "#2f6db5"},
+      {"id": "code_disk", "name": "End Arm Code Disk", "pn": "#410-003", "color": "#5c8fd6"}]},
+    {"name": "End Arm, inner channel", "role": "turns on its own bearings", "parts": [
+      {"id": "int_inner", "name": "Internal Inner Pulley", "pn": "#421-002", "color": "#7fb069"},
+      {"id": "ext_inner", "name": "External Inner Pulley", "pn": "#430-002", "color": "#6a9d58"}]},
+    {"name": "End Arm, outer channel", "role": "turns on its own bearings", "parts": [
+      {"id": "int_outer", "name": "Internal Outer Pulley", "pn": "#421-001", "color": "#e0a458"},
+      {"id": "ext_outer", "name": "External Outer Pulley", "pn": "#430-001", "color": "#d08c3a"},
+      {"id": "spacer_a", "name": "Pulley Spacer, internal", "pn": "#421-006", "color": "#e8c87a"},
+      {"id": "spacer_b", "name": "Pulley Spacer, external", "pn": "#421-006", "color": "#e8c87a"}]},
+    {"name": "L3 tube", "role": "bonded to the End Arm Hub and Diff Body A", "parts": [
+      {"id": "l3_tube", "name": "L3 tube, 0.75 in CF square", "pn": "#420-003", "color": "#202020"}]},
+    {"name": "Differential, Body A", "role": "static, the wrist frame", "parts": [
+      {"id": "730-001", "name": "Diff Body A", "pn": "#730-001", "color": "#9aa3ad"},
+      {"id": "brg_body_a", "name": "J4 pivot, 6703 and 6705", "color": "#8c99a8"}]},
+    {"name": "Differential, Body B", "role": "the carrier, turns on J4", "parts": [
+      {"id": "730-002", "name": "Diff Body B", "pn": "#730-002", "color": "#b8bdc7"},
+      {"id": "brg_body_b", "name": "Tunnel and column, three 6703", "color": "#8c99a8"}]},
+    {"name": "Differential, input A", "role": "the CF rod and its bevel", "parts": [
+      {"id": "720-002", "name": "Diff Gear Axle", "pn": "#720-002", "color": "#e07b39"},
+      {"id": "720-003", "name": "Diff End Pulley", "pn": "#720-003", "color": "#d4ad6b"},
+      {"id": "cf_rod", "name": "CF rod", "pn": "C-506", "color": "#29292e"}]},
+    {"name": "Differential, input B", "role": "the hollow shaft and its bevel", "parts": [
+      {"id": "720-001", "name": "Diff Gear Shaft", "pn": "#720-001", "color": "#c99a4e"},
+      {"id": "720-004", "name": "Diff Shaft Pulley", "pn": "#720-004", "color": "#b8873f"},
+      {"id": "brg_shaft", "name": "Shaft end seats, two MR128", "color": "#8c99a8"}]},
+    {"name": "Differential, output", "role": "the split bevel, turns on J5", "parts": [
+      {"id": "710-001", "name": "Split Gear Top", "pn": "#710-001", "color": "#d9b77a"},
+      {"id": "710-002", "name": "Split Gear Bottom", "pn": "#710-002", "color": "#c4a265"},
+      {"id": "710-004", "name": "Rotate Code Disk", "pn": "#710-004", "color": "#4d525c"},
+      {"id": "710-003", "name": "Diff Keeper", "pn": "#710-003", "color": "#a7adb8"},
+      {"id": "strakes", "name": "CF strakes, three", "pn": "#710-005", "color": "#29292e"},
+      {"id": "brg_split", "name": "Split Gear, two MR128 and a 6703", "color": "#8c99a8"},
+      {"id": "thrust_stack", "name": "Needle thrust stack", "color": "#7d8794"},
+      {"id": "brads", "name": "Split Gear brads", "color": "#6f7782"}]},
+    {"name": "Reference", "role": "not parts: the joint stations and the CAD cover boxes", "parts": [
+      {"id": "frame", "name": "Joint stations and axes", "color": "#e6bf33"},
+      {"id": "env_l3_skin", "name": "Forearm skin envelope", "color": "#7389b3", "shown": false},
+      {"id": "env_j3_cover", "name": "J3 cover envelope", "color": "#7389b3", "shown": false},
+      {"id": "env_diff_cover", "name": "Differential cover envelope", "color": "#7389b3", "shown": false},
+      {"id": "env_diff_cap", "name": "Differential cap envelope", "color": "#7389b3", "shown": false},
+      {"id": "env_gripper", "name": "Gripper cover envelope", "color": "#7389b3", "shown": false}]}
+  ],
+  "labels": [
+    {"at": [0, 188.2, 89.75], "text": "Arm Body #200-001's second Q1 socket, facing the base: takes spacer tube #520-006 (not placed)"},
+    {"at": [0, 274.2, 89.75], "text": "L2 tube #200-005 in Arm Body #200-001's Q1 socket, near face on the floor at y {l2_tube_y0}"},
+    {"at": [0, 528.7, 89.75], "text": "L2 tube #200-005 in Axis Intersection Half #410-001's channel, far face at y {l2_tube_y1}"},
+    {"at": [0, 606.8, 36], "text": "L3 tube #420-003 on End Arm Hub #420-001's spigot, {l3_lap} mm lap, near face on the counterbore at y {l3_tube_y0}"},
+    {"at": [0, 834.3, 36], "text": "L3 tube #420-003 on Diff Body A #730-001's spigot, {l3_far_lap} mm lap, far face at y {l3_tube_y1}"}
+  ],
+  "presets": [
+    {"label": "Whole robot", "at": [0, 470, 40], "span": 1000, "from": [1, -0.6, 0.5]},
+    {"label": "Arm Body sockets", "at": [0, 231, 75], "span": 120},
+    {"label": "L2 at the Arm Body", "at": [0, 274, 89.75], "span": 60},
+    {"label": "L2 at the Axis Intersection", "at": [0, 529, 89.75], "span": 60},
+    {"label": "L3 at the End Arm Hub", "at": [0, 607, 36], "span": 60},
+    {"label": "L3 at Diff Body A", "at": [0, 834, 36], "span": 60}
+  ],
+  "notes": [
+    {"heading": "Tube joint labels", "emphasis": true,
+     "text": "Each label marks one end of a CF tube on its axis, midway along the length the tube shares with the part it is bonded to, and names that part and its feature. Show the labels from the side panel, then cut on X: the tube presets look square onto that cut, so the tube shows in section inside the socket or channel, or over the spigot. Positions along the arm are y, in mm from the base mount's foot."},
+    {"heading": "Not placed",
+     "text": "These have no mating feature measured in this model yet, so the assembly leaves them out rather than drawing them at a guess (robot_assembly.scad § UNPLACED):",
+     "items": [
+       "Spacer tube #520-006 and the External Gear stack, with Ex Gear Mount #520-001's K1 channel the tube bonds into",
+       "The J1, J2 and J3 drives and motor end caps, the J2 motor among them; of these, only the Base Stator Holder is drawn",
+       "The harness, PCB Bracket #800-006 on the L2 tube included",
+       "The code disks #100-002 and #300-002",
+       "The tool interface and the grippers"]},
+    {"heading": "Reference",
+     "text": "The cover envelopes are boxes from the CAD bodies' measured extents and open hidden; the joint stations are spheres on each joint's axis."}
+  ]
+}

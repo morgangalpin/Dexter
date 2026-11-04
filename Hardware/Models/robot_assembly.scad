@@ -149,6 +149,10 @@ show_stock = true;
 show_frame = true;
 // Cover envelopes, as boxes from the CAD bodies' measured extents.
 show_envelopes = true;
+// "all", or one id from PARTS: that part alone, in its assembled place, for
+// the section viewer (robot_assembly.view.json). "all" draws what the show_
+// switches above select; one id draws that part whatever they say.
+part = "all";
 
 /* [Hidden] */
 $fn = 64;
@@ -332,11 +336,11 @@ assert(abs(L1_BUILT - 235.500) < 1e-6, "the base stack no longer sums to specs/0
 // on the mount's top face, and the long member's underside on the flange.
 module place_base() {
     color(PRINT_C) {
-        xrot(-90) base_mount_bottom();
-        back( 82) xrot(-90) base_clamp();
-        back(BASE_SEAT_Y + HOLDER_FLANGE[1]) xrot(-90) xrot(180) base_stator_holder("revised");
+        if (drawn("base_mount"))    xrot(-90) base_mount_bottom();
+        if (drawn("base_clamp"))    back( 82) xrot(-90) base_clamp();
+        if (drawn("stator_holder")) back(BASE_SEAT_Y + HOLDER_FLANGE[1]) xrot(-90) xrot(180) base_stator_holder("revised");
         // The model's own z runs -28.000..68.000.
-        back(BASE_LONG_SEAT + 28) xrot(-90) base_long();
+        if (drawn("base_long"))     back(BASE_LONG_SEAT + 28) xrot(-90) base_long();
     }
 }
 
@@ -357,7 +361,7 @@ module place_base() {
 // above it stays on the CAD chain, so the Arm Body sits that far low against
 // it (the base stack echo below reports it).
 module place_main_pivot() {
-    color(PRINT_C) back(BASE_LONG_TOP) xrot(-90) zrot(-90) main_pivot("revised");
+    if (drawn("main_pivot")) color(PRINT_C) back(BASE_LONG_TOP) xrot(-90) zrot(-90) main_pivot("revised");
 }
 
 // Arm Body. Already drawn in a frame parallel to this one: its own z is this
@@ -369,7 +373,7 @@ module place_main_pivot() {
 // The CAD body runs 23.4 mm further along the arm than the model. That end is
 // the cone-drive boss, which the printed part does not carry.
 module place_arm_body() {
-    color(PRINT_C) translate([0, J2_STN.y, 62.000]) arm_body("revised");
+    if (drawn("arm_body")) color(PRINT_C) translate([0, J2_STN.y, 62.000]) arm_body("revised");
 }
 
 // End Arm group. The End Arm Hub's own frame carries the group: its origin is
@@ -390,18 +394,18 @@ module in_end_arm() { translate([0, J3_STN.y, 61.000]) zrot(90) children(); }
 
 module place_end_arm() {
     color(PRINT_C) in_end_arm() {
-        end_arm_hub();
-        ai_frame(0) axis_intersection_half();
-        ai_frame(1) axis_intersection_half();
-        pulley_frame() new_belt_pulley();
-        disk_frame() end_arm_code_disk();
-        cap_frame() end_arm_hub_cap();
-        int_outer_frame() internal_outer_pulley();
-        int_inner_frame() internal_inner_pulley();
-        spacer_frame(0) pulley_spacer();
-        spacer_frame(1) pulley_spacer();
-        ext_inner_frame() external_inner_pulley();
-        ext_outer_frame() external_outer_pulley();
+        if (drawn("hub"))         end_arm_hub();
+        if (drawn("ai_a"))        ai_frame(0) axis_intersection_half();
+        if (drawn("ai_b"))        ai_frame(1) axis_intersection_half();
+        if (drawn("belt_pulley")) pulley_frame() new_belt_pulley();
+        if (drawn("code_disk"))   disk_frame() end_arm_code_disk();
+        if (drawn("cap"))         cap_frame() end_arm_hub_cap();
+        if (drawn("int_outer"))   int_outer_frame() internal_outer_pulley();
+        if (drawn("int_inner"))   int_inner_frame() internal_inner_pulley();
+        if (drawn("spacer_a"))    spacer_frame(0) pulley_spacer();
+        if (drawn("spacer_b"))    spacer_frame(1) pulley_spacer();
+        if (drawn("ext_inner"))   ext_inner_frame() external_inner_pulley();
+        if (drawn("ext_outer"))   ext_outer_frame() external_outer_pulley();
     }
 }
 
@@ -429,10 +433,10 @@ module square_tube(od, id, len) {
 module place_stock() {
     color(CARBON_C) {
         // C-504, the L2 span.
-        translate([0, L2_TUBE_Y0, L2_TUBE_Z]) xrot(-90)
+        if (drawn("l2_tube")) translate([0, L2_TUBE_Y0, L2_TUBE_Z]) xrot(-90)
             square_tube(L2_TUBE_OD, L2_TUBE_ID, L2_TUBE_LEN);
         // C-505, the L3 span.
-        translate([0, L3_TUBE_Y0, L3_TUBE_Z]) xrot(-90)
+        if (drawn("l3_tube")) translate([0, L3_TUBE_Y0, L3_TUBE_Z]) xrot(-90)
             square_tube(L3_TUBE_OD, L3_TUBE_ID, L3_TUBE_LEN);
     }
 }
@@ -452,13 +456,15 @@ module station(p, axis) {
 // that the line and the differential cannot disagree: it is where WRIST_BASIS
 // sends the differential frame's own J4 axis.
 module place_frame() {
-    station(BASE_STN, BACK);
-    station(J1_STN, BACK);
-    station(J2_STN, UP);
-    station(J3_STN, UP);
-    station(J4_STN, wrist_vec([0, 0, 1]));
-    station(J5_STN, RIGHT);
-    station(TOOL_STN, RIGHT);
+    if (drawn("frame")) {
+        station(BASE_STN, BACK);
+        station(J1_STN, BACK);
+        station(J2_STN, UP);
+        station(J3_STN, UP);
+        station(J4_STN, wrist_vec([0, 0, 1]));
+        station(J5_STN, RIGHT);
+        station(TOOL_STN, RIGHT);
+    }
 }
 
 module envelope(e) {
@@ -467,27 +473,56 @@ module envelope(e) {
 }
 
 module place_envelopes() {
-    envelope(ENV_DIFF_COVER);
-    envelope(ENV_DIFF_CAP);
-    envelope(ENV_GRIPPER);
-    envelope(ENV_L3_SKIN);
-    envelope(ENV_J3_COVER);
+    if (drawn("env_diff_cover")) envelope(ENV_DIFF_COVER);
+    if (drawn("env_diff_cap"))   envelope(ENV_DIFF_CAP);
+    if (drawn("env_gripper"))    envelope(ENV_GRIPPER);
+    if (drawn("env_l3_skin"))    envelope(ENV_L3_SKIN);
+    if (drawn("env_j3_cover"))   envelope(ENV_J3_COVER);
 }
 
 // ---------------------------------------------------------------------------
-// The arm.
+// The arm. Each id in PARTS names one part as the section viewer lists it.
+// Each place_ module draws the ids that drawn() selects: under "all", those
+// the show_ switches select; otherwise only the one `part` names.
+//
+// The ids are passed as literals rather than looped over: on OpenSCAD
+// 2026.10.05 a `for` variable handed to a module that instantiates BOSL2 parts
+// arrived as unrelated numbers or undef, and the parts silently went undrawn.
+//
+// The differential's ids are its own assembly's. A -D override of `part`
+// reaches every file, diff_assembly.scad's `part` included, so one call to
+// place_differential() draws all of it under "all" and that one id otherwise.
 // ---------------------------------------------------------------------------
+BASE_PARTS    = ["base_mount", "base_clamp", "stator_holder", "base_long"];
+END_ARM_PARTS = ["hub", "ai_a", "ai_b", "belt_pulley", "code_disk", "cap",
+                 "int_outer", "int_inner", "spacer_a", "spacer_b",
+                 "ext_inner", "ext_outer"];
+PRINTED_PARTS = concat(BASE_PARTS, ["main_pivot", "arm_body"], END_ARM_PARTS);
+STOCK_PARTS   = ["l2_tube", "l3_tube"];
+ENV_PARTS     = ["env_diff_cover", "env_diff_cap", "env_gripper", "env_l3_skin",
+                 "env_j3_cover"];
+DIFF_PARTS    = diff_parts();
+PARTS = concat(PRINTED_PARTS, STOCK_PARTS, ["frame"], ENV_PARTS, DIFF_PARTS);
+
+function shown(id) =
+    in_list(id, PRINTED_PARTS) ? show_parts :
+    in_list(id, STOCK_PARTS)   ? show_stock :
+    id == "frame"              ? show_frame :
+                                 show_envelopes;
+
+function drawn(id) = part == "all" ? shown(id) : part == id;
+
 module arm() {
-    if (show_parts) {
-        place_base();
-        place_main_pivot();
-        place_arm_body();
-        place_end_arm();
-        if (show_differential) place_differential();
-    }
-    if (show_stock)     place_stock();
-    if (show_frame)     place_frame();
-    if (show_envelopes) place_envelopes();
+    assert(in_list(part, concat(["all"], PARTS)), str("no such part: ", part));
+    place_base();
+    place_main_pivot();
+    place_arm_body();
+    place_end_arm();
+    if (part == "all" ? show_parts && show_differential : in_list(part, DIFF_PARTS))
+        place_differential();
+    place_stock();
+    place_frame();
+    place_envelopes();
 }
 
 arm();
@@ -521,6 +556,18 @@ echo(str("L2 tube ", L2_TUBE_Y0, "..", L2_TUBE_Y0 + L2_TUBE_LEN,
 echo(str("L3 joint: ", L3_GAP, " mm along the arm from the tube's far face to the J4 station, ",
          "all of it Body A's spigot, which the tube laps by ", L3_FAR_LAP, " mm. DC-11(h)."));
 for (u = UNPLACED) echo(str("UNPLACED: ", u[0], " - ", u[1]));
+
+// The values the section viewer quotes (robot_assembly.view.json).
+echo(l1_built = L1_BUILT);
+echo(l2_tube_len = L2_TUBE_LEN);
+echo(l2_tube_y0 = L2_TUBE_Y0);
+echo(l2_tube_y1 = L2_TUBE_Y0 + L2_TUBE_LEN);
+echo(l3_tube_len = L3_TUBE_LEN);
+echo(l3_tube_y0 = L3_TUBE_Y0);
+echo(l3_tube_y1 = L3_TUBE_Y1);
+echo(l3_lap = L3_LAP);
+echo(l3_far_lap = L3_FAR_LAP);
+echo(l3_gap = L3_GAP);
 
 // The landing, reported against the features that fix it and the records that
 // bear on it. Every figure comes through wrist_box, so this measures the
