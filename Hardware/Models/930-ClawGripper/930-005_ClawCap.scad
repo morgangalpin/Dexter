@@ -5,7 +5,7 @@
 // axis of the claw runs in bearings at both ends. A groove takes the tapered rim of the body and the Claw
 // Finger Wall (#930-008), which locates it across the seam and traps the wall. Nothing stands off its rear
 // face, so that it is one part in the 2-finger and 4-finger builds. It goes on last, its MR128s pressed in from
-// the inside, over the axles' and the pinion's journals, and four M3 x 10 (C-609) hold it to the body's pillars.
+// the inside, over the axles' and the pinion's journals, and four M3 bolts hold it to the body's pillars, into nuts.
 // claw_params.scad owns its dimensions and gives the claw's mechanism.
 //
 // Designed, "revised" only: there is no reference mesh.

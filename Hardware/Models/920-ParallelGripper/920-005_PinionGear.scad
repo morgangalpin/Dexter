@@ -1,13 +1,14 @@
 // #920-005 Pinion Gear — parametric source.
 // The parallel gripper's pinion: a 12-tooth spur gear on a boss, turned by the Span Driver's flat-sided
 // head (#912-002) and meshing with the rack on the Dynamic Finger. It turns in the Static Finger's hub
-// slot, holds an M3 nut, and carries the Pinion Bearing EXT (#920-006) on an M3 x 16 bolt
+// slot, holds an M3 thin nut, and carries the Pinion Bearing EXT (#920-006) on an M3 x 16 bolt
 // (specs/008.11 steps 38-45).
 //
 //   config = "previous" — a faithful recreation of 920-005_PinionGear.step, gated against
 //                         ../Reference/meshes/920-ParallelGripper/920-005_PinionGear.stl, in that frame.
 //   config = "revised"  — the same part with print fits on the drive slot, the nut trap, the bolt hole
-//                         and the EXT's key recess, without the collar R1, and with the top chamfer C2.
+//                         and the EXT's key recess, without the collar R1, with the top chamfer C2, and
+//                         with crush ribs in N1 (CR-3A21).
 //
 // SOURCE. 920-005_PinionGear.step (Reference/, `PinionGear`, 2020-03-12); the dimensions below are its
 // surfaces' (scadmesh surfaces). Its flanks are B-spline faces, which that command does not report; they
@@ -54,9 +55,13 @@
 // L3 lies wholly within C1, so its section is gated through L2 (N1) and L4 (G1) and by the dist gate.
 //
 // FITS (revised). D1 takes the Span Driver's head, a printed part: its flats, drawn line to line with
-// the head's, open by FIT_SLIP each side (the whole slot grown by 0.15). N1 takes an M3 nut (5.5 across
-// flats) and B1 the M3 x 16 bolt: fit_bore(5.5, FIT_SLIP) = 5.800 across flats, its flare kept at 45 deg,
-// and fit_bore(3, FIT_SLIP) = Ø3.300. K1 takes the EXT's keyed nose, a printed part drawn line to line
+// the head's, open by FIT_SLIP each side (the whole slot grown by 0.15). N1 takes an M3 thin nut (DIN
+// 439, 5.5 across flats x 1.8, so that the M3 x 16 ends past it) and B1 the M3 x 16 bolt:
+// fit_bore(5.5, FIT_SLIP) = 5.800 across flats, its flare kept at 45 deg, and fit_bore(3, FIT_SLIP) =
+// Ø3.300. N1's three crush ribs (../joints.scad, joint_ribs_2d, turned with
+// the hex) stand on the flats at 60, 180 and 300 deg and hold the nut while the bolt goes in from above;
+// the +X flat stays plain. The two satin pins atop the gear are dropped: the EXT's key carries the torque
+// (CR-3A21). K1 takes the EXT's keyed nose, a printed part drawn line to line
 // with it: grown by FIT_SLIP. G1 meshes with the rack and H1 turns in the Static Finger's hub slot; both
 // keep the reference's sizes.
 //
@@ -70,7 +75,7 @@
 // top corner; the gear turns against the finger, so 0.5 is needed (FIT_RUN). C2 cuts that corner 0.5
 // at 45 deg, which leaves 0.71. It takes only addendum, wholly outside the pitch circle (r 10.5).
 
-include <../print_fit.scad>
+include <../joints.scad>
 
 /* [Configuration] */
 // Parameter set: previous (reference) or revised
@@ -148,11 +153,17 @@ module key_2d(cfg) let(k = KEY, y = sqrt(k[0] ^ 2 - k[1] ^ 2)) offset(delta = sl
     polygon([[-k[1], -y], [0, -k[0]], [k[1], -y], [k[1], BIG], [-k[1], BIG]]);
 }
 
+// N1 in section; revised, less ../joints.scad's crush ribs on every other flat, turned with the hex.
+module nut_2d(cfg) difference() {
+    hex_2d(nut_af(cfg));
+    if (cfg == "revised") rotate(90) joint_ribs_2d("M3");
+}
+
 // --- layers -------------------------------------------------------------------------------------
 
 module l1_2d(cfg = config) difference() { circle(d = BOSS_D); slot_2d(cfg); }
-module l2_2d(cfg = config) difference() { circle(d = BOSS_D); hex_2d(nut_af(cfg)); }
-module l3_2d(cfg = config) difference() { gear_2d(); hex_2d(nut_af(cfg)); }
+module l2_2d(cfg = config) difference() { circle(d = BOSS_D); nut_2d(cfg); }
+module l3_2d(cfg = config) difference() { gear_2d(); nut_2d(cfg); }
 module l4_2d(cfg = config) difference() { gear_2d(); circle(d = fit_bore(BOLT_D, slip(cfg))); }
 module l5_2d(cfg = config) difference() { gear_2d(); key_2d(cfg); }
 module l6_2d(cfg = config) difference() { circle(d = COLLAR_D); key_2d(cfg); }

@@ -26,10 +26,12 @@
 //     (#930-001) and the follower's (#930-007), their hubs' teeth in mesh (claw_params.scad, THE MIRROR). The
 //     4-finger's front pair is its rear pair turned 180 deg about the roll axis, each hub's flush face outward.
 //   - The Claw Gear (#930-002) on the drive axle, as drawn.
-//   - Each set screw in its finger's or the gear's M1 and through the seat's H1, centred on the pivot: 1 under
-//     the hub's or the web's far side, and 0.5 short of M1's stop. M1 opens on the far side alone, so the
-//     screw goes in and comes out there, on the bench: each axle, its fingers and the gear go in as one unit.
-//   - Each cap bolt's head in its recess in the cap, its thread in the body's T1.
+//   - Each set screw in its finger's or the gear's M1 and through the seat's H1, 0.5 off the pivot toward its
+//     way in: 0.5 under the hub's or the web's far side, and 0.5 short of M1's stop, its thread in an M3 nut
+//     centred in the seat's N1. M1 opens on the far side alone, so the screw goes in and comes out there, on
+//     the bench: each axle, its fingers and the gear go in as one unit.
+//   - Each cap bolt's head in its recess in the cap, through its pillar at the slip clearance into an M3 nut:
+//     the upper pair's in the traps on U1's rear face, the lower pair's in their bosses' side-slot traps.
 //
 // MOTION. OPEN, deg: the drive pivot turns +OPEN about +Y, the follower -OPEN, and the pinion and the span
 // XL-320's output -claw_ratio() * OPEN. 0 is closed, the tips' rounds touching on the roll axis.
@@ -51,11 +53,7 @@ OPEN = 0;       // deg, 0 closed .. claw_open_max()
 $fn = 96;
 
 // --- Bought parts and fasteners ---------------------------------------------------------------------
-M3_BOLT   = claw_cap_bolt();             // C-609 ISO 4762: d, head d, head h, length
 SET_SCREW = claw_screw();                // DIN 916: d, length
-// A screw's length in a tapped hole is drawn at the pilot it cuts its thread in, as print_fit.scad draws
-// the pilot (fit_pin(d, FIT_TAP)), so that it meets the pilot line to line.
-function tapped(d) = fit_pin(d, fit_clearances("revised")[3]);
 
 // --- Frames -----------------------------------------------------------------------------------------
 // A pivot's frame: s = 1 the drive (+X, +OPEN), s = -1 the follower; a part's y is the grip frame's.
@@ -72,6 +70,7 @@ SIDES = [["drive", 1], ["follow", -1]];
 function build_id(two, four) = claw_fingers() == 2 ? two : four;
 // A finger's name: the second pair's carries a 2.
 function pair_name(side, i) = str(side, "_finger", i == 0 ? "" : "2");
+function tube_name(side, i) = str(side, "_tube", i == 0 ? "" : "2");
 function pairs() = [0 : len(claw_pair_y()) - 1];
 // The finger on pivot s in pair i: the second pair is the first turned 180 deg about the roll axis, so each of
 // its fingers is the other pivot's part, turned about its own Z.
@@ -80,17 +79,26 @@ function pair_turn(i) = i == 0 ? 0 : 180;
 // The cap is one part: drawn where the 2-finger build's stands, and carried forward to this build's seam.
 function cap_shift() = claw_cap_y()[0] - (let($claw_fingers = 2) claw_cap_y()[0]);
 
-// A set screw in its finger's M1 and through its seat's H1, drawn at its pilot and centred on the pivot along
-// its line, as claw_screw_stop() takes it: the same thread on each side of the seat, and clear of M1's stop.
-module set_screw(s) rotate([0, -claw_screw_dir(s), 0]) rotate([0, 90, 0])
-    cylinder(d = tapped(SET_SCREW[0]), h = SET_SCREW[1], center = true, $fn = 48);
+// A set screw in its finger's or the gear's M1 and through its seat's H1, SCREW_SHIFT off the pivot toward
+// its way in (`shift`, signed along its line), with its nut in the seat's N1 seated on the trap's -z face (it floats
+// FIT_SLIP along the screw, which bears on nothing but its hub's or gear's holes): drawn in
+// N1's frame, as the axle's cross_holes() cut it.
+module set_screw(s, shift) rotate([0, -claw_screw_dir(s), 0]) rotate([0, 90, 0]) {
+    translate([0, 0, shift + SET_SCREW[1] / 2]) screw("M3", SET_SCREW[1], head = "none", $fn = 48);
+    translate([0, 0, -nut_trap_depth("M3") / 2]) nut("M3");
+}
 
-// The cap's four M3 x 10s, each one solid: its head in its recess in the cap, its shank through the cap, and
-// its thread in the body's T1, drawn at the facets of T1's hole.
-module cap_fasteners() let(y = claw_cap_y()[0], s = claw_bolt_seat_y(), e = claw_bolt_end_y(), d = M3_BOLT[0] / 2,
-                           r = M3_BOLT[1] / 2, h = s + M3_BOLT[2], t = tapped(M3_BOLT[0]) / 2)
-    color("#8a8f94") grip_frame() for (b = claw_cap_bolts()) translate([b.x, 0, b.y]) rotate([-90, 0, 0]) rotate_extrude($fn = 48)
-        polygon([[0, h], [r, h], [r, s], [d, s], [d, y], [t, y], [t, e], [0, e]]);
+// The cap's four bolts and their nuts, one part, each drawn in its trap's frame as 930-003_ClawBody.scad cuts it:
+// its head in its recess in the cap, its shank through the pillar; the upper pair's nuts on their traps' floors in
+// U1's rear face, notched for the crush ribs, the lower pair's on the +y faces of their bosses' side-slot traps.
+module cap_fasteners() let(s = claw_bolt_seat_y()) color("#8a8f94") grip_frame() for (i = [0 : 3]) let(b = claw_cap_bolts()[i])
+    if (claw_bolt_upper(i)) translate([b.x, claw_cheek_y()[0], b.y]) rotate([90, 0, 0]) {
+        translate([0, 0, claw_cheek_y()[0] - s]) mirror([0, 0, 1]) screw("M3", claw_cap_bolt_l(i));
+        translate([0, 0, claw_rear_trap_y()[0] - claw_rear_trap_y()[1]]) nut("M3", ribbed = true);
+    } else translate([b.x, claw_trap_y()[1], b.y]) rotate([-90, 0, 0]) rotate(-90) {
+        translate([0, 0, s - claw_trap_y()[1]]) screw("M3", claw_cap_bolt_l(i));
+        mirror([0, 0, 1]) nut("M3");
+    }
 
 RACES = ["outer", "inner", "shield"];
 // An MR128 at (x, z) in the grip frame, its -Y face at y0. At 96 a race's chords stand inside its seat.
@@ -104,10 +112,11 @@ function bearings() = let(p = claw_pivot())
      ["pinion_bearing", span_axis(), claw_front_bearing_y()[0]]];
 
 // The part names: the body, finger wall, cap, pinion, gear, the cap's bolts and the bearings; per side its axle
-// and all of its set screws, and per pair its finger.
+// and all of its set screws, and per pair its finger and its grip tube.
 function claw_parts() = concat(tool_parts(), ["claw_body", "claw_wall", "claw_cap", "pinion", "drive_gear", "cap_fasteners", "claw_bearings"],
                                [for (sd = SIDES, t = ["axle", "screws"]) str(sd[0], "_", t)],
-                               [for (sd = SIDES, i = pairs()) pair_name(sd[0], i)]);
+                               [for (sd = SIDES, i = pairs()) pair_name(sd[0], i)],
+                               [for (sd = SIDES, i = pairs()) tube_name(sd[0], i)]);
 function claw_race_parts() = concat(tool_race_parts(), [for (b = bearings(), r = RACES) str(b[0], "_", r)]);
 
 module claw_draw(p, open) {
@@ -121,9 +130,12 @@ module claw_draw(p, open) {
   for (sd = SIDES) let(s = sd[1]) {
     if (p == str(sd[0], "_axle")) color("#6b8f3a") on_pivot(s, open) rotate([0, s > 0 ? 0 : 60, 0]) printed(build_id("930-006", "930-011"));
     if (p == str(sd[0], "_screws")) color("#8a8f94") on_pivot(s, open)
-      for (y = concat(claw_pair_y(), s > 0 ? [claw_gear_y()] : [])) translate([0, y, 0]) set_screw(s);
+      for (y = concat(claw_pair_y(), s > 0 ? [claw_gear_y()] : [])) translate([0, y, 0])
+        set_screw(s, (y == claw_gear_y() ? 1 : -1) * claw_screw_shift());
     for (i = pairs()) if (p == pair_name(sd[0], i))
       color("#3a6b8f") on_pivot(s, open) translate([0, claw_pair_y()[i], 0]) rotate(pair_turn(i)) printed(pair_part(s, i));
+    for (i = pairs()) if (p == tube_name(sd[0], i)) color("#e4e4dc") on_pivot(s, open) translate([0, claw_pair_y()[i], 0])
+      rotate(pair_turn(i)) claw_grip_tube(pair_part(s, i) == "930-001" ? 1 : -1);
   }
   if (p == "claw_bearings") color("#dcdcdc") for (b = bearings(), r = RACES) mr128(b[1], b[2], r);
   for (b = bearings(), r = RACES) if (p == str(b[0], "_", r)) color("#dcdcdc") mr128(b[1], b[2], r);

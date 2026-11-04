@@ -123,6 +123,34 @@
        {"label": "K1 nose's arc", "at": [0.0, 4.0, 5.25], "toward": [0.0, -1.0, 0.0], "fit": "slip"},
        {"label": "K1 nose's chord", "at": [1.5, -3.3229, 5.25], "toward": [-0.4114, 0.9114, 0.0], "fit": "slip"}
      ]},
+    {"kind": "probes", "id": "probes-920-001-grooves", "part": "920-001 (revised)",
+     "stl": "out/revised/920-001.stl", "after": ["render-920-001"],
+     "note": "The grip tube's two grooves round F1 (grip_tube.scad), 0.5 deep and 2 wide, centred 8.5 under the tip (z 85) and 3.5 over the tube's lower end (z 67), on the gripping face x 0.",
+     "items": [
+       {"label": "Upper groove", "at": [-0.25, 0.0, 85.0], "solid": false},
+       {"label": "Upper groove's floor", "at": [-0.6, 0.0, 85.0], "solid": true},
+       {"label": "F1 above the upper groove", "at": [-0.25, 0.0, 87.5], "solid": true},
+       {"label": "Lower groove", "at": [-0.25, 0.0, 67.0], "solid": false},
+       {"label": "F1 below the lower groove", "at": [-0.25, 0.0, 64.5], "solid": true}
+     ]},
+    {"kind": "probes", "id": "probes-920-002-grooves", "part": "920-002 (revised)",
+     "stl": "out/revised/920-002.stl", "after": ["render-920-002"],
+     "note": "The grip tube's two grooves round F1 (grip_tube.scad), 0.5 deep and 2 wide, centred 8.5 under the tip (z 57) and 3.5 over the tube's lower end (z 39), on the gripping face x -18.272.",
+     "items": [
+       {"label": "Upper groove", "at": [-18.022, -3.257, 57.0], "solid": false},
+       {"label": "Upper groove's floor", "at": [-17.672, -3.257, 57.0], "solid": true},
+       {"label": "F1 above the upper groove", "at": [-18.022, -3.257, 59.5], "solid": true},
+       {"label": "Lower groove", "at": [-18.022, -3.257, 39.0], "solid": false},
+       {"label": "F1 below the lower groove", "at": [-18.022, -3.257, 36.5], "solid": true}
+     ]},
+    {"kind": "probes", "id": "probes-920-005-ribs", "part": "920-005 (revised)",
+     "stl": "out/revised/920-005.stl", "after": ["render-920-005"],
+     "note": "N1's crush ribs (CR-3A21): one on the -X flat, standing 0.15 into the nut's nominal flat, and none on the +X flat, which the fit probes.",
+     "items": [
+       {"label": "N1 rib on the -X flat", "at": [-2.68, 0.0, -0.75], "solid": true},
+       {"label": "N1 past the -X rib", "at": [-2.5, 0.0, -0.75], "solid": false},
+       {"label": "N1 no rib on the +X flat", "at": [2.85, 0.0, -0.75], "solid": false}
+     ]},
     {"kind": "counts", "id": "counts-920-005", "after": ["render-920-005"],
      "note": "The Pinion Gear's 12 teeth, which the dist gate would pass with one missing, on the section mid-face.",
      "items": [

@@ -12,7 +12,7 @@
 // it, and closes the wall round the blades. With four fingers the wall goes on that unit on the bench instead,
 // over the rear fingers, before the front fingers are pinned, and the whole unit slides in. The Claw Pinion
 // (#930-004) goes in from the front through its tunnel onto the servo's spline. The wall and the body's
-// tapered rim go into a groove in the cap, and four M3 x 10 (C-609) hold the cap to pillars that blend into
+// tapered rim go into a groove in the cap, and four M3 bolts into nuts in the body hold the cap to pillars that blend into
 // the wall. claw_params.scad owns the claw's dimensions and gives its mechanism.
 //
 // Designed, "revised" only: there is no reference mesh.
@@ -51,16 +51,22 @@
 //     S3  plate slot     span_socket.scad's, flat
 //     S4  span bolts ×2  span_socket.scad's: Ø2.3 through K1 at (-9.861, 11.5) and (-9.861, 23.5), each
 //                        head on K1's front face, y -1.093, in a Ø4.1 bore where C1's blend stands over it
-//     D1  pillars ×4     R2.5 at claw_cap_bolts(), full depth, each blended into W1 by an R5 fillet tangent to
+//     D1  pillars ×4     R2.65 at claw_cap_bolts(), full depth, each blended into W1 by an R5 fillet tangent to
 //                        the pillar and to W1, either side of it, O1 taking the upper pair's on the blades' side
-//     T1  tapped holes   Ø2.6 for the cap's four M3 x 10 (C-609), from the seam to 1 past the bolts' ends,
-//         ×4             y 6.369
+//     D2  trap bosses ×2 on the lower pillars, behind the gear plane (claw_trap_y() and a wall either side): R4.35
+//                        round the bolt, and up either side of N2's slot to its mouth
+//     T1  bolt holes ×4  Ø3.3 for the cap's four M3 bolts: the upper pair's from the seam through U1, the lower
+//                        pair's to 1 past the bolts' ends
+//     N1  nut traps ×2   the upper pair's M3 nuts, axial with crush ribs, open on U1's rear face, y -9.5,
+//                        in to y -5.5, 1 short of its front face
+//     N2  nut traps ×2   the lower pair's M3 nuts, in D2, side slots running up (+Z) into the cavity, flats
+//                        toward the pinion
 //     —   fillets        R1.5 on the rear edges; the seam stays square
 //
 // FITS (revised). M1 takes the MR128s (C-405, 12 OD), pressed: fit_bore(12, FIT_PRESS) = Ø12.1, the relief
 // standing FIT_RUN off their inner rings. S1, S2, S3 and S4 are span_socket.scad's, which owns their fits;
-// U1's flat bottom is S3's ceiling, on the pads at FIT_PRESS, and K1's rear face S3's +Y face. T1 is tapped by
-// the M3 bolts: fit_pin(3, FIT_TAP). The fingers, the gear and the pinion turn at least FIT_RUN off W1, D1, P1
+// U1's flat bottom is S3's ceiling, on the pads at FIT_PRESS, and K1's rear face S3's +Y face. T1 passes
+// the M3 bolts at FIT_SLIP, and N1 and N2 are ../joints.scad's nut_trap (claw_params.scad, THE NUTS). The fingers, the gear and the pinion turn at least FIT_RUN off W1, D1, P1
 // and L1. R1 stands FIT_SLIP off the cap's groove, and G1 and G2 off #930-008's lips.
 
 include <claw_gears.scad>
@@ -185,8 +191,28 @@ module seats(cfg) let(b = claw_rear_bearing_y(), c = claw_cheek_y()[0]) {
 module pinion_tunnel() let(s = span_axis())
     slab([span_plate_face(), rear_face() + T], 1, 1) translate(s) circle(r = claw_shank_tunnel_r());
 
-module bolt_holes(cfg) let(d = fit_pin(claw_cap_bolt()[0], fit_clearances(cfg)[3]))
-    slab([claw_bolt_end_y() - 1, seam()], 0, 1) for (b = claw_cap_bolts()) translate(b) circle(d = d, $fn = 48);
+// T1: each bolt's clearance hole, the upper pair's through U1 into an axial nut trap on its rear face, the
+// lower pair's to 1 past the bolt's end, through a side-slot nut trap whose slot runs up out of its boss.
+function trap_slot() = claw_trap_boss_r() + LAP;
+module bolt_holes(cfg) {
+    for (i = [0 : 3]) let(b = claw_cap_bolts()[i], y0 = claw_bolt_upper(i) ? claw_cheek_y()[0] : claw_bolt_end_y(i) - 1)
+        slab([y0, seam()], 1, 1) translate(b) circle(d = fastener_clear_d("M3"), $fn = 48);
+    for (b = [claw_cap_bolts()[0], claw_cap_bolts()[1]]) let(t = claw_rear_trap_y())
+        translate([b.x, t[0], b.y]) rotate([90, 0, 0]) nut_trap("M3", depth = t[1] - t[0]);
+    for (b = [claw_cap_bolts()[2], claw_cap_bolts()[3]]) translate([b.x, claw_trap_y()[1], b.y]) rotate([-90, 0, 0]) rotate(-90)
+        nut_trap("M3", side_slot = trap_slot());
+}
+
+// D2: the lower pair's trap bosses, behind the gear plane: round the bolt, and up either side of the slot
+// to its mouth.
+module trap_bosses() let(r = claw_trap_boss_r(), w = nut_trap_af("M3") / 2 + JOINT_MIN_WALL, t = claw_trap_y())
+    slab([t[0] - JOINT_MIN_WALL, t[1] + JOINT_MIN_WALL]) intersection() {
+        for (b = [claw_cap_bolts()[2], claw_cap_bolts()[3]]) translate(b) {
+            circle(r = r, $fn = 72);
+            translate([-w, 0]) square([2 * w, r]);
+        }
+        polygon(claw_shell_path());
+    }
 
 module claw_body(cfg = config) difference() {
     union() {
@@ -194,6 +220,7 @@ module claw_body(cfg = config) difference() {
         rim();
         sleeve();
         tongue();
+        trap_bosses();
     }
     span_column_socket(cfg, FLOOR);
     span_column_foot(cfg);

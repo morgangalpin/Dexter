@@ -37,7 +37,8 @@
 //                              z 13.5
 //
 // FITS (revised). S1 takes the 6703s (C-404, 17 x 23 x 4), pressed: fit_bore(23, FIT_PRESS) = Ø23.1.
-// H1 takes the M2 x 12 bolts and its counterbores their heads (Ø3.8): fit_bore(2, FIT_SLIP) = Ø2.3 and
+// H1 takes the M2 x 20 bolts of specs/008.11 step 22, through the servo's tab into their nuts (an M2 x 12
+// ends short of the tab), and its counterbores their heads (Ø3.8): fit_bore(2, FIT_SLIP) = Ø2.3 and
 // fit_bore(3.8, FIT_SLIP) = Ø4.1. F1 takes the roll XL-320's tab end, a bought part: its inside is
 // ../c102_servo.scad's outline grown by FIT_PRESS, and H1 and P1 stand under its tab holes. W1, E1 and
 // P1's diameter keep the reference's sizes.

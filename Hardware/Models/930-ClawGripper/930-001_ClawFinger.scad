@@ -30,16 +30,19 @@
 //     T1  tip            the blade's end, a full round R3.5 centred 77.3 from the pivot, which touches the
 //                        other finger's T1 on the roll axis when the claw is closed
 //     X1  hex bore       10 across flats, a vertex on +Z, through H1
-//     M1  set-screw hole Ø2.6 tapped M3 on both sides of X1, on B1's mid-plane, along polar 120 / 300 deg
+//     M1  set-screw hole Ø3.3 on both sides of X1, on B1's mid-plane, along polar 120 / 300 deg
 //                        (the follower's 60 / 240), through two of X1's flats, in line with the seat's
-//                        cross hole: blind on the blade's side, stopped 8.5 from the pivot along 120 deg
+//                        cross hole: blind on the blade's side, stopped 8.0 from the pivot along 120 deg
 //                        under B1, and open only through H1's far side on 300 deg, where the screw goes
 //                        in and comes out, on the bench
+//     Q1  grip grooves   0.5 deep, 2 wide round B1's arc, centred 10.98 and 59.17 deg about its centre,
+//                        under the grip tube (claw_params.scad, GRIP TUBES; CR-3A21)
 //
 // FITS (revised). X1 takes the seat, a printed part: every face grown by FIT_SLIP. G1 meshes with the
 // other finger's G1, a printed part: each gear's teeth are thinned by FIT_SLIP / cos 20 along the pitch
-// circle. M1 is tapped by the set screw on both sides: fit_pin(3, FIT_TAP) = Ø2.6; the M3 x 16, centred on
-// the pivot, stands 1 under H1 at the far side and 0.5 short of M1's stop. T1 meets the other finger's T1
+// circle. M1 passes the set screw on both sides at the slip clearance: fit_bore(3, FIT_SLIP) = Ø3.3, its
+// thread being the nut in the seat (claw_params.scad, THE SET SCREW'S NUT); the M3 x 16, 0.5 off centre toward
+// its way in, stands 0.5 under H1 at the far side and 0.5 short of M1's stop. T1 meets the other finger's T1
 // line to line when the claw is closed.
 
 include <claw_gears.scad>
@@ -62,7 +65,7 @@ function side() = SIDE == "drive" ? 1 : -1;
 // M1, along the set screw's line: out through the hub's far side, and stopped under the blade.
 module screw_hole(cfg) let(c = fit_clearances(cfg), r = claw_hub_r() + 1)
     rotate([0, -claw_screw_dir(side()), 0]) rotate([0, 90, 0]) translate([0, 0, -r])
-        cylinder(d = fit_pin(claw_screw()[0], c[3]), h = r + claw_screw_stop(), $fn = 48);
+        cylinder(d = fastener_clear_d("M3"), h = r + claw_screw_stop(), $fn = 48);
 
 module slab(y, m = 0) multmatrix(AXIS_Y) translate([0, 0, y[0] - m]) linear_extrude(y[1] - y[0] + 2 * m) children();
 
@@ -79,6 +82,7 @@ module claw_finger(cfg = config) let(c = fit_clearances(cfg), t = claw_blade_t()
     }
     slab(h, 1) claw_hex_2d(c[0]);
     screw_hole(cfg);
+    claw_grip_grooves(side());
 }
 
 if (layer == "part") claw_finger();

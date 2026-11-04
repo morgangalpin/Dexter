@@ -34,16 +34,18 @@
 //     file echoes. Seated with B1's mouth on the case's face, the driver would stand that depth further
 //     along +Y and its head would end as far past the slot's ceiling, so the driver, the pinion's slot
 //     and the servo cannot all stand as drawn. The servo's output turns with the driver (OPEN).
-//   - The M3 nut against its trap's ceiling (step 40), and the M3 x 16 bolt's head on the EXT's end
-//     face, its shank through the EXT and the pinion into the nut (step 43).
+//   - The M3 thin nut against its trap's ceiling, held by N1's crush ribs (step 40), and the M3 x 16 bolt's
+//     head on the EXT's end face, its shank through the EXT and the pinion into the nut (step 43).
 //   - The Dynamic Finger in the T-slot, its rack's pitch line on the pinion's pitch circle: its own frame
-//     is not this one, and the move between them with the gripper closed (the two gripping faces meeting,
-//     without pads) is its header's FRAME paragraph's. OPEN moves it along +X from there. Closed, one of
-//     the pinion's teeth points along +Z into a gap of the rack, 0.010 off the gap's centre.
+//     is not this one, and the move between them with the two gripping faces meeting is its header's
+//     FRAME paragraph's. OPEN moves it along +X from there; at OPEN 0 one of the pinion's teeth points
+//     along +Z into a gap of the rack, 0.010 off the gap's centre. Drawn closed on the grip tubes, which
+//     meet at twice a tube's wall (OPEN 2.5).
+//   - A grip tube on each finger's F1, from 30 under its tip to the tip, over its two grooves (step 48,
+//     grip_tube.scad): each finger's file draws its own.
 //
-// NOT DRAWN. The satin pins of steps 38-39: the 2020-03-12 STEP of the Pinion Gear has no holes for
-// them. The M2.6 x 10 bolt that holds the Span Driver on the servo's spline (step 37); the grip pads
-// (step 48).
+// NOT DRAWN. The M2.6 x 10 bolt that holds the Span Driver on the servo's spline (step 37). The Pinion
+// Gear's satin pins of steps 38-39 are dropped (CR-3A21): the EXT's key carries the torque.
 //
 // GEOMETRY. The printed parts are the binary mesh caches `render.rs 900-ToolInterface --meshes` and
 // `render.rs 920-ParallelGripper --meshes` build in each group's out/asm/ (revised), so run both first.
@@ -53,9 +55,13 @@
 use <../900-ToolInterface/tool_assembly.scad>
 use <../900-ToolInterface/span_socket.scad>
 use <../c102_servo.scad>
+use <920-001_StaticFinger.scad>
+use <920-002_DynamicFinger.scad>
+use <grip_tube.scad>
 
 part = "all";   // "all", or one name from PARTS or RACE_PARTS for per-part export
-OPEN = 0;       // the Dynamic Finger's travel from its drawn position, mm along the T-slot
+OPEN = 2.5;     // the Dynamic Finger's travel from the faces meeting, mm along the T-slot: 2.5, closed on the
+                // grip tubes, which meet there (echo closed_on_tubes)
 
 $fn = 96;
 
@@ -67,8 +73,11 @@ PINION_Y    = 3.507;                     // #920-005 z 0 along +Y: its top (z 6.
 EXT_Y       = 10.007;                    // #920-006 y 0 (its shoulder, the inner MR128's face)
 DRIVER_Y    = span_driver_y();           // #912-002 y 0: its head's end (y 13) on #920-005 D1's ceiling (z -2)
 DRIVER_B1   = [2.175, 5.325];            // #912-002 B1's y span, its mouth first
-M3_BOLT     = [3, 16, 5.5, 3, 8.5];      // M3 x 16 socket head (ISO 4762): d, length, head d, head h; under its head y in #920-006
-M3_NUT      = [5.5, 2.4, 1.3];           // M3 nut (DIN 934): across flats, height; its top z in #920-005 (N1's ceiling)
+M3_BOLT     = [16, 8.5];                 // M3 x 16 socket head: length; under its head y in #920-006
+M3_NUT_TOP  = 1.3;                       // the M3 nut's top z in #920-005 (N1's ceiling)
+M3_NUT_H    = 1.8;                       // the M3 thin nut (DIN 439, 5.5 AF x 1.8), so the M3 x 16 ends past it: an
+                                         // M3 x 18 would end 1.0 into the Span Driver's C1, where the M2.6 bolt's
+                                         // head (2.6 high, ../joints.scad's M2.6 row) stands 0.4 under its mouth
 RACK        = [18.272, 3.257, 28];       // #920-002's frame in #920-001's, closed: its pitch line z 0 on z 28
 PITCH_R     = 10.500;                    // #920-005's pitch circle, the rack's pitch line above HUB
 
@@ -90,16 +99,16 @@ module dynamic_finger() color("#6b8f3a") sf_frame() translate(RACK + [OPEN, 0, 0
 module pinion_gear()    color("#3a6b8f") pinion_frame() gripper_printed("920-005");
 module pinion_ext()     color("#8f3a6b") span_frame(EXT_Y) gripper_printed("920-006");
 module span_driver()    color("#7a7a3a") span_frame(DRIVER_Y) driver_printed();
+// The grip tubes, each as its finger's file draws it on F1 (grip_tube.scad).
+module static_tube()    color("#e4e4dc") sf_frame() static_grip_tube();
+module dynamic_tube()   color("#e4e4dc") sf_frame() translate(RACK + [OPEN, 0, 0]) dynamic_grip_tube();
 
-// The M3 bolt and its nut, one part.
+// The M3 bolt and its thin nut, one part, ../joints.scad's, the nut scaled to DIN 439's height (joints.scad has no
+// thin nut yet): the nut's corners on ±Y and its notches on N1's ribs.
 module m3_fasteners() color("#8a8f94") {
-  hub_frame(EXT_Y + M3_BOLT[4]) rotate([-90, 0, 0]) rotate_extrude($fn = 72)
-    polygon([[0, M3_BOLT[3]], [M3_BOLT[2] / 2, M3_BOLT[3]], [M3_BOLT[2] / 2, 0], [M3_BOLT[0] / 2, 0],
-             [M3_BOLT[0] / 2, -M3_BOLT[1]], [0, -M3_BOLT[1]]]);
-  pinion_frame() translate([0, 0, M3_NUT[2] - M3_NUT[1]]) difference() {
-    rotate(90) cylinder(d = M3_NUT[0] / cos(30), h = M3_NUT[1], $fn = 6);   // corners on ±Y, as N1's
-    translate([0, 0, -1]) cylinder(d = M3_BOLT[0], h = M3_NUT[1] + 2, $fn = 72);
-  }
+  hub_frame(EXT_Y + M3_BOLT[1]) rotate([-90, 0, 0]) screw("M3", M3_BOLT[0], $fn = 72);
+  pinion_frame() translate([0, 0, M3_NUT_TOP - M3_NUT_H]) rotate(90) scale([1, 1, M3_NUT_H / fastener_nut_h("M3")])
+    nut("M3", ribbed = true, $fn = 72);
 }
 
 GRIP_BEARINGS = ["span_inner", "span_outer"];
@@ -112,7 +121,7 @@ module grip_bearing_in(b, r, $fn = 360) {   // at 96 a race's chords stand insid
 }
 
 OWN_PARTS = ["static_finger", "dynamic_finger", "pinion_gear", "pinion_ext", "span_driver",
-             "span_bearings", "m3_fasteners"];
+             "span_bearings", "m3_fasteners", "static_tube", "dynamic_tube"];
 PARTS = concat(tool_parts(), OWN_PARTS);
 RACE_PARTS = concat(tool_race_parts(), GRIP_RACE_PARTS);
 
@@ -124,6 +133,8 @@ module draw(p) {
   if (p == "pinion_ext")     pinion_ext();
   if (p == "span_driver")    span_driver();
   if (p == "m3_fasteners")   m3_fasteners();
+  if (p == "static_tube")    static_tube();
+  if (p == "dynamic_tube")   dynamic_tube();
   if (p == "span_bearings")  color("#dcdcdc") for (b = GRIP_BEARINGS, r = GRIP_RACES) grip_bearing_in(b, r);
   for (b = GRIP_BEARINGS, r = GRIP_RACES) if (p == str(b, "_", r)) color("#dcdcdc") grip_bearing_in(b, r);
 }
@@ -135,7 +146,8 @@ echo(b1_mouth_in_servo = B1_X[0] - span_servo_face());   // past the case's fron
 echo(spline_in_b1 = SPLINE_IN_B1);
 echo(spline_past_b1 = c102_spline()[3] - SPLINE_IN_B1);    // beyond B1's end, in the driver's collar
 
-echo(m3_end_below_nut_top = (PINION_Y + M3_NUT[2]) - (EXT_Y + M3_BOLT[4] - M3_BOLT[1]));   // of the nut's M3_NUT[1]
+echo(m3_end_past_nut = (PINION_Y + M3_NUT_TOP - M3_NUT_H) - (EXT_Y + M3_BOLT[1] - M3_BOLT[0]));   // its far face
+echo(closed_on_tubes = 2 * grip_tube_wall(grip_tube_parallel()));
 
 for (p = PARTS) if (part == "all" || part == p) draw(p);
 for (p = RACE_PARTS) if (part == p) draw(p);
