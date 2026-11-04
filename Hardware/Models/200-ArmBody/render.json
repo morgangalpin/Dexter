@@ -90,6 +90,34 @@
     {"kind": "render", "id": "render-210-004", "config": "revised",
      "scad": "210-004_SmallBeltDirector.scad", "out": "out/revised/210-004.stl"},
     {"kind": "render", "id": "render-210-005", "config": "revised",
-     "scad": "210-005_LargeBeltDirector.scad", "out": "out/revised/210-005.stl"}
+     "scad": "210-005_LargeBeltDirector.scad", "out": "out/revised/210-005.stl"},
+    {"kind": "probes", "id": "probes-210-001", "part": "210-001 (revised)", "stl": "out/revised/210-001.stl", "after": ["render-210-001"],
+     "note": "The cap's male thread (belt_director.scad, THREAD Ø5.4 P1.5, right hand) on +X, where the phase is z alone, and the disc's screwdriver slot.",
+     "items": [
+       {"label": "the male's crest (r 2.70, z -3.6)", "at": [2.65, 0.0, -3.6], "solid": true},
+       {"label": "open past the crest", "at": [2.8, 0.0, -3.6], "solid": false},
+       {"label": "the male's root (r 2.25, z -4.35)", "at": [2.2, 0.0, -4.35], "solid": true},
+       {"label": "open past the root", "at": [2.35, 0.0, -4.35], "solid": false},
+       {"label": "the slot across the disc", "at": [0.0, 0.0, 1.6], "solid": false},
+       {"label": "the disc beside the slot", "at": [0.0, 2.0, 1.6], "solid": true},
+       {"label": "the disc under the slot", "at": [0.0, 0.0, 1.0], "solid": true}
+     ]},
+    {"kind": "probes", "id": "probes-210-004", "part": "210-004 (revised)", "stl": "out/revised/210-004.stl", "after": ["render-210-004"],
+     "note": "T1, the female thread in the top of the Small Belt Director's core, on +X: its root stands 0.2 off the cap's crest and its crest 0.2 off the cap's root, with JOINT_MIN_WALL of S1 outside.",
+     "items": [
+       {"label": "open to T1's root (r 2.90, z 13.1)", "at": [2.85, 0.0, 13.1], "solid": false},
+       {"label": "S1's wall outside T1's root", "at": [3.0, 0.0, 13.1], "solid": true},
+       {"label": "T1's crest (r 2.45, z 12.35)", "at": [2.5, 0.0, 12.35], "solid": true},
+       {"label": "open inside T1's crest", "at": [2.4, 0.0, 12.35], "solid": false},
+       {"label": "B1 below T1", "at": [2.3, 0.0, 5.0], "solid": false}
+     ]},
+    {"kind": "probes", "id": "probes-210-005", "part": "210-005 (revised)", "stl": "out/revised/210-005.stl", "after": ["render-210-005"],
+     "note": "T1 on the Large Belt Director, 26.0 long: the Small's probes 9.3 higher.",
+     "items": [
+       {"label": "open to T1's root (r 2.90, z 22.4)", "at": [2.85, 0.0, 22.4], "solid": false},
+       {"label": "S1's wall outside T1's root", "at": [3.0, 0.0, 22.4], "solid": true},
+       {"label": "T1's crest (r 2.45, z 21.65)", "at": [2.5, 0.0, 21.65], "solid": true},
+       {"label": "open inside T1's crest", "at": [2.4, 0.0, 21.65], "solid": false}
+     ]}
   ]
 }
