@@ -91,7 +91,7 @@
 // there (300-001_MainPivot.scad, FASTENING). They clamp the 6810's inner race
 // between the ring's top face (FOOT) and the pivot's face, which stands back
 // inside the race, so the cap's own top face never takes the clamp. The heads
-// stand inside the cap above the motor's rear (DC-B2-1). The counterbore's
+// stand inside the cap above the motor's rear (DC-22). The counterbore's
 // wall to the outline, cbore_wall(), is asserted to JOINT_MIN_WALL.
 
 include <../joints.scad>

@@ -222,6 +222,9 @@ Parts: [007.5](007-Bill-of-Materials.md#0075-arm-body).
     together.
 10. Place the M3 washer, then M2 washer, then M2 nut, and tighten.
 
+**Service.** The J2 Motor Band's set screws ([008.4](#0084-main-pivot) step 8) are reached through the Arm
+Body's windows.
+
 ## 008.6 Differential
 Parts: [007.6](007-Bill-of-Materials.md#0076-differential). Parametric source in
 [`Hardware/Models/700-Differential/`](../Hardware/Models/700-Differential/).

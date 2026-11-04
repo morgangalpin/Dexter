@@ -1642,7 +1642,17 @@ anything version 3 does not independently specify
   (`#210-001`, `#210-004`, `#210-005`), `#900-001`, `#911-001`, `#911-002`, `#912-001`, `#912-004` Strake
   Pad (new), `#920-001`, `#920-002`, `#920-005`, `grip_tube.scad` (new), `#930-001` to `#930-003`,
   `#930-005` to `#930-007`, `#930-009` to `#930-011` and `claw_params.scad`, and the tool, gripper and
-  claw assemblies.
+  claw assemblies;
+  B2: [007 § 007.2](specs/007-Bill-of-Materials.md#0072-base) and [§ 007.4](specs/007-Bill-of-Materials.md#0074-main-pivot),
+  [007.1 §5](specs/007.1-Parts-Catalog.md#5-structural-composites-and-metal-stock) and [§6](specs/007.1-Parts-Catalog.md#6-fasteners),
+  [007.2](specs/007.2-Printed-Parts.md), [008.2](specs/008-Assembly.md#0082-base),
+  [008.4](specs/008-Assembly.md#0084-main-pivot), [008.5](specs/008-Assembly.md#0085-arm-body),
+  [009 § Main Pivot placement](specs/009-Design-Completion.md#main-pivot-placement),
+  [009.1 § 3.4](specs/009.1-Performance-Characterization-Protocol.md#test-34-j1-and-j2-lost-motion),
+  [`Hardware/Models/PART-INDEX.md`](Hardware/Models/PART-INDEX.md); the parts `#120-001`, `#300-001`,
+  `#300-002`, `#300-005` Motor Band (new), `#300-006` strake (new), `#311-001`, `#312-001`,
+  `c101_motor.scad`, `pivot_hardware.scad` (new) and `long_hardware.scad` (new), and the base and pivot
+  assemblies.
 - **Was:** 36 interfaces held by adhesive: 28 epoxy bonds (CF tubes in sockets, strakes in slots, motors
   in their end caps, end caps on the Main Pivot, the elbow halves, nuts in traps, pulleys on rods), 5
   cyanoacrylate and 3 hot glue. Tube lengths were set in glue rigs, and replacing a motor, bearing or link
@@ -1658,6 +1668,13 @@ anything version 3 does not independently specify
   screws run into captured nuts instead of tap pilots, and silicone grip tubes replace the glued pads; the
   register rows name each joint. The roll bolts become countersunk so that the Roll Driver keeps its wall
   under its bearing, and the Pinion Gear takes a thin nut so that its bolt clears the Span Driver's.
+
+  **B2, the base and the Main Pivot** (register #1–#8b): nothing in the J1 and J2 tower is bonded. The
+  strakes stand on their slot floors or are pinched by set screws in captured nuts, the Motor End Caps bolt
+  to the Main Pivot, and a Motor Band round each motor presses its strakes onto the motor's flats; the
+  register rows name each joint. The Base Long's lower 6810 can be driven out through new drift notches,
+  the Pivot Code Disk, which nothing held, is screwed to the pivot, and two of J1's strakes are cut short
+  (`#300-006`) so that they stop below the J2 strakes they crossed.
 - **Driver:** serviceability: a robot that is maintained has to come apart.
 - **Status:** `[TBD]` until every register row is fastened
   ([DC-22](specs/009-Design-Completion.md#fastened-joints)).

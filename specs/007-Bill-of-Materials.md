@@ -65,7 +65,9 @@ Realizes the bolted base ([004](004-Mechanical-Architecture.md#base-j1)).
 | — | M6 × 18 mm socket head cap screw (Base Mount Bottom to plate) | Off the shelf | **8** | Driven from inside the base into the plate's tapped holes; head seats in the flange counterbore, so no washer is used |
 | #120-001 | Base Long | 3D print | 1 | |
 | #120-002 | 133 × 12.6 × 3.2 mm CF strake | Fabricate | 3 | Cut from [C-501](007.1-Parts-Catalog.md#c-501--carbon-fibre-strip-125--500) — .125″ × .500″ stock |
-| #120-003 | 107 mm M3 all-thread | Fabricate | 3 | |
+| — | M2 × 4 mm set screw (grub, cup point) | Off the shelf | 3 | The Long's strake pinches ([C-627](007.1-Parts-Catalog.md#6-fasteners); [008.2](008-Assembly.md#0082-base) step 3) |
+| #660-001 | M2 nuts | Off the shelf | 3 | The pinches' thread |
+| #120-003 | 105 mm M3 all-thread | Fabricate | 3 | |
 | #620-006 | 6810 bearing | Off the shelf | 1 | The Base Long's lower bore ([008.4](008-Assembly.md#0084-main-pivot) step 9a). Its upper bore takes the Base Motor End Cap's bearing, counted in [007.3](#0073-harmonic-drive-motors) |
 | #660-002 | M3 nuts | Off the shelf | **8** | 7, plus one for the clamp |
 | #642-004 | M3 × 20 mm socket head screw | Off the shelf | 1 | The clamp bolt — see [004 § Base mounting plate](004-Mechanical-Architecture.md#base-mounting-plate) |
@@ -105,9 +107,17 @@ J2 shoulder structure ([004](004-Mechanical-Architecture.md#main-pivot-j2-and-ar
 |---|---|---|---|---|
 | #300-001 | Main Pivot (printed body) | 3D print | 1 | |
 | #300-002 | Pivot Code Disk | 3D print | 1 | |
-| #300-003 | 126 × 12.6 × 3.2 mm CF strake | Fabricate | 4 | Cut from [C-501](007.1-Parts-Catalog.md#c-501--carbon-fibre-strip-125--500) — .125″ × .500″ stock. Unchanged in length — these are bonded stiffeners and set no link length. L1 is set by the base stack in [004 § Base mounting plate](004-Mechanical-Architecture.md#base-mounting-plate) |
+| #641-001 | M2 × 12 mm bolts | Off the shelf | 2 | Pivot Code Disk to the Main Pivot ([008.4](008-Assembly.md#0084-main-pivot) step 5) |
+| #660-001 | M2 nuts | Off the shelf | 2 | In the Main Pivot's +X face, for the code disk's bolts |
+| #300-003 | 126 × 12.6 × 3.2 mm CF strake | Fabricate | 2 | Cut from [C-501](007.1-Parts-Catalog.md#c-501--carbon-fibre-strip-125--500) — .125″ × .500″ stock. Unchanged in length; the strakes set no link length. L1 is set by the base stack in [004 § Base mounting plate](004-Mechanical-Architecture.md#base-mounting-plate) |
+| #300-006 | 81 × 12.6 × 3.2 mm CF strake | Fabricate | 2 | Cut from [C-501](007.1-Parts-Catalog.md#c-501--carbon-fibre-strip-125--500) — .125″ × .500″ stock. The J1 strakes in the two slots that stop short of the J2 strakes ([008.4](008-Assembly.md#0084-main-pivot) step 1) |
 | #300-004 | 146 × 12.6 × 3.2 mm CF strake | Fabricate | 4 | Cut from [C-501](007.1-Parts-Catalog.md#c-501--carbon-fibre-strip-125--500) — .125″ × .500″ stock |
-| #660-002 | M3 nuts | Off the shelf | 5 | |
+| #300-005 | Motor Band | 3D print | 2 | One round each motor, pressing its strakes onto the motor's flats |
+| — | M3 × 16 mm socket head screws | Off the shelf | 8 | Four per Motor End Cap, into the Main Pivot ([C-620](007.1-Parts-Catalog.md#6-fasteners)) |
+| #642-006 | M3 × 4 mm set screw (grub, cup point) | Off the shelf | 8 | Four per Motor Band ([C-618](007.1-Parts-Catalog.md#6-fasteners)) |
+| #642-005 | M3 × 6 mm set screw (grub) | Off the shelf | 4 | The J1 drum's strake pinches ([C-606](007.1-Parts-Catalog.md#6-fasteners)) |
+| #642-004 | M3 × 8 mm socket head screws | Off the shelf | 3 | Pivot Skirt to the Main Pivot ([008.4](008-Assembly.md#0084-main-pivot) step 18; [C-607](007.1-Parts-Catalog.md#6-fasteners)) |
+| #660-002 | M3 nuts | Off the shelf | 25 | 5 in the side traps (3 for the Pivot Skirt), 8 for the End Cap screws, 8 in the Motor Bands, 4 for the J1 pinches |
 
 Also consumes the two motor assemblies from [007.3](#0073-harmonic-drive-motors), and the Base Long's 6810
 bearing and the Base Code Disk / Base Stator Holder from [007.2](#0072-base) — see
@@ -370,23 +380,24 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 
 | Part | Total | Catalog |
 |---|---|---|
-| M2 nuts | 42 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 nuts | 65 | [C-612](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 nuts | 47 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 nuts | 85 | [C-612](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 thin nuts | 1 | [C-624](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 washers | 15 | [C-605](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 washers | 16 | [C-613](007.1-Parts-Catalog.md#6-fasteners) |
-| M2 × 12 mm bolts | 2 | [C-601](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 × 12 mm bolts | 4 | [C-601](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 16 mm bolts | 22 | [C-602](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 20 mm bolts | 15 | [C-603](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 20 mm countersunk bolts | 4 | [C-622](007.1-Parts-Catalog.md#6-fasteners) |
-| M2 × 4 mm set screws | 1 | [C-623](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 × 4 mm set screws | 3 | [C-618](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 × 4 mm set screws, flat point | 1 | [C-623](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 × 4 mm set screws, cup point | 3 | [C-627](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 4 mm set screws | 11 | [C-618](007.1-Parts-Catalog.md#6-fasteners) |
 | Fan screws, Ø5 × 10 mm self-tapping | 4 | [C-619](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 × 6 mm set screws | 9 | [C-606](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 × 8 mm bolts | 8 | [C-607](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 6 mm set screws | 13 | [C-606](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 8 mm bolts | 11 | [C-607](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 10 mm bolts | 7 | [C-609](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 12 mm socket head screws | 34 | [C-610](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 × 16 mm bolts | 1 | [C-620](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 16 mm bolts | 9 | [C-620](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 20 mm bolts | 5 | [C-611](007.1-Parts-Catalog.md#6-fasteners) |
 | M6 × 18 mm bolts | 8 | [C-616](007.1-Parts-Catalog.md#6-fasteners) |
 | M6 bolt + 2 washers + nut sets | 4 | [C-615](007.1-Parts-Catalog.md#6-fasteners) |
@@ -406,7 +417,7 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | Dynamixel XL-320 servo | 2 | [C-102](007.1-Parts-Catalog.md#c-102--dynamixel-xl-320-smart-servo) |
 | Optical Board | 5 | [C-703](007.1-Parts-Catalog.md#7-electronics-and-wiring) |
 | 6-pin connector | 10 | [C-708](007.1-Parts-Catalog.md#7-electronics-and-wiring) |
-| 3D printed parts | 110 pieces / 72 distinct | [007.2](007.2-Printed-Parts.md#totals) |
+| 3D printed parts | 112 pieces / 73 distinct | [007.2](007.2-Printed-Parts.md#totals) |
 
 ## Sourcing notes
 
