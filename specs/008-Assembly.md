@@ -178,9 +178,12 @@ Parts: [007.5](007-Bill-of-Materials.md#0075-arm-body).
 7. Assemble the Belt Directors:
    a. Press the 6 MR128 bearings **onto** the belt director shanks, two per body — the shank is the bearing
       bore, not a housing ([007.2](007.2-Printed-Parts.md#arm-body-and-belt-directors--0075)).
-   b. Apply a drop of super glue **inside** each Belt Director (not on the cap — cap glue can seep into and
-      lock the bearing).
-   c. Push the Large and Small Belt Directors through front to back, then press the Caps in from the back.
+   b. Push the Large and Small Belt Directors through front to back.
+   c. From the back, screw a Cap into each director's shank with a small flat screwdriver until its disc
+      seats on the shank's end, and tighten it there: the disc clamps the two inner races against the
+      head. No glue. To service, unscrew the Cap
+      ([`belt_director.scad`](../Hardware/Models/200-ArmBody/belt_director.scad) owns the thread and why
+      it holds).
 8. Idler: fit the MR85 bearing onto the Idler Plug shaft, then screw in the M2 × 20 mm bolt back to front.
 9. Hold the Belt Director Pulley between the two halves, push the Idler Plug through back to front, and press
     together.
@@ -355,17 +358,17 @@ Parts: [007.11](007-Bill-of-Materials.md#00711-tool-interface--gripper).
 1. Dry-fit the 25 mm CF strake in the Span Mount's triangular top slot.
 2. Epoxy the 25 mm strake into the Span Mount slot until its top is flush with the Span Mount notch and flush
    with the inner surface at the bottom.
-3. Slide 3 M3 nuts into the Tool Interface Body outer slots, align by threading M3 × 10 mm bolts into the 3
-   outer holes, then force a little epoxy into the holes above the nuts to lock them.
-4. Press 2 6703 bearings into each side of the Roll Body.
-5. Clip the head off a 1" #19 satin pin, chuck it, and ream the 4 smallest holes on the bottom of the Roll
-   Driver.
-6. Push 4 satin pins through the reamed holes ~6 mm proud, cut the heads, super-glue flush, trim the proud
-   ends flush with the drive bosses and sand smooth.
+3. Push 3 M3 nuts up into the Tool Interface Body's outer nut slots from the underside, past each slot's
+   crush ribs, until each seats at its bolt hole. Check each with an M3 × 10 mm bolt and take the bolt out
+   again. No glue: the ribs hold the nuts, and the arm's tool socket closes the slots' mouths.
+4. Press 2 6703 bearings into the Roll Body, one into each side.
+5. *Removed (CR-3A21).* The Roll Driver takes no satin pins: its drive bosses are solid, and DC-B3-1
+   checks their crash torque on the bench.
+6. *Removed (CR-3A21),* with step 5.
 7. Thread the 4 M2 × 20 mm bolts into the Roll Driver, leaving 2 diagonally-opposite bolts ~2 mm proud to
    engage the Span Mount holes.
-8. Press the Roll Driver's flat side into the non-flat side of the Roll Body, flush with the far 6703 (tap
-   gently if needed).
+8. Push the Roll Driver's flat side into the non-flat side of the Roll Body until its shoulder seats on the
+   near 6703's inner race. The shaft's fit only locates it; step 17's bolts clamp both inner races.
 9. Identify the two servos (labeled 1 and 3); move the connector from motor 1 into motor 3.
 10. Press the connectors into the groove on each motor's top edge and slide each motor into the Tool
     Interface Body until it snaps.
@@ -379,16 +382,19 @@ Parts: [007.11](007-Bill-of-Materials.md#00711-tool-interface--gripper).
 15. Heat-shrink each connection as you solder it.
 16. Feed 4× 25 cm lengths of 28 AWG (black, red, blue, green) through the Roll Driver center hole and press
     into the Span Mount groove.
-17. Align and tighten the Roll Driver bolts into the Span Mount, keeping the wires seated, until slightly
-    proud.
-18. Thread an M2 washer and M2 nut onto each (use a flathead/hobby knife to spin the nut), holding while
-    tightening.
+17. Drop an M2 nut into each of the Span Mount's four nut pockets and press it past the crush ribs into the
+    hex trap at the pocket's floor. Set the Span Mount on the Roll Driver's 2 proud bolts, keeping the
+    wires seated, and tighten all 4 bolts into the nuts from the Roll Driver's side. The Span Mount's ring
+    then clamps both 6703 inner races against the Roll Driver's shoulder.
+18. Check that each bolt's end stands past its nut, and that the Roll Driver and Span Mount turn freely
+    together in the Roll Body. No washers.
 19. Remove the motor-cap bolt **without turning the motor** (turning misaligns zero and forces a reset).
 20. Feed the Roll Body wires into the motor's center hole without turning the motor; pull through until the
     Roll Driver nearly contacts the motor, matching the drive nubs near zero (Span Mount nubs on top at
     zero; the Span Mount Eye reads 90° when the Roll Body is pushed on).
 21. Gently push the Roll Driver into the motor, rocking the Span Mount to confirm engagement.
-22. Thread 2 M2 × 12 mm bolts into the Roll Body end holes with M2 nuts (leave the center empty).
+22. Drive 2 M2 × 20 mm bolts through the Roll Body's end holes and the roll motor's tab into M2 nuts
+    (leave the center empty). An M2 × 12 mm ends short of the tab.
 23. Thread 4 M2 × 16 mm bolts through the remaining holes with M2 washers.
 24. On the Span Motor (#1), remove the center screw and its plastic driver.
 25. Align the motor driver with the Span Mount hole and push into the 2 nubs at the Span Mount base.
@@ -409,9 +415,11 @@ Parts: [007.11](007-Bill-of-Materials.md#00711-tool-interface--gripper).
 36. Align the notch inside the Span Driver's bore with the motor's driver key.
 37. Push the Span Driver into place and secure with an M2.6 × 10 mm bolt, snug (over-tightening strips the
     mount).
-38. Clip a 1" #19 satin pin, chuck it, and ream the 2 small holes atop the Pinion Gear.
-39. Super-glue satin pins into the reamed holes with needle-nose pliers, cure, trim flush, sand.
-40. Place an M3 nut in the Pinion Gear.
+38. *Removed (CR-3A21).* The Pinion Gear takes no satin pins: the Pinion Bearing EXT's key carries the
+    torque.
+39. *Removed (CR-3A21),* with step 38.
+40. Press an M3 nut into the Pinion Gear's hex trap, past its crush ribs, which hold it while step 43's
+    bolt goes in.
 41. Press the remaining 2 MR128 bearings into both sides of the Static Finger.
 42. Slide the Pinion Gear into the Static Finger, horseshoe cutout toward the opening.
 43. Align the Pinion Bearing EXT with the short hash mark on the Pinion Gear (fits one way) and secure with an
@@ -426,7 +434,11 @@ Parts: [007.11](007-Bill-of-Materials.md#00711-tool-interface--gripper).
     end, with tweezers and a flathead as in step 18. Plug the connector back in if it was unplugged, and
     repeat step 35's check.
 47. Slide the Dynamic Finger into the Static Finger and close fully.
-48. Cut two yoga-mat pieces to the finger inside faces and hot-glue them as grip pads.
+48. Cut a length of the parallel gripper's silicone grip tubing for each finger
+    ([`grip_tube.scad`](../Hardware/Models/920-ParallelGripper/grip_tube.scad) owns its size, its length
+    and the grooves). Pull one over each finger from its tip, like a tight glove, until its end is flush
+    with the tip and the tube covers both of the finger's grooves; a wipe of isopropyl alcohol inside the
+    tube lets it slide, and evaporates. To replace a tube, pull it off.
 
 ### Claw gripper (alternate)
 Parts: [007.11](007-Bill-of-Materials.md#00711-tool-interface--gripper), the claw table. These steps replace
@@ -437,14 +449,18 @@ table, and its differences are in *italics*.
    toward the roll axis, the claw's closed position, and leave it there: it cannot be reached once the body
    is on.
 2. Press an MR128 bearing into each of the two seats in the Claw Body's upper plate, and one into each of the
-   Claw Cap's three seats, both from the inside.
+   Claw Cap's three seats, both from the inside. Then fit the cap bolts' 4 M3 nuts: press one into each of
+   the two hex traps in the upper plate's rear face, past the crush ribs, and from inside the body push
+   one down each of the two slots in the lower pillars' bosses until it seats over the bolt hole.
 3. As step 46 does for the Static Finger, unplug the connector if its wires are in the way, take out the 2
    bolts of step 26 with their washers and nuts, and push the Claw Body onto the Span Mount. Drive the 2 bolts
    back in from inside the body, through its lower plate, the Span Mount and the motor's tab, into the washers
    and nuts, held as in step 46, then plug the connector back in and check the motor as step 46 does.
-4. Slide a Claw Finger onto a Claw Axle's hex seat, its blade's flush face to the rear, and line its tapped
-   hole up with the seat's cross hole. Drive an M3 × 16 mm set screw in from the hub's far side, through the
-   seat, until it stands 1 mm under the hub. Slide the Claw Gear onto the seat in front of the finger, its
+4. Push an M3 nut into the nut slot across each of the Claw Axle's cross holes that this pivot uses, past the
+   slot's crush ribs, until it is centred on the hole. Slide a Claw Finger onto the axle's hex seat, its
+   blade's flush face to the rear, which closes the slot, and line its screw hole up with the seat's cross
+   hole. Drive an M3 × 16 mm set screw in from the hub's far side, through the hub and into the nut, until
+   its end stands 0.5 mm under the hub's surface; the hub's holes pass it, and the nut is its thread. Slide the Claw Gear onto the seat in front of the finger, its
    sector on the side away from the blade and the longer run of its teeth past the screw hole on the same side
    as the hub's teeth, and pin it the same way, in from its web's side. This is the drive pivot. *The
    4-finger's axle has three cross holes: the finger takes the end hole farther from the middle one, and the
@@ -464,8 +480,13 @@ table, and its differences are in *italics*.
    Gear's. Secure it with an M2.6 × 10 mm bolt dropped through the pinion's bore from its front end, snug, as
    step 37.
 10. Fit the Claw Cap onto the body's front face, its MR128s over the two axles' and the pinion's front
-    journals, the rim and the wall's front lip in its groove, and bolt it with 4 M3 × 10 mm bolts.
-11. Hot-glue a yoga-mat pad to each finger's grip face, as step 48.
+    journals, the rim and the wall's front lip in its groove. Bolt it with 2 M3 × 30 mm bolts through the
+    upper holes and 2 M3 × 16 mm through the lower, each into its nut from step 2. *The 4-finger's are
+    M3 × 60 mm and M3 × 30 mm.*
+11. Cut a length of the claw's silicone grip tubing for each finger
+    ([`grip_tube.scad`](../Hardware/Models/920-ParallelGripper/grip_tube.scad) owns its size and length),
+    and pull it on over the tip's round onto the arc until its end stands where the round begins, over
+    both of the arc's grooves, as step 48.
 
 ## 008.12 Firmware Configuration and Calibration
 Config: [006-Firmware-and-Calibration.md](006-Firmware-and-Calibration.md). Required before first use on a
