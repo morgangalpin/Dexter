@@ -30,7 +30,7 @@
 // MOTION. OPEN, deg: the drive pivot turns +OPEN about +Y (polar -OPEN), the follower -OPEN and the
 // pinion -claw_ratio() * OPEN; 0 is closed, the tips meeting on x = 0, and claw_open_max() is fully open.
 
-include <../print_fit.scad>
+include <../joints.scad>
 use <../900-ToolInterface/span_socket.scad>
 use <../c102_servo.scad>
 
@@ -200,20 +200,42 @@ function claw_mr128() = MR128;
 function claw_mr128_ring() = MR128_RING;
 // An MR128's seat, pressed.
 function claw_seat_d(cfg) = fit_bore(MR128[1], fit_clearances(cfg)[1]);
-// The cap's four M3 x 10 bolts (C-609), (x, z) on the seam, each in a pillar. The fingers' torque about
+// The cap's four M3 bolts, (x, z) on the seam, each in a pillar. The fingers' torque about
 // their axes reaches the housing as forces in the seam's plane on the three MR128s, so the bolts stand
 // round those, wide apart and close to them: outboard of each pivot, beside the pinion, and mirrored, so that
 // the span bolts' heads (span_socket.scad's S4) have a clear line in from the front.
-BOLT = [3.000, 5.500, 3.000, 10.000];            // C-609 ISO 4762: d, head d, head h, length
+//
+// THE NUTS (CR-3A21, specs/004.1 row 36a). Each bolt passes its pillar at the slip clearance and ends in an
+// M3 nut, so the cap comes off and goes back without wearing a thread in the print:
+//   - the upper pair run right through the pillar and the upper plate U1 into a nut in an axial trap with
+//     crush ribs, open on U1's rear face (claw_cheek_y()[0]), where the rear MR128 seats leave room; the
+//     trap runs in to JOINT_MIN_WALL short of U1's front face, so the nut sits as deep as U1 allows and
+//     the 4-finger's M3 x 60, the longest the run takes, still ends past it;
+//   - the lower pair end in a nut in a side-slot trap with crush ribs (../joints.scad, nut_trap), in a
+//     boss on the pillar behind the gear plane, claw_trap_y(); the slot runs up into the cavity, so the
+//     nut goes in before the pivots, and its flats face the pinion.
+// The pillars are R2.65, so the Ø3.3 holes leave JOINT_MIN_WALL; the upper pair stand 0.1 and the lower
+// pair 0.2 further out than the tapped design's, which keeps each pillar's margin off what turns past it.
+BOLT = [3.000, 5.500, 3.000];                    // ISO 4762 M3: d, head d, head h
 BOLT_SINK = 0.200;                               // the head under the cap's front face
-PILLAR_R  = 2.500;                               // a bolt's pillar, round its tapped hole
+PILLAR_R  = 2.650;                               // a bolt's pillar, round its clearance hole
 function claw_cap_bolt() = BOLT;
-function claw_cap_bolts() = [[21.7, 42], [-21.7, 42], [23.7, 23.2], [-23.7, 23.2]];
+function claw_cap_bolts() = [[21.8, 42], [-21.8, 42], [23.9, 23.2], [-23.9, 23.2]];
 function claw_pillar_r() = PILLAR_R;
-// Where a bolt's head seats in its recess, and where its end stands in the body.
+// Bolt i's length: the upper pair (i < 2) through U1 and their nut, the lower pair through their nut.
+function claw_bolt_upper(i) = i < 2;
+function claw_cap_bolt_l(i) = claw_fingers() == 2 ? (claw_bolt_upper(i) ? 30 : 16) : (claw_bolt_upper(i) ? 60 : 30);
+// Where a bolt's head seats in its recess, and where bolt i's end stands in the body.
 function claw_bolt_seat_y() = claw_cap_y()[1] - BOLT[2] - BOLT_SINK;
-function claw_bolt_end_y() = claw_bolt_seat_y() - BOLT[3];
+function claw_bolt_end_y(i) = claw_bolt_seat_y() - claw_cap_bolt_l(i);
 function claw_bolt_recess_d() = fit_bore(BOLT[1], FIT_SLIP);
+// The lower pair's traps along y: behind the gear plane by FIT_RUN and a wall; the nut bears on the +y end.
+function claw_trap_y() = let(y1 = claw_teeth_y()[0] - FIT_RUN - JOINT_MIN_WALL) [y1 - nut_trap_depth("M3"), y1];
+// The upper pair's nut traps open on U1's rear face and run in to a wall short of its front face, the nut
+// bearing on the trap's floor.
+function claw_rear_trap_y() = [claw_cheek_y()[0], claw_cheek_y()[1] - JOINT_MIN_WALL];
+// The lower boss's radius round its bolt: the trap's vertex and a wall.
+function claw_trap_boss_r() = joint_hex_r(nut_trap_af("M3")) + JOINT_MIN_WALL;
 // The wall's rim, in a groove in the cap, each as a pair of faces at their distances in from the outline,
 // along y from the seam: the cap's lip outside the groove, 1 thick at the mouth; the rim's two faces, each
 // tapering `RIM[2]` over its length; and the groove's, FIT_SLIP off them.
@@ -288,9 +310,20 @@ function claw_root_r() = ROOT_R;
 function claw_blade_fillet() = BLADE_F;
 function claw_screw() = SCREW;
 function claw_screw_dir(s = 1) = s > 0 ? SCREW_A : 180 - SCREW_A;
+// THE SET SCREW'S NUT (CR-3A21, specs/004.1 row 36b). The screw's thread is an M3 nut captured in the seat,
+// in a blind side-slot trap across each cross hole (../joints.scad, nut_trap), its axis on the screw's
+// line and centred on the pivot, its slot running out of the seat square to that line, so the nut drops
+// in before the hub or the gear slides on and closes it. The hub's and the gear's holes pass the screw at
+// the slip clearance on both sides, and it pins them in shear there. The screw stands SCREW_SHIFT toward
+// its way in, so the hole's stop under the blade, 0.5 past its end, leaves JOINT_MIN_WALL with the
+// clearance hole.
+SCREW_SHIFT = 0.500;
+function claw_screw_shift() = SCREW_SHIFT;
+// The nut trap's slot, from the pivot out past the seat's vertex on that side.
+function claw_screw_slot() = claw_hex_af() / 2 / cos(30) + 0.5;
 // Where the set screw's hole stops under the blade, from the pivot: 0.5 past the screw's end, so that the
 // wall it leaves to the shank's inner edge holds.
-function claw_screw_stop() = SCREW[1] / 2 + 0.500;
+function claw_screw_stop() = SCREW[1] / 2 - SCREW_SHIFT + 0.500;
 
 // The centreline's arc radius, and the tip's centre with the shank upright, its centreline at x = e:
 // (e - Rc (1 - cos A), Ls + Rc sin A).
@@ -340,7 +373,7 @@ function claw_screw_off_teeth() = let(a = claw_hub_arc(), h = asin(fit_bore(SCRE
     min(a[0] - (SCREW_A + h), SCREW_A + 180 - h - a[1]);
 
 // The wall from the set screw's hole's stop, at its corner on the teeth's side, to the shank's inner edge.
-function claw_screw_wall() = let(a = SCREW_A, l = claw_lean(), c = claw_screw_stop() * [cos(a), sin(a)] - fit_pin(SCREW[0], FIT_TAP) / 2 * [sin(a), -cos(a)])
+function claw_screw_wall() = let(a = SCREW_A, l = claw_lean(), c = claw_screw_stop() * [cos(a), sin(a)] - fastener_clear_d("M3") / 2 * [sin(a), -cos(a)])
     c.x * cos(l) + c.y * sin(l) - (claw_base() - BLADE_W / 2);
 
 // How far each pillar stands off what turns past it: the upper +X one off the sector's end, past which
@@ -350,8 +383,11 @@ function claw_pillar_sector_end() = let(d = claw_cap_bolts()[0] - claw_pivot(), 
 function claw_pillar_hub() = norm(claw_cap_bolts()[0] - claw_pivot()) - claw_hub_r() - FIT_RUN - PILLAR_R;
 function claw_pillar_teeth() = norm(claw_cap_bolts()[2] - span_axis()) - PILLAR_R - claw_teeth_tunnel_r();
 function claw_pillar_tips() = norm(claw_cap_bolts()[2] - claw_pivot()) - PILLAR_R - claw_sector_tip_r() - FIT_RUN;
-// The pillar's wall round a tapped hole, and the rim's width at its end.
-function claw_pillar_wall() = PILLAR_R - fit_pin(BOLT[0], FIT_TAP) / 2;
+// The pillar's wall round its clearance hole, and the rim's width at its end.
+function claw_pillar_wall() = PILLAR_R - fastener_clear_d("M3") / 2;
+// The lower boss off the pinion's tunnel, and how far each bolt ends past its nut's far face.
+function claw_trap_boss_shank() = norm(claw_cap_bolts()[2] - span_axis()) - claw_trap_boss_r() - claw_shank_tunnel_r();
+function claw_bolt_past_nut(i) = (claw_bolt_upper(i) ? claw_rear_trap_y()[1] : claw_trap_y()[1]) - fastener_nut_h("M3") - claw_bolt_end_y(i);
 function claw_rim_tip() = claw_rim_inner(1) - claw_rim_outer(1);
 
 assert(claw_fingers() == 4 || claw_keel_front() >= claw_finger_y()[1], "the sleeve's front stands behind the fingers' front");
@@ -359,10 +395,12 @@ assert(claw_pillar_sector_end() >= 0, str("the upper pillar stands ", claw_pilla
 assert(claw_pillar_hub() >= 0, str("the upper pillar stands ", claw_pillar_hub(), " off the hub's room"));
 assert(claw_pillar_teeth() >= 0, str("the lower pillar stands ", claw_pillar_teeth(), " off the teeth's room"));
 assert(claw_pillar_tips() >= 0, str("the lower pillar stands ", claw_pillar_tips(), " off the sector's tips"));
-assert(claw_pillar_wall() >= 1.0, str("the pillar's wall round its thread is ", claw_pillar_wall()));
+assert(claw_pillar_wall() >= JOINT_MIN_WALL, str("the pillar's wall round its hole is ", claw_pillar_wall()));
 assert(claw_rim_tip() >= 1.0, str("the rim's end is ", claw_rim_tip(), " wide"));
-assert(claw_bolt_end_y() - 1 >= claw_keel_front() - 1, "the cap's bolts' holes reach the sleeve");
-assert(2 * claw_hub_r() - claw_screw()[1] >= 1.0, "the set screw stands proud of the hub");
+assert(claw_trap_boss_shank() >= 0, str("the lower trap's boss stands ", claw_trap_boss_shank(), " off the pinion's tunnel"));
+for (i = [0 : 3]) assert(claw_bolt_past_nut(i) >= 0, str("cap bolt ", i, " ends ", -claw_bolt_past_nut(i), " short of its nut's far face"));
+assert(claw_hub_r() - claw_screw()[1] / 2 - SCREW_SHIFT >= 0.5, "the set screw stands proud of the hub");
+assert(claw_hex_af() / 2 - nut_trap_depth("M3") / 2 >= JOINT_MIN_WALL, "the set screw's nut trap thins the seat");
 assert(claw_screw_off_teeth() >= 0, str("the set screw's hole reaches ", -claw_screw_off_teeth(), " deg into the hub's teeth"));
 assert(claw_screw_wall() >= 1.0, str("the set screw's hole stops ", claw_screw_wall(), " off the shank's inner edge"));
 assert(claw_pinion_wall("revised") >= 1.0, str("the pinion's journal wall is ", claw_pinion_wall("revised")));

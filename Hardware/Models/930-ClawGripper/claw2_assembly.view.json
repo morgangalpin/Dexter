@@ -6,8 +6,8 @@
     {"name": "Fingers", "role": "the claw's jaws: the drive finger turns the follower through their hubs' teeth, 1:1", "parts": [
       {"id": "drive_finger", "name": "Claw Finger, the drive's, on the gear's seat", "pn": "#930-001", "color": "#3a6b8f"},
       {"id": "follow_finger", "name": "Claw Follower Finger, on the follower axle's seat", "pn": "#930-007", "color": "#3a6b8f"},
-      {"id": "drive_screws", "name": "M3 × 16 set screws, the drive axle's, in its fingers and the gear", "pn": "M3 × 16 set screw", "color": "#8a8f94"},
-      {"id": "follow_screws", "name": "M3 × 16 set screws, the follower axle's, in its fingers", "pn": "M3 × 16 set screw", "color": "#8a8f94"}]},
+      {"id": "drive_screws", "name": "M3 × 16 set screws, the drive axle's, through its fingers and the gear into nuts in its seat", "pn": "M3 × 16 set screw, M3 nut", "color": "#8a8f94"},
+      {"id": "follow_screws", "name": "M3 × 16 set screws, the follower axle's, through its fingers into nuts in its seat", "pn": "M3 × 16 set screw, M3 nut", "color": "#8a8f94"}]},
     {"name": "Gears", "role": "the pinion drives the gear's sector 3.4:1", "parts": [
       {"id": "claw_body", "name": "Claw Body, on the Span Mount's column and strake", "pn": "#930-003", "color": "#c98a3a"},
       {"id": "claw_wall", "name": "Claw Finger Wall, in the body's opening, round the blades", "pn": "#930-008", "color": "#c9c23a"},
@@ -17,7 +17,7 @@
       {"id": "drive_axle", "name": "Claw Axle, the drive pivot's", "pn": "#930-006", "color": "#6b8f3a"},
       {"id": "follow_axle", "name": "Claw Axle, the follower pivot's, turned 60° on its hex", "pn": "#930-006", "color": "#6b8f3a"},
       {"id": "claw_bearings", "name": "Bearings: the five MR128s, each axle's in the rear wall and the cap, the pinion's in the cap", "pn": "MR128", "color": "#dcdcdc"},
-      {"id": "cap_fasteners", "name": "M3 × 10 bolts, the four that hold the cap to the body", "pn": "C-609", "color": "#8a8f94"}]},
+      {"id": "cap_fasteners", "name": "M3 × 30 and M3 × 16 bolts, the four that hold the cap to the body, into nuts in its traps", "pn": "M3 × 30, M3 × 16, M3 nut", "color": "#8a8f94"}]},
     {"name": "Span", "role": "the gripper's mount, bolted to the Roll Driver's end, and the span XL-320 on it", "parts": [
       {"id": "span_mount", "name": "Span Mount, revised", "pn": "#912-001", "color": "#e0a458"},
       {"id": "strake", "name": "Strake, in the Span Mount's slot", "pn": "C-502", "color": "#303030"},
@@ -30,8 +30,8 @@
       {"id": "roll_bearings", "name": "Bearings: the two 6703s", "pn": "6703", "color": "#dcdcdc", "shown": false},
       {"id": "roll_servo", "name": "Roll XL-320's case", "pn": "C-102", "color": "#3c4250", "shown": false},
       {"id": "roll_horn", "name": "Roll XL-320's horn", "pn": "C-102", "color": "#9aa3ad", "shown": false},
-      {"id": "roll_fasteners", "name": "M2 × 20 bolts, washers and nuts, on the roll bolt circle", "pn": "M2 × 20, M2 washer, M2 nut", "color": "#8a8f94", "shown": false},
-      {"id": "roll_pins", "name": "Satin pins", "pn": "#19 satin pin", "color": "#c0c0c0", "shown": false}]}
+      {"id": "roll_fasteners", "name": "M2 × 20 bolts on the roll bolt circle, into nuts in the Span Mount's hex traps", "pn": "M2 × 20, M2 nut", "color": "#8a8f94", "shown": false},
+      {"id": "rb_fasteners", "name": "M2 × 20 bolts through the Roll Body and the roll XL-320's tab, into nuts", "pn": "M2 × 20, M2 nut", "color": "#8a8f94", "shown": false}]}
   ],
   "labels": [
     {"at": [0, 0, 41.7], "text": "Claw Body's socket ceiling on the Span Mount's column top"},
