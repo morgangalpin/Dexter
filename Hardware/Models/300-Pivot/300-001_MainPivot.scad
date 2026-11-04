@@ -13,7 +13,9 @@
 //                         the side faces, and D2 with them, stand the slip
 //                         clearance back from the Pivot Skirt's collar
 //                         (#100-003 O4) all the way up, but for a pad at each
-//                         of its three screws (skirt_pads).
+//                         of its three screws (skirt_pads); and the joints that
+//                         bolt the motor end caps on and pinch J1's strakes
+//                         (FASTENING).
 //
 // FRAME. J1 on +Z through the origin, D1's face at z = 0, on the 6810's inner
 // race. J2 parallel to +X at z J2_Z, the J2 end face at J2_END_X.
@@ -89,13 +91,39 @@
 //     H6, H7 holes on the M3 screw           slip: SIDE_D's 0.25 a side is
 //                                            already more, so it stays
 //
-// H4 and H5 keep the reference's Ø3.0: the motor end caps' M3 screws, whose
-// heads sit in #312-001's counterbores, cut their own thread in them. H8 keeps
-// its size, since 008.4 puts nothing in it.
+//     H4, H5 on the cap screws' M3       slip: fastener_clear_d()
+//     T1, T2, P1 traps on the M3 nut     slip: nut_trap() (../joints.scad)
+//     P1 holes on the M3 set screw       slip
+//
+// H8 keeps its size, since 008.4 puts nothing in it.
+//
+// FASTENING (../joints.scad), revised only; the previous config keeps D3 and E2
+// and the reference's Ø3.0 H4 and H5:
+//
+//     T1  J1 cap nuts     an M3 nut under each H4 hole, its bearing face on
+//                         D3's floor (J1_WINDOW[0]), slid in along a side slot
+//                         from D2's face; the slot replaces D3
+//     T2  J2 cap nuts     the same under each H5 hole, on E2's floor
+//                         (J2_WINDOW[0]), from E1's face; it replaces E2
+//     R1  J1 face relief  D1's face stands RELIEF[1] back inside RELIEF[0], so
+//                         the cap screws (#311-001, FASTENING) clamp the 6810's
+//                         inner race, not the cap's top face
+//     R2  J2 face relief  the same on the J2 end face
+//     P1  J1 pinches      an M3 set screw (C-606) into each S1 slot at
+//                         PINCH_Z, through a nut trapped mid-wall, its slot
+//                         running down to D1's face; the screw presses the
+//                         strake onto the slot's inner wall. At 90 deg the wall
+//                         ends at N1. J2's drum has no pinch: its wall outside
+//                         S2 is 1.9 thick, less than a nut and two walls; the
+//                         motor band (#300-005) and the Arm Body's bearings hold
+//                         J2's strakes.
+//
+// Each wall these leave is asserted to JOINT_MIN_WALL: the lock screws' by
+// thread_lock_screw(), the traps' floors by fastening_walls().
 
 include <BOSL2/std.scad>
 include <BOSL2/rounding.scad>
-include <../print_fit.scad>
+include <../joints.scad>
 use <../100-Base/100-002_BaseCodeDisc.scad>
 use <../100-Base/100-003_PivotSkirt.scad>
 
@@ -169,6 +197,10 @@ TRAPS     = [[180, undef, true], [135, undef, false], [-135, undef, false],
 TOP_HOLE  = [2.000, 5.000];           // H8 Ø, depth
 TOP_HOLES = [[30, 22], [30, -22], [-25, 0]];
 TOP_HOLE_SLOPE = 22.181;               // the outer two's floors rise at 45° beyond this |y|
+// FASTENING, revised
+RELIEF    = [25.250, 0.300];           // R1, R2: radius, depth; outside the caps' top faces (r 24.95),
+                                       // inside the 6810's inner race (r 25 .. 27.25)
+PINCH_Z   = 6.000;                     // P1's screws above D1's face
 
 function cone_r(x) = CONE[0] - CONE[1] * (X_FACE - x);
 
@@ -216,7 +248,27 @@ module slots_2d(turn, tight, cfg) rotate(turn) for (a = [0 : 90 : 270])
         translate([s[0] - s[1] / 2, -s[2] / 2])
             square([s[1], s[2]]);
 
-module pins_2d(turn) rotate(turn) for (a = [45 : 90 : 315]) rotate(a) translate([J1_PIN[0], 0]) circle(d = PIN_D, $fn = 48);
+function pin_d(cfg) = cfg == "previous" ? PIN_D : fastener_clear_d("M3");
+module pins_2d(turn, cfg) rotate(turn) for (a = [45 : 90 : 315]) rotate(a) translate([J1_PIN[0], 0]) circle(d = pin_d(cfg), $fn = 48);
+
+// T1, T2: an M3 nut under each of pins_2d()'s holes, its bearing face `seat`
+// in from the face, its side slot running out past r_out.
+module cap_nut_traps(turn, seat, r_out) rotate(turn) for (a = [45 : 90 : 315]) rotate(a)
+    translate([J1_PIN[0], 0, seat]) mirror([0, 0, 1]) nut_trap("M3", side_slot = r_out - J1_PIN[0] + 1);
+
+// R1, R2: the face inside the 6810's inner race, stood back.
+module face_relief() down(epsilon) cylinder(r = RELIEF[0], h = RELIEF[1] + epsilon);
+
+// P1: a lock screw into each S1 slot, from the slot's outer face to D2's
+// face, or at 90 deg to N1's floor; its nut's slot runs down to D1's face.
+function pinch_r_in(a, cfg) = let (s = strake_slot(a == 180 ? SLOT_TIGHT : SLOT, cfg)) s[0] + s[1] / 2;
+function pinch_r_out(a) = a == 90 ? NOTCH[0] - NOTCH[1] : drum_d() / 2;
+module strake_pinches(cfg) for (a = [0 : 90 : 270]) rotate(a) up(PINCH_Z) mirror([0, 0, 1])
+    thread_lock_screw("M3", pinch_r_in(a, cfg), pinch_r_out(a), PINCH_Z);
+
+// The traps' floors: T1's over D2's underside, which stands outside D1, and
+// T2's behind R2.
+function fastening_walls(cfg) = [J1_WINDOW[0] - land_h(cfg), J2_WINDOW[0] - RELIEF[1]];
 
 // --- Part --------------------------------------------------------------------
 module body(cfg = config) {
@@ -418,9 +470,14 @@ module j1_cuts(cfg) {
     down(epsilon) {
         cylinder(d = BORE_D, h = BODY_Z[1] + 2 * epsilon);                       // H1
         linear_extrude(J1_SLOT_TOP + epsilon) slots_2d(0, true, cfg);            // S1
-        linear_extrude(J1_PIN[1] + epsilon) pins_2d(0);                          // H4
+        linear_extrude(J1_PIN[1] + epsilon) pins_2d(0, cfg);                     // H4
     }
-    up(J1_WINDOW[0]) linear_extrude(J1_WINDOW[1] - J1_WINDOW[0]) windows_2d(0);  // D3
+    if (cfg == "previous") up(J1_WINDOW[0]) linear_extrude(J1_WINDOW[1] - J1_WINDOW[0]) windows_2d(0);  // D3
+    else {
+        cap_nut_traps(0, J1_WINDOW[0], drum_d() / 2);                            // T1
+        face_relief();                                                            // R1
+        strake_pinches(cfg);                                                      // P1
+    }
 }
 
 // The J2 end's cuts in a frame whose +Z is +X, origin on the end face.
@@ -429,9 +486,13 @@ module j2_frame() translate([J2_END_X, 0, J2_Z]) rotate([0, -90, 0]) children();
 module j2_cuts(cfg) j2_frame() {
     down(epsilon) {
         linear_extrude(J2_END_X - J2_SLOT_X + epsilon) slots_2d(45, false, cfg); // S2
-        linear_extrude(J2_END_X - J2_PIN_X + epsilon) pins_2d(45);              // H5
+        linear_extrude(J2_END_X - J2_PIN_X + epsilon) pins_2d(45, cfg);         // H5
     }
-    up(J2_WINDOW[0]) linear_extrude(J2_WINDOW[1] - J2_WINDOW[0]) windows_2d(45); // E2
+    if (cfg == "previous") up(J2_WINDOW[0]) linear_extrude(J2_WINDOW[1] - J2_WINDOW[0]) windows_2d(45); // E2
+    else {
+        cap_nut_traps(45, J2_WINDOW[0], J2_DRUM_D / 2);                         // T2
+        face_relief();                                                           // R2
+    }
 }
 
 // H2 runs into H1 through a passage from its -X end to H1's +X tangent. In
@@ -656,6 +717,7 @@ function notch_round_section(w, v, d, reach, k = 16) = let (
 
 module main_pivot(cfg = config) {
     $side = side_apothem(cfg);
+    for (w = fastening_walls(cfg)) assert(cfg == "previous" || w >= JOINT_MIN_WALL, str("a cap nut trap's floor is ", w, " thick"));
     difference() {
         union() {
             difference() {
