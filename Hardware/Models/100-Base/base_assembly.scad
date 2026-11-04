@@ -60,11 +60,20 @@
 // motor 1.0 of it up and the drive the other 4.0 down.
 //
 // STRAKES. Six 133 mm CF strakes (C-501) in alternate slots, three
-// epoxied in each part (008.2 step 2): the Mount's three bottomed in its
+// in each part (008.2 step 2): the Mount's three bottomed in its
 // slots, on 30°, 150° and 270°; the Long's three on 90°, 210° and 330°,
 // standing STRAKE_PROUD above its top face (008.2 step 3, "~6 mm"). The
 // all-threads (008.4 steps 12–16) are 105 mm M3, three in alternate holes,
 // from the holder's flange face up through the Long.
+//
+// J1'S JOINTS (300-001_MainPivot.scad, FASTENING), turning with the pivot:
+// J1's four strakes (#300-003) in the pivot's S1 slots and on the motor's
+// flats, its strake pinches and the cap screws' nuts, where
+// ../300-Pivot/pivot_hardware.scad puts them in the pivot's frame; the cap
+// screws in the End Cap's counterbores (#311-001 cap_screws()); and the
+// Motor Band (#300-005) round the motor, its mid-plane motor_band_station()
+// below the motor's rear, inside the Long's windows, with its set screws on
+// the strakes and their nuts.
 //
 // GEOMETRY. The 100-Base parts are the binary mesh cache `render.rs
 // 100-Base --meshes` builds in out/asm/, so run it first. Building them here
@@ -96,6 +105,8 @@ use <../600-StrainWave/630-006_FlexSplineCap.scad>
 use <../600-StrainWave/c201_spline_seat.scad>
 use <../c101_motor.scad>
 use <../300-Pivot/311-001_MotorEndCapBase.scad>
+use <../300-Pivot/300-005_MotorBand.scad>
+use <../300-Pivot/pivot_hardware.scad>
 
 part     = "all";   // "all", or one name from PARTS for per-part export
 section  = false;   // true cuts the model on the XZ plane
@@ -220,6 +231,20 @@ module hub_screws() color("#6f7782") translate([0, 0, ATTACH_Z]) rotate([180, 0,
   }
 module holder()  color("#c65f4f") translate([0, 0, HOLDER_Z]) rotate(SLOT_TURN) rotate([180, 0, 0]) printed("110-002");
 
+// J1's joints. The pivot's frame, as pivot() places it; the End Cap's; the
+// band's, in the End Cap's.
+module pivot_frame() translate([0, 0, LONG_TOP_Z]) rotate(PIVOT_TURN) children();
+module cap_frame()   translate([0, 0, CAP_Z]) children();
+module band_frame()  cap_frame() translate([0, 0, CAP_SEAT - motor_band_station()]) children();
+module j1_strakes()      color("#29292e") pivot_frame() pivot_strakes("j1");
+module j1_cap_screws()   color("#6f7782") cap_frame() cap_screws();
+module j1_cap_nuts()     color("#8a929b") pivot_frame() cap_nuts("j1");
+module j1_pinch_screws() color("#6f7782") pivot_frame() pinch_screws();
+module j1_pinch_nuts()   color("#8a929b") pivot_frame() pinch_nuts();
+module band()            color("#7fb069") band_frame() import("../300-Pivot/out/asm/300-005.stl", convexity = 6);
+module band_screws()     color("#6f7782") band_frame() motor_band_screws();
+module band_nuts()       color("#8a929b") band_frame() motor_band_nuts();
+
 module tube(od, id, h) difference() { cylinder(d = od, h = h); translate([0, 0, -1]) cylinder(d = id, h = h + 2); }
 
 BEARINGS = [["bearing_lower", BRG_LOW], ["bearing_upper", BRG_UP]];
@@ -250,7 +275,8 @@ module threads() color("#6f7782") for (a = [0 : 120 : 240])
 
 PARTS = ["plate", "mount", "clamp", "long", "strakes_mount", "strakes_long", "threads", "disc",
          "pivot", "skirt", "end_cap", "motor", "coupler", "grub_screw", "coupler_nut", "attach", "hub_screws", "fs_cap", "flexspline", "wave_gen",
-         "circular_spline", "holder", "bearing_lower", "bearing_upper"];
+         "circular_spline", "holder", "bearing_lower", "bearing_upper",
+         "j1_strakes", "j1_cap_screws", "j1_cap_nuts", "j1_pinch_screws", "j1_pinch_nuts", "band", "band_screws", "band_nuts"];
 
 module draw(p) {
   if (p == "plate")           plate();
@@ -277,6 +303,14 @@ module draw(p) {
   if (p == "holder")          holder();
   if (p == "bearing_lower")   bearing(BRG_LOW);
   if (p == "bearing_upper")   bearing(BRG_UP);
+  if (p == "j1_strakes")      j1_strakes();
+  if (p == "j1_cap_screws")   j1_cap_screws();
+  if (p == "j1_cap_nuts")     j1_cap_nuts();
+  if (p == "j1_pinch_screws") j1_pinch_screws();
+  if (p == "j1_pinch_nuts")   j1_pinch_nuts();
+  if (p == "band")            band();
+  if (p == "band_screws")     band_screws();
+  if (p == "band_nuts")       band_nuts();
   for (b = BEARINGS, r = RACES) if (p == str(b[0], "_", r)) color("#dcdcdc") bearing_race(b[1], r);
 }
 
