@@ -172,14 +172,17 @@ drawing (`Hardware/Reference/XB1-AS-C-32.pdf`).*
 ### Main Pivot (J2) and Arm Body (J3 support / L2)
 
 The **Main Pivot** is the printed shoulder housing carrying the J2 encoder disk and the J2 pivot motor; its
-short/long ends are stiffened with bonded CF strakes and it mounts onto the base via a pressed bearing and
-all-thread tie rods. The **Arm Body** forms the L2 span (J2→J3) as a 1" CF square tube bonded into
-a printed body, and additionally carries the **belt directors** — printed, bearing-guided pulleys that route
+short/long ends are stiffened with CF strakes and it mounts onto the base via a pressed bearing and
+all-thread tie rods. The **Arm Body** forms the L2 span (J2→J3) as a 1" CF square tube held in a socket
+of a printed body ([004.1](004.1-Joints.md#links-l2-and-l3)), and additionally carries the
+**belt directors** — printed, bearing-guided pulleys that route
 the J4/J5 drive belts along the arm to the differential. The L2 link length is specified in
 [003](003-Kinematics.md#link-lengths); the tube cut length that realizes it is specified in
 [C-504](007.1-Parts-Catalog.md#c-504--braided-carbon-fibre-square-tube-1) and listed in
-[007.5](007-Bill-of-Materials.md#0075-arm-body). The socket carries a concentric 25.5 × 25.5 mm chamfered
-mandrel inside its 29 mm pocket, so the tube is lapped on both faces of its wall rather than one.
+[007.5](007-Bill-of-Materials.md#0075-arm-body). The tube bottoms on its socket's floor and is clamped by a
+collar on the box's face, as [004.1](004.1-Joints.md#links-l2-and-l3) states. **The reading that the socket
+carries a concentric 25.5 × 25.5 mm mandrel inside its 29 mm pocket is withdrawn**: the Arm Body has no
+mandrel, and the socket is an open square pocket.
 
 ## Wrist and differential (J4–J5)
 
@@ -371,7 +374,8 @@ intersection** (where the J3 and downstream axes meet), the internal and externa
 belt drives across the elbow, and the L3 span (J3→J4) as a 0.75" CF tube. As with the Arm Body, the L3 link
 length is specified in [003](003-Kinematics.md#link-lengths) and its tube cut length in
 [C-505](007.1-Parts-Catalog.md#c-505--braided-carbon-fibre-square-tube-075). The L3 joint is a spigot
-rather than a socket: the tube slides over a printed plug on the hub.
+rather than a socket: the tube slides over a printed plug on the hub
+([004.1](004.1-Joints.md#links-l2-and-l3)).
 
 ## Tool interface (roll + grip)
 

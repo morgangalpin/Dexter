@@ -342,12 +342,12 @@ anything version 3 does not independently specify
 ### CR-3A10: L2/L3 cut lengths corrected; the comparison link set identified as version 1
 
 - **Affects:** [003 §Link lengths](specs/003-Kinematics.md#link-lengths),
-  [007 §007.1](specs/007-Bill-of-Materials.md#0071-glue-rig-assembly),
+  [007 §007.1](specs/007-Bill-of-Materials.md#0071-span-gauges),
   [007.5](specs/007-Bill-of-Materials.md#0075-arm-body),
   [007.7](specs/007-Bill-of-Materials.md#0077-end-arm-hub),
   [007.1 §3](specs/007.1-Parts-Catalog.md#3-belts-and-pulleys) and
   [§5](specs/007.1-Parts-Catalog.md#5-structural-composites-and-metal-stock),
-  [007.2 §Tooling](specs/007.2-Printed-Parts.md#tooling--glue-rigs),
+  [007.2 §Tooling](specs/007.2-Printed-Parts.md#tooling--span-gauges),
   [009](specs/009-Design-Completion.md); `Hardware/Models/PART-INDEX.md`.
 - **Amends:** [CR-3A4](#cr-3a4-revised-link-geometry) (the comparison link set and the derived cut
   lengths), [CR-3A8](#cr-3a8-wrist-tooth-count-decomposition-design-status-consolidated-into-009) (both
@@ -1522,7 +1522,7 @@ anything version 3 does not independently specify
     corrected part directly and states the span once, as `L3_SPAN` (307.500). The superseded mesh stays in
     `Reference/superseded/` as the record of the part as shipped.
   - **950-Tooling, fits:** a rig meets the parts it holds as the robot's own mating parts do
-    ([007.2](specs/007.2-Printed-Parts.md#tooling--glue-rigs)). `config="revised"` draws the slip fit on
+    ([007.2](specs/007.2-Printed-Parts.md#tooling--span-gauges)). `config="revised"` draws the slip fit on
     the L2 rig's boss, collar and key, the Ex Gear rig's ring, keys and M3 holes, and the L3 rig's tab,
     rim and four tubes, which enter the End Arm Hub's peg holes as the New Belt Pulley's pegs do. It
     draws the press fit on the L3 rig's boss in its 6703 and on the L2 rig's ear slots, which are
@@ -1652,7 +1652,26 @@ anything version 3 does not independently specify
   [`Hardware/Models/PART-INDEX.md`](Hardware/Models/PART-INDEX.md); the parts `#120-001`, `#300-001`,
   `#300-002`, `#300-005` Motor Band (new), `#300-006` strake (new), `#311-001`, `#312-001`,
   `c101_motor.scad`, `pivot_hardware.scad` (new) and `long_hardware.scad` (new), and the base and pivot
-  assemblies.
+  assemblies;
+  B1: [004 § Main Pivot and Arm Body](specs/004-Mechanical-Architecture.md#main-pivot-j2-and-arm-body-j3-support--l2)
+  and [§ End Arm Hub](specs/004-Mechanical-Architecture.md#end-arm-hub-j3j4-region),
+  [007 § 007.1](specs/007-Bill-of-Materials.md#0071-span-gauges), [§ 007.5](specs/007-Bill-of-Materials.md#0075-arm-body),
+  [§ 007.6](specs/007-Bill-of-Materials.md#0076-differential), [§ 007.7](specs/007-Bill-of-Materials.md#0077-end-arm-hub),
+  [§ 007.9](specs/007-Bill-of-Materials.md#0079-external-gear-mount--differential-motors),
+  [§ 007.10](specs/007-Bill-of-Materials.md#00710-wire-harness) and
+  [§ Aggregate](specs/007-Bill-of-Materials.md#aggregate-hardware-quantities-whole-robot),
+  [007.1 §5](specs/007.1-Parts-Catalog.md#5-structural-composites-and-metal-stock), [§6](specs/007.1-Parts-Catalog.md#6-fasteners)
+  and [§8](specs/007.1-Parts-Catalog.md#8-consumables-and-tooling),
+  [007.2](specs/007.2-Printed-Parts.md), [008.1](specs/008-Assembly.md#0081-tube-spans) (renamed from Glue
+  Rig Assembly), [008.10](specs/008-Assembly.md#00810-wire-harness) step 5,
+  [009 § Link member lengths](specs/009-Design-Completion.md#link-member-lengths) and
+  [§ Fastened joints](specs/009-Design-Completion.md#fastened-joints),
+  [009.2](specs/009.2-Test-Build-Manifest.md), [`Hardware/Models/PART-INDEX.md`](Hardware/Models/PART-INDEX.md)
+  and [`Hardware/Models/README.md`](Hardware/Models/README.md); the parts `#200-007` L2 Tube Collar and
+  `#200-008` Spacer Tube Collar (new) with `tube_collar.scad` (new), `#420-001`, `#420-004` L3 Pinch Pad
+  (new), `#730-001`, `#730-003` L3 Lap Collar (new), `#800-006`, `SpanGauge_L2`, `SpanGauge_ExGear` and
+  `SpanGauge_L3` with `span_gauge.scad` (new), the six span glue rigs (retired), and the arm body, end arm,
+  differential and robot assemblies.
 - **Was:** 36 interfaces held by adhesive: 28 epoxy bonds (CF tubes in sockets, strakes in slots, motors
   in their end caps, end caps on the Main Pivot, the elbow halves, nuts in traps, pulleys on rods), 5
   cyanoacrylate and 3 hot glue. Tube lengths were set in glue rigs, and replacing a motor, bearing or link
@@ -1675,6 +1694,21 @@ anything version 3 does not independently specify
   register rows name each joint. The Base Long's lower 6810 can be driven out through new drift notches,
   the Pivot Code Disk, which nothing held, is screwed to the pivot, and two of J1's strakes are cut short
   (`#300-006`) so that they stop below the J2 strakes they crossed.
+
+  **B1, the tube ends** (register #9–#12, #18, #21 and #29): each tube bottoms on a datum at one end and is
+  clamped at the other ([004.1 § Links L2 and L3](specs/004.1-Joints.md#links-l2-and-l3)). The L2 tube and
+  the External Gear spacer bottom on the Arm Body's socket floors under the flanged Tube Collars `#200-007`
+  and `#200-008`, whose flange screws take the Arm Body's M2 tie holes and nut traps, features no document
+  had given a mate. The L3 tube bottoms on the End Arm Hub's counterbore floor, pinched there by a set
+  screw on the L3 Pinch Pad `#420-004`, and its far end slides on Diff Body A's spigot, now at slip, under
+  the L3 Lap Collar `#730-003`. Both links are cut short of stop to stop by the allowance
+  [C-504](specs/007.1-Parts-Catalog.md#c-504--braided-carbon-fibre-square-tube-1) and
+  [C-505](specs/007.1-Parts-Catalog.md#c-505--braided-carbon-fibre-square-tube-075) state, and the PCB
+  Brackets open to the tube's true section and pinch it with a set screw. Three span gauges replace the six
+  span glue rigs, which are retired to `Reference/superseded/`; the L2 rig had held J2 to J3 at
+  340.032 mm against 003's 339.0945 mm, and `SpanGauge_L2` is drawn from 003's figure. The collars at the
+  Axis Intersection Half and the Ex Gear Mount (#10, #12) are still to come. 004's reading of a 25.5 mm
+  mandrel in the Arm Body's socket is withdrawn: the part has none.
 - **Driver:** serviceability: a robot that is maintained has to come apart.
 - **Status:** `[TBD]` until every register row is fastened
   ([DC-22](specs/009-Design-Completion.md#fastened-joints)).

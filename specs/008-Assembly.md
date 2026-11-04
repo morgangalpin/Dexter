@@ -15,7 +15,7 @@ with the firmware/calibration bring-up in [008.12](#00812-firmware-configuration
 
 ```mermaid
 flowchart TD
-    A[008.1 Glue Rig] --> B[008.2 Base]
+    A[008.1 Tube Spans] --> B[008.2 Base]
     A --> C[008.3 Harmonic Drive Motors]
     B --> D[008.4 Main Pivot]
     C --> D
@@ -49,11 +49,11 @@ apply to every step below and are not repeated per step.
 
 ---
 
-## 008.1 Glue Rig Assembly
-Parts: [007.1](007-Bill-of-Materials.md#0071-glue-rig-assembly). Joins each carbon tube to the parts at
+## 008.1 Tube Spans
+Parts: [007.1](007-Bill-of-Materials.md#0071-span-gauges). Joins each carbon tube to the parts at
 its two ends ([004.1](004.1-Joints.md) rows 9 to 12, 18 and 21). Nothing is bonded: each tube bottoms on a
 datum at one end and slides at the other, where a span gauge sets the span before a clamp closes. The gauges
-and the span each one sets are listed in [007.2 § Tooling](007.2-Printed-Parts.md#tooling--glue-rigs); each
+and the span each one sets are listed in [007.2 § Tooling](007.2-Printed-Parts.md#tooling--span-gauges); each
 part's header owns its screws and where they go. Every joint here comes apart for service, and a span can
 be re-gauged on the finished arm.
 
@@ -391,7 +391,7 @@ Parts: [007.10](007-Bill-of-Materials.md#00710-wire-harness). Uses the previous 
 4. Align the PCB spacers with the bolt holes; feed 4× M3 × 20 mm bolts through the FPGA board, spacers, and
    out the back of the Motor Control Board.
 5. Slide an M3 nut into the bottom PCB bracket's arm trap and start an M3 × 5 flat-point set screw in it.
-   Lay SpanGauge_L2 on the L2 tube as in [008.1](#0081-glue-rig-assembly), on the side away from the board,
+   Lay SpanGauge_L2 on the L2 tube as in [008.1](#0081-tube-spans), on the side away from the board,
    slide the bracket onto the tube through its open side until it meets the gauge's tab, 37.5 mm up from the
    Arm Body joint, and tighten the set screw. This sets the top bracket position too.
 6. Hold the Motor Control Board with the brackets on the opposite side of the 1" CF tube and screw in the

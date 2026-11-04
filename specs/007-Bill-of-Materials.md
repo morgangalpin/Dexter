@@ -20,7 +20,7 @@ and the source those two are generated from; each carries its own regeneration p
 
 | # | Subassembly | PBS | Open item |
 |---|---|---|---|
-| [007.1](#0071-glue-rig-assembly) | Glue Rig (tooling) | F | — |
+| [007.1](#0071-span-gauges) | Span gauges (tooling) | F | — |
 | [007.2](#0072-base) | Base | A | — |
 | [007.3](#0073-harmonic-drive-motors) | Harmonic Drive Motors (J1, J2) | D | — |
 | [007.4](#0074-main-pivot) | Main Pivot (J2) | C | — |
@@ -43,11 +43,12 @@ longest lead time in the build (9–12 weeks).
 
 ---
 
-## 007.1 Glue Rig Assembly
-The glue rigs are **tooling** — printed jigs that hold each bonded span at its finished spacing while the
-epoxy cures. They add **nothing** to this bill: the parts they hold are the robot's own, counted in their
-own subassemblies below, and the jigs themselves are printed parts listed in
-[007.2 § Tooling](007.2-Printed-Parts.md#tooling--glue-rigs), which also records the span each rig bonds.
+## 007.1 Span Gauges
+The span gauges are **tooling** — printed bars that set each tube's span before its sliding end is clamped
+([008.1](008-Assembly.md#0081-tube-spans)). They add **nothing** to this bill: the tubes, collars and
+screws of each span are the robot's own, counted in their own subassemblies below, and the gauges
+themselves are printed parts listed in [007.2 § Tooling](007.2-Printed-Parts.md#tooling--span-gauges),
+which also records the span each gauge sets.
 
 ## 007.2 Base
 Realizes the bolted base ([004](004-Mechanical-Architecture.md#base-j1)).
@@ -128,11 +129,13 @@ L2 span (J2→J3) plus belt-director sub-unit. The L2 tube length is specific to
 
 | PBS # | Part | Type | Qty | Notes |
 |---|---|---|---|---|
-| #200-001 | Arm Body (printed) | 3D print | 1 | Bonded in a glue rig ([007.1](#0071-glue-rig-assembly)) |
+| #200-001 | Arm Body (printed) | 3D print | 1 | Holds the L2 tube and the spacer ([004.1](004.1-Joints.md#links-l2-and-l3) rows 9 and 11) |
 | #200-002 | Pivot Stator Holder | 3D print | 1 | |
 | #200-003 | Stator Balancer | 3D print | 4 | |
-| #200-005 | 1" CF square tube | Fabricate | 1 | **Cut length 264.0 mm.** This span is L2 ([C-504](007.1-Parts-Catalog.md#c-504--braided-carbon-fibre-square-tube-1)) |
+| #200-005 | 1" CF square tube | Fabricate | 1 | **Cut length 263.0 mm.** This span is L2 ([C-504](007.1-Parts-Catalog.md#c-504--braided-carbon-fibre-square-tube-1)) |
 | #200-006 | Calibration Arrows | 3D print | 2 | |
+| #200-007 | L2 Tube Collar | 3D print | 1 | Clamps the L2 tube at the Arm Body ([008.1](008-Assembly.md#0081-tube-spans)) |
+| #200-008 | Spacer Tube Collar | 3D print | 1 | Clamps the spacer `#520-006` at the Arm Body ([008.1](008-Assembly.md#0081-tube-spans)) |
 | #620-006 | 6810 bearing | Off the shelf | 1 | |
 | #210-001 | Belt Director Caps | 3D print | 3 | |
 | #210-002 | Belt Director Pulley | 3D print | 1 | |
@@ -141,9 +144,11 @@ L2 span (J2→J3) plus belt-director sub-unit. The L2 tube length is specific to
 | #210-005 | Large Belt Director | 3D print | 1 | |
 | #620-001 | MR85 bearing | Off the shelf | 1 | |
 | #620-002 | MR128 bearing | Off the shelf | 6 | |
-| #641-003 | M2 × 20 mm bolt | Off the shelf | 1 | |
-| #660-001 | M2 nut | Off the shelf | 1 | |
+| #641-003 | M2 × 20 mm bolt | Off the shelf | **9** | 1 Idler Plug; 8 through the Tube Collars' flanges ([C-603](007.1-Parts-Catalog.md#6-fasteners)) |
+| #660-001 | M2 nut | Off the shelf | **9** | 1 Idler Plug; 8 in the Arm Body's N2 traps, for the collars' flange bolts |
 | #670-001 | M2 washer | Off the shelf | 1 | |
+| — | M3 × 10 mm bolts | Off the shelf | 4 | Two across each Tube Collar's slit ([C-609](007.1-Parts-Catalog.md#6-fasteners)) |
+| #660-002 | M3 nuts | Off the shelf | 4 | In the collars' far ears |
 
 The belt directors sit in the J4/J5 drive path and are **idlers**: `#210-002` measures as a **26T GT2**
 toothed pulley (tip Ø 15.92, root Ø 14.61 — the same ≈0.13 mm under-standard tip as every other printed
@@ -172,12 +177,15 @@ parts list realizes the previous version's differential, built as a working subs
 | #720-003 | Diff End Pulley | 3D print | 1 | **80T GT2** per [004 § Wrist](004-Mechanical-Architecture.md#wrist-and-differential-j4j5) |
 | #720-004 | Diff Shaft Pulley | 3D print | 1 | **80T GT2** — the Diff Gear Shaft's input ([DC-12](009-Design-Completion.md#wrist-pulley-rework)) |
 | #720-006 | 96 × 8 × 6 mm CF rod | Fabricate | 1 | |
-| #730-001 | Diff Body A | 3D print | 1 | |
+| #730-001 | Diff Body A | 3D print | 1 | Its spigot takes the L3 tube's far end ([004.1](004.1-Joints.md#links-l2-and-l3) row 21) |
 | #730-002 | Diff Body B | 3D print | 1 | |
+| #730-003 | L3 Lap Collar | 3D print | 1 | Clamps the L3 tube on Body A's spigot ([008.1](008-Assembly.md#0081-tube-spans)) |
 | #620-002 | MR128 bearing | Off the shelf | 4 | **Was 2.** Four Ø12 seats: both ends of `#720-001`, and one in each Split Gear half ([DC-11(e)](009-Design-Completion.md#procurement-data)) |
 | #620-003 | 6703 bearing | Off the shelf | 6 | **Was 5.** Five Ø23 seats in this subassembly's own parts, and a sixth that [008.6](008-Assembly.md#0086-differential) step 2 presses into `#420-001` ([DC-11(e)](009-Design-Completion.md#procurement-data)) |
 | #620-004 | 6705 bearing | Off the shelf | 1 | |
 | #642-005 | M3 × 6 mm set screws | Off the shelf | 3 | |
+| — | M3 × 10 mm bolts | Off the shelf | 2 | Across the L3 Lap Collar's slit ([C-609](007.1-Parts-Catalog.md#6-fasteners)) |
+| #660-002 | M3 nuts | Off the shelf | 2 | In the collar's far ear |
 | #680-001 | 1" #19 finishing nail | Off the shelf | 4 | Locking dowels |
 
 `#720-005`, five 60 × 4.4 × 1.5 mm CF strakes, is **withdrawn**: no part in this subassembly carries a slot
@@ -191,15 +199,16 @@ specific to this version.
 
 | PBS # | Part | Type | Qty | Notes |
 |---|---|---|---|---|
-| #410-001 | Axis Intersection Half | 3D print | 2 | Bonded in a glue rig ([007.1](#0071-glue-rig-assembly)) |
+| #410-001 | Axis Intersection Half | 3D print | 2 | Holds the L2 tube's far end ([004.1](004.1-Joints.md#links-l2-and-l3) row 10) |
 | #410-002 | New Belt Pulley | 3D print | 1 | |
 | #410-003 | End Arm Code Disk | 3D print | 1 | |
 | #410-004 | 45 × 5.6 × 2.5 mm CF strake | Fabricate | 2 | Cut from [C-502](007.1-Parts-Catalog.md#c-502--carbon-fibre-strip-092--220) — .092″ × .220″ stock |
 | #410-005 | 48 × 5.6 × 2.5 mm CF strake | Fabricate | 2 | Cut from [C-502](007.1-Parts-Catalog.md#c-502--carbon-fibre-strip-092--220) — .092″ × .220″ stock |
 | #410-006 | M3 × 107 mm all-thread | Fabricate | 4 | |
-| #420-001 | End Arm Hub (printed) | 3D print | 1 | Bonded in a glue rig ([007.1](#0071-glue-rig-assembly)) |
+| #420-001 | End Arm Hub (printed) | 3D print | 1 | Holds the L3 tube ([004.1](004.1-Joints.md#links-l2-and-l3) row 18) |
 | #420-002 | End Arm Hub Cap | 3D print | 1 | |
-| #420-003 | 0.75" CF square tube | Fabricate | 1 | **Cut length 243.0 mm.** This span is L3 ([C-505](007.1-Parts-Catalog.md#c-505--braided-carbon-fibre-square-tube-075)) |
+| #420-003 | 0.75" CF square tube | Fabricate | 1 | **Cut length 242.0 mm.** This span is L3 ([C-505](007.1-Parts-Catalog.md#c-505--braided-carbon-fibre-square-tube-075)) |
+| #420-004 | L3 Pinch Pad | 3D print | 1 | The hub's set screw drives it onto the L3 tube ([008.1](008-Assembly.md#0081-tube-spans)) |
 | #421-001 | Internal Outer Pulley | 3D print | 1 | **40T GT2** — unchanged; the count [004 § Wrist](004-Mechanical-Architecture.md#wrist-and-differential-j4j5) holds fixed |
 | #421-002 | Internal Inner Pulley | 3D print | 1 | **40T GT2** — unchanged. Its Ø17 6703 seat is the constraint that floors this count |
 | #421-003 | 113 × 8 × 6 mm stainless steel rod | Fabricate | 1 | |
@@ -214,7 +223,8 @@ specific to this version.
 | #620-005 | 6807 bearing | Off the shelf | 2 | |
 | #710-003 | Diff Keeper | 3D print | 1 | Joined to the Front Panel at [008.7](008-Assembly.md#0087-end-arm-hub) step 26 |
 | #642-005 | M3 × 6 mm set screws | Off the shelf | 6 | |
-| #660-002 | M3 nuts | Off the shelf | 18 | |
+| — | M3 × 4 mm set screw (grub, flat point) | Off the shelf | 1 | The L3 tube's pinch at the hub ([C-628](007.1-Parts-Catalog.md#6-fasteners)) |
+| #660-002 | M3 nuts | Off the shelf | **19** | 18, and one in the hub's boss for the L3 pinch |
 | #670-002 | M3 washers | Off the shelf | 8 | |
 
 ## 007.8 External Gear
@@ -248,12 +258,12 @@ Mounts the two plain **J4/J5 (angle + rotate) steppers** that drive the differen
 
 | PBS # | Part | Type | Qty | Notes |
 |---|---|---|---|---|
-| #520-001 | Ex Gear Mount (printed) | 3D print | 1 | Bonded in a glue rig ([007.1](#0071-glue-rig-assembly)) |
+| #520-001 | Ex Gear Mount (printed) | 3D print | 1 | Holds the spacer's far end ([004.1](004.1-Joints.md#links-l2-and-l3) row 12) |
 | #520-002 | Ex Gear Mount Top | 3D print | 1 | |
 | #520-003 | Nut Holder A | 3D print | 1 | |
 | #520-004 | Nut Holder B | 3D print | 1 | |
 | #520-005 | M3 × 46 mm all-thread | Fabricate | 2 | |
-| #520-006 | 1" × 68 mm CF square tube | Fabricate | 1 | Bonded in a glue rig ([007.1](#0071-glue-rig-assembly)) |
+| #520-006 | 1" × 68 mm CF square tube | Fabricate | 1 | The spacer; its joints are [004.1](004.1-Joints.md#links-l2-and-l3) rows 11 and 12 |
 | #620-006 | 6810 bearing | Off the shelf | 1 | The Ex Gear Mount Top's seat ([008.8](008-Assembly.md#0088-external-gear) step 13) |
 | #642-003 | M3 × 12 mm socket head screws | Off the shelf | 4 | |
 | #660-002 | M3 nuts | Off the shelf | 4 | |
@@ -276,6 +286,8 @@ previous version's Motor Control PCB ([DC-7](009-Design-Completion.md#motor-cont
 | #800-007 | PCB Spacer | 3D print | 4 | |
 | #800-008 | End Effector Wire Set | Off the shelf | 1 m each | Black, Red, Blue, White, Green, Yellow, 28 AWG. Conductor assignments per [005](005-Electronics-and-Control.md#tool-interface-wiring) |
 | #642-002 | M3 × 20 mm bolts | Off the shelf | 4 | |
+| — | M3 × 5 mm set screws (grub, flat point) | Off the shelf | 2 | One per PCB Bracket, pinching the L2 tube ([C-629](007.1-Parts-Catalog.md#6-fasteners)) |
+| #660-002 | M3 nuts | Off the shelf | 2 | In the PCB Brackets' arms, for the set screws |
 | #651-001 | **Motor Control Board** | Fabricate | 1 | Board of record and its gerbers per [005 § Boards](005-Electronics-and-Control.md#boards) ([DC-7](009-Design-Completion.md#motor-control-pcb)) |
 | #651-002 | **FPGA Board (MicroZed)** | Off the shelf | 1 | Confirm module P/N via wiki `MicroZed` |
 | #651-003 | Optical Board | Fabricate | 5 | One per joint encoder; gerbers/BOM in `Hardware/Opto/` |
@@ -380,22 +392,24 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 
 | Part | Total | Catalog |
 |---|---|---|
-| M2 nuts | 47 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 nuts | 85 | [C-612](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 nuts | 55 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 nuts | 94 | [C-612](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 thin nuts | 1 | [C-624](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 washers | 15 | [C-605](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 washers | 16 | [C-613](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 12 mm bolts | 4 | [C-601](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 16 mm bolts | 22 | [C-602](007.1-Parts-Catalog.md#6-fasteners) |
-| M2 × 20 mm bolts | 15 | [C-603](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 × 20 mm bolts | 23 | [C-603](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 20 mm countersunk bolts | 4 | [C-622](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 4 mm set screws, flat point | 1 | [C-623](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 4 mm set screws, cup point | 3 | [C-627](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 × 4 mm set screws | 11 | [C-618](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 4 mm set screws, cup point | 11 | [C-618](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 4 mm set screws, flat point | 1 | [C-628](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 5 mm set screws, flat point | 2 | [C-629](007.1-Parts-Catalog.md#6-fasteners) |
 | Fan screws, Ø5 × 10 mm self-tapping | 4 | [C-619](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 6 mm set screws | 13 | [C-606](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 8 mm bolts | 11 | [C-607](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 × 10 mm bolts | 7 | [C-609](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 10 mm bolts | 13 | [C-609](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 12 mm socket head screws | 34 | [C-610](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 16 mm bolts | 9 | [C-620](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 20 mm bolts | 5 | [C-611](007.1-Parts-Catalog.md#6-fasteners) |
@@ -403,7 +417,7 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | M6 bolt + 2 washers + nut sets | 4 | [C-615](007.1-Parts-Catalog.md#6-fasteners) |
 | #6 washers | 17 | [C-614](007.1-Parts-Catalog.md#6-fasteners) |
 | 1" #19 finishing nail | 11 | [C-617](007.1-Parts-Catalog.md#6-fasteners) |
-| 6703 bearing (17 × 23 × 4) | 11 (+2 glue rig) | [C-404](007.1-Parts-Catalog.md#4-bearings) |
+| 6703 bearing (17 × 23 × 4) | 11 | [C-404](007.1-Parts-Catalog.md#4-bearings) |
 | 6705 bearing (25 × 32 × 4) | 1 | [C-403](007.1-Parts-Catalog.md#4-bearings) |
 | 6807 bearing (35 × 47 × 7) | 2 | [C-402](007.1-Parts-Catalog.md#4-bearings) |
 | 6810 bearing (50 × 65 × 7) | 7 | [C-401](007.1-Parts-Catalog.md#4-bearings) |
@@ -417,7 +431,7 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | Dynamixel XL-320 servo | 2 | [C-102](007.1-Parts-Catalog.md#c-102--dynamixel-xl-320-smart-servo) |
 | Optical Board | 5 | [C-703](007.1-Parts-Catalog.md#7-electronics-and-wiring) |
 | 6-pin connector | 10 | [C-708](007.1-Parts-Catalog.md#7-electronics-and-wiring) |
-| 3D printed parts | 112 pieces / 73 distinct | [007.2](007.2-Printed-Parts.md#totals) |
+| 3D printed parts | 117 pieces / 78 distinct | [007.2](007.2-Printed-Parts.md#totals) |
 
 ## Sourcing notes
 

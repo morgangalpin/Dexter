@@ -30,7 +30,7 @@ matches rest on naming convention alone. Check the geometry before committing fi
 
 | PBS # | Part | Qty | File | |
 |---|---|---|---|---|
-| #200-001 | Arm Body | 1 (+1 tooling) | `200-001_ArmBody.scad` | `revised` fillets C onto the +Y box as D is, and the -Y ear onto its box as the +Y ear is, opens A and takes D through, and draws its print fits, the upper 6810's press bore from L2 up among them (the flap holes wait) |
+| #200-001 | Arm Body | 1 | `200-001_ArmBody.scad` | `revised` fillets C onto the +Y box as D is, and the -Y ear onto its box as the +Y ear is, opens A and takes D through, and draws its print fits, the upper 6810's press bore from L2 up among them (the flap holes wait) |
 | #200-002 | Pivot Stator Holder | 1 | `200-002_PivotStatorHolder.scad` | seats the C-201 spline in `revised`, its floor 0.3 deeper, where J2's drive closes on it (DC-19), and its body at the slip fit to the Arm Body's Ø65.1 bore |
 | #200-003 | Stator Balancer | 4 | `200-003_StatorBalancer.scad` | draws no fits of its own; the Arm Body's K1 and the holder's ear slot carry them |
 | #200-006 | Calibration Arrows | 2 | `200-006_CalibrationArrows.scad` | fits wait for the arm body's assembly |
@@ -60,10 +60,10 @@ matches rest on naming convention alone. Check the geometry before committing fi
 
 | PBS # | Part | Qty | File | |
 |---|---|---|---|---|
-| #410-001 | Axis Intersection Half | 2 (+2 tooling) | `410-001_AxisIntersectionHalf.scad` | `revised` presses the 6807 pocket and the strake slots; the channel keeps the reference's size |
+| #410-001 | Axis Intersection Half | 2 | `410-001_AxisIntersectionHalf.scad` | `revised` presses the 6807 pocket and the strake slots; the channel keeps the reference's size |
 | #410-002 | New Belt Pulley | 1 | `410-002_NewBeltPulley.scad` | `revised` presses the journals and the 6703 pockets and slips the rod holes and pegs |
 | #410-003 | End Arm Code Disk | 1 | `410-003_EndArmCodeDisk.scad` | `revised` slips the rod holes on the M3 all-thread |
-| #420-001 | End Arm Hub | 1 (+1 tooling) | `420-001_EndArmHub.scad` | ⚠️ `revised` presses the 6703 seat, the spigot and the tube's counterbore, slips the cap's opening, and pinches the L3 tube with a set screw and pad |
+| #420-001 | End Arm Hub | 1 | `420-001_EndArmHub.scad` | ⚠️ `revised` presses the 6703 seat, the spigot and the tube's counterbore, slips the cap's opening, and pinches the L3 tube with a set screw and pad |
 | #420-002 | End Arm Hub Cap | 1 | `420-002_EndArmHubCap.scad` | `revised` presses the MR128 pocket and slips the rod holes |
 | #420-004 | L3 Pinch Pad | 1 | `420-004_L3PinchPad.scad` | `revised` only; the hub's file owns its size and place |
 | #421-001 | Internal Outer Pulley | 1 | `421-001_InternalOuterPulley.scad` | 40T in both configs; `revised` presses the bore on the tube and slips the nut slots and set-screw holes |
@@ -81,7 +81,7 @@ matches rest on naming convention alone. Check the geometry before committing fi
 | #510-001 | External Gear | 1 | `510-001_ExternalGear.scad` | `revised` presses both 6810s into their seats |
 | #511-001 | Ex Gear Motor End Cap | 1 | `511-001_ExGearMotorEndCap.scad` | seat and nut traps deepened in `revised` |
 | #511-002 | Ex Gear Stator Holder | 1 | `511-002_ExGearStatorHolder.scad` | seats the C-201 spline on a boss in `revised`, where J3's stack closes; spigot's end counterbored over the Attach |
-| #520-001 | Ex Gear Mount | 1 (+1 tooling) | `520-001_ExGearMount.scad` | `revised`: slip fits on the screws, the all-threads and the Nut Holder slots; press fits on the motors' pilots |
+| #520-001 | Ex Gear Mount | 1 | `520-001_ExGearMount.scad` | `revised`: slip fits on the screws, the all-threads and the Nut Holder slots; press fits on the motors' pilots |
 | #520-002 | Ex Gear Mount Top | 1 | `520-002_ExGearMountTop.scad` | `revised` presses the 6810 into its seat and slips the all-threads |
 | #520-003 | Nut Holder A | 1 | `520-003_ExGearNutHold.scad` | `holder="A"`; `revised` draws slip fits on the all-thread and the nut |
 | #520-004 | Nut Holder B | 1 | `520-003_ExGearNutHold.scad` | `holder="B"`, A's mirror image; `revised` draws slip fits on the all-thread and the nut |
@@ -243,7 +243,7 @@ ship as two halves. **Both halves must be printed.** They are stored as `_A` and
   `Reference/superseded/` under their published numbers; see
   [009 § The claw](../../specs/009-Design-Completion.md#the-claw).
 
-## Glue-rig jigs
+## Span gauges and retired rigs
 
 The HD sets shipped eight jig bodies for bonding the CF spans. The tubes are clamped now (CR-3A21), so the
 six span rigs are retired: `GlueRig_ArmBodyToEndArmHub_A/B/C`, `GlueRig_ArmBodyToExGear` and
@@ -255,7 +255,7 @@ shorter than the shipped body, which is kept beside it as `GlueRig_EndArmHubToDi
 `950-Tooling/` keeps `GlueRig_EpoxyHolder` and `GlueRig_EpoxyPlunger`, and holds the three span gauges that
 replace the rigs, `SpanGauge_L2`, `SpanGauge_ExGear` and `SpanGauge_L3`, with `span_gauge.scad`. They are
 listed with the span each one sets in
-[007.2's tooling section](../../specs/007.2-Printed-Parts.md#tooling--glue-rigs).
+[007.2's tooling section](../../specs/007.2-Printed-Parts.md#tooling--span-gauges).
 
 ## Print-fit coupon
 
