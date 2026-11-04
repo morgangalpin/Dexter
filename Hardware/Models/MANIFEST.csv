@@ -285,7 +285,7 @@ Reference/onshape-v1/partstudio-features.json,Reference,4700,,65b742c3a648c3b2bf
 Reference/superseded/DiffA2CodeDiskEndStop.dwg,Reference,620648,,d396bbbbd20f74bdc6282770bdd754da441c016012d0eb8359aaebf3312e0c5e
 Reference/superseded/GlueRig_EndArmHubToDiff_B_span309500.stl,Reference,77484,binary/1548,eae6366fee1134006dbd62507c32329814fe830efd38c42041f09c8ea6009c9c
 gt2_pulley.scad,(all),3111,,0d476ed9b53591d7bc5d5a72a62545798ccc41b0f1de9df08aa8441a37bd720d
-print_fit.scad,(all),1988,,ffdf1cb13e0e809ceeace46c42edfefb9ba9e2f68172583f3afeb1244ce343fe
+print_fit.scad,(all),2290,,ebf0310f423264c8f7dc13509d01c6a6d55d80800870ff46d4d244d7c161b1e5
 render-check/Cargo.toml,(all),205,,42d9b47593b1c7d4932a6b342bec0fed421f94346634091272b8094ff9f76d10
 render-check/src/lib.rs,(all),19307,,780d0bdd2807f4e13bd08900d93de9516d6b46635c8e35882532d1872bfe2c8d
 robot_assembly.scad,(all),30961,,9ab4f0dabc71fc0629f339b81618645f2037395f677d503f9c69f499ac556d3a
@@ -593,3 +593,6 @@ Reference/superseded/FingerCap_published-920-003.stl,Reference,34284,binary/684,
 930-ClawGripper/930-012_Claw4Pinion.scad,930-ClawGripper,351,,3d327882a48d53c0a3a432bc996b51bb1a1ae83133b1d7f04528e40350f1ba27
 930-ClawGripper/930-012_Claw4Pinion.view.json,930-ClawGripper,1176,,e4d25e00f4ab8cfdcf61479c2edb0317ac4dd3581c10601991bccd7c12585266
 render-check/src/reuse.rs,(all),13002,,f6947ff76fb6fd450ceaefa93cef7cf89debc968cf74f2b783769364974b0475
+950-Tooling/joint_coupon.scad,950-Tooling,7000,,c8addfc6f04fc5de8285c9fd8392b8976dd6d115ba5bfc9ce4e653445ce49777
+joints.scad,(all),34055,,dc40d91bf0bb1d904641e706cf356847433a9440a8b34dd3499def6e7fd6a441
+joints_demo.scad,(all),5551,,4431874795687351af1b2bd421c57325d065d5763fba3ea67a0a25d21d35781b
