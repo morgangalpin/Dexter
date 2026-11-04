@@ -100,11 +100,28 @@
      "scad": "120-001_BaseLong.scad", "out": "out/revised/120-001.stl"},
     {"kind": "fits", "id": "fits-120-001", "part": "120-001 (revised)",
      "stl": "out/revised/120-001.stl", "after": ["render-120-001"],
-     "note": "The revised #120-001's print fits, on the 6810s' 65 mm outer races at 15 deg, where the wall behind each bore is whole: B1's way in at z -14, B1's seat at z 3.5, and B2 at z 64.5.",
+     "note": "The revised #120-001's print fits, on the 6810s' 65 mm outer races at 15 deg, where the wall behind each bore is whole: B1's way in at z -14, B1's seat at z 3.5, and B2 at z 64.5; and P1's (FASTENING) set screw between its nut and the slot, and a flat of its nut's trap, on 60 deg.",
      "probes": [
        {"label": "B1 way in", "at": [31.39259, 8.41162, -14.0], "toward": [-0.965926, -0.258819, 0.0], "fit": "slip"},
        {"label": "B1 seat", "at": [31.39259, 8.41162, 3.5], "toward": [-0.965926, -0.258819, 0.0], "fit": "press"},
-       {"label": "B2", "at": [31.39259, 8.41162, 64.5], "toward": [-0.965926, -0.258819, 0.0], "fit": "press"}
+       {"label": "B2", "at": [31.39259, 8.41162, 64.5], "toward": [-0.965926, -0.258819, 0.0], "fit": "press"},
+       {"label": "P1 60 deg, the M2 set screw's hole", "at": [19.1, 33.0822, -19.0], "toward": [0.0, 0.0, -1.0], "fit": "slip"},
+       {"label": "P1 60 deg, its M2 nut trap's flat", "at": [18.16795, 35.4678, -20.0], "toward": [0.866025, -0.5, 0.0], "fit": "slip"}
+     ]},
+    {"kind": "probes", "id": "probes-120-001", "part": "120-001 (revised)",
+     "stl": "out/revised/120-001.stl", "after": ["render-120-001"],
+     "note": "The revised #120-001's drift notches N1 (SERVICE): the shoulder over the lower 6810 cut back to r 31.6, 6 wide, from z 7 up to z 13, at 15 deg + 120 deg k; at 75 deg the shoulder is whole. Its strake pinches P1 (FASTENING) at z -20 in the columns at 60 deg + 120 deg k: the M2 hole out through the column, the nut's trap mid-wall and its slot down to the bottom face; the Mount strakes' columns have none.",
+     "items": [
+       {"label": "N1 15 deg open at r 30.9", "at": [29.8471, 7.9975, 10.0], "solid": false},
+       {"label": "N1 15 deg: the wall beyond r 31.6", "at": [30.9096, 8.2822, 8.0], "solid": true},
+       {"label": "N1 15 deg stops at z 13", "at": [29.8471, 7.9975, 13.2], "solid": true},
+       {"label": "shoulder whole at 75 deg", "at": [7.9975, 29.8471, 10.0], "solid": true},
+       {"label": "P1 60 deg: hole open out through the column at r 41.5", "at": [20.75, 35.9401, -20.0], "solid": false},
+       {"label": "P1 60 deg: nut's trap open at r 39.8", "at": [19.9, 34.4678, -20.0], "solid": false},
+       {"label": "P1 60 deg: nut's slot open down to the bottom face", "at": [19.9, 34.4678, -27.0], "solid": false},
+       {"label": "P1 60 deg: column whole beside the trap", "at": [16.8689, 36.2178, -20.0], "solid": true},
+       {"label": "P1 60 deg: column whole above the trap", "at": [19.9, 34.4678, -17.0], "solid": true},
+       {"label": "no pinch in the Mount strake's column at 0 deg", "at": [40.0, 0.0, -20.0], "solid": true}
      ]}
   ]
 }

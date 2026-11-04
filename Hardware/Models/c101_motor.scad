@@ -10,10 +10,15 @@
 // The body length every assembly draws, until the measured one replaces it.
 function c101_len() = 48.000;
 
+// The body's half-width, at its flats, and its turned corners' radius: what a
+// part that clamps the body (#300-005) clears or bears on.
+function c101_half() = 21.150;
+function c101_corner_r() = 25.400;
+
 module c101_motor_envelope(len) {
   intersection() {
-    translate([-21.15, -21.15, 0]) cube([42.3, 42.3, len]);
-    cylinder(d = 50.8, h = len);
+    translate([-c101_half(), -c101_half(), 0]) cube([2 * c101_half(), 2 * c101_half(), len]);
+    cylinder(r = c101_corner_r(), h = len);
   }
   translate([0, 0, len]) cylinder(d = 22, h = 2);
   translate([0, 0, len]) cylinder(d = 5, h = 24);

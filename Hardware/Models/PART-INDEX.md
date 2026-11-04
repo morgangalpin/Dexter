@@ -46,9 +46,10 @@ matches rest on naming convention alone. Check the geometry before committing fi
 
 | PBS # | Part | Qty | File | |
 |---|---|---|---|---|
-| #300-001 | Main Pivot | 1 | `300-001_MainPivot.scad` | clears the code disc and the skirt's collar in `revised` |
+| #300-001 | Main Pivot | 1 | `300-001_MainPivot.scad` | clears the code disc and the skirt's collar, and traps the end caps' nuts and pinches J1's strakes, in `revised` |
 | #300-002 | Pivot Code Disk | 1 | `300-002_PivotCodeDisk.scad` | `revised` opens the bore by the slip clearance on the J2 drum |
-| #311-001 | Motor End Cap (Base) | 1 | `311-001_MotorEndCapBase.scad` | press fits on the 6810 and the motor, and the seat raised 1.0 (DC-19), in `revised` |
+| #300-005 | Motor Band | 2 | `300-005_MotorBand.scad` | `revised` only: no reference mesh exists; a ring whose set screws press the strakes onto the motor's flats |
+| #311-001 | Motor End Cap (Base) | 1 | `311-001_MotorEndCapBase.scad` | press fits on the 6810 and the motor, the seat raised 1.0 (DC-19), and the cap screws' counterbores, in `revised` |
 | #312-001 | Motor End Cap (Pivot) | 1 | `312-001_MotorEndCapPivot.scad` | `include`s #311-001's source with its own outline and counterbores; press fits on the 6810 and the motor in `revised` |
 
 ## 400-EndArm — End arm hub and pulleys

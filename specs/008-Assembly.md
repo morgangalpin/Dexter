@@ -68,10 +68,15 @@ Parts: [007.2](007-Bill-of-Materials.md#0072-base).
    inside the base** — the heads seat in the flange counterbores, so the plate goes on before anything
    closes the base over them. Pattern and hole sizes:
    [004 § Base mounting plate](004-Mechanical-Architecture.md#base-mounting-plate).
-2. Epoxy the 133 mm CF strakes into the Base Mount Bottom and Base Long, filling every other slot — the two
-   parts slide together and lock.
-3. When epoxying the Base Long, leave the strakes protruding ~6 mm (1/4") so the Base Code Disk has a surface
-   to rest against.
+2. Slide three 133 mm CF strakes into every other slot of the Base Mount Bottom until each bottoms on its
+   slot floor. Slide an M2 nut up into each of the 3 pinch traps in the Base Long's bottom face, beside the
+   slots the Mount's strakes do not take, until it clicks past the trap's ribs; then put three strakes
+   into those slots of the Long — the two parts slide together and lock, and the face the Long stands on
+   closes the traps. Nothing is bonded: the Base Clamp (step 5) holds the Mount's strakes down on their floors.
+3. Set the Base Long's strakes protruding ~6 mm (1/4") above its top face, so the Base Code Disk has a
+   surface to rest against. Drive an M2 × 4 mm set screw into each of the Long's 3 pinch nuts from outside
+   its strake column and tighten it onto the strake. To lift the Long off its strakes later, back these
+   screws off first.
 4. Bolt the plate to the work surface through its 4 × Ø6.6 mm corner holes with M6 bolt, washers, and nut,
    or clamp the same four corners to a T-slot table. The plate must be fixed down, not left resting —
    [004 § Base mounting plate](004-Mechanical-Architecture.md#base-mounting-plate).
@@ -128,26 +133,47 @@ Flex Spline Attach, measure its motor's body length, set it as `MOTOR_LEN` in
 Parts: [007.4](007-Bill-of-Materials.md#0074-main-pivot). Consumes 2× motor assemblies from
 [008.3](#0083-harmonic-drive-motors) and the Base from [008.2](#0082-base).
 
-1. Epoxy the 126 mm CF strakes to the Main Pivot's short end and the 146 mm strakes to the long end; epoxy
-   both the body holes and strake ends.
-2. Epoxy both ends at once — internal weep holes connect them and epoxy mixes inside; wipe weeped excess.
-3. Confirm both strake sets protrude by about the same distance once seated.
+Nothing in this subassembly is bonded, so every step reverses. The joints are drawn in
+[`300-001_MainPivot.scad`](../Hardware/Models/300-Pivot/300-001_MainPivot.scad) (FASTENING), the
+cap screws in [`311-001_MotorEndCapBase.scad`](../Hardware/Models/300-Pivot/311-001_MotorEndCapBase.scad),
+and the band in [`300-005_MotorBand.scad`](../Hardware/Models/300-Pivot/300-005_MotorBand.scad).
+
+1. Slide the 146 mm CF strakes into the Main Pivot's long-end (J2) slots, then the J1 strakes into its
+   short-end slots: the two 126 mm strakes into the slots on the J2 axis's plane, and the two 81 mm strakes
+   into the shallow slots across it, which stop below the J2 strakes. Push each until it bottoms.
+2. Confirm all eight strakes protrude by about the same distance once seated.
+3. Load the Main Pivot's M3 nuts, each slid in until it clicks past its trap's ribs: one into each of the
+   4 side-slot traps under the J1 end's holes and the 4 under the J2 end's, from the drum's face; and one
+   into each of the J1 drum's 4 strake-pinch traps, up from the base face. Then slide an M2 nut into each of
+   the 2 code-disk traps in the +X body face, in from the side face on the all-thread notch's side.
 4. Press the two Motor End Caps — Base `#311-001` and Pivot `#312-001` — onto two 6810 bearings.
-5. Slide the two-sided Pivot Code Disk onto the Main Pivot, flat side facing away from the body.
-6. Epoxy the Pivot Motor End Caps to the Main Pivot; orient the long-end cap's notch toward the motor-wire
-   hole in the long end (short-end cap orientation is free — its wire hole is centered).
-7. Feed the two motor assemblies' wires through the side holes and pull them through.
-8. Epoxy the motor bottoms, End Cap faces, and the strake-to-motor contact areas.
+5. Slide the two-sided Pivot Code Disk onto the Main Pivot, flat side facing away from the body, and turn
+   it until its two pegs stand over the M2 nuts from step 3; the pegs set its turn. Drive an M2 × 12 mm
+   socket head cap screw through each peg into its nut and tighten it, the hub's top and the pegs' tops
+   down on the body face. To take the disk off, remove the two screws.
+6. Bolt each End Cap to its end of the Main Pivot, its notches over that end's strakes: 4 × M3 × 16 mm
+   socket head cap screws up through the cap's counterbores into the nuts from step 3, tightened in a cross
+   pattern. They clamp the 6810's inner race between the cap and the pivot's face. Orient the long-end
+   cap's notch toward the motor-wire hole in the long end (short-end cap orientation is free — its wire
+   hole is centered).
+7. Slide a Motor Band `#300-005` onto each motor assembly's body to its middle, its nut slots toward the
+   motor's rear. Drop an M3 nut into each of its 4 slots and start an M3 × 4 mm set screw in each, its tip
+   short of the bore. Feed the two motor assemblies' wires through the side holes and pull them through.
+8. Slide each motor into its End Cap between that end's strakes, the strakes under its band's pads, until
+   its rear face bears on the cap's seat. Tighten the band's 4 set screws onto the strakes. On the J1 end,
+   drive an M3 × 6 mm set screw into each of the drum's 4 strake-pinch nuts from outside and tighten it
+   onto its strake. The J2 drum has no pinch: its wall outside the slots is too thin for a nut, so the band
+   and the Arm Body's bearings hold J2's strakes.
 9. Mount the Main Pivot onto the Base:
    a. From the Base Long's lower end, press a 6810 bearing into the lower bore until it stops on the bore's
       shoulder, whose depth [`120-001_BaseLong.scad`](../Hardware/Models/100-Base/120-001_BaseLong.scad)
-      gives (mallet + aluminum drift if it resists).
+      gives (mallet + aluminum drift if it resists). To take it out, drive its outer race down with the
+      drift through the shoulder's three drift notches.
    b. Align the Base Code Disk with the 3 strakes and press to snap in.
    c. Push the Base Long, lower end up (wires up), onto the Main Pivot until the Base Motor End Cap's bearing
       bottoms in the Base Long's upper bore, flush with its top face.
    d. Remove the Flex Spline Attach socket-head screws one at a time, adding a #6 washer under each; the
-      washers retain the lower bearing's inner race, which runs free on the Attach's land, and lock the motor
-      while adhesive cures.
+      washers retain the lower bearing's inner race, which runs free on the Attach's land.
 10. Mount the strain-wave top in the Base Stator Holder ([008.3](#0083-harmonic-drive-motors) step 12).
 11. Slide the Base Stator Holder onto the Base Long strakes, pressing down while occasionally rotating the
     motor shaft.
@@ -164,6 +190,13 @@ Parts: [007.4](007-Bill-of-Materials.md#0074-main-pivot). Consumes 2× motor ass
     [004 § Base mounting plate](004-Mechanical-Architecture.md#base-mounting-plate). Measure the
     mounting-face-to-J2 height per
     [009.1 § 3.1](009.1-Performance-Characterization-Protocol.md#test-31-mounting-face-to-j2-axis).
+18. Hang the Pivot Skirt `#100-003` from the Main Pivot: an M3 nut in each of the pivot's three lower side
+    traps (180° and ±135°), and an M3 screw through each of the skirt's bosses into it.
+
+**Service.** Each step above reverses. The J1 band's set screws are reached through the Base Long's
+windows: turn J1 until a screw faces a window. The J1 strake pinches are reached with the Pivot Skirt off
+(step 18). An End Cap's screws are reached once its motor is out (step 8), since the motor's rear covers
+their heads.
 
 ## 008.5 Arm Body
 Parts: [007.5](007-Bill-of-Materials.md#0075-arm-body).
