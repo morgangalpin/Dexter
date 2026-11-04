@@ -1,5 +1,5 @@
 // 300-Pivot hardware — what the Main Pivot's joints hold, placed for the assemblies.
-// The J1 and J2 strakes (#300-003, #300-004) in the Main Pivot's slots, the cap screws' nuts in its
+// The J1 and J2 strakes (#300-003 and the short #300-006, #300-004) in the Main Pivot's slots, the cap screws' nuts in its
 // traps (T1, T2) and J1's strake pinches (P1), each in the Main Pivot's frame, for the clash checks of
 // pivot_assembly.scad and base_assembly.scad. The joints themselves are 300-001_MainPivot.scad's
 // (FASTENING). Its source includes BOSL2, which an assembly does not `use`, so the stations the
@@ -19,20 +19,22 @@ PH_PINCH_Z   = 6.000;                     // #300-001 PINCH_Z
 PH_PINCH_NUT = [29.749, 28.354, 29.674, 29.749];  // #300-001 P1's nuts' bearing faces, r, at 0, 90, 180, 270 deg
 PH_PINCH_L   = 6.000;                     // P1's set screw, C-606
 PH_STRAKE    = [3.175, 12.700];           // C-501, radial x tangential: #300-001's STRAKE
-PH_J1_STRAKE = [60.000, 126.000];         // #300-001 J1_SLOT_TOP, where S1 ends; #300-003's length
+PH_J1_STRAKE = [[60.000, 126.000], [15.000, 81.000]];  // #300-001 s1_top() at 0/180 and at 90/270 deg (S3);
+                                          // #300-003's and #300-006's lengths
 PH_J2_STRAKE = [79.448, 146.000];         // #300-001 S2's end, J2_END_X - J2_SLOT_X; #300-004's length
 
-function pivot_hardware_stations() = [PH_J2, PH_PIN_R, PH_NUT_SEAT, PH_PINCH_Z, PH_PINCH_NUT, PH_J1_STRAKE[0], PH_J2_STRAKE[0]];
+function pivot_hardware_stations() = [PH_J2, PH_PIN_R, PH_NUT_SEAT, PH_PINCH_Z, PH_PINCH_NUT, [PH_J1_STRAKE[0][0], PH_J1_STRAKE[1][0]], PH_J2_STRAKE[0]];
 
 // The J2 end's frame: +Z along -X into the pivot, the origin on the end face.
 module ph_j2_frame() translate([PH_J2[1], 0, PH_J2[0]]) rotate([0, -90, 0]) children();
 // An end's frame and the turn of its strakes about it: J1 at 0, J2 at 45 deg.
 module ph_end(end) if (end == "j1") children(); else ph_j2_frame() rotate(45) children();
 
-// One end's four strakes on the motor's flats, from the slots' ends out.
-module pivot_strakes(end) let (s = end == "j1" ? PH_J1_STRAKE : PH_J2_STRAKE)
-    ph_end(end) for (a = [0 : 90 : 270]) rotate(a)
-        translate([c101_half(), -PH_STRAKE[1] / 2, s[0] - s[1]]) cube([PH_STRAKE[0], PH_STRAKE[1], s[1]]);
+// One end's four strakes on the motor's flats, from the slots' ends out: J1's at 90 and 270 deg are
+// the short ones.
+function ph_strake(end, a) = end == "j1" ? PH_J1_STRAKE[a % 180 == 0 ? 0 : 1] : PH_J2_STRAKE;
+module pivot_strakes(end) ph_end(end) for (a = [0 : 90 : 270]) let (s = ph_strake(end, a)) rotate(a)
+    translate([c101_half(), -PH_STRAKE[1] / 2, s[0] - s[1]]) cube([PH_STRAKE[0], PH_STRAKE[1], s[1]]);
 
 // One end's four cap-screw nuts, each on its trap's bearing face under its hole, cap_nut_seat() in
 // from the end's face.

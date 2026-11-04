@@ -67,13 +67,16 @@
 // from the holder's flange face up through the Long.
 //
 // J1'S JOINTS (300-001_MainPivot.scad, FASTENING), turning with the pivot:
-// J1's four strakes (#300-003) in the pivot's S1 slots and on the motor's
-// flats, its strake pinches and the cap screws' nuts, where
+// J1's four strakes (#300-003, and the short #300-006 at 90 and 270 deg) in
+// the pivot's S1 slots and on the motor's flats, its strake pinches and the
+// cap screws' nuts, where
 // ../300-Pivot/pivot_hardware.scad puts them in the pivot's frame; the cap
 // screws in the End Cap's counterbores (#311-001 cap_screws()); and the
 // Motor Band (#300-005) round the motor, its mid-plane motor_band_station()
 // below the motor's rear, inside the Long's windows, with its set screws on
-// the strakes and their nuts.
+// the strakes and their nuts. The Long's own strakes are pinched in their
+// columns (#120-001 FASTENING), their hardware where long_hardware.scad puts
+// it in the Long's frame.
 //
 // GEOMETRY. The 100-Base parts are the binary mesh cache `render.rs
 // 100-Base --meshes` builds in out/asm/, so run it first. Building them here
@@ -107,6 +110,7 @@ use <../c101_motor.scad>
 use <../300-Pivot/311-001_MotorEndCapBase.scad>
 use <../300-Pivot/300-005_MotorBand.scad>
 use <../300-Pivot/pivot_hardware.scad>
+use <long_hardware.scad>
 
 part     = "all";   // "all", or one name from PARTS for per-part export
 section  = false;   // true cuts the model on the XZ plane
@@ -244,6 +248,10 @@ module j1_pinch_nuts()   color("#8a929b") pivot_frame() pinch_nuts();
 module band()            color("#7fb069") band_frame() import("../300-Pivot/out/asm/300-005.stl", convexity = 6);
 module band_screws()     color("#6f7782") band_frame() motor_band_screws();
 module band_nuts()       color("#8a929b") band_frame() motor_band_nuts();
+// The Long's strake pinches (#120-001 FASTENING), in the Long's frame.
+module long_frame()       translate([0, 0, LONG_Z]) rotate(SLOT_TURN) children();
+module long_pinch_screws() color("#6f7782") long_frame() long_set_screws();
+module long_pinch_nuts()   color("#8a929b") long_frame() long_set_nuts();
 
 module tube(od, id, h) difference() { cylinder(d = od, h = h); translate([0, 0, -1]) cylinder(d = id, h = h + 2); }
 
@@ -276,7 +284,8 @@ module threads() color("#6f7782") for (a = [0 : 120 : 240])
 PARTS = ["plate", "mount", "clamp", "long", "strakes_mount", "strakes_long", "threads", "disc",
          "pivot", "skirt", "end_cap", "motor", "coupler", "grub_screw", "coupler_nut", "attach", "hub_screws", "fs_cap", "flexspline", "wave_gen",
          "circular_spline", "holder", "bearing_lower", "bearing_upper",
-         "j1_strakes", "j1_cap_screws", "j1_cap_nuts", "j1_pinch_screws", "j1_pinch_nuts", "band", "band_screws", "band_nuts"];
+         "j1_strakes", "j1_cap_screws", "j1_cap_nuts", "j1_pinch_screws", "j1_pinch_nuts", "band", "band_screws", "band_nuts",
+         "long_pinch_screws", "long_pinch_nuts"];
 
 module draw(p) {
   if (p == "plate")           plate();
@@ -311,6 +320,8 @@ module draw(p) {
   if (p == "band")            band();
   if (p == "band_screws")     band_screws();
   if (p == "band_nuts")       band_nuts();
+  if (p == "long_pinch_screws") long_pinch_screws();
+  if (p == "long_pinch_nuts")   long_pinch_nuts();
   for (b = BEARINGS, r = RACES) if (p == str(b[0], "_", r)) color("#dcdcdc") bearing_race(b[1], r);
 }
 

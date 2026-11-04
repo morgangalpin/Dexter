@@ -69,10 +69,14 @@ Parts: [007.2](007-Bill-of-Materials.md#0072-base).
    closes the base over them. Pattern and hole sizes:
    [004 § Base mounting plate](004-Mechanical-Architecture.md#base-mounting-plate).
 2. Slide three 133 mm CF strakes into every other slot of the Base Mount Bottom until each bottoms on its
-   slot floor, and three into the Base Long's slots that are left — the two parts slide together and lock.
-   Nothing is bonded: the Base Clamp (step 5) holds the Mount's strakes down on their floors.
+   slot floor. Slide an M2 nut up into each of the 3 pinch traps in the Base Long's bottom face, beside the
+   slots the Mount's strakes do not take, until it clicks past the trap's ribs; then put three strakes
+   into those slots of the Long — the two parts slide together and lock, and the face the Long stands on
+   closes the traps. Nothing is bonded: the Base Clamp (step 5) holds the Mount's strakes down on their floors.
 3. Set the Base Long's strakes protruding ~6 mm (1/4") above its top face, so the Base Code Disk has a
-   surface to rest against.
+   surface to rest against. Drive an M2 × 4 mm set screw into each of the Long's 3 pinch nuts from outside
+   its strake column and tighten it onto the strake. To lift the Long off its strakes later, back these
+   screws off first.
 4. Bolt the plate to the work surface through its 4 × Ø6.6 mm corner holes with M6 bolt, washers, and nut,
    or clamp the same four corners to a T-slot table. The plate must be fixed down, not left resting —
    [004 § Base mounting plate](004-Mechanical-Architecture.md#base-mounting-plate).
@@ -134,9 +138,10 @@ Nothing in this subassembly is bonded, so every step reverses. The joints are dr
 cap screws in [`311-001_MotorEndCapBase.scad`](../Hardware/Models/300-Pivot/311-001_MotorEndCapBase.scad),
 and the band in [`300-005_MotorBand.scad`](../Hardware/Models/300-Pivot/300-005_MotorBand.scad).
 
-1. Slide the 126 mm CF strakes into the Main Pivot's short-end (J1) slots and the 146 mm strakes into its
-   long-end (J2) slots, each until it bottoms.
-2. Confirm both strake sets protrude by about the same distance once seated.
+1. Slide the 146 mm CF strakes into the Main Pivot's long-end (J2) slots, then the J1 strakes into its
+   short-end slots: the two 126 mm strakes into the slots on the J2 axis's plane, and the two 81 mm strakes
+   into the shallow slots across it, which stop below the J2 strakes. Push each until it bottoms.
+2. Confirm all eight strakes protrude by about the same distance once seated.
 3. Load the Main Pivot's M3 nuts, each slid in until it clicks past its trap's ribs: one into each of the
    4 side-slot traps under the J1 end's holes and the 4 under the J2 end's, from the drum's face; and one
    into each of the J1 drum's 4 strake-pinch traps, up from the base face.

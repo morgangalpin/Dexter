@@ -6,8 +6,8 @@
 //
 //   config = "previous" — a faithful recreation of the reference mesh
 //                         (../Reference/meshes/100-Base/), in that mesh's frame.
-//   config = "revised"  — the same part with print fits on its bearing bores, and drift notches
-//                         over the lower 6810 (SERVICE).
+//   config = "revised"  — the same part with print fits on its bearing bores, drift notches
+//                         over the lower 6810 (SERVICE), and pinches on its strakes (FASTENING).
 //
 // FRAME. J1's axis is +Z through the origin. The bottom face, which seats on the Base Mount Bottom's
 // top face, is at z = -28 and the top face at z = 68. The strake slots and the strake columns sit at
@@ -88,11 +88,20 @@
 // above and drives it out downward. They stop DRIFT[3] above the shoulder, below the windows' rounds
 // on B3's face (BORE_ROUND_FLOOR). Their wall to the strake slots, drift_wall(), is asserted to
 // JOINT_MIN_WALL.
+//
+// FASTENING (../joints.scad), revised only. P1 (PINCH): an M2 × 4 set screw into each of the Long's own
+// three strake slots at z -20, through an M2 nut trapped mid-wall in the strake column
+// (thread_lock_screw()), its slot running down to the bottom face, which the Stator Holder's flange
+// closes; the screw presses the strake onto the slot's inner wall, and is reached from outside below
+// the Pivot Skirt. An M3 nut leaves the column too thin. The nut's walls are asserted to JOINT_MIN_WALL:
+// along the screw by thread_lock_screw(), and outside the nut's corner, where the column's round falls
+// away, by pinch_wall(). The Mount's strakes, in the other three slots, are held by the Base Clamp.
 
 include <BOSL2/std.scad>
 include <../joints.scad>
 include <base_dodecagon.scad>
 include <120-001_BaseLong_rib.scad>
+use <long_hardware.scad>
 use <window_round.scad>
 
 /* [Configuration] */
@@ -135,6 +144,19 @@ DRIFT = [15.000, 31.600, 6.000, 6.000];
 
 // The notch's outer corner nearer the strake slot at 0°, and its wall to that slot.
 function drift_wall() = SLOT[0] - SLOT[1] / 2 - (DRIFT[1] * cos(DRIFT[0]) + DRIFT[2] / 2 * sin(DRIFT[0]));
+
+// P1, revised: [angle of the first of three, z, the set screw's length (DIN 916)], in the columns of the
+// Long's own strakes (#120-002), which base_assembly.scad turns onto 90° + 120°k.
+PINCH = [60.000, -20.000, 4.000];
+// The slot's outer face, the column's surface on its centre line (the corner's round), the nut's
+// bearing face (thread_lock_screw() centres the nut in the wall), and the wall outside the nut where
+// the round falls away, at the trap's corner.
+function pinch_r_in() = SLOT[0] + SLOT[1] / 2;
+function pinch_r_out() = dodecagon_centre_r() + DODECAGON_ROUND;
+function pinch_nut_face() = (pinch_r_in() + pinch_r_out()) / 2 + nut_trap_depth("M2") / 2;
+function pinch_wall() = let (c = joint_hex_r(nut_trap_af("M2")))
+    dodecagon_centre_r() + sqrt(DODECAGON_ROUND ^ 2 - c ^ 2) - pinch_nut_face();
+module pinch_places() for (k = [0 : 2]) rotate(PINCH[0] + 120 * k) children();
 
 // R1: its half-width, top, and how far its sections are buried in the wall behind their feet.
 RIB_HALF = 6.400;
@@ -253,6 +275,24 @@ module drift_notches() {
         cube([DRIFT[1] - B3_D / 2 + 1, DRIFT[2], DRIFT[3] + epsilon]);
 }
 
+// P1: a lock screw into each of the Long's own strake slots, from the slot's outer face out through the
+// column's round, its nut's slot running down to the bottom face, which the Stator Holder's flange
+// closes.
+module strake_pinches() {
+    assert(pinch_wall() >= JOINT_MIN_WALL, str("a strake pinch's nut leaves ", pinch_wall(), " outside it"));
+    assert(long_hardware_agrees(), "long_hardware.scad's stations differ from this file's");
+    pinch_places() up(PINCH[1]) mirror([0, 0, 1]) {
+        thread_lock_screw("M2", pinch_r_in(), pinch_r_out(), PINCH[1] - Z0);
+        translate([pinch_r_out() + 1, 0, 0]) rotate([0, 90, 0]) bolt_hole("M2", 1 + JOINT_EPS, head = "none");
+    }
+}
+
+// Whether long_hardware.scad, which draws the pinches' hardware for base_assembly.scad, puts it where
+// these pinches are.
+function long_hardware_agrees() = let (a = [each PINCH, pinch_r_in(), pinch_nut_face()],
+    s = long_hardware_stations(), b = [each s[0], each s[1]])
+    len(a) == len(b) && max([for (i = [0 : len(a) - 1]) abs(a[i] - b[i])]) < 0.001;
+
 // ---- The part
 
 module base_long() {
@@ -261,7 +301,7 @@ module base_long() {
         slots();
         holes();
         bores();
-        if (config == "revised") drift_notches();
+        if (config == "revised") { drift_notches(); strake_pinches(); }
     }
 }
 

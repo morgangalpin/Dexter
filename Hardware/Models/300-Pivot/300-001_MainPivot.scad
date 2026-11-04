@@ -50,6 +50,7 @@
 //                                   face above BODY_Z[0] and onto D2 below; its
 //                                   top edge NOTCH_ROUND
 //     S1  J1 strake slots           SLOT, SLOT_TIGHT at 180°, up to J1_SLOT_TOP
+//                                   (revised: S3, FASTENING)
 //     S2  J2 strake slots           SLOT on the diagonals, from J2_SLOT_X
 //     H1  J1 bore                   BORE_D, through
 //     H2  J2 cable hole             CABLE, into H1 through a passage
@@ -117,6 +118,11 @@
 //                         S2 is 1.9 thick, less than a nut and two walls; the
 //                         motor band (#300-005) and the Arm Body's bearings hold
 //                         J2's strakes.
+//     S3  short S1 slots  S1 at 90 and 270 deg ends at S1_SHORT_TOP, below S2,
+//                         which crosses it there: J1's strakes in them are
+//                         the short ones (#300-006), and every strake bottoms
+//                         on its slot's floor. P1 at z 6 holds them as the
+//                         others.
 //
 // Each wall these leave is asserted to JOINT_MIN_WALL: the lock screws' by
 // thread_lock_screw(), the traps' floors by fastening_walls().
@@ -173,6 +179,7 @@ SLOT      = [22.797, 3.601, 13.000];   // centre radius, radial, tangential
 SLOT_TIGHT = [22.797, 3.302, 12.700];  // S1 at 180°
 STRAKE    = [3.175, 12.700];           // the strip S1 and S2 take: C-501, .125" x .500" (007.1)
 J1_SLOT_TOP = 60.000;
+S1_SHORT_TOP = 15.000;                 // revised S1 at 90 and 270 deg, under S2's strakes (S3)
 J2_SLOT_X = -24.448;
 // Holes
 BORE_D    = 14.000;                    // H1
@@ -244,10 +251,13 @@ module windows_2d(turn) rotate(turn) for (a = [45 : 90 : 315]) rotate(a)
     translate([WINDOW[1], -WINDOW[0]]) square([40, 2 * WINDOW[0]]);
 
 // S1/S2: slots on 0, 90, 180, 270 before `turn`; tight gives 180° its own size.
-module slots_2d(turn, tight, cfg) rotate(turn) for (a = [0 : 90 : 270])
-    let (s = strake_slot((tight && a == 180) ? SLOT_TIGHT : SLOT, cfg)) rotate(a)
-        translate([s[0] - s[1] / 2, -s[2] / 2])
-            square([s[1], s[2]]);
+module slots_2d(turn, tight, cfg) rotate(turn) for (a = [0 : 90 : 270]) slot_2d(a, tight, cfg);
+module slot_2d(a, tight, cfg) let (s = strake_slot((tight && a == 180) ? SLOT_TIGHT : SLOT, cfg)) rotate(a)
+    translate([s[0] - s[1] / 2, -s[2] / 2]) square([s[1], s[2]]);
+
+// S1's top at angle a: in the revised config the slots at 90 and 270 deg, which S2 crosses, end
+// below S2's strakes (S3).
+function s1_top(a, cfg) = cfg == "revised" && (a == 90 || a == 270) ? S1_SHORT_TOP : J1_SLOT_TOP;
 
 function pin_d(cfg) = cfg == "previous" ? PIN_D : fastener_clear_d("M3");
 module pins_2d(turn, cfg) rotate(turn) for (a = [45 : 90 : 315]) rotate(a) translate([J1_PIN[0], 0]) circle(d = pin_d(cfg), $fn = 48);
@@ -279,7 +289,7 @@ function fastening_walls(cfg) = [J1_WINDOW[0] - land_h(cfg), J2_WINDOW[0] - RELI
 // order, and whether its own agree with them.
 function pinch_nut_r(a, cfg) = (pinch_r_in(a, cfg) + pinch_r_out(a)) / 2 + nut_trap_depth("M3") / 2;
 function hardware_stations(cfg) = [[J2_Z, J2_END_X], J1_PIN[0], [J1_WINDOW[0], J2_WINDOW[0]], PINCH_Z,
-    [for (a = [0 : 90 : 270]) pinch_nut_r(a, cfg)], J1_SLOT_TOP, J2_END_X - J2_SLOT_X];
+    [for (a = [0 : 90 : 270]) pinch_nut_r(a, cfg)], [s1_top(0, cfg), s1_top(90, cfg)], J2_END_X - J2_SLOT_X];
 function flat_list(v) = [for (x = v) each (is_list(x) ? x : [x])];
 function pivot_hardware_agrees(cfg) = let (a = flat_list(hardware_stations(cfg)), b = flat_list(pivot_hardware_stations()))
     len(a) == len(b) && max([for (i = [0 : len(a) - 1]) abs(a[i] - b[i])]) < 0.001;
@@ -483,7 +493,7 @@ function flange_round_section(a, s, n = 12) = let (
 module j1_cuts(cfg) {
     down(epsilon) {
         cylinder(d = BORE_D, h = BODY_Z[1] + 2 * epsilon);                       // H1
-        linear_extrude(J1_SLOT_TOP + epsilon) slots_2d(0, true, cfg);            // S1
+        for (a = [0 : 90 : 270]) linear_extrude(s1_top(a, cfg) + epsilon) slot_2d(a, true, cfg);  // S1
         linear_extrude(J1_PIN[1] + epsilon) pins_2d(0, cfg);                     // H4
     }
     if (cfg == "previous") up(J1_WINDOW[0]) linear_extrude(J1_WINDOW[1] - J1_WINDOW[0]) windows_2d(0);  // D3

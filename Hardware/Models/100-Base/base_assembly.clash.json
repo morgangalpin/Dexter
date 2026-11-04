@@ -6,6 +6,8 @@
     {"id": "long",            "kind": "printed",  "side": "fixed"},
     {"id": "strakes_mount",   "kind": "bought",   "side": "fixed"},
     {"id": "strakes_long",    "kind": "bought",   "side": "fixed"},
+    {"id": "long_pinch_screws", "kind": "fastener", "side": "fixed"},
+    {"id": "long_pinch_nuts", "kind": "fastener", "side": "fixed"},
     {"id": "threads",         "kind": "fastener", "side": "fixed"},
     {"id": "disc",            "kind": "printed",  "side": "fixed"},
     {"id": "holder",          "kind": "printed",  "side": "fixed"},
@@ -38,7 +40,8 @@
     {"id": "band_nuts",       "kind": "fastener", "side": "turning"}
   ],
   "engaged": [["circular_spline", "flexspline"], ["flexspline", "wave_gen"], ["grub_screw", "coupler_nut"],
-              ["j1_cap_screws", "j1_cap_nuts"], ["j1_pinch_screws", "j1_pinch_nuts"], ["band_screws", "band_nuts"]],
+              ["j1_cap_screws", "j1_cap_nuts"], ["j1_pinch_screws", "j1_pinch_nuts"], ["band_screws", "band_nuts"],
+              ["long_pinch_screws", "long_pinch_nuts"]],
   "exceptions": [
     {"pair": ["bearing_upper_inner", "j1_strakes"], "at": [0, 0, 194.5], "radius": 30,
      "reason": "DC-B2-2 (open): J1's strakes lie on the motor's flats (r 21.15), 0.15 outside the End Cap's notch floors and the pivot's S1, so their outer corners stand 0.14 into the 6810's Ø50 bore; the reference stack has the same; drawn as built until the strakes' edges are chamfered or the item closes otherwise"},
