@@ -355,9 +355,15 @@ Parts: [007.10](007-Bill-of-Materials.md#00710-wire-harness). Uses the previous 
 ## 008.11 Tool Interface / Gripper
 Parts: [007.11](007-Bill-of-Materials.md#00711-tool-interface--gripper).
 
-1. Dry-fit the 25 mm CF strake in the Span Mount's triangular top slot.
-2. Epoxy the 25 mm strake into the Span Mount slot until its top is flush with the Span Mount notch and flush
-   with the inner surface at the bottom.
+1. Drop an M2 nut down the Span Mount's strake slot, flats facing the slot's ends, and slide it into the
+   pocket at the slot's upright-plate side, mid-column. Thread an M2 × 4 mm set screw (DIN 913) a few turns
+   into it through the hole in the upright plate's outer face, so that it draws the nut into the hex trap
+   behind the pocket past the trap's crush ribs, then back the screw out until its tip clears the pocket.
+2. Drop the Strake Pad (#912-004) down the slot after the nut and slide it into the pocket, its long side
+   upright. Push the 25 mm CF strake into the slot until its top is flush with the Span Mount notch, then
+   turn the set screw in until it presses the pad onto the strake and the strake cannot be pulled out. No
+   glue: the screw stays under the plate's face, which the span motor covers from step 25. To take the
+   strake out, take the span motor off (step 46 in reverse) and back the screw off.
 3. Push 3 M3 nuts up into the Tool Interface Body's outer nut slots from the underside, past each slot's
    crush ribs, until each seats at its bolt hole. Check each with an M3 × 10 mm bolt and take the bolt out
    again. No glue: the ribs hold the nuts, and the arm's tool socket closes the slots' mouths.
@@ -365,8 +371,9 @@ Parts: [007.11](007-Bill-of-Materials.md#00711-tool-interface--gripper).
 5. *Removed (CR-3A21).* The Roll Driver takes no satin pins: its drive bosses are solid, and DC-B3-1
    checks their crash torque on the bench.
 6. *Removed (CR-3A21),* with step 5.
-7. Thread the 4 M2 × 20 mm bolts into the Roll Driver, leaving 2 diagonally-opposite bolts ~2 mm proud to
-   engage the Span Mount holes.
+7. Thread the 4 M2 × 20 mm countersunk bolts (ISO 14581 or ISO 7046) into the Roll Driver from its flange
+   side, each head into its countersink, leaving 2 diagonally-opposite bolts ~2 mm proud to engage the Span
+   Mount holes. A socket head's counterbore would leave the shaft's wall under its bearing too thin.
 8. Push the Roll Driver's flat side into the non-flat side of the Roll Body until its shoulder seats on the
    near 6703's inner race. The shaft's fit only locates it; step 17's bolts clamp both inner races.
 9. Identify the two servos (labeled 1 and 3); move the connector from motor 1 into motor 3.
@@ -410,7 +417,10 @@ Parts: [007.11](007-Bill-of-Materials.md#00711-tool-interface--gripper).
 32. Solder the original first connector's end to the Span Motor feed wires before connecting the Roll Motor;
     pull the joint taut away from the Span Motor first.
 33. Repeat solder/heat-shrink for the remaining pairs.
-34. Super-glue the wires exiting the Tool Interface base so Span Mount rotation cannot snag them.
+34. Gather the wires leaving the Tool Interface Body's channel through its bore slot into one bundle and
+    sleeve it in heat-shrink. Lay it against the slot's side wall that carries the tie anchor's two windows,
+    pass a small zip tie in at one window, behind the bridge between them and out at the other, and cinch it
+    round the bundle so Span Mount rotation cannot pull or snag it. No glue: cut the tie to service.
 35. Power the motors briefly to confirm they turn and their LEDs light.
 36. Align the notch inside the Span Driver's bore with the motor's driver key.
 37. Push the Span Driver into place and secure with an M2.6 × 10 mm bolt, snug (over-tightening strips the
@@ -418,8 +428,9 @@ Parts: [007.11](007-Bill-of-Materials.md#00711-tool-interface--gripper).
 38. *Removed (CR-3A21).* The Pinion Gear takes no satin pins: the Pinion Bearing EXT's key carries the
     torque.
 39. *Removed (CR-3A21),* with step 38.
-40. Press an M3 nut into the Pinion Gear's hex trap, past its crush ribs, which hold it while step 43's
-    bolt goes in.
+40. Press an M3 thin nut (DIN 439, 1.8 mm) into the Pinion Gear's hex trap, past its crush ribs, which hold
+    it while step 43's bolt goes in. A full-height nut leaves the M3 × 16 short of its far face, and an
+    M3 × 18 would reach the Span Driver's bolt head.
 41. Press the remaining 2 MR128 bearings into both sides of the Static Finger.
 42. Slide the Pinion Gear into the Static Finger, horseshoe cutout toward the opening.
 43. Align the Pinion Bearing EXT with the short hash mark on the Pinion Gear (fits one way) and secure with an

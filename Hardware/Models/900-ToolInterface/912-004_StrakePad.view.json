@@ -1,0 +1,20 @@
+{
+  "title": "Strake Pad",
+  "subtitle": "#912-004 · 912-004_StrakePad.scad render · the pad of the Span Mount's strake pinch, in the Span Mount's frame",
+  "cut": false,
+  "from": [1, -1.2, 0.9],
+  "groups": [
+    {"name": "Renders", "role": "render.rs --verify", "parts": [
+      {"id": "revised", "name": "config=\"revised\"", "color": "#d99a45", "stl": "out/revised/912-004.stl"}]}
+  ],
+  "labels": [
+    {"at": [1.219, 0, 16], "text": "Face on the strake's +X face, 4.0 wide, z 12–20"},
+    {"at": [3.019, 0, 16], "text": "Back, where the M2 set screw bears"}
+  ],
+  "presets": [
+    {"label": "Side", "at": [2.1, 0, 16], "span": 12, "from": [0, -1, 0]}
+  ],
+  "notes": [
+    {"heading": "Part", "text": "The part is new in CR-3A21 and has no reference. Its size and place are the Span Mount's P1 parameters, as the PINCH paragraph of 912-001_SpanMount.scad's header gives. Run render.rs --verify before building this page, because the render is its output."}
+  ]
+}

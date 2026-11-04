@@ -1,7 +1,7 @@
 // #920-005 Pinion Gear — parametric source.
 // The parallel gripper's pinion: a 12-tooth spur gear on a boss, turned by the Span Driver's flat-sided
 // head (#912-002) and meshing with the rack on the Dynamic Finger. It turns in the Static Finger's hub
-// slot, holds an M3 nut, and carries the Pinion Bearing EXT (#920-006) on an M3 x 16 bolt
+// slot, holds an M3 thin nut, and carries the Pinion Bearing EXT (#920-006) on an M3 x 16 bolt
 // (specs/008.11 steps 38-45).
 //
 //   config = "previous" — a faithful recreation of 920-005_PinionGear.step, gated against
@@ -55,9 +55,10 @@
 // L3 lies wholly within C1, so its section is gated through L2 (N1) and L4 (G1) and by the dist gate.
 //
 // FITS (revised). D1 takes the Span Driver's head, a printed part: its flats, drawn line to line with
-// the head's, open by FIT_SLIP each side (the whole slot grown by 0.15). N1 takes an M3 nut (5.5 across
-// flats) and B1 the M3 x 16 bolt: fit_bore(5.5, FIT_SLIP) = 5.800 across flats, its flare kept at 45 deg,
-// and fit_bore(3, FIT_SLIP) = Ø3.300. N1's three crush ribs (../joints.scad, joint_ribs_2d, turned with
+// the head's, open by FIT_SLIP each side (the whole slot grown by 0.15). N1 takes an M3 thin nut (DIN
+// 439, 5.5 across flats x 1.8, so that the M3 x 16 ends past it) and B1 the M3 x 16 bolt:
+// fit_bore(5.5, FIT_SLIP) = 5.800 across flats, its flare kept at 45 deg, and fit_bore(3, FIT_SLIP) =
+// Ø3.300. N1's three crush ribs (../joints.scad, joint_ribs_2d, turned with
 // the hex) stand on the flats at 60, 180 and 300 deg and hold the nut while the bolt goes in from above;
 // the +X flat stays plain. The two satin pins atop the gear are dropped: the EXT's key carries the torque
 // (CR-3A21). K1 takes the EXT's keyed nose, a printed part drawn line to line

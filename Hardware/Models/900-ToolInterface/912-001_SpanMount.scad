@@ -1,8 +1,9 @@
 // #912-001 Span Mount — parametric source.
 // The part the roll axis turns: bolted on the Roll Driver's end by four M2 x 20 bolts, it carries the
 // span XL-320 on its upright plate (two M2 x 12 bolts, the servo's output through the eye) and the
-// 25 mm CF strake bonded in its centre slot, onto which the Static Finger is pushed (specs/008.11 steps
-// 1-2, 16-18, 25-26 and 46).
+// 25 mm CF strake in its centre slot, onto which the Static Finger is pushed (specs/008.11 steps 1-2,
+// 16-18, 25-26 and 46). Revised, the strake is not bonded: a printed pad (#912-004) and an M2 set screw
+// pinch it in the slot (P1).
 //
 //   config = "previous" — a faithful recreation of the reference mesh
 //                         (../Reference/meshes/900-ToolInterface/912-001_SpanMount.stl), in that mesh's
@@ -46,7 +47,9 @@
 //     H1  roll bolt holes ×4   Ø2 at r 6 on 45/135/225/315 deg, through
 //     K1  washer pockets ×4    Ø5 on H1 from z 2: on -X a dome R2.5 centred at z 7.9; on +X flat at
 //                              z 10 and open through V1 as an arch 5 wide, top z 10 with R2 corners;
-//                              revised, an M2 nut's hex trap, z 1.75 .. 3.5, the Ø5 above it
+//                              revised, an M2 nut's hex trap, z 1.5 .. 3.5, the Ø5 above it
+//     P1  strake pinch         revised only: joints.scad's strake_pinch at z 16, its M2 set screw along
+//                              +X from V1's +X face on y 0 (below)
 //     N1  drive nubs ×2        Ø4, z 4 .. 7, at (13.243, -3.861) and (13.243, 14.139)
 //     CH  rim chamfer          revised only: 45 deg, leg 0.3, on F1's circle's top edge where it stands
 //                              bare, round -X between its two fillets' tangent points (98.5 .. 268.0
@@ -57,8 +60,8 @@
 //     z 26.2, the top to a corner R3 at (16.445, 23.202), a concave R3.33 onto the lobe R9 about E1, a
 //     concave R3.16 onto the right edge y 19.2 down to the base plate.
 //
-// FITS (revised). The strake slot S1 on the C-502 strip (.092" x .220", 2.337 x 5.588), which is
-// bonded: fit_bore at FIT_PRESS on both sides, 2.437 x 5.688 (the reference's 5.5 is 0.09 narrower
+// FITS (revised). The strake slot S1 on the C-502 strip (.092" x .220", 2.337 x 5.588), which it
+// locates: fit_bore at FIT_PRESS on both sides, 2.437 x 5.688 (the reference's 5.5 is 0.09 narrower
 // than the strip). H1 takes the M2 bolts at fit_bore(2, FIT_SLIP) = Ø2.3. K1 takes each roll bolt's nut
 // in joints.scad's nut_trap (CR-3A21, specs/004.1 row 32a), its crush ribs holding the nut while the bolt
 // is turned from below, with no washer; its Ø5.3 above (fit_bore(5, FIT_SLIP), the reference's washer
@@ -73,6 +76,21 @@
 // stands 1.2 inside the outer race, more than FIT_RUN, so it never brakes it. The Pinion Gear's tips (#920-005, r 12.25
 // about E1's axis) run past F1's circle's top edge and need FIT_RUN, which the square edge misses (0.41
 // at the C1 chamfer's top corner): CH cuts it 0.3 at 45 deg, which leaves 0.52 to CH's top edge.
+// K1's trap is 0.25 deeper than its first revision, its nut on its floor (z 1.5, 1.0 over G1's recess),
+// so the roll bolts, countersunk M2 x 20s headed 0.1 under the Roll Driver's flange, end 0.6 past their
+// nuts.
+//
+// PINCH (revised, CR-3A21, specs/004.1 row 30). The strake goes in unglued and P1 holds it: joints.scad's
+// strake_pinch, its pad (#912-004, PINCH_PAD) beside the strake's +X face, an M2 nut in the trap behind
+// the pad, and an M2 x 4 set screw (DIN 913) through V1 from its +X face, which drives the pad onto the
+// strake and the strake onto S1's -X wall. The screw sits 0.2 under V1's face, which the span XL-320's
+// front face covers, so it is set before the servo goes on (specs/008.11 steps 1-2) and reached again
+// only with the servo off. The pad is 4.0 wide, not the strake's 5.588, so that its pocket keeps 1.2 of
+// wall to the column's faces where W1 meets C1 (a full-width pocket keeps 0.4); the nut and the pad
+// both go down S1 and into the pocket. M3 does not fit: its nut (5.5 across flats) cannot pass a pocket
+// narrow enough to keep that wall, and between the web's and V1's walls its pad leaves no M3 set
+// screw length that both reaches the pad and stays under V1's face (M3 x 4 stands 0.04 proud, M3 x 3
+// ends 0.7 short).
 
 include <../joints.scad>
 use <../c102_servo.scad>
@@ -127,6 +145,11 @@ WEB_FILLET = 0.500;                   // W1's concave fillet onto C1's faces
 
 STRAKE_SLOT = [2.400, 5.500];         // S1 (x, y), the reference's
 STRAKE      = [2.337, 5.588];         // C-502, .092" x .220"
+PINCH_SIZE  = "M2";                   // P1's set screw and nut
+PINCH_PAD   = [8.000, 1.800];         // P1's pad (#912-004): length along z, thickness along x
+PINCH_W     = 4.000;                  // P1's pad's width along y
+PINCH_Z     = 16.000;                 // P1's centre
+PINCH_SCREW = 4;                      // P1's set screw: M2 x 4 (DIN 913)
 LEAD_IN     = [0.500, 1.250];         // S1's lead-in, from z to z (45 deg)
 
 BOLT_PCD_R = 6.000;                   // H1 / K1 at r 6 on 45 deg + k 90 deg
@@ -272,16 +295,43 @@ module strake_slot(cfg) let(c = fit_clearances(cfg), w = cfg == "previous" ? STR
 
 // K1's round pocket's floor: revised stands it on the nut's hex trap, whose mouth is TRAP_TOP, 0.5 under
 // F1's top so the round pocket meets it on a clean step (nearer the top, the arch's mesh pinches), and
-// whose floor is the nut's depth below that.
+// whose floor is the nut's depth and K1_DEEPER below that.
 TRAP_TOP = PLATE_T - 0.5;
+K1_DEEPER = 0.25;          // the trap's depth past the nut's, so the countersunk roll bolts end past their nuts
 function pocket_floor(cfg) = cfg == "revised" ? TRAP_TOP : POCKET.x;
-function trap_floor() = TRAP_TOP - nut_trap_depth("M2");
-assert(trap_floor() - GROOVE.y >= JOINT_MIN_WALL, "K1's trap stands too near G1's recess");
+function trap_floor() = TRAP_TOP - nut_trap_depth("M2") - K1_DEEPER;
+assert(trap_floor() - GROOVE.y >= JOINT_MIN_WALL - 1e-9, "K1's trap stands too near G1's recess");
+
+// P1: joints.scad's strake_pinch, its section the pad's width by the strake's thickness, its screw from
+// V1's +X face. part: "cut" (in this part) or "pad" (#912-004).
+function pinch_section() = [PINCH_W, STRAKE.x];
+module pinch(part) translate([0, 0, PINCH_Z]) strake_pinch(pinch_section(), PINCH_SIZE, PINCH_PAD, V1_X[1], part = part);
+module strake_pad() pinch("pad");   // #912-004, in this frame
+// The pinch's hardware, one part, for the assemblies: the set screw from the pad's back, and the nut
+// seated on its trap's outer face, where the screw's thrust holds it.
+module pinch_hardware() translate([0, 0, PINCH_Z]) {
+    translate([pinch_screw_end(), 0, 0]) rotate([0, 90, 0]) screw(PINCH_SIZE, PINCH_SCREW, head = "none", $fn = 48);
+    translate([strake_pad_back(pinch_section(), PINCH_PAD) + nut_trap_depth(PINCH_SIZE), 0, 0]) rotate([0, -90, 0])
+        nut(PINCH_SIZE, ribbed = true, $fn = 48);
+}
+// The pad's back face and the screw's outer end, x, with the pad drawn FIT_PRESS off the strake's face.
+function pinch_pad_x() = STRAKE.x / 2 + FIT_PRESS + PINCH_PAD[1];
+function pinch_screw_end() = pinch_pad_x() + PINCH_SCREW;
+assert(pinch_screw_end() <= V1_X[1] - 0.1, "P1's set screw stands proud of V1's +X face");
+// The pocket's wall to the column's faces at the concave corner where W1 meets C1, which its R0.5
+// fillet stands r (√2 - 1) proud of; and the nut trap's wall to W1's face at the trap's inner end.
+function column_notch_y() = (COLUMN.x + WEB) / 2 + WEB_FILLET * (sqrt(2) - 1);
+assert(column_notch_y() - PINCH_W / 2 - FIT_SLIP >= JOINT_MIN_WALL, "P1's pocket breaks C1's wall");
+assert(strake_pad_back(pinch_section(), PINCH_PAD) + WEB - nut_trap_af(PINCH_SIZE) / 2 >= JOINT_MIN_WALL,
+       "P1's nut trap breaks W1's wall");
+// Above K1's +X pockets and under C1's top.
+assert(PINCH_Z - PINCH_PAD[0] / 2 - FIT_SLIP - POCKET.z >= JOINT_MIN_WALL, "P1's pocket meets K1's");
+assert(COLUMN.z - PINCH_Z - PINCH_PAD[0] / 2 - FIT_SLIP >= JOINT_MIN_WALL, "P1's pocket breaks C1's top");
 
 module bolt_cutters(cfg) let(c = fit_clearances(cfg), b = fit_bore(BOLT_D, c[0]), w = fit_bore(WASHER_D, c[0]), p = pocket_floor(cfg)) {
     for (s = [-1, 1]) at_bolts(s) translate([0, 0, -RING.z - 1]) cylinder(d = b, h = RING.z + 1 + POCKET.x + 1, $fn = 48);
     // revised: each nut's hex trap on the floor, a vertex radial as tool_assembly.scad draws the nut
-    if (cfg == "revised") for (s = [-1, 1]) at_bolts(s) translate([0, 0, p]) nut_trap("M2");
+    if (cfg == "revised") for (s = [-1, 1]) at_bolts(s) translate([0, 0, p]) nut_trap("M2", nut_trap_depth("M2") + K1_DEEPER);
     // -X pair: the pocket with its dome
     at_bolts(-1) {
         translate([0, 0, p]) cylinder(d = w, h = POCKET.y - p, $fn = 96);
@@ -340,6 +390,7 @@ module span_mount(cfg = config)
         bolt_cutters(cfg);
         upright_cutters(cfg);
         if (cfg == "revised") rim_chamfer();
+        if (cfg == "revised") pinch("cut");
     }
 
 // F1's section between the pockets' floor and its top (z 2 .. 4): the outline less S1 and K1.

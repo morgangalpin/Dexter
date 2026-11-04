@@ -4,6 +4,8 @@
     {"id": "roll_driver",          "kind": "printed", "side": "roll"},
     {"id": "span_mount",           "kind": "printed", "side": "roll"},
     {"id": "strake",               "kind": "bought",  "side": "roll"},
+    {"id": "strake_pad",           "kind": "printed", "side": "roll"},
+    {"id": "pinch_fasteners",      "kind": "fastener", "side": "roll"},
     {"id": "roll_fasteners",       "kind": "fastener", "side": "roll"},
     {"id": "rb_fasteners",         "kind": "fastener", "side": "fixed"},
     {"id": "roll_lower_inner",     "kind": "bought",  "side": "roll",  "bearing": "roll_lower", "race": "inner"},
@@ -21,9 +23,10 @@
   "engaged": [["roll_fasteners", "roll_driver"],
               ["roll_servo", "roll_horn"], ["span_servo", "span_spline"]],
   "exceptions": [
-    {"pair": ["span_mount", "roll_fasteners"], "at": [4.2426, 4.2426, 21.6], "radius": 2.6, "reason": "K1's crush ribs bed into the roll nut's flats line to line, as joints.scad draws a ribbed nut"},
-    {"pair": ["span_mount", "roll_fasteners"], "at": [-4.2426, 4.2426, 21.6], "radius": 2.6, "reason": "K1's crush ribs bed into the roll nut's flats line to line, as joints.scad draws a ribbed nut"},
-    {"pair": ["span_mount", "roll_fasteners"], "at": [-4.2426, -4.2426, 21.6], "radius": 2.6, "reason": "K1's crush ribs bed into the roll nut's flats line to line, as joints.scad draws a ribbed nut"},
-    {"pair": ["span_mount", "roll_fasteners"], "at": [4.2426, -4.2426, 21.6], "radius": 2.6, "reason": "K1's crush ribs bed into the roll nut's flats line to line, as joints.scad draws a ribbed nut"}
+    {"pair": ["span_mount", "roll_fasteners"], "at": [4.2426, 4.2426, 21.3], "radius": 2.6, "reason": "K1's crush ribs bed into the roll nut's flats line to line, as joints.scad draws a ribbed nut"},
+    {"pair": ["span_mount", "roll_fasteners"], "at": [-4.2426, 4.2426, 21.3], "radius": 2.6, "reason": "K1's crush ribs bed into the roll nut's flats line to line, as joints.scad draws a ribbed nut"},
+    {"pair": ["span_mount", "roll_fasteners"], "at": [-4.2426, -4.2426, 21.3], "radius": 2.6, "reason": "K1's crush ribs bed into the roll nut's flats line to line, as joints.scad draws a ribbed nut"},
+    {"pair": ["span_mount", "roll_fasteners"], "at": [4.2426, -4.2426, 21.3], "radius": 2.6, "reason": "K1's crush ribs bed into the roll nut's flats line to line, as joints.scad draws a ribbed nut"},
+    {"pair": ["span_mount", "pinch_fasteners"], "at": [4.1185, 0.0, 35.0], "radius": 2.6, "reason": "P1's crush ribs bed into the pinch nut's flats line to line, as joints.scad draws a ribbed nut"}
   ]
 }

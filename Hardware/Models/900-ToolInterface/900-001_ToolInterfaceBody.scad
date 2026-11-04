@@ -47,6 +47,9 @@
 //                              lead-ins on F1's +X face: at (y ±15.25, z 4) and (y ±6, z -9.201)
 //     V1  voids ×2             sealed, about 0.38 x 0.65 x 6.25, beside the ±120 deg lobes' P1 side
 //                              planes, x -5.75 .. -5.37 ("previous" only)
+//     A1  tie anchor           revised only: a tie bridge in T1's +Y wall, x -12.5 .. -9.5: a tunnel 1.5
+//                              deep behind a 1.5 skin, z -5 .. 3, open into T1 through windows at z -5 .. -3
+//                              and 1 .. 3
 //
 // FITS (revised). B1 and M1 are fastener clearances, N1 and M1's traps nut pockets: all at FIT_SLIP
 // (B1 fit_bore(3) for the M3 bolts, M1 fit_bore(2) and the M2 nut's 4 AF).
@@ -58,6 +61,14 @@
 // at their lead-ins, so the M2 nuts stay in while the roll stack goes on.
 // S1 takes an XL-320 (C-102), a bought part: its section is ../c102_servo.scad's outline and pads,
 // grown by FIT_PRESS. D1 and P1 take nothing the catalog sizes, so they stay as drawn.
+//
+// WIRE EXIT (revised, CR-3A21, specs/004.1 row 33). The sleeved bundle leaves S1 through T1 and the
+// bore's mouth, and a small zip tie (C-806) round it and behind A1's skin holds it to T1's +Y wall so
+// that the roll cannot pull it; the tie is cut to service. A bolted shoe does not fit: an M2 along y from
+// the side face, clamping a shoe in T1, needs x in -11.89 .. -12.49 to keep 1 mm both to S1's face (x
+// -14.04, z above -5) and to the 120 deg lobe's P1 (corner at x -10.34, y 12.1, through), and below S1's
+// floor its way out crosses N1's side slot. A1's tunnel is a 2.5 x 1.0 tie with 0.25 round it, and it
+// keeps 1.5 to S1's face, 1.8 to D1 and 1.25 to P1 (asserted).
 
 include <../joints.scad>
 use <../c102_servo.scad>
@@ -360,6 +371,24 @@ module void_pair() for (v = VOIDS) intersection() {
             [(k + 5) * n.x + BIG * n.y, (k + 5) * n.y - BIG * n.x], [(k + 5) * n.x - BIG * n.y, (k + 5) * n.y + BIG * n.x]]);
 }
 
+// A1 (revised): the tie anchor in T1's +Y wall: the tunnel behind the skin, and the two windows through
+// the skin into T1. The tunnel's walls: to S1's face (x BACK), to D1 at its corner nearest the axis, and
+// to the 120 deg lobe's P1 at its corner nearest the tunnel.
+TIE_X    = [-12.500, -9.500];          // the tunnel's x span
+TIE_SKIN = 1.500;                      // the bridge, from T1's wall
+TIE_T    = 1.500;                      // the tunnel's depth
+TIE_Z    = [-5.000, -3.000, 1.000, 3.000];   // tunnel foot, lower window's top, upper window's foot, tunnel top
+
+module tie_anchor() let(w = TIE_X[1] - TIE_X[0], y = SLOT[0] + TIE_SKIN) {
+    translate([TIE_X[0], y, TIE_Z[0]]) cube([w, TIE_T, TIE_Z[3] - TIE_Z[0]]);
+    for (z = [[TIE_Z[0], TIE_Z[1]], [TIE_Z[2], TIE_Z[3]]])
+        translate([TIE_X[0], SLOT[0] - 1, z[0]]) cube([w, 1 + TIE_SKIN + LAP, z[1] - z[0]]);
+}
+function p1_corner() = let(a = LOBES[1], p = [POCKET_U[0], POCKET_U[2]]) [p.x * cos(a) - p.y * sin(a), p.x * sin(a) + p.y * cos(a)];
+assert(TIE_X[0] - BACK >= JOINT_MIN_WALL, "A1 stands too near S1's face");
+assert(norm([TIE_X[1], SLOT[0] + TIE_SKIN]) - BORE[0] >= JOINT_MIN_WALL, "A1 stands too near D1");
+assert(norm(p1_corner() - [TIE_X[1], SLOT[0] + TIE_SKIN + TIE_T]) >= JOINT_MIN_WALL, "A1 stands too near P1");
+
 // --- the part -----------------------------------------------------------------------------------
 
 module tool_interface_body(cfg = config) difference() {
@@ -377,6 +406,7 @@ module tool_interface_body(cfg = config) difference() {
     rims();
     m2_traps(cfg);
     if (cfg == "previous") voids();
+    if (cfg == "revised") tie_anchor();
 }
 
 tool_interface_body();

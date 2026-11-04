@@ -14,11 +14,13 @@
 //   - The 6703s in the Roll Body's seats, against the shoulder's faces (step 4).
 //   - The Span Mount's ring foot (z -2.5) on the Roll Driver's end (its z 21), their M2 bolt circles at
 //     r 6 on 45 deg in line (steps 7 and 17): its frame stands 19 higher.
-//   - The strake in the Span Mount's slot, its top at the notch's top, z 26.2 (steps 1-2).
-//   - The four M2 x 20 roll bolts threaded up through the Roll Driver (step 7), each head in C1 against
-//     its floor, through the Span Mount's H1, into an M2 nut in the hex trap on its K1 pocket's floor,
-//     a vertex radial as the trap stands (steps 17-18). The file echoes how far each bolt ends above
-//     its nut.
+//   - The strake in the Span Mount's slot, its top at the notch's top, z 26.2, and P1's pad (#912-004)
+//     FIT_PRESS off its +X face, with P1's M2 set screw on the pad's back and its nut on its trap's outer
+//     face (steps 1-2; 912-001_SpanMount.scad's pinch_hardware).
+//   - The four countersunk M2 x 20 roll bolts threaded up through the Roll Driver (step 7), each head in
+//     C2, its top 0.1 under F1 (911-002_RollDriver.scad's roll_head_top), through the Span Mount's H1,
+//     into an M2 nut in the hex trap on its K1 pocket's floor, a vertex radial as the trap stands (steps
+//     17-18). The file echoes how far each bolt ends above its nut.
 //   - The roll XL-320 by its engagement with the Roll Driver (steps 20-21): its horn's four Ø4 holes on
 //     N1's bosses put its axis on the roll axis and set the horn's turn, which rolls with the Roll
 //     Driver; the case does not roll. Along the axis the Roll Body holds the case (step 22): its front
@@ -50,11 +52,14 @@
 // (outer and inner race, shield): `part` draws one race alone, and PARTS lists the bearings as one part.
 // The XL-320s are ../c102_servo.scad's placement model, each drawn as two parts: its case, and its
 // output (the roll servo's horn, the span servo's bare spline), which turns on it. The screws, nuts and
-// washers are ../joints.scad's hardware solids (CR-3A21).
+// washers are ../joints.scad's hardware solids (CR-3A21), but for the countersunk roll bolts, which are
+// 911-002_RollDriver.scad's roll_bolt.
 
 include <../joints.scad>
 use <../c102_servo.scad>
 use <span_socket.scad>
+use <911-002_RollDriver.scad>    // roll_bolt, roll_bolt_l, roll_head_top
+use <912-001_SpanMount.scad>     // trap_floor, pinch_hardware
 
 part = "all";   // "all", or one name from PARTS or RACE_PARTS for per-part export
 ROLL = 0;       // roll angle, deg
@@ -68,9 +73,8 @@ SM_RISE     = 19.000;                    // #912-001 ring foot z -2.5 on #911-00
 STRAKE      = [2.337, 5.588, 1.200, 26.200];   // C-502 across x and y in #912-001's frame, z span
 B6703       = [17, 23, 4, [3.5, 12.5]];  // bore, OD, width, z of each in #911-001
 B6703_RACES = [18.8, 21.2];              // inner race OD, outer race ID
-ROLL_BOLT   = [20, 9.295];               // M2 x 20 socket head (ISO 4762): length; under its head z in #911-002:
-                                         // C1's floor, z 9.3 less the 0.005 its L4 laps down
-K1_FLOOR    = 1.750;                     // #912-001 K1's nut trap's floor z, under each roll bolt's nut
+ROLL_BOLT   = [roll_bolt_l(), roll_head_top()];   // countersunk M2 x 20: overall length; its head's top z in #911-002
+K1_FLOOR    = trap_floor();              // #912-001 K1's nut trap's floor z, under each roll bolt's nut
 PCD_R       = 6;                         // #911-002 B1, #912-001 H1 and K1
 ROLL_SERVO  = -0.500;                    // C-102's front face on #911-001's P1 bosses (z -0.5 .. 0)
 RB_CBORE    = 13.500;                    // #911-001 H1's counterbore floor, under an M2 x 20's head (step 22)
@@ -108,6 +112,8 @@ module roll_driver()    color("#2f6db5") rd_frame() printed("911-002");
 module span_mount()     color("#e0a458") sm_frame() printed("912-001");
 module strake()         color("#303030") sm_frame()
     translate([-STRAKE[0] / 2, -STRAKE[1] / 2, STRAKE[2]]) cube([STRAKE[0], STRAKE[1], STRAKE[3] - STRAKE[2]]);
+module strake_pinch_pad() color("#d99a45") sm_frame() printed("912-004");
+module pinch_fasteners()  color("#8a8f94") sm_frame() pinch_hardware();
 
 module roll_servo()  color("#3c4250") roll_servo_frame() c102_case();
 module roll_horn()   color("#9aa3ad") roll_frame() roll_servo_frame() c102_horn(0);
@@ -123,7 +129,7 @@ module at_pcd(start) for (a = [start : 90 : start + 270]) rotate(a) translate([P
 // The four roll bolts with their nuts, one part: each head on C1's floor, its shank up; each nut on K1's
 // floor, notched where the trap's crush ribs bed in.
 module roll_fasteners() {
-  color("#8a8f94") rd_frame() at_pcd(45) translate([0, 0, ROLL_BOLT[1]]) mirror([0, 0, 1]) screw("M2", ROLL_BOLT[0]);
+  color("#8a8f94") rd_frame() at_pcd(45) translate([0, 0, ROLL_BOLT[1]]) roll_bolt();
   color("#8a8f94") sm_frame() at_pcd(45) translate([0, 0, K1_FLOOR]) nut("M2", ribbed = true);
 }
 
@@ -166,7 +172,7 @@ module bearing_in(b, r, $fn = 360) {   // at 96 a race's chords stand inside its
 }
 module bearing(b) color("#dcdcdc") for (r = RACES) bearing_in(b, r);
 
-PARTS = ["roll_body", "roll_driver", "span_mount", "strake", "roll_bearings",
+PARTS = ["roll_body", "roll_driver", "span_mount", "strake", "strake_pad", "pinch_fasteners", "roll_bearings",
          "roll_fasteners", "rb_fasteners", "roll_servo", "roll_horn", "span_servo", "span_spline",
          "span_fasteners"];
 
@@ -183,6 +189,8 @@ module tool_draw(p, span = 0, seated = false) {
   if (p == "roll_driver")    roll_driver();
   if (p == "span_mount")     span_mount();
   if (p == "strake")         strake();
+  if (p == "strake_pad")     strake_pinch_pad();
+  if (p == "pinch_fasteners") pinch_fasteners();
   if (p == "roll_servo")     roll_servo();
   if (p == "roll_horn")      roll_horn();
   if (p == "span_servo")     span_servo();
@@ -196,7 +204,7 @@ HORN_TOP = ROLL_SERVO + c102_horn()[1];    // the roll servo's horn face, in thi
 
 echo(roll_bolt_past_nut = (ROLL_BOLT[1] + ROLL_BOLT[0] - RD_DROP) - (SM_RISE + K1_FLOOR + fastener_nut_h("M2")));
 echo(horn_under_flange = RD_FLANGE - RD_DROP - HORN_TOP);                // the horn's face, under F1's underside
-echo(horn_under_roll_heads = (ROLL_BOLT[1] - fastener_head_h("M2") - RD_DROP) - HORN_TOP);
+echo(horn_under_roll_heads = (ROLL_BOLT[1] - RD_DROP) - HORN_TOP);
 echo(rb_bolt_past_nut = (ROLL_SERVO + TAB_NUT_Z - fastener_nut_h("M2")) - (RB_CBORE - RB_BOLT));   // an M2 x 20 in H1
 echo(span_bolt_past_nut = (TAB_NUT_Z - fastener_washer_h("M2") - fastener_nut_h("M2")) - (span_head_z(true) - M2X12));   // through a base
 
