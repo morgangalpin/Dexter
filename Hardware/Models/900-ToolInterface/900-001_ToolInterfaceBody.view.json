@@ -14,7 +14,7 @@
     {"at": [0, 18.5, 5], "text": "H1 hub, R18.5 wall, z −11.5–20"},
     {"at": [23.65, 0, 3], "text": "L1 lobes ×3, end face 23.65 out, 5.8 wide"},
     {"at": [14.2, 0, 15], "text": "P1 lobe pocket, u 12.75–15.65, 5.8 wide"},
-    {"at": [18.3, 0, 3], "text": "N1 nut slot, u 17.05–19.55, to z 7"},
+    {"at": [18.3, 0, 3], "text": "N1 nut slot, u 17.05–19.55, to z 7; revised, a side-slot trap seated on B1"},
     {"at": [21.6, 0.171, -1.25], "text": "B1 bolt hole Ø3, z −1.25"},
     {"at": [-25, 14, 10], "text": "C1 channel, x −38.04 to −11.04, 28 wide"},
     {"at": [-25, 0, -5], "text": "S1 servo pocket, floor z −5"},
@@ -24,7 +24,7 @@
     {"at": [5, 0, 17], "text": "D1 bore, Ø20 to z 14, Ø10 through"},
     {"at": [-39.89, 15.5, 4], "text": "F1 flange plate, x −41.74 to −38.04, flats y ±15.5"},
     {"at": [-43.74, 16.5, 4], "text": "F2 flange ring, bayonet bore R16.5"},
-    {"at": [-38.5, 15.25, 4], "text": "M1 M2 holes ×4, 4 AF nut traps"},
+    {"at": [-38.5, 15.25, 4], "text": "M1 M2 holes ×4, 4 AF nut traps; revised, with crush ribs"},
     {"at": [-5.47, -15.4, 6], "text": "V1 sealed voids ×2, x −5.75 to −5.37"}
   ],
   "presets": [

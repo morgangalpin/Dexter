@@ -26,7 +26,8 @@
 //                              y -12.561 .. 19.2 whose left edge above the axis is x 0; corners R5 at
 //                              (3.366, -7.561), (11.243, -7.561), (11.243, 14.2), R2 at (2, 17.2);
 //                              concave fillets R2 (top left) and R2.5 (bottom left) onto the circle
-//     R1  underside ring       z -2.5 .. 0, r 4 .. 10.5 + z (a 45 deg cone), open by G1
+//     R1  underside ring       z -2.5 .. 0, r 4 .. 10.5 + z (a 45 deg cone), open by G1; revised, its
+//                              foot r 9.4 and the cone from it up to r 10.5 at z -1.4
 //     G1  wire groove          y ±1.25 from the axis to the +X edge, and the Ø8 recess inside R1,
 //                              both from the ring's foot up to z 0.5
 //     V1  upright plate        x 3.743 .. 7.243, z 4 .. 26.2; outline in (y, z) below; 1 x 45 deg foot
@@ -44,7 +45,8 @@
 //                              7.0 at z 0.5 to the slot at z 1.25
 //     H1  roll bolt holes ×4   Ø2 at r 6 on 45/135/225/315 deg, through
 //     K1  washer pockets ×4    Ø5 on H1 from z 2: on -X a dome R2.5 centred at z 7.9; on +X flat at
-//                              z 10 and open through V1 as an arch 5 wide, top z 10 with R2 corners
+//                              z 10 and open through V1 as an arch 5 wide, top z 10 with R2 corners;
+//                              revised, an M2 nut's hex trap, z 1.75 .. 3.5, the Ø5 above it
 //     N1  drive nubs ×2        Ø4, z 4 .. 7, at (13.243, -3.861) and (13.243, 14.139)
 //     CH  rim chamfer          revised only: 45 deg, leg 0.3, on F1's circle's top edge where it stands
 //                              bare, round -X between its two fillets' tangent points (98.5 .. 268.0
@@ -57,18 +59,22 @@
 //
 // FITS (revised). The strake slot S1 on the C-502 strip (.092" x .220", 2.337 x 5.588), which is
 // bonded: fit_bore at FIT_PRESS on both sides, 2.437 x 5.688 (the reference's 5.5 is 0.09 narrower
-// than the strip). H1 takes the M2 bolts and K1 their washers (Ø5): fit_bore(2, FIT_SLIP) = Ø2.3 and
-// fit_bore(5, FIT_SLIP) = Ø5.3. H2 takes the servo's M2 x 12 bolts at slip, Ø2.3, and its counterbores
+// than the strip). H1 takes the M2 bolts at fit_bore(2, FIT_SLIP) = Ø2.3. K1 takes each roll bolt's nut
+// in joints.scad's nut_trap (CR-3A21, specs/004.1 row 32a), its crush ribs holding the nut while the bolt
+// is turned from below, with no washer; its Ø5.3 above (fit_bore(5, FIT_SLIP), the reference's washer
+// pocket) is the nut's way in. H2 takes the servo's M2 x 12 bolts at slip, Ø2.3, and its counterbores
 // are filled: the bolts come in through a gripper's base, which seats their heads (span_socket.scad's
 // S4), so that they hold the base to V1 as well. E1 already clears the Span Driver's Ø11 flange by FIT_RUN
 // (probed, not redrawn). The span XL-320 is a bought part, and the features that meet it follow
 // ../c102_servo.scad: H2 stands under its tab holes, and N1 stands in its rivet holes at FIT_PRESS, on
-// the diameter and short of their floors. R1 (a seat on the Roll Driver's end, which the assembly's
-// clash check reads as planar) keeps the reference's size. The Pinion Gear's tips (#920-005, r 12.25
+// the diameter and short of their floors. R1 seats on the Roll Driver's end, which the assembly's clash
+// check reads as planar; revised widens its foot to the upper 6703's inner race OD, so the four roll
+// bolts clamp that race between it and the Roll Driver's end and shoulder (specs/004.1 row 32a), and it
+// stands 1.2 inside the outer race, more than FIT_RUN, so it never brakes it. The Pinion Gear's tips (#920-005, r 12.25
 // about E1's axis) run past F1's circle's top edge and need FIT_RUN, which the square edge misses (0.41
 // at the C1 chamfer's top corner): CH cuts it 0.3 at 45 deg, which leaves 0.52 to CH's top edge.
 
-include <../print_fit.scad>
+include <../joints.scad>
 use <../c102_servo.scad>
 
 /* [Configuration] */
@@ -92,6 +98,9 @@ FILLET_BOT = 2.500;        //   and bottom left
 RIM_CHAMFER = 0.300;       // CH's leg, 45 deg (revised only)
 
 RING      = [4.000, 10.500, 2.500];   // R1: inner r, outer r at z 0, depth
+RING_FOOT = 9.400;                    // R1's foot's outer r, revised: the 6703's inner race OD (Ø18.8)
+B6703_OUTER_ID = 21.200;              // the 6703's outer race ID, which the foot stands FIT_RUN inside
+assert(B6703_OUTER_ID / 2 - RING_FOOT >= FIT_RUN, "R1's foot reaches the 6703's outer race");
 GROOVE    = [1.250, 0.500];           // G1: half-width, top z
 
 V1_X      = [3.743, 7.243];           // V1's faces
@@ -238,8 +247,11 @@ module column() intersection() {
 
 // --- R1 underside ring -----------------------------------------------------------------------------
 
-module ring() rotate_extrude()
-    polygon([[RING.x, -RING.z], [RING.y - RING.z, -RING.z], [RING.y + LAP, LAP], [RING.x, LAP]]);
+// Revised widens the foot to RING_FOOT, the upper 6703's inner race OD, so the roll bolts clamp that race
+// as well as the Roll Driver's end; the cone rises from it at 45 deg to RING's outer r, which it then
+// keeps up to F1, as the previous ring's top does.
+module ring(cfg = config) let(f = cfg == "revised" ? RING_FOOT : RING.y - RING.z) rotate_extrude()
+    polygon([[RING.x, -RING.z], [f, -RING.z], [RING.y, RING.y - f - RING.z], [RING.y + LAP, LAP], [RING.x, LAP]]);
 
 // --- cutters ---------------------------------------------------------------------------------------
 
@@ -258,20 +270,30 @@ module strake_slot(cfg) let(c = fit_clearances(cfg), w = cfg == "previous" ? STR
     }
 }
 
-module bolt_cutters(cfg) let(c = fit_clearances(cfg), b = fit_bore(BOLT_D, c[0]), w = fit_bore(WASHER_D, c[0])) {
+// K1's round pocket's floor: revised stands it on the nut's hex trap, whose mouth is TRAP_TOP, 0.5 under
+// F1's top so the round pocket meets it on a clean step (nearer the top, the arch's mesh pinches), and
+// whose floor is the nut's depth below that.
+TRAP_TOP = PLATE_T - 0.5;
+function pocket_floor(cfg) = cfg == "revised" ? TRAP_TOP : POCKET.x;
+function trap_floor() = TRAP_TOP - nut_trap_depth("M2");
+assert(trap_floor() - GROOVE.y >= JOINT_MIN_WALL, "K1's trap stands too near G1's recess");
+
+module bolt_cutters(cfg) let(c = fit_clearances(cfg), b = fit_bore(BOLT_D, c[0]), w = fit_bore(WASHER_D, c[0]), p = pocket_floor(cfg)) {
     for (s = [-1, 1]) at_bolts(s) translate([0, 0, -RING.z - 1]) cylinder(d = b, h = RING.z + 1 + POCKET.x + 1, $fn = 48);
+    // revised: each nut's hex trap on the floor, a vertex radial as tool_assembly.scad draws the nut
+    if (cfg == "revised") for (s = [-1, 1]) at_bolts(s) translate([0, 0, p]) nut_trap("M2");
     // -X pair: the pocket with its dome
     at_bolts(-1) {
-        translate([0, 0, POCKET.x]) cylinder(d = w, h = POCKET.y - POCKET.x, $fn = 96);
+        translate([0, 0, p]) cylinder(d = w, h = POCKET.y - p, $fn = 96);
         translate([0, 0, POCKET.y]) sphere(d = w, $fn = 96);
     }
     // +X pair: the pocket up to z 10 on C1's side of V1's face, and its arch out through V1
     for (y = [-1, 1]) let(c = BOLT_PCD_R / sqrt(2)) translate([c, y * c, 0]) {
         intersection() {
-            translate([0, 0, POCKET.x]) cylinder(d = w, h = POCKET.z - POCKET.x, $fn = 96);
+            translate([0, 0, p]) cylinder(d = w, h = POCKET.z - p, $fn = 96);
             translate([-BIG, -BIG, 0]) cube([BIG + V1_X[0] - c, 2 * BIG, BIG]);
         }
-        translate([0, 0, POCKET.x]) cylinder(d = w, h = PLATE_T - POCKET.x, $fn = 96);
+        translate([0, 0, p]) cylinder(d = w, h = PLATE_T - p, $fn = 96);
         translate([V1_X[0] - c, 0, 0]) multmatrix(YZ_TO_X) linear_extrude(V1_X[1] + V1_FOOT + 1 - V1_X[0]) hull() {
             translate([-w / 2, PLATE_T - LAP]) square([w, 0.01]);
             for (s = [-1, 1]) translate([s * (w / 2 - ARCH_R), POCKET.z - ARCH_R]) circle(r = ARCH_R, $fn = 48);
@@ -308,7 +330,7 @@ module span_mount(cfg = config)
     difference() {
         union() {
             linear_extrude(PLATE_T) plate_2d();
-            difference() { ring(); translate([0, -GROOVE.x, -RING.z - 1]) cube([BIG, 2 * GROOVE.x, RING.z + 2]); }
+            difference() { ring(cfg); translate([0, -GROOVE.x, -RING.z - 1]) cube([BIG, 2 * GROOVE.x, RING.z + 2]); }
             upright();
             column();
             for (p = nubs(cfg)) translate([p.x, p.y, PLATE_T - LAP]) cylinder(d = nub(cfg).x, h = nub(cfg).y - PLATE_T + LAP);

@@ -27,7 +27,8 @@
 //                              ±2.9) and (16.677, ±8.007), under the top cone, a 3.5 x 45 deg chamfer under
 //                              the end; cut off at x -14.04 where they reach the channel
 //     P1  lobe pockets ×3      12.75 .. 15.65 out, 5.8 wide, through; their rims rounded R0.6 onto the cone
-//     N1  nut slots ×3         17.05 .. 19.55 out, 5.6 wide, from the underside to z 7 (M3 nuts)
+//     N1  nut slots ×3         17.05 .. 19.55 out, 5.6 wide, from the underside to z 7 (M3 nuts);
+//                              revised, an M3 side-slot trap seated on B1, from the underside up
 //     B1  bolt holes ×3        Ø3 along each lobe's axis at z -1.25, 0.171 off it, P1 to the end face
 //     C1  channel              x -38.04 .. -11.04, 28 wide, z -6.5 .. 20
 //     S1  servo pocket         in C1 to x -14.04: 24 wide above z 1.159, a 0.5 ledge, 57 deg sides and R2
@@ -48,11 +49,17 @@
 //                              planes, x -5.75 .. -5.37 ("previous" only)
 //
 // FITS (revised). B1 and M1 are fastener clearances, N1 and M1's traps nut pockets: all at FIT_SLIP
-// (B1 fit_bore(3) for the M3 bolts, N1 the M3 nut's 5.5 AF x 2.4, M1 fit_bore(2) and the M2 nut's 4 AF).
+// (B1 fit_bore(3) for the M3 bolts, M1 fit_bore(2) and the M2 nut's 4 AF).
+//
+// JOINTS (revised, CR-3A21; specs/004.1 row 31). N1 is ../joints.scad's nut_trap for the M3 nut, its
+// axis on B1's and its side slot running down to the underside: the nut is pushed up past the slot's
+// crush ribs until it seats at B1's height, so the M3 x 10 finds it without glue, and the arm's tool
+// socket closes the slot's mouth. M1's traps take joints.scad's crush ribs on every other flat, stopping
+// at their lead-ins, so the M2 nuts stay in while the roll stack goes on.
 // S1 takes an XL-320 (C-102), a bought part: its section is ../c102_servo.scad's outline and pads,
 // grown by FIT_PRESS. D1 and P1 take nothing the catalog sizes, so they stay as drawn.
 
-include <../print_fit.scad>
+include <../joints.scad>
 use <../c102_servo.scad>
 
 /* [Configuration] */
@@ -239,13 +246,17 @@ NUT      = [18.300, 2.400, 5.500, [2.500, 5.600]];   // centre u, M3 nut thickne
 NUT_TOP  = 7.000;
 BOLT     = [3.000, 0.171, -1.250, 3.000];             // reference Ø, v, z, M3 nominal
 
-function nut_slot(cfg) = cfg == "revised"
-    ? let(c = fit_clearances(cfg)[0]) [NUT[1] + 2 * c, NUT[2] + 2 * c] : NUT[3];
+// N1, revised: joints.scad's side-slot trap for the M3 nut, centred on B1 and seated there, its slot
+// running down to the underside, which the arm's tool socket closes. Its axis is B1's (u), its slot -z.
+function nut_trap_slot() = BOLT[2] - HUB[0][1] + 1;
+module nut_trap_n1() translate([NUT[0] + nut_trap_depth("M3") / 2, BOLT[1], BOLT[2]]) rotate([0, 90, 0])
+    nut_trap("M3", side_slot = nut_trap_slot());
 
-module lobe_cuts(cfg) let(p = POCKET_U, n = nut_slot(cfg),
+module lobe_cuts(cfg) let(p = POCKET_U, n = NUT[3],
         d = cfg == "revised" ? fit_bore(BOLT[3], fit_clearances(cfg)[0]) : BOLT[0]) {
     translate([p[0], -p[2], -BIG]) cube([p[1] - p[0], 2 * p[2], 2 * BIG]);
-    translate([NUT[0] - n[0] / 2, -n[1] / 2, -BIG]) cube([n[0], n[1], BIG + NUT_TOP]);
+    if (cfg == "revised") nut_trap_n1();
+    else translate([NUT[0] - n[0] / 2, -n[1] / 2, -BIG]) cube([n[0], n[1], BIG + NUT_TOP]);
     translate([p[1] - LAP, BOLT[1], BOLT[2]]) rotate([0, 90, 0]) cylinder(d = d, h = BIG, $fn = 96);
 }
 
@@ -314,7 +325,11 @@ module m2_traps(cfg) let(c = fit_clearances(cfg)[0], rev = cfg == "revised",
     along_x(RING_X[1] - 1, M2[4] + LAP) translate(h[0]) circle(d = d, $fn = 96);
     // The side traps run on into the channel's walls, and their lead-ins skip the two edges that
     // run into them; the lower traps' lead-ins stop at the channel's underside.
-    along_x(M2[4], side ? M2[5] : PLATE_X[1]) translate(h[0]) hex_2d(af, h[1]);
+    // revised: joints.scad's crush ribs on every other flat, which the lead-in below runs past
+    along_x(M2[4], side ? M2[5] : PLATE_X[1]) translate(h[0]) rotate(h[1]) difference() {
+        hex_2d(af, 0);
+        if (rev) joint_ribs_2d("M2");
+    }
     if (side) intersection() {
         lead_in(h, af);
         along_x(-BIG, BIG) translate(h[0]) scale([sign(h[0].x), 1]) let(r = hex_r(af), t = 10)

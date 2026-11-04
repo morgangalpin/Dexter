@@ -16,16 +16,18 @@
 //     r 6 on 45 deg in line (steps 7 and 17): its frame stands 19 higher.
 //   - The strake in the Span Mount's slot, its top at the notch's top, z 26.2 (steps 1-2).
 //   - The four M2 x 20 roll bolts threaded up through the Roll Driver (step 7), each head in C1 against
-//     its floor, through the Span Mount's H1, with an M2 washer and nut in its K1 pocket on the pocket's
-//     floor (steps 17-18). The file echoes how far each bolt ends above its nut.
-//   - The four satin pins in the Roll Driver's P1, flush with its end and trimmed flush with N1's ends
-//     (steps 5-6).
+//     its floor, through the Span Mount's H1, into an M2 nut in the hex trap on its K1 pocket's floor,
+//     a vertex radial as the trap stands (steps 17-18). The file echoes how far each bolt ends above
+//     its nut.
 //   - The roll XL-320 by its engagement with the Roll Driver (steps 20-21): its horn's four Ø4 holes on
 //     N1's bosses put its axis on the roll axis and set the horn's turn, which rolls with the Roll
 //     Driver; the case does not roll. Along the axis the Roll Body holds the case (step 22): its front
 //     face on the three P1 bosses (z -0.5), its tab end inside F1's rim, its tab holes under H1. The
 //     file echoes how far the horn's face stands under the Roll Driver's flange and the roll bolts'
-//     heads, and how far the satin pins' ends stand above the servo.
+//     heads.
+//   - The Roll Body's two M2 x 20 bolts in H1's outer holes (step 22), each head on its counterbore's
+//     floor, through the servo's tab into an M2 nut on the floor of the front plate's inner counterbore.
+//     The file echoes how far each ends past its nut.
 //   - The span XL-320's case on the Span Mount: its front face on V1's +X face, its side pads on F1
 //     with N1's nubs in their rivet holes, its tab holes on H2, so that its axis is E1's (steps 25-26).
 //     Its horn is off (step 24), and its spline is turned so that its teeth and key meet the Span
@@ -41,16 +43,16 @@
 // axis (z 4, 9 above the floor) on the case's, the roll axis. F2's R16.5 bore then stands round the
 // Roll Body's ring (Ø33) from its foot (z 3.5) to z 7.2 of this frame. The gripper and the Span
 // Driver, which a gripper's assembly places. The fasteners into the parts not drawn: the Roll Body's
-// M2 x 16 bolts (step 23). The Roll Body's two M2 x 12 bolts and nuts in H1 (step 22): under its head
-// on H1's counterbore floor, an M2 x 12 ends short of the servo's tab, as the file echoes, so no
-// placement draws it as the step lists it.
+// M2 x 16 bolts (step 23).
 //
 // GEOMETRY. The printed parts are the binary mesh cache `render.rs 900-ToolInterface --meshes` builds
 // in out/asm/ (revised), so run it first. Bearings are drawn at catalogue size as three parts each
 // (outer and inner race, shield): `part` draws one race alone, and PARTS lists the bearings as one part.
 // The XL-320s are ../c102_servo.scad's placement model, each drawn as two parts: its case, and its
-// output (the roll servo's horn, the span servo's bare spline), which turns on it.
+// output (the roll servo's horn, the span servo's bare spline), which turns on it. The screws, nuts and
+// washers are ../joints.scad's hardware solids (CR-3A21).
 
+include <../joints.scad>
 use <../c102_servo.scad>
 use <span_socket.scad>
 
@@ -66,19 +68,18 @@ SM_RISE     = 19.000;                    // #912-001 ring foot z -2.5 on #911-00
 STRAKE      = [2.337, 5.588, 1.200, 26.200];   // C-502 across x and y in #912-001's frame, z span
 B6703       = [17, 23, 4, [3.5, 12.5]];  // bore, OD, width, z of each in #911-001
 B6703_RACES = [18.8, 21.2];              // inner race OD, outer race ID
-ROLL_BOLT   = [2, 20, 3.8, 2, 9.295];    // M2 x 20 socket head (ISO 4762): d, length, head d, head h; under its head z in
-                                         // #911-002: C1's floor, z 9.3 less the 0.005 its L4 laps down
-M2_WASHER   = [2.2, 5, 0.3];             // M2 washer (DIN 125): bore, OD, thickness
-M2_NUT      = [4, 1.6];                  // M2 nut (DIN 934): across flats, height
-K1_FLOOR    = 2;                         // #912-001 K1's floor z, under each roll bolt's washer
-PIN         = [1, 4.5, 21];              // satin pin #19: d, z span in #911-002 (flush with N1's ends and the top)
-PCD_R       = 6;                         // #911-002 B1 and P1, #912-001 H1 and K1
+ROLL_BOLT   = [20, 9.295];               // M2 x 20 socket head (ISO 4762): length; under its head z in #911-002:
+                                         // C1's floor, z 9.3 less the 0.005 its L4 laps down
+K1_FLOOR    = 1.750;                     // #912-001 K1's nut trap's floor z, under each roll bolt's nut
+PCD_R       = 6;                         // #911-002 B1, #912-001 H1 and K1
 ROLL_SERVO  = -0.500;                    // C-102's front face on #911-001's P1 bosses (z -0.5 .. 0)
-RB_CBORE    = 13.500;                    // #911-001 H1's counterbore floor, under an M2 x 12's head (step 22)
+RB_CBORE    = 13.500;                    // #911-001 H1's counterbore floor, under an M2 x 20's head (step 22)
+RB_BOLT     = 20;                        // the Roll Body's step-22 bolts: M2 x 20 socket head
+RB_HOLES    = [c102_tab_holes()[1], c102_tab_holes()[2]];   // #911-001 H1's outer pair, on the servo's tab holes
 SPAN_SERVO  = [7.243, 14.139, 16.000];   // C-102's front face on #912-001 V1's +X face; its axis on E1's (y, z)
 SPAN_TURN   = 235;                       // C-102's output turn: #912-002's K2 stands at 215 deg in its (x, z), which
                                          // is 90 - 215 = 235 deg in the servo's (x, y), and on one of B1's teeth
-M2X12       = [2, 12, 3.8, 2];           // M2 x 12 socket head (ISO 4762): d, length, head d, head h
+M2X12       = 12;                        // the span bolts: M2 x 12 socket head (ISO 4762)
 V1_T        = 3.500;                     // #912-001 V1's thickness, x 3.743 .. 7.243
 // Under a span bolt's head, z in the servo's frame: on a gripper's base's seat, or on V1's -X face.
 function span_head_z(seated) = seated ? span_bolt_seat_y() + SPAN_SERVO.x : V1_T;
@@ -115,39 +116,35 @@ module span_spline(span = 0) color("#9aa3ad") span_servo_frame() c102_spline(SPA
 
 module tube(od, id, h) difference() { cylinder(d = od, h = h); translate([0, 0, -1]) cylinder(d = id, h = h + 2); }
 
-module washer() difference() {
-  cylinder(d = M2_WASHER[1], h = M2_WASHER[2], $fn = 96);
-  translate([0, 0, -1]) cylinder(d = M2_WASHER[0], h = M2_WASHER[2] + 2, $fn = 72);
-}
-module nut() difference() {
-  cylinder(d = M2_NUT[0] / cos(30), h = M2_NUT[1], $fn = 6);
-  translate([0, 0, -1]) cylinder(d = ROLL_BOLT[0], h = M2_NUT[1] + 2, $fn = 72);
-}
-
-// Fasteners on the roll bolt circle (steps 5-7 and 17-18): drawn at the facet counts and phase of the
-// holes they stand in, so a pin or a thread in its own hole meets it line to line.
+// Fasteners on the roll bolt circle (steps 7 and 17-18), each local +X radial, as the Span Mount's K1
+// traps stand.
 module at_pcd(start) for (a = [start : 90 : start + 270]) rotate(a) translate([PCD_R, 0, 0]) children();
 
-// A socket-head bolt [d, length, head d, head h], one solid: its head's underside at z 0, its shank along dir.
-module bolt(b, dir = 1) mirror([0, 0, dir > 0 ? 0 : 1]) rotate_extrude($fn = 72)
-  polygon([[0, -b[3]], [b[2] / 2, -b[3]], [b[2] / 2, 0], [b[0] / 2, 0], [b[0] / 2, b[1]], [0, b[1]]]);
-
-// The four roll bolts with their washers and nuts, one part.
+// The four roll bolts with their nuts, one part: each head on C1's floor, its shank up; each nut on K1's
+// floor, notched where the trap's crush ribs bed in.
 module roll_fasteners() {
-  color("#8a8f94") rd_frame() at_pcd(45) translate([0, 0, ROLL_BOLT[4]]) bolt(ROLL_BOLT);
-  color("#b0b4b8") sm_frame() at_pcd(45) translate([0, 0, K1_FLOOR]) washer();
-  color("#8a8f94") sm_frame() at_pcd(45) translate([0, 0, K1_FLOOR + M2_WASHER[2]]) nut();
+  color("#8a8f94") rd_frame() at_pcd(45) translate([0, 0, ROLL_BOLT[1]]) mirror([0, 0, 1]) screw("M2", ROLL_BOLT[0]);
+  color("#8a8f94") sm_frame() at_pcd(45) translate([0, 0, K1_FLOOR]) nut("M2", ribbed = true);
 }
-module roll_pins() color("#c0c0c0") rd_frame() at_pcd(0) translate([0, 0, PIN[1]]) cylinder(d = PIN[0], h = PIN[2] - PIN[1], $fn = 48);
+
+// The servo's tab, in its frame: the floor of the front plate's inner counterbore, which a nut or washer
+// on a bolt through the tab bears on.
+TAB_NUT_Z = c102_plate()[2] - c102_plate()[0];
+
+// The Roll Body's two bolts (step 22), one part: each head on H1's counterbore floor, its nut under the
+// roll servo's front plate.
+module rb_fasteners() color("#8a8f94") for (h = RB_HOLES) translate(h) {
+  translate([0, 0, RB_CBORE]) screw("M2", RB_BOLT);
+  roll_servo_frame() translate([0, 0, TAB_NUT_Z]) mirror([0, 0, 1]) nut("M2");
+}
 
 // The span bolts (step 26), in the span servo's frame, its +Z out through V1: in the tab's two outer
 // holes, each washer on the floor of the tab's back counterbore.
-SPAN_WASHER_Z = c102_plate()[2] - c102_plate()[0];   // the back counterbore's floor
 module at_span_holes() for (h = [c102_tab_holes()[1], c102_tab_holes()[2]]) translate(h) children();
 module span_fasteners(seated) span_servo_frame() at_span_holes() {
-  color("#8a8f94") translate([0, 0, span_head_z(seated)]) bolt(M2X12, -1);
-  color("#b0b4b8") translate([0, 0, SPAN_WASHER_Z - M2_WASHER[2]]) washer();
-  color("#8a8f94") translate([0, 0, SPAN_WASHER_Z - M2_WASHER[2] - M2_NUT[1]]) nut();
+  color("#8a8f94") translate([0, 0, span_head_z(seated)]) screw("M2", M2X12);
+  color("#b0b4b8") translate([0, 0, TAB_NUT_Z]) mirror([0, 0, 1]) washer("M2");
+  color("#8a8f94") translate([0, 0, TAB_NUT_Z - fastener_washer_h("M2")]) mirror([0, 0, 1]) nut("M2");
 }
 
 RACES = ["outer", "inner", "shield"];
@@ -170,7 +167,7 @@ module bearing_in(b, r, $fn = 360) {   // at 96 a race's chords stand inside its
 module bearing(b) color("#dcdcdc") for (r = RACES) bearing_in(b, r);
 
 PARTS = ["roll_body", "roll_driver", "span_mount", "strake", "roll_bearings",
-         "roll_fasteners", "roll_pins", "roll_servo", "roll_horn", "span_servo", "span_spline",
+         "roll_fasteners", "rb_fasteners", "roll_servo", "roll_horn", "span_servo", "span_spline",
          "span_fasteners"];
 
 // For a gripper's assembly, which sees this file's modules and functions but not its variables.
@@ -181,7 +178,7 @@ function tool_race_parts() = RACE_PARTS;
 // `seated` stands the span bolts' heads on a gripper's base's seat.
 module tool_draw(p, span = 0, seated = false) {
   if (p == "roll_fasteners") roll_fasteners();
-  if (p == "roll_pins")      roll_pins();
+  if (p == "rb_fasteners")   rb_fasteners();
   if (p == "roll_body")      roll_body();
   if (p == "roll_driver")    roll_driver();
   if (p == "span_mount")     span_mount();
@@ -197,12 +194,11 @@ module tool_draw(p, span = 0, seated = false) {
 
 HORN_TOP = ROLL_SERVO + c102_horn()[1];    // the roll servo's horn face, in this frame
 
-echo(roll_bolt_past_nut = (ROLL_BOLT[4] + ROLL_BOLT[1] - RD_DROP) - (SM_RISE + K1_FLOOR + M2_WASHER[2] + M2_NUT[1]));
+echo(roll_bolt_past_nut = (ROLL_BOLT[1] + ROLL_BOLT[0] - RD_DROP) - (SM_RISE + K1_FLOOR + fastener_nut_h("M2")));
 echo(horn_under_flange = RD_FLANGE - RD_DROP - HORN_TOP);                // the horn's face, under F1's underside
-echo(horn_under_roll_heads = (ROLL_BOLT[4] - ROLL_BOLT[3] - RD_DROP) - HORN_TOP);
-echo(pins_above_roll_servo = (PIN[1] - RD_DROP) - ROLL_SERVO);           // the case's front face
-echo(rb_bolt_short_of_tab = (RB_CBORE - M2X12[1]) - (ROLL_SERVO - c102_plate()[0]));   // an M2 x 12 in H1
-echo(span_bolt_past_nut = (SPAN_WASHER_Z - M2_WASHER[2] - M2_NUT[1]) - (span_head_z(true) - M2X12[1]));   // through a base
+echo(horn_under_roll_heads = (ROLL_BOLT[1] - fastener_head_h("M2") - RD_DROP) - HORN_TOP);
+echo(rb_bolt_past_nut = (ROLL_SERVO + TAB_NUT_Z - fastener_nut_h("M2")) - (RB_CBORE - RB_BOLT));   // an M2 x 20 in H1
+echo(span_bolt_past_nut = (TAB_NUT_Z - fastener_washer_h("M2") - fastener_nut_h("M2")) - (span_head_z(true) - M2X12));   // through a base
 
 for (p = PARTS) if (part == "all" || part == p) tool_draw(p);
 for (p = RACE_PARTS) if (part == p) tool_draw(p);

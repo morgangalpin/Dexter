@@ -6,7 +6,8 @@
 //   config = "previous" — a faithful recreation of the reference mesh
 //                         (../Reference/meshes/900-ToolInterface/911-002_RollDriver.stl), in that mesh's
 //                         frame.
-//   config = "revised"  — the same part with print fits on S1, C1 and N1.
+//   config = "revised"  — the same part with print fits on S1, C1 and N1, and without P1: the bosses
+//                         are printed solid (CR-3A21, specs/004.1 row 32).
 //
 // SOURCE. 911-002_RollDriver.step (Reference/, 2020-03-12) and the STL are the same revision: every
 // STEP surface (scadmesh surfaces) lands on the STL's sections in the same frame, and the dimensions
@@ -21,7 +22,8 @@
 //
 //     ID  feature                    value                      where
 //     N1  drive bosses ×4            Ø3.800                     r 6 on 0/90/180/270 deg, z 4.5 .. 7.3
-//     P1  pin holes ×4               Ø1.000                     r 6 on 0/90/180/270 deg, z 4.5 .. 21
+//     P1  pin holes ×4               Ø1.000                     r 6 on 0/90/180/270 deg, z 4.5 .. 21;
+//                                                               previous only
 //     F1  flange                     Ø18.000                    z 7.3 .. 8.0
 //     S1  shaft                      Ø17.000                    z 8.0 .. 21.0
 //     W1  wire bore                  Ø5.600                     axis, z 7.3 .. 21
@@ -34,14 +36,16 @@
 //     L3     8.0 .. 9.3  S1 less W1, P1, C1
 //     L4     9.3 .. 21   S1 less W1, P1, B1
 //
-// FITS (revised). S1 is pressed into the two 6703s (C-404, 17 x 23 x 4): fit_pin(17, FIT_PRESS)
-// = Ø16.900 over the whole shaft, F1 staying Ø18 as the shoulder. C1 takes the M2 x 20 bolts' heads
+// FITS (revised). S1 is located in the two 6703s (C-404, 17 x 23 x 4): fit_pin(17, FIT_PRESS)
+// = Ø16.900 over the whole shaft, F1 staying Ø18 as the shoulder. The fit only locates: the four roll
+// bolts clamp both inner races between F1 and the Span Mount's widened R1 foot (specs/004.1 row 32a),
+// and nothing relies on the fit to hold the shaft. C1 takes the M2 x 20 bolts' heads
 // (Ø3.8, step 7) at press, not slip: fit_bore(3.8, FIT_PRESS) = Ø3.900, which leaves 0.50 of wall in
 // L3 between C1 and the 6703's bore, as the reference does. Slip's Ø4.1 would leave 0.40, narrower than
 // one extrusion line. N1 stands in the roll XL-320's horn holes, a bought part: fit_pin of
-// ../c102_servo.scad's c102_hole_d() at FIT_PRESS. The rest keep the reference's sizes: P1 is reamed
-// for satin pins that are glued in (step 5-6), B1 is tapped by the M2 x 20 bolts (step 7), and W1
-// carries wires.
+// ../c102_servo.scad's c102_hole_d() at FIT_PRESS. The rest keep the reference's sizes: B1 is tapped by
+// the M2 x 20 bolts (step 7), and W1 carries wires. The reference's P1 took glued satin pins; the
+// revised bosses carry the horn's torque in solid print, which DC-B3-1 checks on the bench.
 
 include <../print_fit.scad>
 use <../c102_servo.scad>
@@ -70,26 +74,26 @@ BOLT_D    = 2.000;         // B1
 
 module at_pcd(start) for (a = [start : 90 : start + 270]) rotate(a) translate([PCD_R, 0]) children();
 
-module pins_2d() at_pcd(0) circle(d = PIN_D, $fn = 48);
+module pins_2d(cfg) if (cfg != "revised") at_pcd(0) circle(d = PIN_D, $fn = 48);
 
 function boss_d(cfg) = cfg == "revised" ? fit_pin(c102_hole_d(), fit_clearances(cfg)[1]) : BOSS_D;
 
-module l1_2d(cfg = config) difference() { at_pcd(0) circle(d = boss_d(cfg), $fn = 72); pins_2d(); }
+module l1_2d(cfg = config) difference() { at_pcd(0) circle(d = boss_d(cfg), $fn = 72); pins_2d(cfg); }
 
 // One section of the flange or shaft: outline d, less W1, P1 and the 45-degree holes of diameter h.
-module disc_2d(d, h) difference() {
+module disc_2d(d, h, cfg) difference() {
     circle(d = d);
     circle(d = WIRE_D, $fn = 96);
-    pins_2d();
+    pins_2d(cfg);
     at_pcd(45) circle(d = h, $fn = 72);
 }
 
 function shaft_d(cfg) = fit_pin(SHAFT_D, fit_clearances(cfg)[1]);
 function cbore_d(cfg) = cfg == "revised" ? fit_bore(HEAD_D, fit_clearances(cfg)[1]) : CBORE_D;
 
-module l2_2d(cfg = config) disc_2d(FLANGE_D, cbore_d(cfg));
-module l3_2d(cfg = config) disc_2d(shaft_d(cfg), cbore_d(cfg));
-module l4_2d(cfg = config) disc_2d(shaft_d(cfg), BOLT_D);
+module l2_2d(cfg = config) disc_2d(FLANGE_D, cbore_d(cfg), cfg);
+module l3_2d(cfg = config) disc_2d(shaft_d(cfg), cbore_d(cfg), cfg);
+module l4_2d(cfg = config) disc_2d(shaft_d(cfg), BOLT_D, cfg);
 
 // Layer i's slab, lapped LAP into the layer below.
 module slab(i) translate([0, 0, Z[i] - (i > 0 ? LAP : 0)]) linear_extrude(Z[i + 1] - Z[i] + (i > 0 ? LAP : 0)) children();

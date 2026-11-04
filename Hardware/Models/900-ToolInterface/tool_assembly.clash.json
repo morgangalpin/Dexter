@@ -5,7 +5,7 @@
     {"id": "span_mount",           "kind": "printed", "side": "roll"},
     {"id": "strake",               "kind": "bought",  "side": "roll"},
     {"id": "roll_fasteners",       "kind": "fastener", "side": "roll"},
-    {"id": "roll_pins",            "kind": "bought",  "side": "roll"},
+    {"id": "rb_fasteners",         "kind": "fastener", "side": "fixed"},
     {"id": "roll_lower_inner",     "kind": "bought",  "side": "roll",  "bearing": "roll_lower", "race": "inner"},
     {"id": "roll_lower_outer",     "kind": "bought",  "side": "fixed", "bearing": "roll_lower", "race": "outer"},
     {"id": "roll_lower_shield",    "kind": "bought",  "side": "fixed", "bearing": "roll_lower", "race": "shield"},
@@ -18,8 +18,12 @@
     {"id": "span_spline",          "kind": "bought",  "side": "span"},
     {"id": "span_fasteners",       "kind": "fastener", "side": "roll"}
   ],
-  "engaged": [["roll_fasteners", "roll_driver"], ["roll_pins", "roll_driver"],
+  "engaged": [["roll_fasteners", "roll_driver"],
               ["roll_servo", "roll_horn"], ["span_servo", "span_spline"]],
   "exceptions": [
+    {"pair": ["span_mount", "roll_fasteners"], "at": [4.2426, 4.2426, 21.6], "radius": 2.6, "reason": "K1's crush ribs bed into the roll nut's flats line to line, as joints.scad draws a ribbed nut"},
+    {"pair": ["span_mount", "roll_fasteners"], "at": [-4.2426, 4.2426, 21.6], "radius": 2.6, "reason": "K1's crush ribs bed into the roll nut's flats line to line, as joints.scad draws a ribbed nut"},
+    {"pair": ["span_mount", "roll_fasteners"], "at": [-4.2426, -4.2426, 21.6], "radius": 2.6, "reason": "K1's crush ribs bed into the roll nut's flats line to line, as joints.scad draws a ribbed nut"},
+    {"pair": ["span_mount", "roll_fasteners"], "at": [4.2426, -4.2426, 21.6], "radius": 2.6, "reason": "K1's crush ribs bed into the roll nut's flats line to line, as joints.scad draws a ribbed nut"}
   ]
 }
