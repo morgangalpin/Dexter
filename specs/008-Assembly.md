@@ -23,7 +23,9 @@ flowchart TD
     E --> F[008.6 Differential]
     F --> G[008.7 End Arm Hub]
     A --> G
+    G -.->|steps 1–6 before 008.1 step 5| A
     C --> H[008.8 External Gear]
+    A --> H
     G --> I[008.9 Belts]
     H --> I
     E --> J[008.10 Wire Harness]
@@ -52,7 +54,8 @@ apply to every step below and are not repeated per step.
 ## 008.1 Tube Spans
 Parts: [007.1](007-Bill-of-Materials.md#0071-span-gauges). Joins each carbon tube to the parts at
 its two ends ([004.1](004.1-Joints.md) rows 9 to 12, 18 and 21). Nothing is bonded: each tube bottoms on a
-datum at one end and slides at the other, where a span gauge sets the span before a clamp closes. The gauges
+datum at one end and slides at the other, where a span gauge (at the spacer, a butted collar and the
+Mount's jacks) sets the span before a clamp closes. The gauges
 and the span each one sets are listed in [007.2 § Tooling](007.2-Printed-Parts.md#tooling--span-gauges); each
 part's header owns its screws and where they go. Every joint here comes apart for service, and a span can
 be re-gauged on the finished arm.
@@ -67,9 +70,12 @@ be re-gauged on the finished arm.
 4. Hold each tube on its floor and tighten the collar's two M3 × 10 screws across its slit, each into an
    M3 nut pressed into the far ear's trap.
 5. Lay SpanGauge_L2 beside the L2 tube, level with its axis, its near end on the L2 Tube Collar's flange.
-   Slide the Axis Intersection halves along the tube until their collar's flange meets the gauge's far end,
-   and clamp that collar (004.1 row 10). Set the External Gear Mount on the spacer the same way, with
-   SpanGauge_ExGear (row 12).
+   Slide the Axis Intersection, built on the tube's end in [008.7](#0087-end-arm-hub) steps 1–6, along the
+   tube until the halves' end face meets the gauge's far end, beside the L2 Elbow Collar's sleeve and clear
+   of its ears; the collar's flange is trapped inside the halves, so the gauge reads their end face. Tighten
+   the collar's two M3 × 10 screws (004.1 row 10). Set the External Gear Mount on the spacer as in
+   [008.8](#0088-external-gear) steps 16–19 (row 12): its collar butts the Spacer Tube Collar and the
+   Mount's jacks set the gap, so no gauge sets that span.
 6. At the End Arm Hub, slide an M3 nut into K2 through the boss's side slot, and thread an M3 × 4
    flat-point set screw up through it from below until its point is level with the pad pocket's floor.
    Slide the L3 Pinch Pad (#420-004) into the pocket from the hub's front face.
@@ -291,8 +297,9 @@ wrist, which does not match `AxisCal` ([DC-12](009-Design-Completion.md#wrist-pu
     Epoxy only the chamfered edge of the Diff Keeper (apply sparingly with a nail), feed the wires through,
     and join to Diff Body B. **The keeper does not butt the Split Gear** — the stack stands between them, on
     the shaft, bearing on the Split Gear Top's base face. Expect ~2.4 mm of shaft still proud of the
-    keeper once it is on. This is the differential's only Diff Keeper; the other joins the Front Panel at
-    [008.7](#0087-end-arm-hub) step 26 ([DC-11(e)](009-Design-Completion.md#procurement-data)).
+    keeper once it is on. This is the robot's only Diff Keeper: the second, which the previous build joined
+    to the Front Panel, is withdrawn, since the panel's printed lip retains its bearings
+    ([008.7](#0087-end-arm-hub) step 21).
 
 ## 008.7 End Arm Hub
 Parts: [007.7](007-Bill-of-Materials.md#0077-end-arm-hub). Nothing is bonded: the Axis Intersection halves
@@ -440,7 +447,7 @@ calibration regardless.
    committing. The Mount's jacks move the first four belts' centre distance 2 mm either way from the nominal
    span (4 mm of belt), so a belt further off than that is not tensionable; nothing adjusts the 940 mm belts.
 5. **Tension.** One setting of the Mount's jacks tensions J3's two belts and J4/J5's two stage-1 belts
-   together ([DC-B6-1](009-Design-Completion.md)). Tension J3's belts first: they carry the larger load.
+   together ([DC-22](009-Design-Completion.md#fastened-joints)). Tension J3's belts first: they carry the larger load.
    1. Loosen the four M3 × 20 draw bolts on the Tube Collar's flange ([008.8](#0088-external-gear) step 19)
       a full turn each.
    2. Drive both jack screws toward the Mount by the same amount, half a turn at a time, with a 5.5 mm
@@ -448,7 +455,7 @@ calibration regardless.
       flange's gap off the column between 0 and 4 mm.
    3. Tighten the four draw bolts cross-pattern until the column bears on both jacks again.
    4. Check J4/J5's two 1140 mm belts at this setting. If either is slack or over-tight while J3's are right,
-      record it against DC-B6-1; do not move the Mount for them.
+      record it against DC-22; do not move the Mount for them.
 
 ## 008.10 Wire Harness
 Parts: [007.10](007-Bill-of-Materials.md#00710-wire-harness). Uses the previous version's Motor Control Board

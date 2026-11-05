@@ -419,7 +419,7 @@ module place_end_arm() {
     color(PRINT_C) in_end_arm() {
         if (drawn("hub"))         end_arm_hub();
         if (drawn("ai_a"))        ai_frame(0) axis_intersection_half();
-        if (drawn("ai_b"))        ai_frame(1) axis_intersection_half();
+        if (drawn("ai_b"))        ai_frame(1) { $half = "B"; axis_intersection_half(); }
         if (drawn("belt_pulley")) pulley_frame() new_belt_pulley();
         if (drawn("code_disk"))   disk_frame() end_arm_code_disk();
         if (drawn("cap"))         cap_frame() end_arm_hub_cap();
@@ -567,8 +567,8 @@ UNPLACED = [
    "each on its joint's axis, but the seat that sets its height is unmeasured"],
   ["600-StrainWave, the J2 and J3 stator holders, motor end caps",
    "the drives at J1, J2 and J3, but for the Base Stator Holder, which is in the base stack; no mating feature measured yet"],
-  ["500-ExternalGear, 6 parts",
-   "the CAD body places the mount low on the base, well off the arm axis; the model's frame has not been matched to it. Two features will fix it: the Mount's four S1 strake slots (centre r 22.65 on 0 + 90k deg) take strakes on the Main Pivot's r 22.797 pattern (008.8 step 10), which puts the drive axis on that joint's, and its K1 channel takes #520-006 from the Arm Body, which is drawn. Neither the height along the strakes nor the turn about the axis is measured"],
+  ["500-ExternalGear, 7 parts",
+   "the spacer #520-006 places it: drive axis parallel to J2, 155.917 behind it (B1's span), z +13.505 from the Arm Body's socket centre, turned by the square tube; #520-007 butts #200-008 and the jacks stand the Mount 2.0 off it at the nominal span. The S1 slots hold the J3 motor's own strakes; they are not a mate with the Main Pivot"],
   ["800-Harness, 14 part numbers (17 files)",
    "harness parts placed by 008.10 against parts not yet in this file: plugs in the Main Pivot's H1; PCB brackets on the L2 1\" tube 37.5 mm above the Arm Body joint; fan bracket on the Motor Control PCB; shrouds on each joint's code disk (#825's clip on Diff Body B's Ø31 shell); wire entry's mate open (DC-14)"],
   ["900-ToolInterface, 920-ParallelGripper, 930-ClawGripper, 950-Tooling",

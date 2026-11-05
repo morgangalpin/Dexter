@@ -1671,7 +1671,28 @@ anything version 3 does not independently specify
   `#200-008` Spacer Tube Collar (new) with `tube_collar.scad` (new), `#420-001`, `#420-004` L3 Pinch Pad
   (new), `#730-001`, `#730-003` L3 Lap Collar (new), `#800-006`, `SpanGauge_L2`, `SpanGauge_ExGear` and
   `SpanGauge_L3` with `span_gauge.scad` (new), the six span glue rigs (retired), and the arm body, end arm,
-  differential and robot assemblies.
+  differential and robot assemblies;
+  B4: [007 § 007.6](specs/007-Bill-of-Materials.md#0076-differential), [§ 007.7](specs/007-Bill-of-Materials.md#0077-end-arm-hub)
+  and [§ Aggregate](specs/007-Bill-of-Materials.md#aggregate-hardware-quantities-whole-robot),
+  [007.1 §4](specs/007.1-Parts-Catalog.md#4-bearings), [§5](specs/007.1-Parts-Catalog.md#5-structural-composites-and-metal-stock)
+  and [§6](specs/007.1-Parts-Catalog.md#6-fasteners), [007.2](specs/007.2-Printed-Parts.md),
+  [008.1](specs/008-Assembly.md#0081-tube-spans) step 5, [008.6](specs/008-Assembly.md#0086-differential)
+  step 21, [008.7](specs/008-Assembly.md#0087-end-arm-hub),
+  [009 § End Arm bearing order](specs/009-Design-Completion.md#end-arm-bearing-order) and
+  [§ Fastened joints](specs/009-Design-Completion.md#fastened-joints); the parts `#410-001` (now an A/B
+  pair), `#410-007` 6807 Shim (new), `#410-008` L2 Elbow Collar (new), `#420-001`, `#420-002`, `#421-001`,
+  `#421-002`, `#430-001`, `#430-002` and `#430-003` Front Panel (new), and the end arm and robot
+  assemblies;
+  B6: [007 § 007.8](specs/007-Bill-of-Materials.md#0078-external-gear),
+  [§ 007.9](specs/007-Bill-of-Materials.md#0079-external-gear-mount--differential-motors) and
+  [§ Aggregate](specs/007-Bill-of-Materials.md#aggregate-hardware-quantities-whole-robot),
+  [007.1 §3](specs/007.1-Parts-Catalog.md#3-belts-and-pulleys) and [§6](specs/007.1-Parts-Catalog.md#6-fasteners),
+  [007.2](specs/007.2-Printed-Parts.md), [008.1](specs/008-Assembly.md#0081-tube-spans) step 5,
+  [008.8](specs/008-Assembly.md#0088-external-gear), [008.9](specs/008-Assembly.md#0089-belts),
+  [009 § Fastened joints](specs/009-Design-Completion.md#fastened-joints),
+  [009.1 § 3.3](specs/009.1-Performance-Characterization-Protocol.md#test-33-j3-drive-stack); the parts
+  `#510-001`, `#511-001`, `#520-001` and `#520-007` Ex Gear Tube Collar (new), and the external gear and
+  robot assemblies.
 - **Was:** 36 interfaces held by adhesive: 28 epoxy bonds (CF tubes in sockets, strakes in slots, motors
   in their end caps, end caps on the Main Pivot, the elbow halves, nuts in traps, pulleys on rods), 5
   cyanoacrylate and 3 hot glue. Tube lengths were set in glue rigs, and replacing a motor, bearing or link
@@ -1707,8 +1728,31 @@ anything version 3 does not independently specify
   Brackets open to the tube's true section and pinch it with a set screw. Three span gauges replace the six
   span glue rigs, which are retired to `Reference/superseded/`; the L2 rig had held J2 to J3 at
   340.032 mm against 003's 339.0945 mm, and `SpanGauge_L2` is drawn from 003's figure. The collars at the
-  Axis Intersection Half and the Ex Gear Mount (#10, #12) are still to come. 004's reading of a 25.5 mm
-  mandrel in the Arm Body's socket is withdrawn: the part has none.
+  Axis Intersection Half and the Ex Gear Mount (#10, #12) are B4's and B6's, below. 004's reading of a
+  25.5 mm mandrel in the Arm Body's socket is withdrawn: the part has none.
+
+  **B4, the elbow** (register #10, #14–#17 and #19): nothing at the elbow is bonded. The Axis Intersection
+  halves print as an A/B pair and bolt face to face; their two block strakes become dry dowels in blind
+  slots and the two post strakes are withdrawn, and a printed shim chosen from a set takes up the 6807
+  stack's end play. The L2 tube's far end is held by the L2 Elbow Collar `#410-008`, whose flange the
+  halves trap in a groove at their channel's mouth. The inner channel's strakes go in dry, trapped between
+  the Pulley Spacers in slots narrowed to press, and the set-screw nuts stand in crush-rib traps. The tie
+  rods run from nuts trapped in the End Arm Hub Cap to a thin nut at the code disk, which shortens them
+  ([C-508](specs/007.1-Parts-Catalog.md#c-508--m3-threaded-rod-all-thread)). The Front Panel, which
+  existed only in the HD build notes, is authored as `#430-003` on a stainless tube recut to reach it: it
+  carries the tube's far end on two MR128 behind a printed lip, so the second Diff Keeper is withdrawn.
+  With `#430-002`'s empty MR128 seat now filled, the End Arm takes five
+  ([DC-17](specs/009-Design-Completion.md#end-arm-bearing-order)).
+
+  **B6, the External Gear** (register #12, #12a and #20): the Ex Gear Tube Collar `#520-007` butts B1's
+  Spacer Tube Collar, so the four belts' pull passes collar to collar in bearing. Its flange is drawn to
+  the Mount's column by four bolts and stood off it by two jack screws, the robot's only belt-tensioning
+  adjustment ([008.9](specs/008-Assembly.md#0089-belts) step 5); `SpanGauge_ExGear` no longer sets a span
+  and is kept as a check gauge. Bridges across the Ex Gear Motor End Cap's strake notches carry set
+  screws that press the J3 motor's three strakes onto its flats, holding the motor axially and keying it;
+  the strakes' long edges are chamfered to clear the 6810 bores and the Flex Spline Attach's notch
+  fillets. The Mount's spacer channel and strake slots go to press, its floor bosses grow to back the
+  lower 6810, and `mesh-520-001`'s two pinch defects are fixed in `revised`.
 - **Driver:** serviceability: a robot that is maintained has to come apart.
 - **Status:** `[TBD]` until every register row is fastened
   ([DC-22](specs/009-Design-Completion.md#fastened-joints)).

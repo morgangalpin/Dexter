@@ -167,7 +167,7 @@ parts list realizes the previous version's differential, built as a working subs
 |---|---|---|---|---|
 | #710-001 | Split Gear Top | 3D print | 1 | The dimensional datum for checking `#710-002` |
 | #710-002 | Split Gear Bottom | 3D print | 1 | Former scale defect resolved — corrected STL and parametric source committed ([DC-11(f)](009-Design-Completion.md#procurement-data)) |
-| #710-003 | Diff Keeper | 3D print | 1 | **Was 2.** The second joins the Front Panel, so [007.7](#0077-end-arm-hub) counts it ([DC-11(e)](009-Design-Completion.md#procurement-data)) |
+| #710-003 | Diff Keeper | 3D print | 1 | **Was 2.** The second, which joined the Front Panel, is withdrawn ([008.6](008-Assembly.md#0086-differential) step 21) |
 | #710-004 | Rotate Code Disk | 3D print | 1 | |
 | #710-005 | 25 × 5.6 × 2.5 mm CF strake | Fabricate | 3 | Cut from [C-502](007.1-Parts-Catalog.md#c-502--carbon-fibre-strip-092--220) — .092″ × .220″ stock |
 | #710-006 | AXK0819 thrust bearing (1/4") | Off the shelf | 1 | |
@@ -199,33 +199,43 @@ specific to this version.
 
 | PBS # | Part | Type | Qty | Notes |
 |---|---|---|---|---|
-| #410-001 | Axis Intersection Half | 3D print | 2 | Holds the L2 tube's far end ([004.1](004.1-Joints.md#links-l2-and-l3) row 10) |
+| #410-001 | Axis Intersection Half | 3D print | 2 | Halves A and B, bolted face to face ([004.1](004.1-Joints.md#arm-body-and-end-arm) row 14); they hold the L2 tube's far end ([row 10](004.1-Joints.md#links-l2-and-l3)) |
 | #410-002 | New Belt Pulley | 3D print | 1 | |
 | #410-003 | End Arm Code Disk | 3D print | 1 | |
-| #410-004 | 45 × 5.6 × 2.5 mm CF strake | Fabricate | 2 | Cut from [C-502](007.1-Parts-Catalog.md#c-502--carbon-fibre-strip-092--220) — .092″ × .220″ stock |
-| #410-005 | 48 × 5.6 × 2.5 mm CF strake | Fabricate | 2 | Cut from [C-502](007.1-Parts-Catalog.md#c-502--carbon-fibre-strip-092--220) — .092″ × .220″ stock |
-| #410-006 | M3 × 107 mm all-thread | Fabricate | 4 | |
+| #410-004 | 45 × 5.6 × 2.5 mm CF strake | Fabricate | 2 | Cut from [C-502](007.1-Parts-Catalog.md#c-502--carbon-fibre-strip-092--220) — .092″ × .220″ stock. Dry dowels in the halves' blind block slots |
+| #410-006 | M3 × 95.0 mm all-thread | Fabricate | 4 | **Was 107.** The tie rods, from their nuts in the Cap to a thin nut at the code disk ([008.7](008-Assembly.md#0087-end-arm-hub) steps 15 and 17) |
+| #410-007 | 6807 Shim | 3D print | 3 | A set of 0.2, 0.3 and 0.4 mm; one, or two stacked, takes up the 6807 stack's end play ([008.7](008-Assembly.md#0087-end-arm-hub) step 6) |
+| #410-008 | L2 Elbow Collar | 3D print | 1 | Clamps the L2 tube at the halves ([004.1](004.1-Joints.md#links-l2-and-l3) row 10) |
 | #420-001 | End Arm Hub (printed) | 3D print | 1 | Holds the L3 tube ([004.1](004.1-Joints.md#links-l2-and-l3) row 18) |
 | #420-002 | End Arm Hub Cap | 3D print | 1 | |
 | #420-003 | 0.75" CF square tube | Fabricate | 1 | **Cut length 242.0 mm.** This span is L3 ([C-505](007.1-Parts-Catalog.md#c-505--braided-carbon-fibre-square-tube-075)) |
 | #420-004 | L3 Pinch Pad | 3D print | 1 | The hub's set screw drives it onto the L3 tube ([008.1](008-Assembly.md#0081-tube-spans)) |
 | #421-001 | Internal Outer Pulley | 3D print | 1 | **40T GT2** — unchanged; the count [004 § Wrist](004-Mechanical-Architecture.md#wrist-and-differential-j4j5) holds fixed |
 | #421-002 | Internal Inner Pulley | 3D print | 1 | **40T GT2** — unchanged. Its Ø17 6703 seat is the constraint that floors this count |
-| #421-003 | 113 × 8 × 6 mm stainless steel rod | Fabricate | 1 | |
-| #421-004 | 81 × 4.4 × 1.5 mm CF strake | Fabricate | 3 | Cut from [C-503](007.1-Parts-Catalog.md#c-503--carbon-fibre-strip-057--177) — .057″ × .177″ stock |
+| #421-003 | 124 × 8 × 6 mm stainless steel rod | Fabricate | 1 | **Was 113.** Its far end runs in the Front Panel's MR128s ([C-507](007.1-Parts-Catalog.md#c-507--stainless-steel-tube-8-mm-od--6-mm-id)) |
+| #421-004 | 80.6 × 4.4 × 1.5 mm CF strake | Fabricate | 3 | Cut from [C-503](007.1-Parts-Catalog.md#c-503--carbon-fibre-strip-057--177) — .057″ × .177″ stock. Dry, trapped between the Pulley Spacers |
 | #421-005 | 940 mm (470T) × 6 mm GT2 belt | Off the shelf | 2 | Stage 2, 40T → 80T. Was 90 cm at 40T → 40T; length derived in [007.1 § 3](007.1-Parts-Catalog.md#3-belts-and-pulleys) — confirm against the measured centre distance before ordering |
 | #421-006 | Pulley Spacer | 3D print | 2 | |
 | #430-001 | External Outer Pulley | 3D print | 1 | **108T GT2** per [004 § Wrist](004-Mechanical-Architecture.md#wrist-and-differential-j4j5) |
 | #430-002 | External Inner Pulley | 3D print | 1 | **108T GT2**, as `#430-001` |
+| #430-003 | Front Panel | 3D print | 1 | On half B; carries the stainless tube's far end ([004.1](004.1-Joints.md#arm-body-and-end-arm) row 19) |
 | #430-004 | 1140 mm (570T) × 6 mm GT2 belt | Off the shelf | 2 | Stage 1, 16T → 108T. Was 112 cm at 16T → 90T; length derived in [007.1 § 3](007.1-Parts-Catalog.md#3-belts-and-pulleys) — confirm against the measured centre distance before ordering |
-| #620-002 | MR128 bearing | Off the shelf | 2 | |
+| #620-002 | MR128 bearing | Off the shelf | 5 | **Was 2.** The Cap, `#421-002`, `#430-002` and two in the Front Panel |
 | #620-003 | 6703 bearing | Off the shelf | 3 | |
 | #620-005 | 6807 bearing | Off the shelf | 2 | |
-| #710-003 | Diff Keeper | 3D print | 1 | Joined to the Front Panel at [008.7](008-Assembly.md#0087-end-arm-hub) step 26 |
-| #642-005 | M3 × 6 mm set screws | Off the shelf | 6 | |
+| #642-005 | M3 × 6 mm set screws (cup point) | Off the shelf | 6 | Three in each outer pulley, on the stainless tube |
 | — | M3 × 4 mm set screw (grub, flat point) | Off the shelf | 1 | The L3 tube's pinch at the hub ([C-628](007.1-Parts-Catalog.md#6-fasteners)) |
-| #660-002 | M3 nuts | Off the shelf | **19** | 18, and one in the hub's boss for the L3 pinch |
-| #670-002 | M3 washers | Off the shelf | 8 | |
+| — | M3 × 8 mm bolts | Off the shelf | 2 | The Front Panel's foot ([C-607](007.1-Parts-Catalog.md#6-fasteners)) |
+| — | M3 × 10 mm bolts | Off the shelf | 2 | Across the L2 Elbow Collar's slit ([C-609](007.1-Parts-Catalog.md#6-fasteners)) |
+| — | M3 × 40 mm socket head screws | Off the shelf | 4 | The halves' face bolts ([C-631](007.1-Parts-Catalog.md#6-fasteners)) |
+| #660-002 | M3 nuts | Off the shelf | **19** | 4 face bolts, 2 Front Panel, 2 L2 Elbow Collar, 6 set screws, 4 tie rods in the Cap, and 1 in the hub's boss for the L3 pinch |
+| — | M3 thin nuts | Off the shelf | 4 | The tie rods' nuts at the code disk ([C-624](007.1-Parts-Catalog.md#6-fasteners)) |
+| #670-002 | M3 washers | Off the shelf | 4 | **Was 8.** One under each tie rod's thin nut |
+
+`#410-005`, two 48 × 5.6 × 2.5 mm CF strakes in the halves' post slots, is **withdrawn**: the face bolts
+stand where the post slots were ([004.1](004.1-Joints.md#arm-body-and-end-arm) row 14). The second Diff
+Keeper `#710-003`, once bonded to the Front Panel, is withdrawn
+([008.6](008-Assembly.md#0086-differential) step 21).
 
 ## 007.8 External Gear
 Builds the **3rd strain-wave drive (J3 elbow)** plus the external gear housing.
@@ -236,7 +246,7 @@ Builds the **3rd strain-wave drive (J3 elbow)** plus the external gear housing.
 | #510-002 | 132 cm × 9 mm GT2 belt | Off the shelf | 2 | |
 | #511-001 | Ex Gear Motor End Cap | 3D print | 1 | |
 | #511-002 | Ex Gear Stator Holder | 3D print | 1 | |
-| #511-003 | 73 × 12.6 × 3.2 mm CF strake | Fabricate | 3 | Cut from [C-501](007.1-Parts-Catalog.md#c-501--carbon-fibre-strip-125--500) — .125″ × .500″ stock |
+| #511-003 | 73 × 12.6 × 3.2 mm CF strake | Fabricate | 3 | Cut from [C-501](007.1-Parts-Catalog.md#c-501--carbon-fibre-strip-125--500) — .125″ × .500″ stock. All four long edges chamfered 0.8 × 45°: the inner ones clear the Flex Spline Attach's notch fillets, the outer ones the 6810 bores |
 | #610-001 | NEMA-17 stepper | Off the shelf | 1 | |
 | #620-006 | 6810 bearing | Off the shelf | 2 | |
 | #630-001/2/3 | **Flex Spline / Wave Generator / Stator Gear** | Special order | 1 each | Part of the strain-wave component set — [C-201](007.1-Parts-Catalog.md#c-201--521-strain-wave-component-set) |
@@ -245,13 +255,16 @@ Builds the **3rd strain-wave drive (J3 elbow)** plus the external gear housing.
 | #630-006 | Flex Spline Cap | 3D print | 1 | |
 | #641-002 | M2 × 16 mm bolts | Off the shelf | 6 | Flex spline hub, through the Attach and the Cap |
 | #641-003 | M2 × 20 mm bolts | Off the shelf | 4 | |
-| — | M3 × 10 mm bolts | Off the shelf | 4 | End Cap, into its nuts ([008.8](008-Assembly.md#0088-external-gear) steps 1–2) |
+| — | M3 × 10 mm bolts | Off the shelf | 4 | Up through the Mount's floor into the End Cap's nuts ([008.8](008-Assembly.md#0088-external-gear) steps 1 and 8) |
 | #642-003 | M3 × 12 mm socket head screws | Off the shelf | 10 | 4 Attach, 6 circular spline |
 | #642-006 | M3 × 4 mm set screw (grub, cup point) | Off the shelf | 1 | Wave Gen Coupler, on the shaft's flat |
-| #660-001 | M2 nuts | Off the shelf | 10 | |
+| — | M2 × 4 mm set screw (grub, flat point) | Off the shelf | 3 | The strakes' pinch in the End Cap's bridges ([C-623](007.1-Parts-Catalog.md#6-fasteners)) |
+| #660-001 | M2 nuts | Off the shelf | 13 | **Was 10.** 10, and one in each End Cap bridge |
 | #660-002 | M3 nuts | Off the shelf | 13 | 4 End Cap, 2 all-thread, 6 circular spline, 1 Wave Gen Coupler |
 | #670-001 | M2 washers | Off the shelf | 4 | |
-| #670-003 | #6 washers | Off the shelf | 4 | |
+
+The four `#670-003` #6 washers are **withdrawn**: they went under the M3 × 12 screws that replaced the End
+Cap's temporary bolts, a step that no longer exists.
 
 ## 007.9 External Gear Mount + Differential Motors
 Mounts the two plain **J4/J5 (angle + rotate) steppers** that drive the differential.
@@ -264,13 +277,17 @@ Mounts the two plain **J4/J5 (angle + rotate) steppers** that drive the differen
 | #520-004 | Nut Holder B | 3D print | 1 | |
 | #520-005 | M3 × 46 mm all-thread | Fabricate | 2 | |
 | #520-006 | 1" × 68 mm CF square tube | Fabricate | 1 | The spacer; its joints are [004.1](004.1-Joints.md#links-l2-and-l3) rows 11 and 12 |
+| #520-007 | Ex Gear Tube Collar | 3D print | 1 | Butts the Spacer Tube Collar; its flange carries the Mount's jacks and draw bolts ([004.1](004.1-Joints.md#links-l2-and-l3) row 12) |
 | #620-006 | 6810 bearing | Off the shelf | 1 | The Ex Gear Mount Top's seat ([008.8](008-Assembly.md#0088-external-gear) step 13) |
 | #642-003 | M3 × 12 mm socket head screws | Off the shelf | 4 | |
-| #660-002 | M3 nuts | Off the shelf | 4 | |
+| — | M3 × 10 mm bolts | Off the shelf | 2 | Across the Tube Collar's slit ([C-609](007.1-Parts-Catalog.md#6-fasteners)) |
+| — | M3 × 20 mm bolts | Off the shelf | 4 | The Tube Collar's draw bolts ([C-611](007.1-Parts-Catalog.md#6-fasteners)) |
+| — | M3 × 12 mm hex head screws, fully threaded | Off the shelf | 2 | The Tube Collar's jack screws ([C-630](007.1-Parts-Catalog.md#6-fasteners)) |
+| #660-002 | M3 nuts | Off the shelf | 12 | **Was 4.** 4, and 4 draw-bolt, 2 jack and 2 clamp nuts for the Tube Collar |
 | #670-003 | #6 washers | Off the shelf | 2 | |
 | #610-001 | NEMA-17 stepper (angle + rotate) | Off the shelf | 2 | Plain steppers, no strain-wave drive |
 | #642-004 | M3 × 8 mm bolts | Off the shelf | 8 | |
-| #670-002 | M3 washers | Off the shelf | 8 | |
+| #670-002 | M3 washers | Off the shelf | 10 | **Was 8.** 8, and 2 in the Mount's jack seats |
 | #6A0-001 | 16T × 5 mm GT2 pulley (motor) | Off the shelf | 2 | Motor pulley, retained. It drives the 108T External pulleys at 6.75:1 ([004 § Wrist](004-Mechanical-Architecture.md#wrist-and-differential-j4j5)) |
 
 ## 007.10 Wire Harness
@@ -392,37 +409,39 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 
 | Part | Total | Catalog |
 |---|---|---|
-| M2 nuts | 55 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 nuts | 94 | [C-612](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 thin nuts | 1 | [C-624](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 nuts | 58 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 nuts | 102 | [C-612](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 thin nuts | 5 | [C-624](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 washers | 15 | [C-605](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 washers | 16 | [C-613](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 washers | 14 | [C-613](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 12 mm bolts | 4 | [C-601](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 16 mm bolts | 22 | [C-602](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 20 mm bolts | 23 | [C-603](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 20 mm countersunk bolts | 4 | [C-622](007.1-Parts-Catalog.md#6-fasteners) |
-| M2 × 4 mm set screws, flat point | 1 | [C-623](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 × 4 mm set screws, flat point | 4 | [C-623](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 4 mm set screws, cup point | 3 | [C-627](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 4 mm set screws, cup point | 11 | [C-618](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 4 mm set screws, flat point | 1 | [C-628](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 5 mm set screws, flat point | 2 | [C-629](007.1-Parts-Catalog.md#6-fasteners) |
 | Fan screws, Ø5 × 10 mm self-tapping | 4 | [C-619](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 6 mm set screws | 13 | [C-606](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 × 8 mm bolts | 11 | [C-607](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 × 10 mm bolts | 13 | [C-609](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 8 mm bolts | 13 | [C-607](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 10 mm bolts | 17 | [C-609](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 12 mm socket head screws | 34 | [C-610](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 16 mm bolts | 9 | [C-620](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 × 20 mm bolts | 5 | [C-611](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 20 mm bolts | 9 | [C-611](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 40 mm bolts | 4 | [C-631](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 12 mm hex head screws, fully threaded | 2 | [C-630](007.1-Parts-Catalog.md#6-fasteners) |
 | M6 × 18 mm bolts | 8 | [C-616](007.1-Parts-Catalog.md#6-fasteners) |
 | M6 bolt + 2 washers + nut sets | 4 | [C-615](007.1-Parts-Catalog.md#6-fasteners) |
-| #6 washers | 17 | [C-614](007.1-Parts-Catalog.md#6-fasteners) |
+| #6 washers | 13 | [C-614](007.1-Parts-Catalog.md#6-fasteners) |
 | 1" #19 finishing nail | 11 | [C-617](007.1-Parts-Catalog.md#6-fasteners) |
 | 6703 bearing (17 × 23 × 4) | 11 | [C-404](007.1-Parts-Catalog.md#4-bearings) |
 | 6705 bearing (25 × 32 × 4) | 1 | [C-403](007.1-Parts-Catalog.md#4-bearings) |
 | 6807 bearing (35 × 47 × 7) | 2 | [C-402](007.1-Parts-Catalog.md#4-bearings) |
 | 6810 bearing (50 × 65 × 7) | 7 | [C-401](007.1-Parts-Catalog.md#4-bearings) |
 | MR85 bearing (5 × 8 × 2.5) | 1 | [C-406](007.1-Parts-Catalog.md#4-bearings) |
-| MR128 bearing (8 × 12 × 3.5) | 14 | [C-405](007.1-Parts-Catalog.md#4-bearings) |
+| MR128 bearing (8 × 12 × 3.5) | 17 | [C-405](007.1-Parts-Catalog.md#4-bearings) |
 | AXK0819 thrust bearing + AS0819 races | 1 + 2 | [C-407/408](007.1-Parts-Catalog.md#4-bearings) |
 | NEMA-17 stepper (0.9°/step) | 5 | [C-101](007.1-Parts-Catalog.md#c-101--nema-17-stepper-09step) |
 | Strain-wave component sets (flex spline / wave generator / stator gear) | 3 each | [C-201](007.1-Parts-Catalog.md#c-201--521-strain-wave-component-set) |
@@ -431,7 +450,7 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | Dynamixel XL-320 servo | 2 | [C-102](007.1-Parts-Catalog.md#c-102--dynamixel-xl-320-smart-servo) |
 | Optical Board | 5 | [C-703](007.1-Parts-Catalog.md#7-electronics-and-wiring) |
 | 6-pin connector | 10 | [C-708](007.1-Parts-Catalog.md#7-electronics-and-wiring) |
-| 3D printed parts | 117 pieces / 78 distinct | [007.2](007.2-Printed-Parts.md#totals) |
+| 3D printed parts | 122 pieces / 82 distinct | [007.2](007.2-Printed-Parts.md#totals) |
 
 ## Sourcing notes
 

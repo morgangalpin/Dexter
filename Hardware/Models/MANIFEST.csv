@@ -287,7 +287,7 @@ gt2_pulley.scad,(all),3111,,0d476ed9b53591d7bc5d5a72a62545798ccc41b0f1de9df08aa8
 print_fit.scad,(all),2290,,ebf0310f423264c8f7dc13509d01c6a6d55d80800870ff46d4d244d7c161b1e5
 render-check/Cargo.toml,(all),205,,42d9b47593b1c7d4932a6b342bec0fed421f94346634091272b8094ff9f76d10
 render-check/src/lib.rs,(all),19307,,780d0bdd2807f4e13bd08900d93de9516d6b46635c8e35882532d1872bfe2c8d
-robot_assembly.scad,(all),35926,,e9c88b6250c67148ff6bf06777d273cb708da0289d5d5641d0c610203a7b3907
+robot_assembly.scad,(all),35813,,01a7dbc23c0d252e6c056de5770e09acd348babaa534e1a7e945ca66a505215f
 100-Base/100-001_BaseClamp.scad,100-Base,4989,,0f5a97b6c8eebb1a4dc3b81052a062971dbf76fd0d1fd6a20f3a2be59bb62ca1
 100-Base/100-001_BaseClamp.view.json,100-Base,1939,,51dda268cb92c1e7ec6dbdd25dd3dd2306e2d036d2611d5a9a237cb7ef66b8e7
 100-Base/100-002_BaseCodeDisc.scad,100-Base,4867,,aa8e2f55d5bc801c264248643ef98c107f5e14f3643d7af81377dd47de3e0400
@@ -391,7 +391,7 @@ Reference/meshes/950-Tooling/GlueRig_EpoxyPlunger.stl,Reference,158284,binary/31
 400-EndArm/430-002_ExternalInnerPulley.view.json,400-EndArm,2648,,72c82cd6e3f71810cbab6838853f0344eecd0e7cfd93f74a5fc665d42a7223a7
 400-EndArm/endarm_assembly.clash.json,400-EndArm,11873,,c2e0f3e0413923f0f05ae131e9af6182242f9c3f3436fc99c6da6b79935b94fc
 400-EndArm/endarm_assembly.scad,400-EndArm,21335,,3b36ea29e78e32e12f6fd04b19bd0fc73d95db9c8bf71ac58ecb0f2bd96da242
-400-EndArm/endarm_assembly.view.json,400-EndArm,7125,,bb2bbe295c2b8389dceb0373a4d13237041433ca3e7046a4041f4ddc0b6fb701
+400-EndArm/endarm_assembly.view.json,400-EndArm,7189,,afcf4ff6970dba18f317d319713c667de4d69c2f92dff4f2a23f0b091354bb1f
 500-ExternalGear/510-001_ExternalGear.scad,500-ExternalGear,10342,,74828c51b79cb43a30513276f76c031aaf14f4706306321744a212850bf14513
 500-ExternalGear/510-001_ExternalGear.view.json,500-ExternalGear,2777,,69c18e748918d726437e02b8a3b84bccaae964e5ca13b6c5fd0f5851d7b7ff59
 500-ExternalGear/520-001_ExGearMount.scad,500-ExternalGear,37972,,0e5c2548fb747887070982cb953eb349f8d63c1e36384bd93ad4bc6fd19a2496

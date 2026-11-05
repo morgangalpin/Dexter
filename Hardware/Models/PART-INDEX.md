@@ -60,17 +60,20 @@ matches rest on naming convention alone. Check the geometry before committing fi
 
 | PBS # | Part | Qty | File | |
 |---|---|---|---|---|
-| #410-001 | Axis Intersection Half | 2 | `410-001_AxisIntersectionHalf.scad` | `revised` presses the 6807 pocket and the strake slots; the channel keeps the reference's size |
+| #410-001 | Axis Intersection Half | 2 | `410-001_AxisIntersectionHalf.scad` (half A) and `410-001_AxisIntersectionHalf_B.scad` (half B) | `revised` draws the bolted pair: it presses the 6807 pockets and the two block strakes' blind slots, opens the channel's mouth and groove for the L2 Elbow Collar, and slips the four face bolts, their heads in A and their nuts in B's crush-rib traps |
 | #410-002 | New Belt Pulley | 1 | `410-002_NewBeltPulley.scad` | `revised` presses the journals and the 6703 pockets and slips the rod holes and pegs |
 | #410-003 | End Arm Code Disk | 1 | `410-003_EndArmCodeDisk.scad` | `revised` slips the rod holes on the M3 all-thread |
-| #420-001 | End Arm Hub | 1 | `420-001_EndArmHub.scad` | ⚠️ `revised` presses the 6703 seat, the spigot and the tube's counterbore, slips the cap's opening, and pinches the L3 tube with a set screw and pad |
-| #420-002 | End Arm Hub Cap | 1 | `420-002_EndArmHubCap.scad` | `revised` presses the MR128 pocket and slips the rod holes |
+| #410-007 | 6807 Shim | 3 | `410-007_BearingShim.scad` | `revised` only; `layer="set"` draws the 0.2, 0.3 and 0.4 mm rings |
+| #410-008 | L2 Elbow Collar | 1 | `410-008_L2ElbowCollar.scad` | `revised` only; `flanged_tube_clamp` on `tube_collar.scad`'s section, its flange trapped in the halves' groove |
+| #420-001 | End Arm Hub | 1 | `420-001_EndArmHub.scad` | ⚠️ `revised` presses the 6703 seat, the spigot and the tube's counterbore, slips the cap's opening and the tie rods' holes in the top plate, and pinches the L3 tube with a set screw and pad |
+| #420-002 | End Arm Hub Cap | 1 | `420-002_EndArmHubCap.scad` | `revised` presses the MR128 pocket, slips the rod holes, and traps the tie rods' M3 nuts in crush-rib traps in its plain face |
 | #420-004 | L3 Pinch Pad | 1 | `420-004_L3PinchPad.scad` | `revised` only; the hub's file owns its size and place |
-| #421-001 | Internal Outer Pulley | 1 | `421-001_InternalOuterPulley.scad` | 40T in both configs; `revised` presses the bore on the tube and slips the nut slots and set-screw holes |
-| #421-002 | Internal Inner Pulley | 1 | `421-002_InternalInnerPulley.scad` | 40T in both configs; `revised` presses the journal and the MR128 pocket; the strake slots and bore already clear their mates |
+| #421-001 | Internal Outer Pulley | 1 | `421-001_InternalOuterPulley.scad` | 40T in both configs; `revised` presses the bore on the tube, slips the set-screw holes, and takes the set screws' nuts in side-slot crush-rib traps |
+| #421-002 | Internal Inner Pulley | 1 | `421-002_InternalInnerPulley.scad` | 40T in both configs; `revised` presses the journal, the MR128 pocket and the strake slots; the bore already clears the tube |
 | #421-006 | Pulley Spacer | 2 | `421-006_PulleySpacer.scad` | `revised` is `previous`: the bore already stands the press clearance off the tube |
-| #430-001 | External Outer Pulley | 1 | `430-001_ExternalOuterPulley.scad` | 108T in `revised`; `previous` is a parametric recreation of the 90T mesh |
-| #430-002 | External Inner Pulley | 1 | `430-002_ExternalInnerPulley.scad` | 108T in `revised`; `previous` is a parametric recreation of the 90T mesh |
+| #430-001 | External Outer Pulley | 1 | `430-001_ExternalOuterPulley.scad` | 108T in `revised`, which takes the set screws' nuts in side-slot crush-rib traps; `previous` is a parametric recreation of the 90T mesh |
+| #430-002 | External Inner Pulley | 1 | `430-002_ExternalInnerPulley.scad` | 108T in `revised`, which presses the strake slots and the MR128 seat; `previous` is a parametric recreation of the 90T mesh |
+| #430-003 | Front Panel | 1 | `430-003_FrontPanel.scad` | `revised` only; authored from the HD build notes: two MR128 pressed behind a printed lip, its foot screwed to half B |
 
 ## 500-ExternalGear — External gear and mount
 
@@ -111,7 +114,7 @@ shared stem.
 |---|---|---|---|---|
 | #710-001 | Split Gear Top | 1 | `710-001_SplitGearTop.scad` | rendered; `dist`-gated |
 | #710-002 | Split Gear Bottom | 1 | `710-002_SplitGearBottom.scad` | rendered; `dist`-gated |
-| #710-003 | Diff Keeper | 2 | `710-003_DiffKeeper.scad` | rendered; `dist`-gated |
+| #710-003 | Diff Keeper | 1 | `710-003_DiffKeeper.scad` | rendered; `dist`-gated |
 | #710-004 | Rotate Code Disk | 1 | `710-004_RotateCodeDisk.scad` | rendered; `dist`-gated |
 | #720-001 | Diff Gear Shaft | 1 | `720-001_DiffGearShaft.scad` | rendered; `compare`-gated (blunted tips) |
 | #720-002 | Diff Gear Axle | 1 | `720-002_DiffGearAxle.scad` | rendered; `compare`-gated (reference sheet) |

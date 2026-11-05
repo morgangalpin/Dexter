@@ -618,6 +618,11 @@ places each part by a feature it carries, and shows:
 **Decided:** the step moves ahead of joining the pulleys, as 008.7 step 10, and names the Internal Inner
 Pulley. `[Specified]`.
 
+**Since:** [CR-3A21](../CHANGES.md#cr-3a21-bonded-joints-replaced-with-fasteners) found a third Ø12 seat
+that no step filled, in the External Inner Pulley (`#430-002`), and authored the Front Panel, which carries
+two more. 008.7 now fills all five End Arm MR128 seats (steps 10, 18 and 21), and
+[007.7](007-Bill-of-Materials.md#0077-end-arm-hub) counts them.
+
 ## Wave Gen Coupler stub
 **DC-18 · P2 · Requirement: buildability · Specified in [007.1 C-201](007.1-Parts-Catalog.md#c-201--521-strain-wave-component-set)** — **superseded by [DC-19](#strain-wave-drive-spacing)**,
 which replaces the hex body and solid stub decided below. The finding stands.
@@ -806,7 +811,25 @@ replaces each with a fastened joint. Also open:
   the depth of the front face's tapped holes, and whether the rear face carries screw heads on the 31 mm
   pattern, where they would collide with the heads of the Motor End Caps' screws (register #5, #6). If it
   does, the cap screws move to 4 × M3 at r 16.5 on the axes;
-- the Front Panel the Diff Keeper holds, which has no model source;
+- J3's end play at the elbow (#14): the 6807 Shim set's (`#410-007`) thinnest ring is two layers at
+  0.1 mm (0.25 mm at 0.125 mm layers), so each ring is measured as printed before use, and the end play
+  left with the chosen shim is measured on the build ([008.7](008-Assembly.md#0087-end-arm-hub) step 6);
+- a bench check that the four End Arm tie rods slide through the End Arm Hub's wall, where its Ø3.0
+  holes stand tangent to the bore and pass the rods line to line (008.7 step 17). A Ø3.2 hole would open
+  0.1 mm into the bore;
+- a print check of the C-503 strake slots in `#421-002` and `#430-002` (#15), whose inner face stands
+  0.27 mm off each part's MR128 pocket, where the reference left 0.06–0.1 mm;
+- a bench check of the outer pulleys' cup-point set screws' grip on the smooth Ø8 stainless tube (#16,
+  #17) at the wrist's stall torque ([004 § Wrist](004-Mechanical-Architecture.md#wrist-and-differential-j4j5));
+- `SpanGauge_L2`'s far end (#10). The L2 Elbow Collar's flange is trapped inside the halves, so the gauge's
+  far end meets the halves' end face ([008.1](008-Assembly.md#0081-tube-spans) step 5), but its `span()`
+  still deducts a collar flange there: drawn as it stands, it sets J2..J3 one flange thickness short. Regenerate it before it is used;
+- one setting of the Ex Gear Mount's jacks tensions J3's two C-303 belts and J4/J5's two C-302 belts
+  (#12, [008.9](008-Assembly.md#0089-belts) step 5), J3's first. Confirm on the first build that one
+  setting serves both; if not, the angle and rotate motors' holes need slots;
+- `SpanGauge_ExGear` sets nothing now that the Ex Gear Tube Collar butts the Spacer Tube Collar (#12), and
+  is kept as a check gauge because `#520-007`'s length reads its `span()`. That span needs an owner that
+  stays, such as `tube_collar.scad` or a robot-level constants file;
 - a bench check of the Roll Driver's solid drive bosses (register #32) at the roll XL-320's stall torque
   and under a crash load;
 - a bench check that each silicone grip tube (#35, #36) neither slides nor rolls off at full grip, and a
