@@ -12,7 +12,10 @@
   "checks": [
     {"kind": "render", "id": "render-gauge-l2", "config": "revised",
      "scad": "SpanGauge_L2.scad", "out": "out/revised/gauge-l2.stl",
-     "note": "The L2 span gauge: 227.061 between its ends, the PCB bracket's stop 34.5 from its near end. Its faces are measuring faces, line to line; armbody and robot placements were checked clear of the collars, their screws, the tube and the Arm Body."},
+     "note": "The L2 span gauge: 230.061 between its ends, the PCB bracket's stop 34.5 from its near end. Its faces are measuring faces, line to line: the near end on the L2 Tube Collar's flange, the far end on the Axis Intersection halves' end face, the L2 Elbow Collar's flange being trapped behind it. Its bearing on that face and its running gaps to the Elbow Collar's sleeve and ears are asserted from #410-001's and #410-008's accessors; the armbody placement was checked clear of the near collar, its screws, the tube and the Arm Body."},
+    {"kind": "extents", "id": "extent-gauge-l2", "part": "gauge-l2", "config": "revised", "after": ["render-gauge-l2"],
+     "scad": "SpanGauge_L2.scad", "name": "span_gauge_l2_box", "stl": "out/revised/gauge-l2.stl", "out": "out/revised/gauge-l2-extent.csg",
+     "note": "The bar's far end stands at the halves' end face's place on L2 (J2..J3 plus #410-001's end_y()) less its near end's (tube_collar.scad's box face and flange), each from its owner's accessor, so a flange deducted where none stands fails here."},
     {"kind": "probes", "id": "probes-gauge-l2", "part": "gauge-l2 (revised)", "stl": "out/revised/gauge-l2.stl", "after": ["render-gauge-l2"],
      "note": "The bar beside the sleeve, the tab at the stop, the joggle past the bracket's ring, and the far end at the span.",
      "items": [
@@ -21,8 +24,8 @@
        {"label": "tab, in to 15.0", "at": [33.0, 15.3, 0.0], "solid": true},
        {"label": "bracket's ring passes inside the joggle", "at": [38.5, 18.5, 0.0], "solid": false},
        {"label": "joggle", "at": [38.5, 22.0, 0.0], "solid": true},
-       {"label": "bar at the far end", "at": [226.9, 19.0, 0.0], "solid": true},
-       {"label": "nothing past the span", "at": [227.2, 19.0, 0.0], "solid": false}
+       {"label": "bar at the far end", "at": [229.9, 19.0, 0.0], "solid": true},
+       {"label": "nothing past the span", "at": [230.2, 19.0, 0.0], "solid": false}
      ]},
     {"kind": "render", "id": "render-gauge-exgear", "config": "revised",
      "scad": "SpanGauge_ExGear.scad", "out": "out/revised/gauge-exgear.stl",

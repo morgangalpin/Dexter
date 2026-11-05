@@ -1735,7 +1735,8 @@ anything version 3 does not independently specify
   halves print as an A/B pair and bolt face to face; their two block strakes become dry dowels in blind
   slots and the two post strakes are withdrawn, and a printed shim chosen from a set takes up the 6807
   stack's end play. The L2 tube's far end is held by the L2 Elbow Collar `#410-008`, whose flange the
-  halves trap in a groove at their channel's mouth. The inner channel's strakes go in dry, trapped between
+  halves trap in a groove at their channel's mouth, so `SpanGauge_L2`'s far end now bears on the halves' end
+  face with no flange deducted there. The inner channel's strakes go in dry, trapped between
   the Pulley Spacers in slots narrowed to press, and the set-screw nuts stand in crush-rib traps. The tie
   rods run from nuts trapped in the End Arm Hub Cap to a thin nut at the code disk, which shortens them
   ([C-508](specs/007.1-Parts-Catalog.md#c-508--m3-threaded-rod-all-thread)). The Front Panel, which

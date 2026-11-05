@@ -44,6 +44,10 @@ function neck()    = groove_y()[1] - end_y() + EAR_CLEAR;
 function collar_len() = neck() + SLEEVE_L;
 function elbow_collar_len() = collar_len();
 function elbow_collar_neck() = neck();
+// For SpanGauge_L2, which passes beside it: the neck's and the sleeve's outside half-width, and the
+// clamp ears' root, y, from the tube's axis.
+function elbow_collar_sleeve_half() = flanged_tube_clamp_sleeve_half(C504, WALL, FIT_PRESS);
+function elbow_collar_ear_root() = flanged_tube_clamp_ear_y(C504, WALL, "M3", FIT_PRESS) - clamp_ear_bolt_y("M3");
 
 assert(groove()[2] >= JOINT_MIN_WALL, "the flange is under 1 thick");
 assert(groove()[0] - tube_collar_sleeve_half() >= JOINT_MIN_WALL, "the flange stands under 1 past the neck");

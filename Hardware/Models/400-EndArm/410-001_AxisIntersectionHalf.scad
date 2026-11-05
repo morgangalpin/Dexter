@@ -199,8 +199,12 @@ function pocket_d_revised() = fit_bore(BEARING_OD, FIT_PRESS);   // R2 as revise
 function block_strakes() = [SLOT[0], SLOT_A_REV, STRAKE, STRAKE_L, SLOT_FLOOR];
 function end_y()      = END_Y;
 function seat_z()     = TOP;            // the seated face, the L2 tube's axis
+// C2's end face, for SpanGauge_L2's far end: its half-width, and its depth below the seated face at
+// that full width (its chamfers start below).
+function end_face()   = [END[0], TOP - 2 * END[1]];
 // K1, K2: the mouth's section (the collar sleeve's outside at FIT_SLIP) and the groove's span in y.
 function sleeve_half() = tube_collar_sleeve_half();
+function mouth_half() = sleeve_half() + FIT_SLIP;
 function sleeve_corner() = let(t = tube_collar_tube()) t[1] + FIT_PRESS + sleeve_half() - (t[0] / 2 + FIT_PRESS);
 function groove() = GROOVE;
 function groove_y() = [END_Y + MOUTH_T, END_Y + MOUTH_T + GROOVE[2] + 2 * FIT_SLIP];   // outer face, inner face
@@ -347,7 +351,7 @@ module joint_cutters() {
         bolt_hole(BOLT, TOP + 1, "socket", half() == "A" ? BOLT_SEAT : 0, $fn = 48);
         if (half() == "B") rotate(BOLT_TURN[i]) nut_trap(BOLT, NUT_SEAT, $fn = 48);
     }
-    collar_cut(sleeve_half() + FIT_SLIP, sleeve_corner() + FIT_SLIP, END_Y - 1, groove_y()[0] + LAP);
+    collar_cut(mouth_half(), sleeve_corner() + FIT_SLIP, END_Y - 1, groove_y()[0] + LAP);
     collar_cut(GROOVE[0] + FIT_SLIP, GROOVE[1] + FIT_SLIP, groove_y()[0], groove_y()[1]);
     if (half() == "B") for (p = panel_nut_at()) translate(p) {
         translate([0, 0, END[1]]) mirror([0, 0, 1]) bolt_hole(BOLT, panel_hole_top() - END[1], head = "none", $fn = 48);

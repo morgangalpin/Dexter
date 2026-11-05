@@ -821,9 +821,6 @@ replaces each with a fastened joint. Also open:
   0.27 mm off each part's MR128 pocket, where the reference left 0.06–0.1 mm;
 - a bench check of the outer pulleys' cup-point set screws' grip on the smooth Ø8 stainless tube (#16,
   #17) at the wrist's stall torque ([004 § Wrist](004-Mechanical-Architecture.md#wrist-and-differential-j4j5));
-- `SpanGauge_L2`'s far end (#10). The L2 Elbow Collar's flange is trapped inside the halves, so the gauge's
-  far end meets the halves' end face ([008.1](008-Assembly.md#0081-tube-spans) step 5), but its `span()`
-  still deducts a collar flange there: drawn as it stands, it sets J2..J3 one flange thickness short. Regenerate it before it is used;
 - one setting of the Ex Gear Mount's jacks tensions J3's two C-303 belts and J4/J5's two C-302 belts
   (#12, [008.9](008-Assembly.md#0089-belts) step 5), J3's first. Confirm on the first build that one
   setting serves both; if not, the angle and rotate motors' holes need slots;
