@@ -1787,7 +1787,9 @@ anything version 3 does not independently specify
   **Close-out:** with nothing left bonded, the epoxy, cyanoacrylate and hot glue (C-801 to C-803) are
   withdrawn, and the Epoxy Holder and Plunger are retired to `Reference/superseded/` beside the span rigs.
   008's assembly order no longer starts at 008.1, whose steps now fall between the subassemblies they
-  join. `robot_assembly.scad` draws the End Arm parts and hardware B4 added.
+  join. `robot_assembly.scad` draws the End Arm parts and hardware B4 added, and every part file's
+  `config` now [defaults to `revised`](specs/007.2-Printed-Parts.md#printed-parts), so the fastened design
+  is what opens and what the robot assembly draws.
 - **Driver:** serviceability: a robot that is maintained has to come apart.
 - **Status:** `[TBD]` until every register row is fastened
   ([DC-22](specs/009-Design-Completion.md#fastened-joints)).

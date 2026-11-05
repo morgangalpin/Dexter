@@ -5,6 +5,7 @@ out on disk. Generated — see [README.md](README.md#regenerating).
 
 Files are named `<PBS>_<PartName>.<ext>`, so a row's file is findable from its part number alone. Where a
 part has more than one format, the stem is shared: `920-001_StaticFinger.step` and `.f3d` are the same part.
+A note's `revised` is the configuration a `.scad` opens in ([007.2](../../specs/007.2-Printed-Parts.md#printed-parts)).
 
 **A row means a model file plausibly matching that part exists here. It is not a verified identity.** The
 upstream archives did not name parts the way [007](../../specs/007-Bill-of-Materials.md) does; several

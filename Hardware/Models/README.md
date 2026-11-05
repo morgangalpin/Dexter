@@ -3,7 +3,8 @@
 Model files for the robot's printed parts, organized by **arm component**. This directory is the build
 source: everything needed to print one complete robot is here, and nothing else is. Most parts are meshes
 you can print directly; `700-Differential/` is parametric `.scad` and is rendered first, as is the base
-mounting plate — see [Moving to OpenSCAD](#moving-to-openscad).
+mounting plate — see [Moving to OpenSCAD](#moving-to-openscad). A `.scad` part opens in its `revised`
+configuration, the part as printed ([007.2](../../specs/007.2-Printed-Parts.md#printed-parts)).
 
 - **[robot_assembly.scad](robot_assembly.scad)** — the arm composed in the CAD kinematic frame, so the
   build can be reviewed by looking at it. Every placement in it is solved from a feature the part carries;

@@ -251,9 +251,9 @@ end-effector wiring bundle passes through the differential's hollow bore.
   `.scad` per part beside its mesh, shared dimensions in `diff_params.scad`, placements in
   `diff_assembly.scad`, and a `render.json` that `render.rs` uses to render and verify every part. Two
   parameter sets are selectable: `config="revised"` meets the [interface below](#differential-interface)
-  and is the default, the configuration the model set is worked on and printed from;
-  `config="previous"` reproduces the previous version's built differential, is selected with `-D`, and
-  is what the reference gates measure. Physical build validation
+  and is the configuration the model set is worked on and printed from, every part file's
+  [default](007.2-Printed-Parts.md#printed-parts); `config="previous"` reproduces the previous version's
+  built differential and is what the reference gates measure. Physical build validation
   (binding, wiring survival, code-disk reads) remains in
   [DC-9](009-Design-Completion.md#performance-characterization).
 
