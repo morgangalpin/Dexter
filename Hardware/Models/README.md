@@ -700,6 +700,11 @@ miniserve --index index.html out/tour
 `./tour.rs --only endarm` rebuilds one view. The whole-robot view takes the longest, at about as long
 as all of its parts' renders together.
 
+Each view's part list tags the parts that are new or changed since `version-3`, and an **Only these**
+box hides the rest; the jump list gives each view's count. The script's header says how a part is
+judged. `./tour.rs --no-build` re-tags the views already built, in seconds; `--base REF` compares with
+another commit.
+
 ### Making an assembly viewable
 
 1. **Write the assembly.** A group's assembly is `<group>/<short>_assembly.scad`; the arm's is
