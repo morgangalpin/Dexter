@@ -4,7 +4,9 @@
 // IS the J4 pivot axis, and the shaft continues outward into Diff Body A's
 // 6705 / 6703. Perpendicular to it, the Ø17 column carries the Split Gear on
 // its 6703, and the Ø8 tube above carries the Split Gear's MR128, the thrust
-// stack (2x AS0819 + AXK0819), and the epoxied Diff Keeper (steps 5, 23).
+// stack (2x AS0819 + AXK0819), and the Diff Keeper (step 21), epoxied in
+// "previous" and a clamped slit collar in "revised". In "revised" the Diff
+// Shaft Cap (#720-008) on the shaft's front end holds this part on the shaft.
 // The tool conductors run up the tube's bore (step 14), which is not round —
 // see WIRE_POLY below.
 //
@@ -335,7 +337,14 @@ BORE = concat(
 // MR128 inner races and the thrust washers) take the PRESS clearance
 // (diff_params.scad). The journal steps in by it at the foot of its R2
 // fillet, and the tube's 45-degree chamfer follows the tube in.
+//
+// In "revised" the tube also runs TUBE_EXT further out, so the Diff Keeper's
+// slit collar (#710-003, 7.0 long where the epoxied ring was 4.0) grips it over
+// its whole length with room to slide while the thrust preload is set. The
+// collar and the tube's end both lie inside the Tool Interface Body's Ø20 bore.
 // ---------------------------------------------------------------------------
+TUBE_EXT = config == "previous" ? 0 : 1.5;
+TUBE_TOP = 72.000 + TUBE_EXT;
 COLUMN = concat(
     [[0.000, 29.750],
      [6.000, 29.750]],
@@ -350,8 +359,8 @@ COLUMN = concat(
     arcpts(7.000 - PRESS, 40.500, 1.500, 0, 90, 16),      // R1.5 off it
     [[4.500, 42.000],                             // flat annular shoulder
      [4.000 - PRESS, 42.500 + PRESS],             // 45-degree chamfer, 0.5 leg
-     [4.000 - PRESS, 72.000],                     // Ø8.000 thrust tube
-     [0.000, 72.000]]
+     [4.000 - PRESS, TUBE_TOP],                    // Ø8.000 thrust tube
+     [0.000, TUBE_TOP]]
 );
 
 // The conductor path, in three parts. Below the tube it is a plain Ø8.000
@@ -391,7 +400,7 @@ WIRE_POLY = [
     [-1.750, -1.700], [-0.662, -2.788], [-0.150, -3.000],
     [ 0.150, -3.000], [ 0.662, -2.788], [ 1.750, -1.700],
 ];
-WIRE_POLY_Z = [33.900, 73.000];
+WIRE_POLY_Z = [33.900, TUBE_TOP + 1.000];
 POLY_HX     = 1.750;
 
 // The lead-in from the Ø8 hole into the 12-gon is a genuine loft and is not a

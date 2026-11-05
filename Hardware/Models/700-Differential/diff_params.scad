@@ -23,7 +23,7 @@
 
 include <BOSL2/std.scad>
 include <../gt2_pulley.scad>
-include <../print_fit.scad>
+include <../joints.scad>     // the fastener library; it includes print_fit.scad
 
 /* [Configuration] */
 // Parameter set: revised (004 interface, the default) or previous (matches reference STLs)
@@ -108,7 +108,33 @@ L3_TUBE_ID  = 20.07;        // C-505 L3 tube's inside dimension, over Body A's
                             //   20 x 20 arm spigot
 CF_ROD_D    = 8;            // #720-006 CF rod OD
 CF_ROD_ID   = 6;            // #720-006 CF rod bore; the tool conductors' path
-CF_ROD_LEN  = 96;           // reference: cut length, set by 008.6 not by geometry
+// The rod's cut length. In "revised" it runs ROD_COLLAR_L on past the Diff Gear
+// Axle's back face through #720-007, the collar that holds it there (004.1 row 27).
+ROD_COLLAR_L = config == "previous" ? 0 : 5.5;
+CF_ROD_LEN  = 96 + ROD_COLLAR_L;   // reference 96: set by 008.6, not by geometry
+// ROD KEYS ("revised", 004.1 rows 26, 27). Each rod end is sawn into ROD_KEY_N
+// slots ROD_KEY_W wide, on ROD_KEY_ANG0 + 90 deg k, and printed lugs in the End
+// Pulley's and the Diff Gear Axle's bores ride in them and carry the rod's
+// torque; the collars (#720-007) and the MR128s hold it along its axis. A lug
+// stands in from its bore to ROD_KEY_LUG_R, just short of the rod's own bore,
+// so the Ø6 conductor path stays open, and out to ROD_KEY_ROOT_R, into the
+// part's solid past any glue lobe. The lugs' bearing on the 1 mm tube wall at
+// the 6.2 N m stall torque is about 31 MPa over 14 mm and 36 MPa over 12 mm;
+// each lug's root is ROD_KEY_W less the slip clearance per side wide, in
+// shear about 21 MPa over 12 mm.
+ROD_KEY_N      = 4;
+ROD_KEY_W      = 2.0;
+ROD_KEY_ANG0   = 45;
+ROD_KEY_LUG_R  = CF_ROD_ID / 2 + 0.1;
+ROD_KEY_ROOT_R = 5.05;
+function rod_key_angles() = [for (i = [0 : ROD_KEY_N - 1]) ROD_KEY_ANG0 + 360 * i / ROD_KEY_N];
+// The lugs in a bore on +Z, from z0 to z1.
+module rod_key_lugs(z0, z1) for (a = rod_key_angles())
+    zrot(a) translate([ROD_KEY_LUG_R, -(ROD_KEY_W / 2 - SLIP), z0])
+        cube([ROD_KEY_ROOT_R - ROD_KEY_LUG_R, ROD_KEY_W - 2 * SLIP, z1 - z0]);
+// The slots in a rod end, l deep from z = 0 along +Z (a cutter).
+module rod_key_slots(l) for (a = rod_key_angles())
+    zrot(a) translate([0, -ROD_KEY_W / 2, -0.01]) cube([CF_ROD_D, ROD_KEY_W, l + 0.01]);
 STRAKE_25   = [25, 5.588, 2.337];   // #710-005, 3x: length, and C-502's
                                 //   .220 x .092 in strip section. The slots
                                 //   are in the Split Gear TOP (710-001 sizes
@@ -144,6 +170,41 @@ BRAD_D      = 1.8;          // #680-001 1" #19 finishing nail (locking dowel)
 BRAD_Z      = 12.750;
 BRAD_Z_TOP  = config == "previous" ? 12.250 : BRAD_Z;
 
+// SPLIT LOCK ("revised", 004.1 row 22). No brads: the halves are clocked and
+// locked by four radial M3 x 5 flat-point set screws on the brads' four
+// quadrants. Each runs in from the Top's Ø35 cage band, through a thin M3 nut
+// trapped on the Top's Ø28 bore face, and its point drops into a hole in the
+// Bottom's Ø27 wall. The thrust preload already holds the halves together
+// along the axis (Diff Keeper -> thrust stack -> Top -> parting cone ->
+// Bottom -> column 6703), so the screws carry only the tooth torque that
+// crosses the joint, about 5 N m: 93 N each, some 21 MPa on the hole's wall.
+// The screws sit higher than the brads did: the Bottom's hole is Ø3.3 against
+// the brad's Ø1.5, and its wall to the Ø27 wall's foot at z 11.000, below
+// which the flank falls away, has to stay a wall's width.
+SPLIT_LOCK_SIZE  = "M3";
+SPLIT_LOCK_ANG   = [0, 90, 180, 270];
+SPLIT_LOCK_Z     = 11.000 + JOINT_MIN_WALL + fit_bore(3, SLIP) / 2;   // 13.65
+SPLIT_LOCK_SCREW = 5;          // M3 x 5 set screw, ISO 4026 flat point
+SPLIT_LOCK_BORE  = 14.000;     // the Top's Ø28 bore face, where the nut's trap opens
+SPLIT_LOCK_CAGE  = 17.500;     // the Top's Ø35 cage band, where the screw enters
+SPLIT_LOCK_TIP_R = 12.000;     // the screw's point, at the floor of the Bottom's hole
+SPLIT_LOCK_HOLE_R = SPLIT_LOCK_TIP_R - SLIP;   // the hole's floor, a slip clearance under the point
+SPLIT_LOCK_NUT_R = SPLIT_LOCK_BORE + nut_trap_depth(SPLIT_LOCK_SIZE, true);   // the trap's outer face
+assert(config == "previous" || SPLIT_LOCK_CAGE - SPLIT_LOCK_NUT_R >= JOINT_MIN_WALL,
+       str("the split lock's nut leaves ", SPLIT_LOCK_CAGE - SPLIT_LOCK_NUT_R, " to the cage band"));
+assert(config == "previous"
+       || abs(SPLIT_LOCK_TIP_R + SPLIT_LOCK_SCREW - (SPLIT_LOCK_CAGE - 0.5)) < 1e-6,
+       "the split lock's screw does not stop 0.5 inside the cage band");
+// The screw's drive end, 0.5 inside the band; and the nut, thrust outward onto its trap's face.
+function split_lock_screw_end() = SPLIT_LOCK_TIP_R + SPLIT_LOCK_SCREW;
+module at_split_locks() for (a = SPLIT_LOCK_ANG) zrot(a) up(SPLIT_LOCK_Z) children();
+module split_lock_hardware() at_split_locks() {
+    // the nut in its trap's own frame (710-001), so its rib notches meet the ribs, seated on the outer face
+    translate([SPLIT_LOCK_BORE, 0, 0]) rotate([0, -90, 0]) rotate(30) down(SPLIT_LOCK_NUT_R - SPLIT_LOCK_BORE)
+        nut(SPLIT_LOCK_SIZE, ribbed = true, thin = true);
+    translate([split_lock_screw_end(), 0, 0]) rotate([0, 90, 0]) set_screw(SPLIT_LOCK_SIZE, SPLIT_LOCK_SCREW);
+}
+
 // ---------------------------------------------------------------------------
 // Gear teeth (measured from the reference STLs — see 004 amendment)
 // All three bevels are 20T and mesh 1:1:1 at 90 deg. The GT2 inputs are 40T
@@ -159,7 +220,7 @@ BEVEL_MOD     = BEVEL_OD / (BEVEL_TEETH + 2*cos(45));
 //
 // The Diff Gear Shaft's band is 40T in both configs. In "previous" it is the
 // shaft's own pulley; in "revised" it is the spline that drives #720-004, the
-// 80T ring epoxied over it, because an 80T ring cannot be turned on the shaft
+// 80T ring keyed over it and held there by a set screw, because an 80T ring cannot be turned on the shaft
 // itself: the shaft enters Body A through the 6705's Ø25 bore, and the ring
 // has to be in the chamber before it does (specs/008 § 008.6).
 //
@@ -208,6 +269,25 @@ BODY_B_COL_XY = [ 21.0, -21.0];
 //                     the outer race.
 BODY_B_REAR_SEAT = 28.200;
 BODY_B_COL_SEAT  = 36.000;
+// And the -X tunnel 6703's outer face, x, as measured: "revised" moves that
+// seat, and with it this face, by 720-001's front_drop(). Its face is where
+// #720-008 bears on the inner race.
+BODY_B_FRONT_SEAT = 9.800;
+
+// SHAFT CAP ("revised", 004.1 row 28a). Body B hangs from Body A along J4, and
+// the front 6703's inner race is the only thing on the Diff Gear Shaft that
+// faces that way: as measured, Body B's weight and the tool's pull came off a
+// press. #720-008 screws onto a thread on the shaft's front end and bears on
+// that inner race, which closes the loop through Body B's two seat steps, the
+// rear 6703 and the shaft's Ø19 shoulder. The male's major diameter stands
+// SLIP under the journal's, so the shaft still goes through both 6703s; the
+// pitch is the finest standard one whose depth (0.3 x pitch) engages 0.2 past
+// FIT_THREAD (joints.scad's thread_fit: 1.33 at least). Right hand: the cap
+// turns with the inner race it bears on, so no drag reaches it, and it is
+// locked by being snugged against that race.
+SHAFT_CAP_THREAD = [fit_pin(BRG_6703[0], PRESS) - 2 * SLIP, 1.5];   // [major d, pitch]
+// Its outside, the running clearance inside Body B's Ø23 front seat.
+SHAFT_CAP_OD = fit_bore(BRG_6703[1], PRESS) - 2 * RUN;
 
 // ---------------------------------------------------------------------------
 // L4, the J4 -> J5 offset (004 § Differential interface, specs/003)
