@@ -800,9 +800,11 @@ Deferred until a servo is bought. `[Provisional]`.
 ## Fastened joints
 **DC-22 · P2 · Requirement: serviceability · Specified in [004.1](004.1-Joints.md)**
 
-**Open:** every interface the [connection register](004.1-Joints.md#connection-register) still names as
-bonded or as a press fit that cannot be undone. [004.1 § Joint policy](004.1-Joints.md#joint-policy)
-replaces each with a fastened joint. Also open:
+**Register:** no row of the [connection register](004.1-Joints.md#connection-register) names an adhesive
+or a press fit that cannot be undone; each row names a fastened joint or records why it stays as it is
+([004.1 § Joint policy](004.1-Joints.md#joint-policy)). The three press fits that could not be undone at
+CR-3A20, Diff Body B in Body A, the Split Gear's halves and the Roll Driver in the Roll Body, are now rows
+28a, 22 and 32a. **Open:**
 - the thread, insert, clamp and collet values, which the joint coupon in `950-Tooling` sets once it is
   printed and measured on the machine that prints the robot;
 - J1 and J2 backlash once their motors are bolted rather than bonded, which
