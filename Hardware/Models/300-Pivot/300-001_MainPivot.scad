@@ -126,12 +126,18 @@
 //                         on its slot's floor. P1 at z 6 holds them as the
 //                         others.
 //     T3  code disk nuts  an M2 nut DISK_NUT_SEAT in from the +X face on each of
-//                         the Pivot Code Disk's peg axes (#300-002 FASTENING),
-//                         slid in along a side slot from the +Y side face; the
-//                         disk's M2 × 12 screws run through the pegs into them
+//                         the Pivot Code Disk's four peg axes (#300-002
+//                         FASTENING), 90 deg apart, two on each side of J2; each
+//                         slid in along a side slot from the face nearest it
+//                         (DISK_NUT_SLOTS): up through the top face and E3, out
+//                         to +Y, down through the bottom face, out to -Y. The
+//                         disk's M2 × 12 screws run through the pegs into them.
+//                         The disk's turn (pivot_hardware.scad PH_DISK) keeps
+//                         them clear of H8, S2 and the face's edges
 //
 // Each wall these leave is asserted to JOINT_MIN_WALL: the lock screws' by
-// thread_lock_screw(), the traps' floors by fastening_walls().
+// thread_lock_screw(), the traps' floors by fastening_walls(), and T3's walls
+// to S2, H8 and the faces by disk_trap_walls().
 
 include <BOSL2/std.scad>
 include <BOSL2/rounding.scad>
@@ -217,6 +223,7 @@ RELIEF    = [25.250, 0.300];           // R1, R2: radius, depth; outside the cap
                                        // inside the 6810's inner race (r 25 .. 27.25)
 PINCH_Z   = 6.000;                     // P1's screws above D1's face
 DISK_NUT_SEAT = 2.000;                 // T3's nuts' bearing faces below the +X face
+DISK_NUT_SLOTS = [0, 90, 180, 270];    // T3's side slots, in the +X face's frame, up at 0: one per peg, in its order
 
 function cone_r(x) = CONE[0] - CONE[1] * (X_FACE - x);
 
@@ -295,22 +302,63 @@ function fastening_walls(cfg) = [J1_WINDOW[0] - land_h(cfg), J2_WINDOW[0] - RELI
 
 // T3: the Pivot Code Disk's screws (#300-002 FASTENING) into the +X face on its pegs' axes, the disk
 // turned as pivot_hardware.scad's PH_DISK turns it: an M2 hole past each screw's end, and an M2 nut
-// DISK_NUT_SEAT in, its side slot running out through the +Y side face. The +X face's frame has +Z
-// along -X into the body, its origin on J2 in the face, and 0 deg up.
+// DISK_NUT_SEAT in, its side slot running along DISK_NUT_SLOTS out past the face it opens through. The
+// +X face's frame has +Z along -X into the body, its origin on J2 in the face, and 0 deg up; a point in
+// it is [up, +Y].
 module x_face_frame() translate([X_FACE, 0, J2_Z]) rotate([0, -90, 0]) children();
 function disk_screw_depth() = ph_disk()[4] - code_disk_hub_h();
-module disk_nut_traps() x_face_frame() for (a = disk_screw_angles()) rotate(a) translate([code_disk_peg_r(), 0, 0]) {
+function face_dir(a) = [cos(a), sin(a)];
+function disk_screw_c(i) = code_disk_peg_r() * face_dir(disk_screw_angles()[i]);
+// The side slot's length from the trap's axis at c, along s: up past E3's rim, or out past a side face
+// or the bottom face.
+function disk_slot_len(c, s) = s == 0 ? FLANGE_D / 2 + 1 - c.x : s == 90 ? $side - c.y + 1
+    : s == 180 ? c.x - (BODY_Z[0] - J2_Z) + 1 : $side + c.y + 1;
+module disk_nut_traps() x_face_frame() for (i = [0 : len(DISK_NUT_SLOTS) - 1])
+    let (a = disk_screw_angles()[i], s = DISK_NUT_SLOTS[i]) rotate(a) translate([code_disk_peg_r(), 0, 0]) {
     mirror([0, 0, 1]) bolt_hole("M2", disk_screw_depth() + 1, head = "none");
-    rotate(90 - a) translate([0, 0, DISK_NUT_SEAT + nut_trap_depth("M2")])
-        nut_trap("M2", side_slot = $side - code_disk_peg_r() * sin(a) + 1);
+    rotate(s - a) translate([0, 0, DISK_NUT_SEAT + nut_trap_depth("M2")])
+        nut_trap("M2", side_slot = disk_slot_len(disk_screw_c(i), s));
 }
+
+// T3's walls in the +X face's frame, [what, wall], each to be at least JOINT_MIN_WALL. The trap is taken
+// as its hex's circumcircle, and its slot and H8 as the rectangles they cover in the face; H8's depth
+// along x is not counted, so every wall is the least it can be. The hole is checked against the face's
+// edge rounds (B4), the trap, 2 behind the face, against the faces themselves.
+function interval_gap(a, b) = max(0, a[0] - b[1], b[0] - a[1]);
+function box_gap(p, q) = norm([interval_gap(p[0], q[0]), interval_gap(p[1], q[1])]);
+function point_box(c, r) = [[c.x - r, c.x + r], [c.y - r, c.y + r]];
+function slot_box(c, s, l, w) = let (d = face_dir(s), e = c + l * d)
+    [[min(c.x, e.x) - w / 2 * abs(d.y), max(c.x, e.x) + w / 2 * abs(d.y)], [min(c.y, e.y) - w / 2 * abs(d.x), max(c.y, e.y) + w / 2 * abs(d.x)]];
+function h8_boxes() = [for (p = TOP_HOLES) if (p.y != 0)
+    [[BODY_Z[1] - TOP_HOLE[1] - J2_Z, BODY_Z[1] - J2_Z], [p.y - TOP_HOLE[0] / 2, p.y + TOP_HOLE[0] / 2]]];
+// The distance from c to S2's slot at turn t, whose inner face stands s[0] - s[1] / 2 out.
+function s2_gap(c, t, s) = let (q = [c * face_dir(t), c * face_dir(t + 90)])
+    norm([max(0, s[0] - s[1] / 2 - q.x, q.x - s[0] - s[1] / 2), max(0, abs(q.y) - s[2] / 2)]);
+function disk_trap_walls(cfg) = let (
+    rho = joint_hex_r(nut_trap_af("M2")), w = nut_trap_af("M2"), h = fastener_clear_d("M2") / 2,
+    top = BODY_Z[1] - J2_Z, bot = BODY_Z[0] - J2_Z, ch = [CHAMFER[0] - J2_Z, CHAMFER[1] + J2_Z], s2 = strake_slot(SLOT, cfg)
+) [for (i = [0 : len(DISK_NUT_SLOTS) - 1]) let (c = disk_screw_c(i), s = DISK_NUT_SLOTS[i], a = str("T3 at ", disk_screw_angles()[i], " deg: "),
+        sb = slot_box(c, s, disk_slot_len(c, s), w)) each [
+    [str(a, "trap to S2"), min([for (t = [45 : 90 : 315]) s2_gap(c, t, s2)]) - rho],
+    [str(a, "trap and slot to H8"), min([for (b = h8_boxes()) min(box_gap(point_box(c, rho), b), box_gap(sb, b))])],
+    [str(a, "hole to H8"), min([for (b = h8_boxes()) box_gap(point_box(c, h), b)])],
+    [str(a, "hole to the top face"), top - c.x - h],
+    [str(a, "hole to the bottom edge's round"), c.x - h - bot - TOP_R[1]],
+    [str(a, "hole to the side edges' rounds"), $side - TOP_R[1] - abs(c.y) - h],
+    if (s != 0) [str(a, "trap to the top face"), top - c.x - rho],
+    if (s != 180) [str(a, "trap to the bottom face"), c.x - bot - rho],
+    if (s != 90) [str(a, "trap to the +Y face"), $side - c.y - rho],
+    if (s != 270) [str(a, "trap to the -Y face"), $side + c.y - rho],
+    [str(a, "trap to the chamfers"), min(ch[0] - abs(c.y) - c.x, ch[1] - abs(c.y) + c.x) / sqrt(2) - rho],
+    [str(a, "slot runs outward, away from S2"), c * face_dir(s) > 0 ? JOINT_MIN_WALL : -1]
+]];
 
 // The stations pivot_hardware.scad draws the assemblies' hardware at, in its
 // order, and whether its own agree with them.
 function pinch_nut_r(a, cfg) = (pinch_r_in(a, cfg) + pinch_r_out(a)) / 2 + nut_trap_depth("M3") / 2;
 function hardware_stations(cfg) = [[J2_Z, J2_END_X], J1_PIN[0], [J1_WINDOW[0], J2_WINDOW[0]], PINCH_Z,
     [for (a = [0 : 90 : 270]) pinch_nut_r(a, cfg)], [s1_top(0, cfg), s1_top(90, cfg)], J2_END_X - J2_SLOT_X,
-    X_FACE, [ph_disk()[0], code_disk_peg_r(), code_disk_hub_h(), DISK_NUT_SEAT, ph_disk()[4]], code_disk_peg_angles()];
+    X_FACE, [ph_disk()[0], code_disk_peg_r(), code_disk_hub_h(), DISK_NUT_SEAT, ph_disk()[4]], code_disk_peg_angles(), DISK_NUT_SLOTS];
 function flat_list(v) = [for (x = v) each (is_list(x) ? x : [x])];
 function pivot_hardware_agrees(cfg) = let (a = flat_list(hardware_stations(cfg)), b = flat_list(pivot_hardware_stations()))
     len(a) == len(b) && max([for (i = [0 : len(a) - 1]) abs(a[i] - b[i])]) < 0.001;
@@ -764,6 +812,7 @@ module main_pivot(cfg = config) {
     $side = side_apothem(cfg);
     for (w = fastening_walls(cfg)) assert(cfg == "previous" || w >= JOINT_MIN_WALL, str("a cap nut trap's floor is ", w, " thick"));
     assert(cfg == "previous" || pivot_hardware_agrees(cfg), "pivot_hardware.scad's stations differ from this file's");
+    if (cfg == "revised") for (w = disk_trap_walls(cfg)) assert(w[1] >= JOINT_MIN_WALL, str(w[0], " is ", w[1], " thick"));
     difference() {
         union() {
             difference() {

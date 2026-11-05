@@ -172,12 +172,13 @@ and the band in [`300-005_MotorBand.scad`](../Hardware/Models/300-Pivot/300-005_
 3. Load the Main Pivot's M3 nuts, each slid in until it clicks past its trap's ribs: one into each of the
    4 side-slot traps under the J1 end's holes and the 4 under the J2 end's, from the drum's face; and one
    into each of the J1 drum's 4 strake-pinch traps, up from the base face. Then slide an M2 nut into each of
-   the 2 code-disk traps in the +X body face, in from the side face on the all-thread notch's side.
+   the 4 code-disk traps behind the +X body face until it clicks past the ribs, each from the face nearest
+   it: one down from the top face, one in from each side face, and one up from the body's underside.
 4. Press the two Motor End Caps — Base `#311-001` and Pivot `#312-001` — onto two 6810 bearings.
 5. Slide the two-sided Pivot Code Disk onto the Main Pivot, flat side facing away from the body, and turn
-   it until its two pegs stand over the M2 nuts from step 3; the pegs set its turn. Drive an M2 × 12 mm
-   socket head cap screw through each peg into its nut and tighten it, the hub's top and the pegs' tops
-   down on the body face. To take the disk off, remove the two screws.
+   it until its four pegs stand over the M2 nuts from step 3; the pegs set its turn. Drive an M2 × 12 mm
+   socket head cap screw through each peg into its nut, then tighten the four in a cross pattern, the hub's
+   top and the pegs' tops down on the body face. To take the disk off, remove the four screws.
 6. Bolt each End Cap to its end of the Main Pivot, its notches over that end's strakes: 4 × M3 × 16 mm
    socket head cap screws up through the cap's counterbores into the nuts from step 3, tightened in a cross
    pattern. They clamp the 6810's inner race between the cap and the pivot's face. Orient the long-end
