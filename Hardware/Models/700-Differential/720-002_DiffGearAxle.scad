@@ -106,9 +106,10 @@ PROFILE_MEASURED = [
     cone_pt(BEVEL_HEEL, 0.000),     // heel cone down to the bottom face
 ];
 
-// The Ø8 bore holds the CF rod alone, epoxied in with its end flush with the
-// bottom face (008.6 step 18). In "revised" the rod is bought, so the bore
-// takes the PRESS clearance (diff_params.scad).
+// The Ø8 bore holds the CF rod alone. In "previous" the rod is epoxied in with
+// its end flush with the bottom face. In "revised" the rod is bought, so the
+// bore takes the PRESS clearance (diff_params.scad), and the rod runs on
+// through a #720-007 collar on the bottom face (THE ROD JOINT, 008.6 step 19).
 ROD_R = fit_bore(CF_ROD_D, PRESS) / 2;
 
 // The boss is the spacer that stops the axle on the front MR128's inner race
@@ -151,10 +152,21 @@ module crown() {
     up(BEVEL_APEX_Z) bevel_crown(BEVEL_ENVELOPE);
 }
 
+// THE ROD JOINT ("revised", 004.1 row 27). No epoxy: ROD_KEY_N printed lugs
+// (diff_params.scad's rod_key_lugs()) run LUG_L up the rod bore from the flat
+// back (z = 0), riding in the slots sawn in the rod's end, and carry its
+// torque. A #720-007 collar on the rod bears on the back and holds the axle's
+// boss on the front MR128's inner ring against the bevel's thrust. The lugs
+// stop short of the boss, whose 1.15 wall stays round the plain bore.
+LUG_L = 12.000;
+assert(config == "previous" || LUG_L <= BOSS_Z0, "the axle's lugs reach into its boss");
+function axle_lug_l() = LUG_L;
+
 module diff_gear_axle() {
     union() {
         rotate_extrude() polygon(BODY_PROFILE);
         crown();
+        if (config != "previous") rod_key_lugs(0, LUG_L);
     }
 }
 

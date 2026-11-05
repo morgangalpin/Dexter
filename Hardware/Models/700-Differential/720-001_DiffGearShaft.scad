@@ -5,7 +5,9 @@
 // (008.6 steps 4, 12, 21). Integrated on the shaft: a 20T bevel gear
 // facing the Diff Gear Axle's bevel (both mesh the Split Gear at 90 deg)
 // and a 40T GT2 band. In "previous" the band is the pulley its drive belt
-// runs on; in "revised" it is the spline #720-004's 80T ring is bonded over.
+// runs on; in "revised" it is the spline #720-004's 80T ring is keyed on,
+// and the front end carries the thread #720-008, the Diff Shaft Cap, screws
+// onto (THE CAP'S THREAD below).
 //
 // Body geometry solved from 720-001_DiffGearShaft.stl (scadmesh slice
 // sweeps and vertex fits).
@@ -97,6 +99,29 @@ Z0 = config == "previous" ? Z0_MEASURED
 // Functions, for 730-002 and diff_assembly.scad, which `use` this file.
 function front_drop()       = Z0 - Z0_MEASURED;
 function front_seat_floor() = Z0 + SEAT_FRONT;
+
+// THE CAP'S THREAD ("revised"; diff_params.scad, SHAFT CAP). CAP_FACE is the
+// front 6703's outer face, 0.27 inside Z0; CAP_END stands the running
+// clearance off #720-002's hub shoulder, 2.0 beyond Z0. The journal starts at
+// CAP_FACE, the male thread #720-008 screws onto runs from there out to
+// CAP_END, and the front MR128's seat runs out through it, so the MR128 sits
+// where it did with 2.0 of the seat's mouth ahead of it and the axle's boss
+// (Ø10.4) inside that mouth.
+CAP_FACE = BEVEL_APEX_SHAFT + BODY_B_FRONT_SEAT + front_drop() - BODY_B_COL_XY[0];
+CAP_END  = BEVEL_APEX_SHAFT - (BEVEL_APEX_AXLE - boss_z()[0]) + RUN;
+END_Z    = config == "previous" ? Z0 : CAP_END;   // the shaft's front end
+JOURNAL_Z0 = config == "previous" ? Z0 : CAP_FACE;
+// The journal's start, chamfered so its edge stands clear of the cap's
+// countersunk mouth, which meets the 6703's bore at the race's face; it is
+// also the 6703s' lead-in as the shaft goes through them.
+JOURNAL_CHAMFER = config == "previous" ? 0 : 0.5;
+function shaft_cap_z() = [CAP_END, CAP_FACE];
+function cap_thread_wall() =
+    SHAFT_CAP_THREAD[0] / 2 - thread_depth(SHAFT_CAP_THREAD[1]) - SEAT_D / 2;
+assert(config == "previous" || (CAP_END < Z0 && CAP_FACE > Z0),
+       "the cap's thread does not run out past the shaft's measured end");
+assert(cap_thread_wall() >= JOINT_MIN_WALL,
+       str("the cap's thread leaves ", cap_thread_wall(), " round the MR128 seat"));
 
 // Where the shared crown's apex sits on this shaft's own axis. Measured
 // directly on this part's mesh: the top-land (face) cone fitted from
@@ -347,8 +372,12 @@ module wall_hole_cuts() {
 module diff_gear_shaft() {
     difference() {
         union() {
-            up(Z0) cyl(d=JOURNAL_D,
-                       h=FRONT_STEPS[0][0] - Z0 + epsilon, anchor=BOTTOM);
+            up(JOURNAL_Z0) cyl(d=JOURNAL_D,
+                       h=FRONT_STEPS[0][0] - JOURNAL_Z0 + epsilon, anchor=BOTTOM,
+                       chamfer1=JOURNAL_CHAMFER);
+            if (config != "previous")
+                thread_fit(SHAFT_CAP_THREAD[0], SHAFT_CAP_THREAD[1],
+                           CAP_FACE - CAP_END + epsilon, at = CAP_END);
             up(FRONT_STEPS[0][0])
                 cyl(d=FRONT_STEPS[0][1],
                     h=FRONT_STEPS[1][0] - FRONT_STEPS[0][0] + epsilon,
@@ -366,8 +395,8 @@ module diff_gear_shaft() {
             up(D19B_TOP - epsilon)
                 cyl(d=JOURNAL_D, h=Z1 - D19B_TOP + epsilon, anchor=BOTTOM);
         }
-        up(Z0 - epsilon) cyl(d=BORE_D, h=Z1 - Z0 + 2*epsilon, anchor=BOTTOM);
-        up(Z0 - epsilon) cyl(d=SEAT_D, h=SEAT_FRONT + epsilon, anchor=BOTTOM);
+        up(END_Z - epsilon) cyl(d=BORE_D, h=Z1 - END_Z + 2*epsilon, anchor=BOTTOM);
+        up(END_Z - epsilon) cyl(d=SEAT_D, h=front_seat_floor() - END_Z + epsilon, anchor=BOTTOM);
         up(Z1 - SEAT_REAR) cyl(d=SEAT_D, h=SEAT_REAR + epsilon, anchor=BOTTOM);
         if (wall_holes) wall_hole_cuts();
     }

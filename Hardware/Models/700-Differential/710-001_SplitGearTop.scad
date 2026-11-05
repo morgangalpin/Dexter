@@ -192,17 +192,57 @@ function strake_rc()  = STRAKE_RC;
 function strake_ang() = STRAKE_ANG;
 function strake_top() = STRAKE_TOP;
 
+// STRAKE PINCH ("revised", 004.1 row 24). The strakes key the Tool Interface
+// Body (#900-001), so they carry J5's torque and the tool's pull, and nothing
+// may bond them. Each is held by joints.scad's strake_pinch(): an M2 nut,
+// dropped down the empty slot on edge and pushed outward into its trap on the
+// slot's outer face, and an M2 x 3 set screw driven radially in from the Ø37
+// body, which presses the strake onto the slot's inner face. The pinch has no
+// pad: the 4.25 from the strake's centre to the body's face holds the nut and
+// its 1 mm wall with 0.13 to spare, less than a pad's printable thickness.
+// It sits at z 3.0, not lower: the trap's lead-in reaches PINCH_Z - 2.94, and
+// that must stay a wall's width above the base face. The screw's hole opens
+// on the body below the code disk's hub (z 4.0), which slides over the face
+// above it, so the key reaches the screw with the disk on.
+PINCH_SIZE  = "M2";
+PINCH_Z     = 3.000;
+PINCH_FACE  = BODY_PROFILE[len(BODY_PROFILE) - 1].x - STRAKE_RC;   // the Ø37 body, from the slot's centre
+PINCH_SCREW = 3;   // M2 x 3 set screw, ISO 4026 flat point
+PINCH_SECTION = [STRIP[0], STRIP[1]];
+PINCH_PAD   = [nut_trap_af(PINCH_SIZE) + 0.6, 0];   // the nut's way out of the slot; no pad
+
+function pinch_lead_in_floor() =
+    PINCH_Z - joint_hex_r(nut_trap_af(PINCH_SIZE) + 2 * JOINT_LEAD_IN) - Z_BASE;
+assert(config == "previous" || pinch_lead_in_floor() >= JOINT_MIN_WALL,
+       str("the strake pinch's nut trap leaves ", pinch_lead_in_floor(), " over the base face"));
+assert(config == "previous" || PINCH_FACE - PINCH_SECTION[1] / 2 >= PINCH_SCREW,
+       "the pinch's set screw stands out of the body");
+
+// One pinch, in the slot frame strake_pinch() works in: the strake's centre on
+// the origin, its thickness along +X (outward), its width along Y.
+module at_pinches() for (a = STRAKE_ANG) zrot(a) translate([STRAKE_RC, 0, PINCH_Z]) children();
+module strake_pinch_cuts()
+    at_pinches() strake_pinch(PINCH_SECTION, PINCH_SIZE, PINCH_PAD, PINCH_FACE, 0, "cut");
+
+// The three pinches' nuts and set screws, in this part's frame, for an
+// assembly's clash check: the screw drawn from the strake's face out, as it
+// sits once tightened.
+module strake_pinch_hardware() at_pinches() {
+    x = strake_pad_back(PINCH_SECTION, PINCH_PAD);
+    translate([x, 0, 0]) rotate([0, 90, 0]) nut(PINCH_SIZE, ribbed = true);
+    translate([PINCH_SECTION[1] / 2 + PINCH_SCREW, 0, 0]) rotate([0, 90, 0]) set_screw(PINCH_SIZE, PINCH_SCREW);
+}
+
 // The bevel: the ring, plus this half's twenty teeth. BEVEL_ENVELOPE_OUTER is
 // the whole-gear envelope with its toe-side face replaced by the parting cone,
 // so what it keeps is exactly what 710-002's envelope does not.
-module crown() {
-    rotate_extrude() polygon(CROWN_RING);
-    up(BEVEL_APEX_Z) bevel_crown(BEVEL_ENVELOPE_OUTER);
-}
+module crown_ring() rotate_extrude() polygon(CROWN_RING);
+module crown_teeth() up(BEVEL_APEX_Z) bevel_crown(BEVEL_ENVELOPE_OUTER);
 
-// The castellation, the brad holes and the strake slots. These cut the cage
-// only, never the crown: the windows stop at z = 14.500 and the strakes at
-// 8.000, while the crown ring starts at 15.448.
+// The castellation, the brad holes and the strake slots, and in "revised" the
+// strake pinches and the split lock. These never cut the teeth: the windows
+// stop at z = 14.500 and the strakes at 8.000, while the crown ring starts at
+// 15.448; only the split lock's nut traps reach into that ring, to 16.55.
 //
 // Every tool here is a single primitive. Nothing in this module may be a
 // module that is internally boolean -- BOSL2's pie_slice() and any of its
@@ -216,7 +256,7 @@ module cage_cuts() {
         zrot(a) up(WINDOW_Z[0])
             translate([12, -WINDOW_W / 2, 0])
                 cube([9, WINDOW_W, WINDOW_Z[1] - WINDOW_Z[0]]);
-    for (a = BRAD_ANG)
+    if (config == "previous") for (a = BRAD_ANG)
         zrot(a) up(BRAD_Z_TOP) yrot(90)
             cylinder(d = BRAD_HOLE_D, h = 21);
     for (a = STRAKE_ANG)
@@ -225,6 +265,19 @@ module cage_cuts() {
                 cube([STRAKE[0],
                       STRAKE_R[1] - STRAKE_R[0],
                       STRAKE_TOP - Z_BASE + epsilon]);
+    if (config != "previous") { strake_pinch_cuts(); split_lock_cuts(); }
+}
+
+// The split lock (diff_params.scad, SPLIT LOCK): at each quadrant the thin
+// nut's trap opens on the Ø28 bore face, its flats along Z, and the screw's
+// clearance runs out through the cage band. The nuts go in from the bore
+// before the Bottom does, each held there by its screw run in from outside
+// until the point is flush with the bore.
+module split_lock_cuts() at_split_locks() {
+    translate([SPLIT_LOCK_BORE, 0, 0]) rotate([0, -90, 0]) rotate(30)
+        nut_trap(SPLIT_LOCK_SIZE, nut_trap_depth(SPLIT_LOCK_SIZE, true));
+    translate([BODY_PROFILE[len(BODY_PROFILE) - 1].x + 1, 0, 0]) rotate([0, 90, 0])
+        bolt_hole(SPLIT_LOCK_SIZE, BODY_PROFILE[len(BODY_PROFILE) - 1].x + 1 - SPLIT_LOCK_BORE + 0.5, head = "none");   // 0.5 past the faceted bore
 }
 
 // Cut the cage BEFORE unioning the crown on, not after. Cutting afterwards is
@@ -232,15 +285,20 @@ module cage_cuts() {
 // OpenCSG normalization distributes each cut across every term of the union,
 // and the crown alone is twenty teeth, so the tree passes 200000 elements,
 // normalization aborts, and the part disappears from the GUI until a full F6.
-// Cutting the cage while it is still a single revolved solid keeps the
-// difference at one term and leaves a plain union on top.
+// Cutting the cage while it is still revolved solids keeps the difference at
+// two terms and leaves a plain union on top. The crown's ring is one of them:
+// the split lock's nut traps reach 1.1 into it (SPLIT LOCK, diff_params.scad),
+// and it stands at least 4 thick over them, up to the parting cone.
 module split_gear_top() {
     union() {
         difference() {
-            rotate_extrude() polygon(BODY_PROFILE);
+            union() {
+                rotate_extrude() polygon(BODY_PROFILE);
+                crown_ring();
+            }
             cage_cuts();
         }
-        crown();
+        crown_teeth();
     }
 }
 

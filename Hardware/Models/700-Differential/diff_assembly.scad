@@ -79,11 +79,17 @@
 // annulus and the keeper, on the 10.423 mm of Ø8 tube that stands proud of that
 // base. What hid it was this file butting the keeper straight onto the base,
 // which left the 4.000 mm it occupies reading as no gap at all.
-// The #680-001 brads ARE drawn, but only where a straight one fits: under the
-// revised config, where both halves drill to one axis. Under the previous
-// config the two holes are 0.5 mm apart, no position for a brad is supported by
-// both parts, and drawing one at a position neither part states would hide the
-// finding, so nothing is drawn there.
+// The #680-001 brads are not drawn. Under the previous config the two halves'
+// holes are 0.5 mm apart, no position for a brad is supported by both parts,
+// and drawing one at a position neither part states would hide the finding.
+// Under the revised config there are no brads: the split lock's four set
+// screws take their place (diff_params.scad, SPLIT LOCK).
+//
+// FASTENERS ("revised", the fastened-joints job). Each joint's screws, nuts
+// and inserts are drawn in their sub-component's group, so the clash check
+// covers them: the split lock's and the strake pinches' in the Output group,
+// #720-004's lock screw in Input B, the rod collars' in Input A, and the Diff
+// Keeper collar's in the Output group with the keeper.
 //
 // FOUR STACK-UPS THE PLACEMENT EXPOSES. "previous" states each one rather than
 // absorbing it, because those parts are measured recreations and moving one to
@@ -194,6 +200,8 @@ use <720-004_DiffShaftPulley.scad>
 use <730-001_DiffBodyA.scad>
 use <730-002_DiffBodyB.scad>
 use <730-003_L3LapCollar.scad>
+use <720-007_DiffRodCollar.scad>
+use <720-008_DiffShaftCap.scad>
 
 /* [Assembly] */
 // Where the printed parts' geometry comes from — see COST OF A LOOK above.
@@ -249,7 +257,7 @@ AXLE_CLOCK  = BEVEL_PITCH_ANG / 2;
 // ---------------------------------------------------------------------------
 SEAT_A_6703  =  1.000;   // 730-001 Ø23 seat, against the Ø20 waist at z 5
 SEAT_A_6705  = 17.000;   // 730-001 Ø32 seat, against the spacer shoulder at z 17
-SEAT_B_FRONT =  9.800 + front_drop();   // 730-002 Ø23 seat, against its step at x 13.8 + front_drop()
+SEAT_B_FRONT = BODY_B_FRONT_SEAT + front_drop();   // 730-002 Ø23 seat, against its step at x 13.8 + front_drop()
 SEAT_B_REAR  = BODY_B_REAR_SEAT;   // 730-002 Ø23 seat, against its step
 SEAT_B_COL   = BODY_B_COL_SEAT;    // 730-002 Ø17 column journal, off the R2
 SEAT_SHAFT_F = SHAFT_Z0 - front_seat_floor();   // 720-001 front Ø12 seat floor, 3.0 deep from Z0
@@ -274,10 +282,12 @@ PULLEY_REF_Z0 = 17.500;  // 720-003's Z0, undone when its mesh is imported
 PULLEY_FROM_TIP = 6.000; // 008.6 step 16
 
 // The rod runs from the Diff Gear Axle's outer face down through the shaft:
-// 008.6 step 18 epoxies it in flush with the axle's flat back. The End Pulley
-// then lands below Body A's mating face, clear of the arm's belt slot, which is
-// a result to check against 008.6 rather than one to trust.
-ROD_TOP = C.z + BEVEL_APEX_AXLE;
+// in "previous" 008.6 epoxies it in flush with the axle's flat back; in
+// "revised" it runs ROD_COLLAR_L on through the #720-007 collar on that back,
+// flush with the collar's outer face. The End Pulley then lands below Body A's
+// mating face, clear of the arm's belt slot, which is a result to check against
+// 008.6 rather than one to trust.
+ROD_TOP = C.z + BEVEL_APEX_AXLE + ROD_COLLAR_L;
 ROD_BOT = ROD_TOP - CF_ROD_LEN;
 
 // ---------------------------------------------------------------------------
@@ -390,6 +400,8 @@ module part(id) {
     else if (id == "730-001") diff_body_a();
     else if (id == "730-002") diff_body_b();
     else if (id == "730-003") l3_lap_collar();
+    else if (id == "720-007") diff_rod_collar();
+    else if (id == "720-008") diff_shaft_cap();
     else assert(false, str("no such part: ", id));
 }
 
@@ -406,11 +418,15 @@ CARBON_C = [0.16, 0.16, 0.18];
 
 // Every id draw() takes, printed parts first. One id is one export for the
 // section viewer (diff_assembly.view.json), so a bought set that goes in as a
-// unit — a seat's bearings, the thrust stack, the brads — is one id.
-PARTS = ["730-001", "730-002", "720-001", "720-004", "720-002", "720-003",
-         "710-001", "710-002", "710-004", "710-003", "730-003",
-         "cf_rod", "brg_body_a", "brg_body_b", "brg_shaft", "brg_split",
-         "thrust_stack", "brads", "strakes", "l3_collar_screws"];
+// unit — a seat's bearings, the thrust stack, a set of screws — is one id.
+PARTS = concat(
+    ["730-001", "730-002", "720-001", "720-004", "720-002", "720-003",
+     "710-001", "710-002", "710-004", "710-003", "730-003"],
+    config == "previous" ? [] : ["720-007", "720-008"],
+    ["cf_rod", "brg_body_a", "brg_body_b", "brg_shaft", "brg_split",
+     "thrust_stack", "strakes", "l3_collar_screws"],
+    config == "previous" ? [] : ["split_lock_screws", "strake_pinch_screws", "keeper_screw",
+                                 "shaft_pulley_screw", "rod_collar_screws"]);
 
 // The assembly is a module rather than a run of top-level calls so that a
 // parent composition can place it: ../robot_assembly.scad reaches it with
@@ -444,10 +460,14 @@ module carried(p) {
     // the band is a spline and the 80T ring over it is the pulley.
     if (p == "720-001") color(GEAR_C) placed(p);
     if (p == "720-004" && config == "revised") color(GEAR_C) placed(p);
+    // In "revised" the shaft cap, on the thread at the shaft's front end.
+    if (p == "720-008") color(GEAR_C) in_shaft() up(shaft_cap_z()[0]) part(p);
 
     // Input A: the CF rod, its bevel at the top and its pulley at the bottom.
     if (p == "720-002") color(GEAR_C) in_axle() part(p);
     if (p == "720-003") color(GEAR_C) placed(p);
+    // The two rod collars, on the axle's back and under the pulley.
+    if (p == "720-007") color(BODY_C) rod_collars() part(p);
 
     // Output: the split bevel on the column, both halves in one frame, the
     // Top drawn DRAW_JOINT off the Bottom — see SPLIT JOINT below.
@@ -457,9 +477,10 @@ module carried(p) {
     // J5 encoder disk, over the Split Gear body and against its stop collar.
     if (p == "710-004") color(ENC_C) in_split() up(CODE_DISK_Z) part(p);
 
-    // The keeper, epoxied on the Ø8 tube. It does NOT butt the Split Gear's
-    // base: the needle thrust stack stands between the two (008.6 step 21), so
-    // its face sits a stack height below SPLIT_BASE_Z.
+    // The keeper on the Ø8 tube: epoxied in "previous", a clamped slit collar
+    // in "revised". It does NOT butt the Split Gear's base: the needle thrust
+    // stack stands between the two (008.6 step 21), so its face sits a stack
+    // height below SPLIT_BASE_Z.
     if (p == "710-003") color(BODY_C) in_split()
         up(SPLIT_BASE_Z - thrust_stack_h()) xrot(180) part(p);
 }
@@ -475,20 +496,39 @@ module carried(p) {
 // Neither part moves either way: they are bolted together, and 008.6 seats
 // them face to face.
 
+// The #720-007 collars' frames: each one's z = 0 face on the part it holds,
+// its +Z out along the rod away from the shaft.
+module rod_collars() {
+    in_axle() xrot(180) children();
+    up(ROD_BOT + PULLEY_FROM_TIP) xrot(180) children();
+}
+
+// The rod's sawn key slots, each end's as deep as its collar, its part's lugs
+// and a millimetre beyond.
+ROD_SLOT_TOP = ROD_COLLAR_L + axle_lug_l() + 1;
+ROD_SLOT_BOT = PULLEY_FROM_TIP + end_pulley_lugs()[1] + 1;
+
 module rod_and_stacks(p) {
-    if (p == "cf_rod") color(CARBON_C) up(ROD_BOT) cf_rod();
+    if (p == "cf_rod") color(CARBON_C) up(ROD_BOT) difference() {
+        cf_rod();
+        if (config != "previous") {
+            rod_key_slots(ROD_SLOT_BOT);
+            // the axle end's slots turn with the axle's clocking (in_axle)
+            up(CF_ROD_LEN) zrot(AXLE_CLOCK) xrot(180) rod_key_slots(ROD_SLOT_TOP);
+        }
+    }
 
-    // The four brads that lock the Split Gear's halves together. They are
-    // drawn only when both halves drill to one line, which is a config choice
-    // — see BRAD_Z in diff_params.scad. Under the reference heights there is
-    // no straight brad either part would support, and drawing one anyway
-    // would hide that.
-    if (p == "brads" && BRAD_Z_TOP == BRAD_Z) color(STEEL_C) in_split() up(BRAD_Z)
-        for (a = [0 : 90 : 270])
-            zrot(a) right(BRAD_TIP_R) brad(BRAD_HEAD_R - BRAD_TIP_R);
+    // The fasteners, each set in its own part's frame (see FASTENERS above).
+    if (p == "split_lock_screws") color(STEEL_C) in_split() split_lock_hardware();
+    if (p == "strake_pinch_screws") color(STEEL_C) in_split() down(DRAW_JOINT) strake_pinch_hardware();
+    if (p == "keeper_screw") color(STEEL_C) in_split()
+        up(SPLIT_BASE_Z - thrust_stack_h()) xrot(180) keeper_collar_hardware();
+    if (p == "shaft_pulley_screw") color(STEEL_C) in_shaft() shaft_pulley_hardware();
+    if (p == "rod_collar_screws") color(STEEL_C) rod_collars() diff_rod_collar_hardware();
 
-    // The three #710-005 strakes, bonded into the Split Gear Top's slots
-    // against each slot's end (008.6 step 11), and moving with that half.
+    // The three #710-005 strakes in the Split Gear Top's slots, each against
+    // its slot's end (008.6 step 11) and moving with that half: bonded in
+    // "previous", pinched by an M2 set screw each in "revised".
     if (p == "strakes") color(CARBON_C) in_split() down(DRAW_JOINT)
         for (a = strake_ang())
             zrot(a - 90) translate([0, strake_rc(), strake_top()]) strake();
@@ -604,13 +644,12 @@ echo(str("  L4 is specified at ", L4, " mm and is not read from this file; ",
          "Firmware/Defaults.make_ins still carries ", L4_SUPERSEDED, " mm"));
 echo(str("differential centre C=", C, "  geometry=", geometry,
          "  J4=", J4_ANG, " deg"));
-echo(BRAD_Z_TOP == BRAD_Z
-     ? str("Split Gear brads: both halves drilled on z=", BRAD_Z,
-           ", brad r ", BRAD_TIP_R, "..", BRAD_HEAD_R, " (",
-           BRAD_HEAD_R - BRAD_TIP_R, " mm deep, 008.6 step 9 says ~6)")
-     : str("Split Gear brads: NOT drawn - 710-001 drills z=", BRAD_Z_TOP,
+echo(config == "previous"
+     ? str("Split Gear brads: NOT drawn - 710-001 drills z=", BRAD_Z_TOP,
            " and 710-002 z=", BRAD_Z, ", ", BRAD_Z - BRAD_Z_TOP,
-           " mm apart on a ", BRAD_D, " mm brad"));
+           " mm apart on a ", BRAD_D, " mm brad")
+     : str("Split Gear split lock: four M3 set screws at z=", SPLIT_LOCK_Z,
+           ", point r ", SPLIT_LOCK_TIP_R, ", drive end r ", split_lock_screw_end()));
 echo(str("bevel set: apexes on C from shaft ", BEVEL_APEX_SHAFT,
          ", split ", BEVEL_APEX_SPLIT, ", axle ", BEVEL_APEX_AXLE,
          "; teeth ", -BEVEL_INNER_TIP.y, " .. ", -BEVEL_HEEL_ROOT.y,
@@ -651,6 +690,20 @@ AXLE_BOSS_TIP = C.z + BEVEL_APEX_AXLE - boss_z()[1];
 assert(config == "previous" || abs(MR128_FRONT_FACE - AXLE_BOSS_TIP) < 1e-6,
        "the axle's boss does not land on the front MR128");
 echo(str("front MR128 face z=", MR128_FRONT_FACE, ", axle boss tip z=", AXLE_BOSS_TIP));
+
+// And the End Pulley's hub is the spacer on the rear MR128's inner race, so
+// the rod is held between the two races by its collars (004.1 rows 26, 27).
+assert(config == "previous" || abs(diff_end_pulley_box()[1].z - SEAT_SHAFT_R) < 1e-6,
+       str("the End Pulley's hub tip (z ", diff_end_pulley_box()[1].z,
+           ") does not land on the rear MR128 (z ", SEAT_SHAFT_R, ")"));
+// The rod's far end and the collar behind the axle stand the running
+// clearance inside the differential's cover: ../robot_assembly.scad's
+// ENV_DIFF_COVER ends at z -32.500 in the robot frame, which is A z 79.033 here.
+ROD_COVER_Z = 79.033;
+assert(config == "previous" || ROD_COVER_Z - ROD_TOP >= RUN,
+       str("the rod's collar stands ", ROD_COVER_Z - ROD_TOP, " off the cover's envelope"));
+echo(str("rod ", CF_ROD_LEN, " long, z ", ROD_BOT, " .. ", ROD_TOP, "; key slots ",
+         ROD_SLOT_BOT, " and ", ROD_SLOT_TOP, " deep"));
 
 // Named, so the section viewer (diff_assembly.view.json) reads them; every
 // length is mm. The axle's boss is quoted in this frame: in_axle() turns the

@@ -1,6 +1,7 @@
 // #720-003 Diff End Pulley — parametric source (DC-2).
-// GT2 input pulley epoxied onto the 96 mm CF rod, 6 mm from the tip
-// (008.6 step 16): 40T in "previous", 80T in "revised" (DC-12).
+// GT2 input pulley on the CF rod, 6 mm from the tip (008.6): 40T and epoxied
+// in "previous", 80T (DC-12) and keyed to the rod's sawn slots in "revised"
+// (see THE ROD JOINT below).
 //
 // "revised" keeps every measured axial station and the whole hub, and moves
 // only the rim out: the flanges and the root band stand the same height over
@@ -118,9 +119,34 @@ function rim_shift(p) =
 
 PROFILE = [for (p = BODY_PROFILE) rim_shift(p)];
 
+// THE ROD JOINT ("revised", 004.1 row 26). No epoxy. The rod's torque goes
+// into ROD_KEY_N printed lugs (diff_params.scad's rod_key_lugs()) riding in
+// slots sawn in the rod's end, LUG_L up from the bottom face. The hub grows
+// HUB_H up from the top face, a Ø10.4 body chamfered to a tip on the rear
+// MR128's inner ring alone, as the Diff Gear Axle's boss is on the front one:
+// the rod is then held between the two MR128s' inner rings by the two
+// #720-007 collars, this one's under the bottom face. HUB_H is the span from
+// this top face to the rear MR128's face as diff_assembly.scad places both,
+// and that file asserts it.
+HUB_H       = config == "previous" ? 0 : 5.6879;
+HUB_BODY_R  = 5.200;
+HUB_TIP_R   = inner_shoulder_d(BRG_MR128) / 2;
+LUG_Z0      = 0.600;    // clear of the boss's R0.5 roundover at the bottom face
+LUG_L       = 14.000;
+Z_TOP       = Z1 + HUB_H;   // the hub's tip in "revised"; Z1 in "previous"
+HUB_PROFILE = [
+    [fit_bore(CF_ROD_D, PRESS) / 2, Z1 - epsilon],
+    [HUB_BODY_R, Z1 - epsilon],
+    [HUB_BODY_R, Z_TOP - (HUB_BODY_R - HUB_TIP_R)],
+    [HUB_TIP_R, Z_TOP],
+    [fit_bore(CF_ROD_D, PRESS) / 2, Z_TOP],
+];
+assert(config == "previous" || LUG_Z0 + LUG_L < Z_TOP - Z0, "the lugs run out of the bore");
+function end_pulley_lugs() = [LUG_Z0, LUG_Z0 + LUG_L];   // from the bottom face
+
 // The part's extent in the reference frame, for the assembly.
 function end_pulley_box_ref() =
-    let (r = max([for (p = PROFILE) p.x])) [[-r, -r, Z0], [r, r, Z1]];
+    let (r = max([for (p = PROFILE) p.x])) [[-r, -r, Z0], [r, r, Z_TOP]];
 
 // one 9.000 deg pitch sector, measured at z = 23.5; spans 9.046 deg so copies overlap
 TOOTH_SECTOR = [
@@ -639,6 +665,7 @@ BORE_LOBED = [
 // The turned body: the measured outline, revolved.
 module pulley_body() {
     rotate_extrude() polygon(PROFILE);
+    if (HUB_H > 0) rotate_extrude() polygon(HUB_PROFILE);
 }
 
 // The GT2 band. At the measured 40T: one measured pitch sector, closed through
@@ -657,12 +684,12 @@ module tooth_band() {
 // Everything cut away, in the same reference coordinates as the body: the Ø8
 // rod bore over the full height, the three glue lobes (the measured lobed
 // section clipped by its 45-degree entry cone), and the three web slots,
-// which run right through. The rod is epoxied in, and in "revised" its bore
-// takes the PRESS clearance (diff_params.scad); the profile's own Ø8 wall
-// then lies inside the cut.
+// which run right through. In "previous" the rod is epoxied in; in "revised"
+// its bore takes the PRESS clearance (diff_params.scad), the profile's own Ø8
+// wall then lies inside the cut, and the bore runs on up through the hub.
 module pulley_cuts() {
     h = Z1 - Z0 + 2*epsilon;
-    up(Z0 - epsilon) cyl(d = fit_bore(CF_ROD_D, PRESS), h = h, anchor = BOTTOM);
+    up(Z0 - epsilon) cyl(d = fit_bore(CF_ROD_D, PRESS), h = Z_TOP - Z0 + 2*epsilon, anchor = BOTTOM);
     intersection() {
         up(Z0 - epsilon) linear_extrude(h) polygon(BORE_LOBED);
         up(LOBE_APEX_Z) cyl(r1 = 0, r2 = Z1 + epsilon - LOBE_APEX_Z,
@@ -677,6 +704,7 @@ module diff_end_pulley_ref() {
         union() { pulley_body(); tooth_band(); }
         pulley_cuts();
     }
+    if (config != "previous") rod_key_lugs(Z0 + LUG_Z0, Z0 + LUG_Z0 + LUG_L);
 }
 
 // The part based at the origin, which is what the assembly places.

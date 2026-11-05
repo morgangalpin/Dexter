@@ -11,7 +11,9 @@
     {"id": "720-004", "scad": "720-004_DiffShaftPulley.scad", "configs": ["revised"]},
     {"id": "730-001", "scad": "730-001_DiffBodyA.scad"},
     {"id": "730-002", "scad": "730-002_DiffBodyB.scad"},
-    {"id": "730-003", "scad": "730-003_L3LapCollar.scad", "configs": ["revised"]}
+    {"id": "730-003", "scad": "730-003_L3LapCollar.scad", "configs": ["revised"]},
+    {"id": "720-007", "scad": "720-007_DiffRodCollar.scad", "configs": ["revised"]},
+    {"id": "720-008", "scad": "720-008_DiffShaftCap.scad", "configs": ["revised"]}
   ],
   "checks": [
     {"kind": "clone", "id": "clone-710-003", "part": "710-003", "config": "previous",
@@ -135,6 +137,16 @@
     {"kind": "render", "id": "render-revised-730-002", "config": "revised", "scad": "730-002_DiffBodyB.scad", "out": "out/revised/730-002.stl"},
     {"kind": "render", "id": "render-revised-730-003", "config": "revised", "scad": "730-003_L3LapCollar.scad", "out": "out/revised/730-003.stl",
      "note": "The L3 Lap Collar, joints.scad's clamp_sleeve() on the C-505 tube; the library asserts its walls."},
+    {"kind": "render", "id": "render-revised-720-007", "config": "revised", "scad": "720-007_DiffRodCollar.scad", "out": "out/revised/720-007.stl",
+     "note": "The Diff Rod Collar, a slit collar on the CF rod with one M2 screw into a heat-set insert; the file asserts its walls."},
+    {"kind": "render", "id": "render-revised-720-008", "config": "revised", "scad": "720-008_DiffShaftCap.scad", "out": "out/revised/720-008.stl",
+     "note": "The Diff Shaft Cap, a printed nut on the thread at the Diff Gear Shaft's front end (joints.scad's thread_fit, drawn in the shaft's phase); 720-001 and this file assert the walls round the thread."},
+    {"kind": "fits", "id": "fits-720-007", "part": "720-007 (revised)", "stl": "out/revised/720-007.stl", "after": ["render-revised-720-007"],
+     "note": "The rod collar's bore on the CF rod's 8.0 outside at the press clearance, on the faces clear of the slit and its ears (+Y).",
+     "probes": [
+       {"label": "bore, -Y face", "at": [0.0, -4.0, 2.75], "toward": [0.0, 1.0, 0.0], "fit": "press"},
+       {"label": "bore, -X face", "at": [-4.0, 0.0, 2.75], "toward": [1.0, 0.0, 0.0], "fit": "press"}
+     ]},
     {"kind": "fits", "id": "fits-730-001-spigot", "part": "730-001 (revised)", "stl": "out/revised/730-001.stl", "after": ["render-revised-730-001"],
      "note": "Body A's spigot in the C-505 tube's 20.07 bore at the slip clearance: L3's adjusting end, where the tube slides to the gauged span before the L3 Lap Collar clamps it (specs/004.1 row 21). Probed on its top face and its +Y face mid-lap, outside the belt slot's mouth.",
      "probes": [
@@ -153,7 +165,7 @@
        {"label": "MR128 seat", "at": [4.2426, 4.2426, 1.0], "toward": [-0.7071, -0.7071, 0.0], "fit": "press"},
        {"label": "6703 pocket", "at": [8.1317, 8.1317, 6.0], "toward": [-0.7071, -0.7071, 0.0], "fit": "press"},
        {"label": "strake slot's side", "at": [2.794, 14.25, 3.0], "toward": [-1.0, 0.0, 0.0], "fit": "press"},
-       {"label": "strake slot's outer face", "at": [0.0, 15.4185, 3.0], "toward": [0.0, -1.0, 0.0], "fit": "press"}
+       {"label": "strake slot's outer face, above its pinch", "at": [0.0, 15.4185, 6.5], "toward": [0.0, -1.0, 0.0], "fit": "press"}
      ]},
     {"kind": "fits", "id": "fits-710-002", "part": "710-002 (revised)", "stl": "out/revised/710-002.stl", "after": ["render-revised-710-002"],
      "probes": [
@@ -163,7 +175,7 @@
      ]},
     {"kind": "fits", "id": "fits-710-003", "part": "710-003 (revised)", "stl": "out/revised/710-003.stl", "after": ["render-revised-710-003"],
      "probes": [
-       {"label": "bore on the 8 mm tube", "at": [4.0, 0.0, 1.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"}
+       {"label": "slit collar's bore on the tube as printed (Ø7.9), opposite the slit", "at": [0.0, -3.95, 1.0], "toward": [0.0, 1.0, 0.0], "fit": "slip"}
      ]},
     {"kind": "fits", "id": "fits-720-001", "part": "720-001 (revised)", "stl": "out/revised/720-001.stl", "after": ["render-revised-720-001"],
      "note": "720-001 is exported turned onto +Y: its own (x, y, z) lies at (x, z, -y). The rear journal (z 44.04..49.64) carries Body A's 6703, and the rear seat (2.7 deep from z 49.64) its MR128.",
@@ -183,9 +195,9 @@
        {"label": "CF rod bore, between the glue lobes", "at": [4.0, 0.0, 22.0], "toward": [-1.0, 0.0, 0.0], "fit": "press"}
      ]},
     {"kind": "fits", "id": "fits-720-004", "part": "720-004 (revised)", "stl": "out/revised/720-004.stl", "after": ["render-revised-720-004"],
-     "note": "The spline bore over the shaft's 40T band (slip, a printed mate), mid-band on a tooth land: the grooves lie on 0 deg + k * 9 deg, so 4.5 deg is mid-land at the tip radius 12.485.",
+     "note": "The spline bore over the shaft's 40T band (slip, a printed mate), mid-band on a tooth land: the grooves lie on 0 deg + k * 9 deg, so 94.5 deg is mid-land at the tip radius 12.485, a quarter turn off the lock screw's hole at 4.5 deg.",
      "probes": [
-       {"label": "spline bore on the band's tip land", "at": [12.4465, 0.9796, 4.0], "toward": [-0.99692, -0.07846, 0.0], "fit": "slip"}
+       {"label": "spline bore on the band's tip land", "at": [-0.9796, 12.4465, 4.0], "toward": [0.07846, -0.99692, 0.0], "fit": "slip"}
      ]},
     {"kind": "probes", "id": "probes-710-004-wide", "part": "710-004 (revised)", "stl": "out/revised/710-004.stl", "after": ["render-revised-710-004"],
      "note": "The bore over 710-001's Ø37 body is drawn Ø37.5, wider than the slip fit, which 007.2 lets it keep: open at the slip clearance off the mate's surface (r 18.5) and material 0.3 off it.",

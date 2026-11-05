@@ -258,41 +258,69 @@ wrist, which does not match `AxisCal` ([DC-12](009-Design-Completion.md#wrist-pu
 1. Insert one 6705 and one 6703 bearing into Diff Body A; press to seat.
 2. Insert one 6703 into the End Arm Hub; press to seat.
 3. Insert 2× 6703 into Diff Body B (one each side); press to seat.
-4. Insert 2× MR128 into the Diff Gear Shaft (one each end); press to seat.
+4. Insert 2× MR128 into the Diff Gear Shaft (one each end); press each to its seat's floor. The front seat
+   runs on 2 mm past its MR128, through the thread at the shaft's front end.
 5. Insert one 6703 and one MR128 into the Split Gear Top (fitted locations); press. The 6703 goes in the
    Ø23 pocket z 4.000–8.750 and is what the Split Gear Bottom's Ø17 stub then enters, so it must be in
    before step 8 — step 8 turns one half against the other on it.
 6. Insert one 6703 and one MR128 into opposite sides of the Split Gear Bottom; press.
-7. Ream the 4 side holes of the Split Gear Top ~6 mm deep.
-8. Press the Split Gear Top into the Split Gear Bottom; rotate until the 4 holes show through the 4 windows.
-9. Through each window, insert a 1" #19 wire brad with super glue ~6 mm deep; trim flush once set.
-10. Push a zip-tie flat end into each window as far as it goes, hot-glue, and trim flush.
-11. Epoxy the 3 25 mm CF strakes into the Split Gear **Top** slots; cure. The three slots are cut from
-    that part's base at 90°, 210° and 330° and run up to z 8.000. The Split Gear Bottom carries no slot
+7. Push a thin M3 nut (DIN 439) into each of the Split Gear Top's four traps on its Ø28 bore face, past
+   the trap's crush ribs. From outside, thread an M3 × 5 mm set screw (ISO 4026) into each nut with a
+   1.5 mm hex key until its point is flush with the bore.
+8. Press the Split Gear Top onto the Split Gear Bottom, the Bottom's Ø17 stub into the Top's 6703. Turn one
+   half against the other until the four screws line up with the four holes in the Bottom's Ø27 wall, then
+   drive each screw in until its point bears on its hole's floor, and snug it. The screws clock the halves;
+   the thrust preload (step 21) holds them together. To part the halves, back the screws out 2 mm.
+9. *Removed (CR-3A21).* No brads and no glue: step 8's set screws lock the halves.
+10. *Removed (CR-3A21),* with step 9.
+11. Drop an M2 nut on edge down each of the Split Gear **Top**'s three empty strake slots and push it
+    outward into the trap on the slot's outer face, past its crush ribs. From outside the Top's Ø37 body,
+    thread an M2 × 3 mm set screw (ISO 4026) into each nut with a 0.9 mm hex key until its point clears
+    the slot. Push a 25 mm CF strake into each slot to the slot's end, then turn its screw in until the
+    strake cannot be pulled out. No glue. The three slots are cut from that part's base at 90°, 210° and
+    330° and run up to z 8.000. The Split Gear Bottom carries no slot
     ([DC-11(e)](009-Design-Completion.md#procurement-data)).
-12. Press the Diff Gear Shaft into Diff Body B.
-13. Coat the bore of the Diff Shaft Pulley (`#720-004`) with epoxy, and set it in Diff Body A's pulley
-    chamber through the +X window, centred on the 6705. Press Diff Body B into Diff Body A (tight, fully
-    seated), turning the Diff Gear Shaft until its 40T band enters the pulley's bore; the band passes the
-    6705 dry, so no epoxy reaches the bearing. Through the window, set the pulley flush with both ends of
-    the band before the epoxy cures.
+12. Press the Diff Gear Shaft into Diff Body B. Through Body B's open −X end, screw the Diff Shaft Cap
+    (`#720-008`), land first, onto the thread at the shaft's front end, and snug it on the front 6703's
+    inner race with the tips of a pair of needle-nose pliers in its two notches. The cap holds Body B on
+    the shaft, which Body B hangs from. To take the shaft out, unscrew the cap first.
+13. Push an M2 nut into the side-slot trap in one end face of the Diff Shaft Pulley (`#720-004`), past
+    the slot's crush ribs, until it seats. Set the pulley in Diff Body A's pulley chamber through the +X
+    window, centred on the 6705. Press Diff Body B into Diff Body A (tight, fully seated), turning the Diff
+    Gear Shaft until its 40T band enters the pulley's bore. Through the window, set the pulley flush with
+    both ends of the band, then drive an M2 × 10 mm set screw (ISO 4026) through the nut from the tooth
+    gap over it with a 0.9 mm hex key until it bears on a band tooth. No epoxy. The screw goes in before
+    the belt does ([008.9](#0089-belts)).
 14. Feed all 6 tool wires through Diff Body B: Red/White/Blue through the top entrance and out one side of the
     shaft; Black/Green/Yellow through the bottom and out the other side (only 3 fit per channel). Confirm the
     wires slide freely before continuing.
 15. Feed the shaft wires through the assembled Split Gear and slide it down to meet Diff Body B.
-16. Lightly sand one end of the 96 mm CF rod; epoxy the Diff End Pulley 6 mm from the tip, protruding side
-    toward the rod's long side.
-17. Confirm the 6703/MR128 bearings are seated so the shaft end protrudes ~1 mm past the 6703.
-18. Sand the other rod end and epoxy the Diff Gear Axle onto it, the rod's end **flush with the axle's flat
-    back**. Nothing else goes in that bore ([DC-11(e)](009-Design-Completion.md#procurement-data)).
-19. Insert the CF rod through the Diff Gear Shaft until it stops.
+16. Saw four slots 2 mm wide into each end of the 101.5 mm CF rod, on two diameters at right angles: 21.6
+    mm deep at one end (the pulley's) and 18.5 mm at the other (the axle's). The two ends' slots need no
+    particular angle between them. Deburr. Heat-set an M2 insert into each Diff Rod Collar's (`#720-007`)
+    insert ear. Slide the Diff End Pulley onto the 21.6 mm end, its lugs in the slots and its protruding
+    side toward the rod's long side, until its face is 6 mm from the tip. Slide one collar onto the tip
+    against the pulley and thread its M2 × 8 mm socket-head screw into the insert, a turn or two.
+17. Confirm the bearings are seated: the shaft's 6703s and MR128s on their shoulders and floors, and the
+    cap snug.
+18. Feed the rod, its 18.5 mm end first, through the Diff Gear Shaft from Diff Body A's side until the
+    End Pulley's hub stops on the shaft's rear MR128.
+19. Slide the Diff Gear Axle onto the rod's end in Diff Body B, its lugs in the slots, turning it to mesh
+    with the Split Gear, until its boss stops on the shaft's front MR128. Nothing else goes in that bore
+    ([DC-11(e)](009-Design-Completion.md#procurement-data)). Slide the second collar on against the axle's
+    flat back, the rod's end **flush with the collar's outer face**. Push each collar against its part,
+    and each part against its MR128, and tighten both screws: the rod is held between the two MR128s' inner
+    races, and its slots carry its torque.
 20. Hand-turn the Split Gear to confirm free rotation.
-21. Slide one AS thrust race over the wires and Diff Body B shaft, then the AXK0819, then the second race.
-    Epoxy only the chamfered edge of the Diff Keeper (apply sparingly with a nail), feed the wires through,
-    and join to Diff Body B. **The keeper does not butt the Split Gear** — the stack stands between them, on
-    the shaft, bearing on the Split Gear Top's base face. Expect ~2.4 mm of shaft still proud of the
-    keeper once it is on. This is the differential's only Diff Keeper; the other joins the Front Panel at
-    [008.7](#0087-end-arm-hub) step 26 ([DC-11(e)](009-Design-Completion.md#procurement-data)).
+21. Slide one AS thrust race over the wires and Diff Body B's Ø8 tube, then the AXK0819, then the second
+    race. Push an M2 nut into the Diff Keeper's (`#710-003`) hex trough, and put an M2 × 8 mm socket-head
+    screw through the seat opposite and across the slit into it, a turn or two. Feed the wires through the
+    keeper, slide it down the tube onto the stack, and hold it there until the stack has no play but the
+    Split Gear still turns freely. Tighten the screw only until the keeper no longer slides: the tube's
+    wall is thin. **The keeper does not butt the Split Gear** — the stack stands between them, on the tube,
+    bearing on the Split Gear Top's base face. Expect about 0.9 mm of tube still proud of the keeper. The
+    elbow has no Diff Keeper: its Front Panel holds its MR128s in a lipped pocket
+    ([008.7](#0087-end-arm-hub)).
 
 ## 008.7 End Arm Hub
 Parts: [007.7](007-Bill-of-Materials.md#0077-end-arm-hub).

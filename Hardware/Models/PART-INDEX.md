@@ -111,12 +111,14 @@ shared stem.
 |---|---|---|---|---|
 | #710-001 | Split Gear Top | 1 | `710-001_SplitGearTop.scad` | rendered; `dist`-gated |
 | #710-002 | Split Gear Bottom | 1 | `710-002_SplitGearBottom.scad` | rendered; `dist`-gated |
-| #710-003 | Diff Keeper | 2 | `710-003_DiffKeeper.scad` | rendered; `dist`-gated |
+| #710-003 | Diff Keeper | 1 | `710-003_DiffKeeper.scad` | rendered; `dist`-gated; `revised` is a slit collar |
 | #710-004 | Rotate Code Disk | 1 | `710-004_RotateCodeDisk.scad` | rendered; `dist`-gated |
 | #720-001 | Diff Gear Shaft | 1 | `720-001_DiffGearShaft.scad` | rendered; `compare`-gated (blunted tips) |
 | #720-002 | Diff Gear Axle | 1 | `720-002_DiffGearAxle.scad` | rendered; `compare`-gated (reference sheet) |
 | #720-003 | Diff End Pulley | 1 | `720-003_DiffEndPulley.scad` | rendered; `dist`- and `outline`-gated |
 | #720-004 | Diff Shaft Pulley | 1 | `720-004_DiffShaftPulley.scad` | rendered, `revised` only |
+| #720-007 | Diff Rod Collar | 2 | `720-007_DiffRodCollar.scad` | rendered, `revised` only; clamps the CF rod at each end |
+| #720-008 | Diff Shaft Cap | 1 | `720-008_DiffShaftCap.scad` | rendered, `revised` only; holds Body B on the Diff Gear Shaft |
 | #730-001 | Diff Body A | 1 | `730-001_DiffBodyA.scad` | rendered; `dist`- and `outline`-gated |
 | #730-002 | Diff Body B | 1 | `730-002_DiffBodyB.scad` | rendered; `compare`-gated (not yet a faithful recreation) |
 | #730-003 | L3 Lap Collar | 1 | `730-003_L3LapCollar.scad` | `revised` only; clamps the L3 tube on Body A's spigot |

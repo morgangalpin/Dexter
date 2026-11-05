@@ -244,9 +244,13 @@ module split_gear_bottom() {
         }
         crown_bore_fit();
         translate(WIRE_OFFSET) rotate_extrude() polygon(WIRE_CUT);
-        for (a = BRAD_A)
+        if (config == "previous") for (a = BRAD_A)
             zrot(a) up(BRAD_Z) right(BRAD_FLOOR) yrot(90)
                 cyl(d = BRAD_HOLE_D, h = BEVEL_OD / 2 - BRAD_FLOOR, anchor = BOTTOM);
+        // "revised": the split lock's holes (diff_params.scad, SPLIT LOCK),
+        // blind, the set screws' points dropping into them.
+        else at_split_locks() translate([SPLIT_LOCK_HOLE_R, 0, 0]) yrot(90)
+            cyl(d = fastener_clear_d(SPLIT_LOCK_SIZE), h = BEVEL_OD / 2 - SPLIT_LOCK_HOLE_R, anchor = BOTTOM);
     }
 }
 
