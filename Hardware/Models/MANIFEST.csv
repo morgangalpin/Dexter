@@ -306,7 +306,7 @@ robot_assembly.scad,(all),37573,,d199f5657620f25b0ea0906ad2e9548e87e288fd1b7a580
 100-Base/window_round.scad,100-Base,6522,,3558faba4a84fc50769537f7ce203fe24c43666b980a93486cf9d904d1983610
 100-Base/base_assembly.clash.json,100-Base,4735,,8b42b3f3fd92fbc0b6225714ee06abee4c3ec506ab08b5bb715d9181c8a17b87
 200-ArmBody/200-001_ArmBody.view.json,200-ArmBody,4537,,585a70bfb6885561e7a332922a7d16a0f22c1550ab2bc7c9c662a7b6831135d0
-300-Pivot/300-001_MainPivot.scad,300-Pivot,47716,,db23702e31548bca8cb3fc77d342dc67a8a375344ac8b252e934711a49ebcc1e
+300-Pivot/300-001_MainPivot.scad,300-Pivot,51642,,7d103881588f920625db9ddd2b9fee2965f728cb949f994cf276754d861c721a
 300-Pivot/300-001_MainPivot.view.json,300-Pivot,2999,,1585a687b7fa7578cc44e2331d0651e2ed90871b9e8299336d08e81849e7af18
 300-Pivot/311-001_MotorEndCapBase.scad,300-Pivot,16819,,cf88a4fb757328410a021da398e533513ff76bd736b6e81ea975401fb0dfdd56
 Reference/meshes/100-Base/100-001_BaseClamp.stl,Reference,64384,binary/1286,9b55f56b492ca696c0ae7042affb9650e6579a8d54d41905a752584c7d3d2a6d
@@ -348,14 +348,14 @@ render-check/src/program.rs,(all),12843,,30b46e9475fe29f0313851201675eb26a0e9fc7
 render-check/src/sched.rs,(all),10199,,65d03b67ba973386a6eec0756f963688fd51762b35d013ef3343a6354ee16636
 render.rs,(all),930,,0846ba8f110d7b645b1820b1ccb9e6fc3e5f21218eeaeafb6525a89732d99bfc
 Reference/onshape-v1/README.md,Reference,6693,,cdc48d0c6dfaf3af78f191a79ad7a6e3352b5a650daa2c8351db2f4d349abd42
-300-Pivot/300-002_PivotCodeDisk.scad,300-Pivot,8631,,c1f78d77e0bbba159c0b4a1f2962d25fe4fc797b6f5d9a4fd5a8c558ad86377b
+300-Pivot/300-002_PivotCodeDisk.scad,300-Pivot,10700,,73e42eb3bac315fccf4bc4278c84589973efbe39bf892325e7de548a341f10c2
 300-Pivot/300-002_PivotCodeDisk.view.json,300-Pivot,2395,,788cc9c4be5ac5e7c4f60989acd88f54f57c2611b68f39d3721e749f869eaecf
 300-Pivot/311-001_MotorEndCapBase.view.json,300-Pivot,2662,,59ee6cd7f08b7912832705987a8824e7f19c68efc447beee91e524d1b99078c2
 300-Pivot/312-001_MotorEndCapPivot.scad,300-Pivot,2616,,efd4a5d79533ef934a2a4ece4637b89fb9bfd3122d9c0c3d0b86de836a30c64a
 300-Pivot/312-001_MotorEndCapPivot.view.json,300-Pivot,2295,,bab37a338a81e48d5cdd19155b31616717f072ea9afc05bff92e17acb9a9f659
 300-Pivot/pivot_assembly.clash.json,300-Pivot,3445,,75a0581b22007f2ffcaa48e76a79f225079e16c3ddeabbc3ae7f748d04c19305
 300-Pivot/pivot_assembly.scad,300-Pivot,9911,,2712e3e08a9506154e67f25a56a0474d570253d9b6568eb9a566d82f7856beb8
-300-Pivot/pivot_assembly.view.json,300-Pivot,4987,,d9506101d3ccc5cfd5742002b341e0040bec9aa365336e66f42b2de855618cd8
+300-Pivot/pivot_assembly.view.json,300-Pivot,4987,,0e2e02dc4b3756c2dd41d6266967f11e30dced6de86e8c3aa407e4e7ac92a0c8
 Reference/meshes/300-Pivot/300-002_PivotCodeDisk.stl,Reference,718784,binary/14374,0d955ff1545827ee67421ee9f420ee68d2220c589167cdf3f3b0dfcb260b9970
 Reference/meshes/300-Pivot/312-001_MotorEndCapPivot.stl,Reference,338584,binary/6770,a908b5d58994eae53ebae4b3625f18049addea5ab1a3c3d72e8e646418a8ecd4
 950-Tooling/830-001_SolderJig6PinHolder.scad,950-Tooling,3236,,eec5d4cfe59b8420d169bf96fda9a77d5f2ef2c977b80c312174d7fac5989d59
@@ -588,7 +588,7 @@ Reference/superseded/GlueRig_EndArmHubToDiff_A.stl,Reference,49084,binary/980,18
 Reference/superseded/GlueRig_EndArmHubToDiff_B.stl,Reference,67884,binary/1356,6512573ad25a0aa80eea579eb48397bb6115790b14c1e5eee7dc756fb4666ece
 100-Base/long_hardware.scad,100-Base,1307,,53027a2dc4adf3e51704a782c5cf231647b66eca5e58e3f4cfbbb06ad886cdce
 300-Pivot/300-005_MotorBand.scad,300-Pivot,4156,,02cb13c40c3c88ae3f30099e5eecc06163c9583533b954b04e7832b0d5a9b2a2
-300-Pivot/pivot_hardware.scad,300-Pivot,4944,,7c11e6a4ad188dee33e287778848b6d1df6e73147184d709fa1e7b8c77e08ada
+300-Pivot/pivot_hardware.scad,300-Pivot,5229,,43fb6639ed99ebedf96e8ca538f16d2b8674df0dc101a0e5f3db7df90ffab83c
 900-ToolInterface/912-004_StrakePad.scad,900-ToolInterface,886,,f45de74b14aaff29922246d30d2f0044c5812d5a14a55e525a1d654c8fa74b42
 900-ToolInterface/912-004_StrakePad.view.json,900-ToolInterface,975,,d99912dcfdab8291768fdcd20f09dc4a98cfe5f83444b162aaf4f731f4a8ead3
 920-ParallelGripper/grip_tube.scad,920-ParallelGripper,3638,,e7973a028f0e1106ced2026fa65e897d484b546b6ec296de77606b676e3f8372
@@ -601,4 +601,4 @@ Reference/superseded/GlueRig_EndArmHubToDiff_B.stl,Reference,67884,binary/1356,6
 400-EndArm/430-003_FrontPanel.scad,400-EndArm,5997,,24d4220ca1204985fc4e913260f90f06439ff1780a6366b9f651ef45d0701c7f
 Reference/superseded/GlueRig_EpoxyHolder.stl,Reference,43484,binary/868,61cbc5552067bf9f9d933854f929b82b85fb23df102bbab83ab257677c4547f8
 Reference/superseded/GlueRig_EpoxyPlunger.stl,Reference,158284,binary/3164,6c33a22238b648c45145ea61bce863ac6011a777b9fc5e33f88c20640620515e
-tour.rs,(all),16103,,d2210a47a006046face31279f411bba7a68157653de7e67439326fbd0ec11822
+tour.rs,(all),38706,,7c8bba01c1bff792be762fbdda8b9b1c5aa45be7962695774b0ada7ee2bb87f6

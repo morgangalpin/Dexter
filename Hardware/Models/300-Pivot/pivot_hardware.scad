@@ -25,16 +25,18 @@ PH_J1_STRAKE = [[60.000, 126.000], [15.000, 81.000]];  // #300-001 s1_top() at 0
 PH_J2_STRAKE = [79.448, 146.000];         // #300-001 S2's end, J2_END_X - J2_SLOT_X; #300-004's length
 
 PH_X_FACE    = 35.500;                    // #300-001 X_FACE, the +X body face the code disk's hub seats on
-PH_DISK      = [30.000, 31.500, 6.200, 2.000, 12.000];  // the Pivot Code Disk's turn about J2 from its own
+PH_DISK      = [37.000, 29.000, 6.200, 2.000, 12.000];  // the Pivot Code Disk's turn about J2 from its own
                                           // frame; #300-002 code_disk_peg_r(), code_disk_hub_h(); #300-001
                                           // T3's nut seats below the +X face; the M2 screw's length (C-601)
-PH_DISK_PEGS = [30.000, 90.000];          // #300-002 code_disk_peg_angles(), in the disk's own frame
+PH_DISK_PEGS = [0.000, 90.000, 180.000, 270.000];  // #300-002 code_disk_peg_angles(), in the disk's own frame
+PH_DISK_SLOTS = [0.000, 90.000, 180.000, 270.000]; // #300-001 DISK_NUT_SLOTS: each T3 trap's side slot, in the
+                                          // +X face's frame: up, +Y, down, -Y
 
 function ph_disk() = PH_DISK;
 function disk_screw_angles() = [for (a = PH_DISK_PEGS) a + PH_DISK[0]];   // in the +X face's frame, up at 0
 
 function pivot_hardware_stations() = [PH_J2, PH_PIN_R, PH_NUT_SEAT, PH_PINCH_Z, PH_PINCH_NUT, [PH_J1_STRAKE[0][0], PH_J1_STRAKE[1][0]], PH_J2_STRAKE[0],
-    PH_X_FACE, PH_DISK, PH_DISK_PEGS];
+    PH_X_FACE, PH_DISK, PH_DISK_PEGS, PH_DISK_SLOTS];
 
 // The J2 end's frame: +Z along -X into the pivot, the origin on the end face.
 module ph_j2_frame() translate([PH_J2[1], 0, PH_J2[0]]) rotate([0, -90, 0]) children();
@@ -64,5 +66,6 @@ module pinch_nuts() for (k = [0 : 3]) rotate(90 * k)
 module ph_x_face_frame() translate([PH_X_FACE, 0, PH_J2[0]]) rotate([0, -90, 0]) children();
 module disk_screw_places() ph_x_face_frame() for (a = disk_screw_angles()) rotate(a) translate([PH_DISK[1], 0, 0]) children();
 module disk_screws() disk_screw_places() translate([0, 0, -PH_DISK[2]]) mirror([0, 0, 1]) screw("M2", PH_DISK[4]);
-// Each nut turned as its trap is, whose side slot runs along +Y.
-module disk_nuts() ph_x_face_frame() for (a = disk_screw_angles()) rotate(a) translate([PH_DISK[1], 0, PH_DISK[3]]) rotate(90 - a) nut("M2");
+// Each nut turned as its trap is, whose side slot runs along PH_DISK_SLOTS.
+module disk_nuts() ph_x_face_frame() for (i = [0 : len(PH_DISK_PEGS) - 1]) let (a = disk_screw_angles()[i])
+    rotate(a) translate([PH_DISK[1], 0, PH_DISK[3]]) rotate(PH_DISK_SLOTS[i] - a) nut("M2");

@@ -1738,6 +1738,10 @@ anything version 3 does not independently specify
   the Pivot Code Disk, which nothing held, is screwed to the pivot, and two of J1's strakes are cut short
   (`#300-006`) so that they stop below the J2 strakes they crossed.
 
+  **The Pivot Code Disk on review** (register #8b): its two screws, both on one side of J2, become four
+  90° apart, two on each side, so the encoder wheel is held down all round. The pegs move inside the
+  disk's windows, off its spokes, and the Main Pivot's traps open to the nearest face.
+
   **B1, the tube ends** (register #9–#12, #18, #21 and #29): each tube bottoms on a datum at one end and is
   clamped at the other ([004.1 § Links L2 and L3](specs/004.1-Joints.md#links-l2-and-l3)). The L2 tube and
   the External Gear spacer bottom on the Arm Body's socket floors under the flanged Tube Collars `#200-007`
