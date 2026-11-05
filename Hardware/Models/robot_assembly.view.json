@@ -47,7 +47,7 @@
       {"id": "spacer_a", "name": "Pulley Spacer, internal", "pn": "#421-006", "color": "#e8c87a"},
       {"id": "spacer_b", "name": "Pulley Spacer, external", "pn": "#421-006", "color": "#e8c87a"},
       {"id": "stainless_tube", "name": "Stainless tube, 8 × 6 × 124", "pn": "C-507", "color": "#b8bcc0"},
-      {"id": "outer_set_screws", "name": "Outer pulleys' set screws, 6 × M3 × 6 cup point with nuts", "color": "#6f7782"}]},
+      {"id": "outer_set_screws", "name": "Outer pulleys' set screws, 3 × M3 × 6 and 3 × M3 × 4 cup point with nuts", "color": "#6f7782"}]},
     {"name": "L3 tube", "role": "pinched at the End Arm Hub, clamped on Diff Body A's spigot", "parts": [
       {"id": "l3_tube", "name": "L3 tube, 0.75 in CF square", "pn": "#420-003", "color": "#202020"}]},
     {"name": "Differential, Body A", "role": "static, the wrist frame", "parts": [

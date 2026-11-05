@@ -369,7 +369,12 @@ to its span and clamps the collar.
     until it stops on the trap's floor. Run a 95 mm M3 all-thread rod (#410-006) into each nut from the
     Cap's pocket face, with removable threadlocker, until its end is flush with the plain face.
 16. Press an M3 nut into each of the External Outer Pulley's three traps from the web's underside, past the
-    crush ribs, and start an M3 × 6 cup-point set screw into each from the rim, short of the bore.
+    crush ribs. Its rim is whole, so each M3 × 4 cup-point set screw goes in from the bore: push the short
+    leg of a 1.5 mm hex L-key (ISO 2936 or DIN 911, its short leg within the bound the part's
+    [ACCESS](../Hardware/Models/400-EndArm/430-001_ExternalOuterPulley.scad) note sets) from the window
+    down the set-screw hole into the bore, fit the screw's socket on its tip there, point toward the axis,
+    and turn the key anticlockwise while drawing it back, so that the screw threads out into the nut, until
+    its point is just clear of the bore.
 17. Offer the Cap to the hub's open end, its flat to the opening's, feeding the four rods up through the
     hub's rod holes, the pulley and the code disk. Add an M3 washer and a thin M3 nut on each rod at the code
     disk, and tighten them evenly until the Cap seats on the hub. A standard M3 nut stands too tall: the
@@ -378,13 +383,18 @@ to its span and clamps the collar.
     Slide the pulley onto the tube, its slots over the strakes' ends, until it stops on the Internal Inner
     Pulley's journal.
 19. Add the second Pulley Spacer, which traps the strakes' upper ends, then the External Outer Pulley.
-20. Tighten the External Outer Pulley's 3 set screws, pressing it toward the spacer while tightening evenly.
+20. Tighten the External Outer Pulley's 3 set screws with the same key through the web's windows, its short
+    leg down each hole and its long arm out past the web's underside, pressing the pulley toward the spacer
+    while tightening evenly.
 21. Press 2 MR128 into the Front Panel's pocket from below until the upper one stops on the lip.
 22. Lower the Front Panel over the tube's end, its bearings onto the tube, until its foot sits on half B over
     the L2 channel's end. Fit 2 × M3 × 8 socket-head screws through the foot into half B's nuts.
 
 **Service.** Every step comes undone in reverse order with a hex key; nothing is cut or bonded. The
-strakes and the shim lift out once the parts that trap them are off. Loosening the collar's two screws frees
+strakes and the shim lift out once the parts that trap them are off. With the Front Panel on, the External
+Outer Pulley's set screws are reached through each window once the outer channel turns it clear of the
+panel's beam; a turn back frees the tube, and a screw comes out only into the bore, driven clockwise,
+once the pulley is off the tube. Loosening the collar's two screws frees
 the L2 tube; [008.1](#0081-tube-spans) step 5 sets the span again.
 
 ## 008.8 External Gear

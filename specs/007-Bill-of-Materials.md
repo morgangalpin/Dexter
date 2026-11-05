@@ -231,7 +231,8 @@ specific to this version.
 | #620-002 | MR128 bearing | Off the shelf | 5 | **Was 2.** The Cap, `#421-002`, `#430-002` and two in the Front Panel |
 | #620-003 | 6703 bearing | Off the shelf | 3 | |
 | #620-005 | 6807 bearing | Off the shelf | 2 | |
-| #642-005 | M3 × 6 mm set screws (cup point) | Off the shelf | 6 | Three in each outer pulley, on the stainless tube |
+| #642-005 | M3 × 6 mm set screws (cup point) | Off the shelf | 3 | The Internal Outer Pulley's three, on the stainless tube |
+| #642-006 | M3 × 4 mm set screws (cup point) | Off the shelf | 3 | The External Outer Pulley's three, on the stainless tube, turned through its windows ([C-618](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M3 × 4 mm set screw (grub, flat point) | Off the shelf | 1 | The L3 tube's pinch at the hub ([C-628](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M3 × 8 mm bolts | Off the shelf | 2 | The Front Panel's foot ([C-607](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M3 × 10 mm bolts | Off the shelf | 2 | Across the L2 Elbow Collar's slit ([C-609](007.1-Parts-Catalog.md#6-fasteners)) |
@@ -432,11 +433,11 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | M2 × 4 mm set screws, cup point | 3 | [C-627](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 3 mm set screws, flat point | 3 | [C-632](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 10 mm set screws, flat point | 1 | [C-633](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 × 4 mm set screws, cup point | 11 | [C-618](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 4 mm set screws, cup point | 14 | [C-618](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 4 mm set screws, flat point | 1 | [C-628](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 5 mm set screws, flat point | 6 | [C-629](007.1-Parts-Catalog.md#6-fasteners) |
 | Fan screws, Ø5 × 10 mm self-tapping | 4 | [C-619](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 × 6 mm set screws | 13 | [C-606](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 6 mm set screws | 10 | [C-606](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 8 mm bolts | 13 | [C-607](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 10 mm bolts | 17 | [C-609](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 12 mm socket head screws | 34 | [C-610](007.1-Parts-Catalog.md#6-fasteners) |

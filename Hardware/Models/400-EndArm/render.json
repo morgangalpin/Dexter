@@ -370,6 +370,15 @@
        {"label": "N1 trap, nut's outer face", "at": [-7.5, 0.0, 25.65], "toward": [1.0, 0.0, 0.0], "fit": "slip"},
        {"label": "S1 set-screw hole", "at": [-11.0, 0.0, 29.15], "toward": [0.0, 0.0, -1.0], "fit": "slip"}
      ]},
+    {"kind": "probes", "id": "probes-430-001-s1", "part": "430-001 (revised)",
+     "stl": "out/revised/430-001.stl", "after": ["render-430-001"],
+     "note": "The revised S1 on 180 deg, on its axis (z 27.65): open from the bore to its window, which the key reaches it through, and the rim and the 108T band whole beyond (430-001's ACCESS).",
+     "items": [
+       {"label": "S1 open at the window's inner wall", "at": [-13.9, 0.0, 27.65], "solid": false},
+       {"label": "O1 window open", "at": [-19.0, 0.0, 27.65], "solid": false},
+       {"label": "R1 rim whole on S1's axis", "at": [-25.0, 0.0, 27.65], "solid": true},
+       {"label": "the band's core whole on S1's axis", "at": [-32.0, 0.0, 27.65], "solid": true}
+     ]},
     {"kind": "fits", "id": "fits-430-002", "part": "430-002 (revised)", "stl": "out/revised/430-002.stl", "after": ["render-430-002"],
      "note": "The inner External pulley's counterbore on the Internal Inner Pulley's Ø17 journal end (endarm_assembly.scad), on +X; the MR128's Ø12 OD in B1 on +X; and the C-503 strake (1.45 x 4.50) centred in the slot on 90 deg, press both ways (the strakes go in dry, 008.7).",
      "probes": [
@@ -395,7 +404,7 @@
        {"label": "B1 on +X: wall within 0.7", "at": [4.70, 0.0, 26.0], "solid": true}
      ]},
     {"kind": "counts", "id": "counts-430", "after": ["render-430-001", "render-430-002"],
-     "note": "The DC-12 tooth counts on the revised renders: 108T at the elbow, against the 16T motor pulley. 430-001 is sectioned clear of its set-screw holes (z 26.0 .. 29.3).",
+     "note": "The DC-12 tooth counts on the revised renders: 108T at the elbow, against the 16T motor pulley.",
      "items": [
        {"label": "430-001 108T GT2 (revised)", "stl": "out/revised/430-001.stl",
         "args": ["--band", "33.0,34.3", "--slice-at", "25.25", "--center", "0,0"], "key": "radius_peaks", "expect": 108},

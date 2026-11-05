@@ -1765,7 +1765,9 @@ anything version 3 does not independently specify
   existed only in the HD build notes, is authored as `#430-003` on a stainless tube recut to reach it: it
   carries the tube's far end on two MR128 behind a printed lip, so the second Diff Keeper is withdrawn.
   With `#430-002`'s empty MR128 seat now filled, the End Arm takes five
-  ([DC-17](specs/009-Design-Completion.md#end-arm-bearing-order)).
+  ([DC-17](specs/009-Design-Completion.md#end-arm-bearing-order)). The External Outer Pulley's set screws,
+  now M3 × 4, are turned by a 1.5 mm L-key through its web's windows, so their holes stop there and its
+  108T teeth are whole ([008.7](specs/008-Assembly.md#0087-end-arm-hub) steps 16 and 20).
 
   **B6, the External Gear** (register #12, #12a and #20): the Ex Gear Tube Collar `#520-007` butts B1's
   Spacer Tube Collar, so the four belts' pull passes collar to collar in bearing. Its flange is drawn to
