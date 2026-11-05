@@ -1,8 +1,8 @@
 // #430-001 External Outer Pulley — parametric source.
 // The outer channel's stage-1 driven pulley at the elbow: 90T in "previous",
 // 108T in "revised" (DC-12). It is locked on the stainless tube by three M3 set
-// screws, each running in an M3 nut epoxied into a slot (008.7 steps 17, 18,
-// 23). The shared definition, and what each configuration builds, is in
+// screws, each running in an M3 nut held in a crush-rib slot (008.7; specs/004.1
+// row 17). The shared definition, and what each configuration builds, is in
 // external_pulley.scad.
 //
 // FRAME. The axis is +Z through the origin, the rim's lower edge at z 22.5 and
@@ -52,9 +52,20 @@
 // FITS (../print_fit.scad), revised only:
 //
 //     B1, on the Ø8 stainless tube                       press
-//     N1, on the M3 nut (5.5 across flats, 2.4 thick)    slip; the reference's
-//                                                        slot is line to line
-//     S1, on the M3 set screw                            slip
+//     N1, on the M3 nut (5.5 across flats, 2.4 thick)    slip, as joints.scad's
+//                                                        side-slot nut_trap():
+//                                                        the hex on S1's axis,
+//                                                        its slot down through
+//                                                        the web's underside, a
+//                                                        pair of crush ribs the
+//                                                        nut is pushed past; its
+//                                                        inner face at NUT_IN
+//                                                        (the reference's slot
+//                                                        is line to line)
+//     S1, on the M3 set screw                            slip; revised at SCREW_Z,
+//                                                        1.15 higher, so the
+//                                                        ribs stand inside the
+//                                                        web (asserted)
 
 include <external_pulley.scad>
 
@@ -79,8 +90,25 @@ SLOT       = [6.400, 2.500, 5.500, 29.500, 1.500];
 SCREW      = [3.000, 26.500];          // S1: Ø, z
 NUT        = [5.500, 2.400];           // M3 nut: across flats, thickness
 M3_D       = 3.000;
+NUT_IN     = 5.100;                    // N1 revised: the trap's inner face, r
+SCREW_Z    = 27.650;                   // S1 revised: its z
+SET_SCREW  = "M3";
 
 FITS = fit_clearances(config);
+function screw_z() = config == "previous" ? SCREW[1] : SCREW_Z;
+function nut_out() = NUT_IN + nut_trap_depth(SET_SCREW);   // N1 revised: the trap's outer face, r
+// For the assembly, as revised draws them (whatever `config` a user of this file sees): each nut's
+// bearing face on its trap's outer face, where the set screw's thrust seats it, on S1's axis, for
+// the slot on +X; and the slots' first angle and pitch.
+function ext_outer_set_nut()   = [NUT_IN + nut_trap_depth(SET_SCREW), 0, SCREW_Z];
+function ext_outer_set_slots() = WINDOW_AT;
+
+let(hr = joint_hex_r(nut_trap_af(SET_SCREW))) if (config != "previous") {
+    assert(NUT_IN - bore_d() / 2 >= JOINT_MIN_WALL, "N1's wall to the bore is under 1");
+    assert(WINDOW[0] - nut_out() >= JOINT_MIN_WALL, "N1's wall to the window is under 1");
+    assert(WEB[1] - screw_z() - hr >= JOINT_MIN_WALL - 1e-9, "N1's roof under the top face is under 1");
+    assert(screw_z() - hr - JOINT_RIB_R >= WEB[0], "N1's ribs stand below the web");
+}
 function bore_d()  = max(BORE_D, fit_bore(TUBE_D, FITS[1]));
 function slot()    = [max(SLOT[1], fit_bore(NUT[1], FITS[0])), max(SLOT[2], fit_bore(NUT[0], FITS[0]))];
 function screw_d() = max(SCREW[0], fit_bore(M3_D, FITS[0]));
@@ -114,10 +142,16 @@ function slot_outline(w) =
      [-w / 2 + c, SLOT[3]], [-w / 2, SLOT[3] - c]];
 
 // One nut slot and its set-screw hole, on +X; the hole reaches `out`.
+// Revised, the slot is joints.scad's side-slot nut trap, its frame turned so its axis runs out
+// along +X from the nut's inner face to its outer one and its slot (its +X) runs down through the
+// web's underside.
 module slot_cutter(out) {
     s = slot();
-    translate([SLOT[0], 0, 0]) rotate([90, 0, 90]) linear_extrude(s[0], center = true) polygon(slot_outline(s[1]));
-    translate([BORE_D / 2 - 1, 0, SCREW[1]]) rotate([0, 90, 0]) cylinder(d = screw_d(), h = out - BORE_D / 2 + 1, $fn = 48);
+    if (config == "previous")
+        translate([SLOT[0], 0, 0]) rotate([90, 0, 90]) linear_extrude(s[0], center = true) polygon(slot_outline(s[1]));
+    else translate([nut_out(), 0, screw_z()]) rotate([0, 90, 0])
+        nut_trap(SET_SCREW, nut_trap_depth(SET_SCREW), screw_z() - WEB[0] + 1);
+    translate([BORE_D / 2 - 1, 0, screw_z()]) rotate([0, 90, 0]) cylinder(d = screw_d(), h = out - BORE_D / 2 + 1, $fn = 48);
 }
 
 // The 90T pulley, before the slots' holes are run out through the rim.

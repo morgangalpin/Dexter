@@ -295,43 +295,60 @@ wrist, which does not match `AxisCal` ([DC-12](009-Design-Completion.md#wrist-pu
     [008.7](#0087-end-arm-hub) step 26 ([DC-11(e)](009-Design-Completion.md#procurement-data)).
 
 ## 008.7 End Arm Hub
-Parts: [007.7](007-Bill-of-Materials.md#0077-end-arm-hub).
+Parts: [007.7](007-Bill-of-Materials.md#0077-end-arm-hub). Nothing is bonded: the Axis Intersection halves
+are bolted face to face, every strake goes in dry and is trapped, and every nut stands in a trap
+([004.1](004.1-Joints.md) rows 10, 14 to 17 and 19). Each part's header owns its screws and where they go.
+Steps 1 to 6 build the Axis Intersection on the L2 tube's end; [008.1](#0081-tube-spans) step 5 then slides it
+to its span and clamps the collar.
 
-1. Insert a 6807 bearing into each Axis Intersection half.
-2. Press the New Belt Pulley into the Arm-Body-side half.
-3. Epoxy the holes on the Arm-Body-side Axis Intersection.
-4. Epoxy the mirrored other half and join the two; epoxy the remaining holes for the 48 mm strakes.
-5. Slide the 48 mm CF strakes in, wipe excess, clamp in 2 places, and cure — periodically spinning the New
-   Belt Pulley to confirm it turns freely.
-6. Epoxy the 3 81 mm CF strakes into the Internal Inner Pulley slots, flush with the face; keep the flush
-   side clean.
+1. Press an M3 nut into each of Axis Intersection half B's four face-bolt traps from its outer face, past the
+   crush ribs, until it stops on the trap's floor. Slide an M3 nut into each of its two panel-nut traps
+   through the side slot in the channel end's chamfer.
+2. Press a 6807 into half B's pocket. Lay a 0.3 mm 6807 Shim (#410-007) on half A's pocket floor and press
+   the other 6807 onto it.
+3. Press the two 45 mm strakes (#410-004) into half A's blind block slots until they bottom.
+4. Set the New Belt Pulley's journal into half A's 6807. Slide the L2 Elbow Collar (#410-008) onto the L2
+   tube's end, flange toward the end, with an M3 nut pressed into each of its far ear's traps and its two
+   M3 × 10 screws started, loose. Lay the tube in half A's channel with the collar's flange in the groove.
+5. Lower half B over the pulley, the strakes and the tube onto half A. Fit 4 × M3 × 40 socket-head screws
+   through half A's counterbores into half B's nuts, and tighten them cross-pattern until the faces meet.
+6. Spin the New Belt Pulley. If it binds, take half B off and change the shim for the 0.2 mm; if it has end
+   play, for the 0.4 mm, or two stacked; then refit half B. The thickest shim that still lets the pulley
+   turn freely stays.
 7. Press 2 6703 into one side of the New Belt Pulley and 1 into the other; seat fully.
-8. Align the End Arm Hub's 4 back holes with the 4 nubs on the assembled New Belt Pulley and push together.
-9. Slide the Internal Outer Pulley onto the 113 mm stainless rod, set screws toward the rod's long end, and
-   lock 3.1 mm from the end; tighten set screws incrementally and evenly.
+8. Align the End Arm Hub's 4 back holes with the 4 pegs on the New Belt Pulley and push together.
+9. Press an M3 nut into each of the Internal Outer Pulley's three traps from its top face, past the crush
+   ribs, and start an M3 × 6 cup-point set screw into each from the rim, short of the bore. Slide the pulley
+   onto the 124 mm stainless tube (#421-003), traps toward the tube's long end, and lock it 3.1 mm from the
+   end; tighten the set screws incrementally and evenly.
 10. Press one MR128 into the Internal Inner Pulley's pocket and another into the End Arm Hub Cap. Both
-    pockets are closed off later: the pulley's by step 11, the Cap's by step 20
+    pockets are closed off later: the pulley's by step 11, the Cap's by step 17
     ([DC-17](009-Design-Completion.md#end-arm-bearing-order)).
-11. Slide a Pulley Spacer between the Internal Inner and Outer Pulleys and join them.
-12. Feed the rod/pulley through the End Arm Hub connection as far as it goes.
-13. Prepare 4× M3 × 107 mm all-thread: thread on 2 M3 nuts and 1 washer at one end, flush.
-14. Place the End Arm Code Disk on the outside of the Axis Intersection hub, raised side in.
-15. Thread one rod into the End Arm Hub until it protrudes slightly through the code disk; add an M3 washer
-    and jam nut.
-16. Add a second washer and jam nut with threadlocker, flush with the rod end. The External Inner Pulley must
-    clear all 4 jam nuts and rods — a standard M3 nut is too thick and will foul the pulley.
-17. Epoxy 3 M3 nuts into the Internal Outer Pulley slots and 3 into the External Outer Pulley slots; cure.
-18. Thread 6 M3 × 6 mm set screws into the epoxied nuts, flush with the nut ends.
-19. Break the connection between the paired end nuts on each rod, add an M3 washer, and snug the inner nut
-    without over-tightening.
-20. Snap the End Arm Hub Cap into place.
-21. Slide the External Inner Pulley onto the stainless rod until it stops.
-22. Add the second Pulley Spacer, then the External Outer Pulley.
-23. Tighten the 3 External Outer Pulley set screws, applying pressure from both sides while tightening evenly.
-24. Press 2 MR128 into the Front Panel shaft hole (relieve the first print layer if the bearings distort or
-    crack the opening).
-25. Seat the Front Panel's bottom saddle onto the Arm Body protrusion, over the stainless rod shaft.
-26. Epoxy the concave inner face of a Diff Keeper and join it to the Front Panel.
+11. Slide a Pulley Spacer onto the tube against the Internal Outer Pulley, then the Internal Inner Pulley,
+    its MR128 onto the tube, against the spacer.
+12. Push the three 80.6 mm strakes (#421-004) into the Internal Inner Pulley's slots from its far end until
+    each stops on the spacer's flange.
+13. Feed the tube and pulleys through the End Arm Hub into the 6703s as far as they go.
+14. Place the End Arm Code Disk on the New Belt Pulley's end, raised side in.
+15. Thread each of the 4 M3 all-thread rods (#410-006) up into the End Arm Hub's rod holes from its Cap
+    face, which it taps, through the pulley and the code disk, until its lower end is flush with that face.
+    Add an M3 washer and a thin M3 nut with threadlocker on each, and snug the nut. A standard M3 nut stands
+    too tall: the External Inner Pulley turns 0.55 mm over the thin one.
+16. Press an M3 nut into each of the External Outer Pulley's three traps from the web's underside, past the
+    crush ribs, and start an M3 × 6 cup-point set screw into each from the rim, short of the bore.
+17. Snap the End Arm Hub Cap into place.
+18. Press an MR128 into the External Inner Pulley's pocket from its hub face until it stops on the floor.
+    Slide the pulley onto the tube, its slots over the strakes' ends, until it stops on the Internal Inner
+    Pulley's journal.
+19. Add the second Pulley Spacer, which traps the strakes' upper ends, then the External Outer Pulley.
+20. Tighten the External Outer Pulley's 3 set screws, pressing it toward the spacer while tightening evenly.
+21. Press 2 MR128 into the Front Panel's pocket from below until the upper one stops on the lip.
+22. Lower the Front Panel over the tube's end, its bearings onto the tube, until its foot sits on half B over
+    the L2 channel's end. Fit 2 × M3 × 8 socket-head screws through the foot into half B's nuts.
+
+**Service.** Every step comes undone in reverse order with a hex key; nothing is cut and nothing cures. The
+strakes and the shim lift out once the parts that trap them are off. Loosening the collar's two screws frees
+the L2 tube; [008.1](#0081-tube-spans) step 5 sets the span again.
 
 ## 008.8 External Gear
 Parts: [007.8](007-Bill-of-Materials.md#0078-external-gear) and

@@ -18,7 +18,7 @@
 // did over the 90T one.
 
 include <../gt2_pulley.scad>
-include <../print_fit.scad>
+include <../joints.scad>       // which includes print_fit.scad
 
 /* [Configuration] */
 // Parameter set: previous (reference) or revised (108T, DC-12)

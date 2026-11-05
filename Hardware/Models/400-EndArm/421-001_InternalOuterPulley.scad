@@ -1,8 +1,8 @@
 // #421-001 Internal Outer Pulley — parametric source.
 // The outer channel's stage-2 driver: a 40T GT2 pulley locked on the 113 mm
 // stainless tube (C-507, Ø8) by three M3 set screws, each running in an M3 nut
-// epoxied into a slot (008.7 steps 9, 17, 18). Its belt runs along L3 to the
-// differential's 80T input (specs/004 § Wrist and differential).
+// held in a crush-rib slot (008.7; specs/004.1 row 16). Its belt runs along L3
+// to the differential's 80T input (specs/004 § Wrist and differential).
 //
 //   config = "previous" — a faithful recreation of the reference mesh
 //                         (../Reference/meshes/400-EndArm/), in that mesh's
@@ -53,9 +53,23 @@
 // FITS (../print_fit.scad), revised only:
 //
 //     B1, on the Ø8 stainless tube                       press
-//     N1, on the M3 nut (5.5 across flats, 2.4 thick)    slip; the slot's centre
-//                                                        and floor stay put
-//     S1, on the M3 set screw                            slip
+//     N1, on the M3 nut (5.5 across flats, 2.4 thick)    slip, as joints.scad's
+//                                                        side-slot nut_trap():
+//                                                        the hex on S1's axis,
+//                                                        its slot up through the
+//                                                        top face, a pair of
+//                                                        crush ribs the nut is
+//                                                        pushed past. It moves
+//                                                        out to NUT_IN, so the
+//                                                        wall to the bore is
+//                                                        JOINT_MIN_WALL or more
+//                                                        (the reference's slot,
+//                                                        grown, left 0.68;
+//                                                        asserted)
+//     S1, on the M3 set screw                            slip; revised at SCREW_Z,
+//                                                        0.6 lower, so the ribs
+//                                                        stand inside the top
+//                                                        face (asserted)
 //     H1's end, on the Cap's MR128's inner race          run: the end ends
 //                                                        FIT_SLIP inside the
 //                                                        race's land and is
@@ -73,7 +87,7 @@
 // Internal Inner Pulley's (008.7 step 10; specs/009 DC-17).
 
 include <../gt2_pulley.scad>
-include <../print_fit.scad>
+include <../joints.scad>
 
 /* [Configuration] */
 // Parameter set: previous (reference) or revised
@@ -103,8 +117,22 @@ NUT       = [5.500, 2.400];    // M3 nut: across flats, thickness
 M3_D      = 3.000;
 LAND_D    = 9.333;       // the MR128's inner race land, d + (D - d) / 3
                          // (endarm_assembly.scad draws its races so)
+NUT_IN    = 5.100;       // N1 revised: the trap's inner face, r
+SCREW_Z   = 28.900;      // S1 revised: its z, lowered so the slot's ribs stand inside the top face
+SET_SCREW = "M3";
 
 FITS = fit_clearances(config);
+function nut_out() = NUT_IN + nut_trap_depth(SET_SCREW);   // N1 revised: the trap's outer face, r
+// For the assembly, as revised draws them (whatever `config` a user of this file sees): each nut's
+// bearing face on its trap's outer face, where the set screw's thrust seats it, on S1's axis, for
+// the slot on +X; and the slots' first angle and pitch.
+function screw_z()      = config == "previous" ? SCREW[1] : SCREW_Z;
+function int_outer_set_nut()   = [NUT_IN + nut_trap_depth(SET_SCREW), 0, SCREW_Z];
+function int_outer_set_slots() = SLOT_AT;
+
+assert(config == "previous" || NUT_IN - bore_d() / 2 >= JOINT_MIN_WALL, "N1's wall to the bore is under 1");
+assert(config == "previous" || FLANGE[0] - nut_out() >= JOINT_MIN_WALL, "N1's wall to the outside is under 1");
+assert(config == "previous" || screw_z() + joint_hex_r(nut_trap_af(SET_SCREW)) + JOINT_RIB_R <= TOP, "N1's ribs stand above the top face");
 function bore_d()  = max(BORE_D, fit_bore(TUBE_D, FITS[1]));
 function slot_w()  = max(SLOT[1], fit_bore(NUT[0], FITS[0]));
 function slot_t()  = max(SLOT[2], fit_bore(NUT[1], FITS[0]));
@@ -155,9 +183,16 @@ module slot_cutter() {
     }
 }
 
+// N1 revised, on +X: joints.scad's side-slot nut trap, its frame turned so its
+// axis runs out along +X from the nut's inner face to its outer one, and its
+// slot (its +X) runs up through the top face.
+module nut_slot() translate([nut_out(), 0, screw_z()])
+    multmatrix([[0, 0, 1, 0], [0, -1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1]])
+        nut_trap(SET_SCREW, nut_trap_depth(SET_SCREW), TOP - screw_z() + 1);
+
 // One set-screw hole, on +X, from inside the bore out past the face.
 module screw_cutter() {
-    translate([0, 0, SCREW[1]]) rotate([0, 90, 0]) cylinder(d = screw_d(), h = FLANGE[0] + 2, $fn = 48);
+    translate([0, 0, screw_z()]) rotate([0, 90, 0]) cylinder(d = screw_d(), h = FLANGE[0] + 2, $fn = 48);
 }
 
 // H1's end rebate (revised): outside FIT_SLIP inside the land, the end FIT_RUN
@@ -174,7 +209,7 @@ module internal_outer_pulley() {
             tooth_ring();
         }
         for (k = [0 : 2]) rotate(SLOT_AT[0] + k * SLOT_AT[1]) {
-            slot_cutter();
+            if (config == "previous") slot_cutter(); else nut_slot();
             screw_cutter();
         }
         end_rebate();

@@ -15,24 +15,29 @@
 //
 //   - The New Belt Pulley's four pegs in the hub's four back holes, its pegged face on the hub's
 //     top face (z 4); so its journals stand at z 4 .. 14 and 44 .. 51.
-//   - Each Axis Intersection Half's 6807 on a journal, its pocket's floor (its lip) under the
-//     bearing's outer race and the journal's shoulder on the inner race: halves at z 5 .. 29 and
-//     29 .. 53, bonded face to face at z 29 (008.7 steps 1-5). The 48 mm C-502 strakes span the
-//     two exactly.
+//   - Each Axis Intersection Half's 6807 on a journal, its pocket's floor (its lip; half A's through
+//     the nominal #410-007 shim, SHIM) under the bearing's outer race and the journal's shoulder on
+//     the inner race: halves A and B at z 5 .. 29 and 29 .. 53, seated face to face at z 29 and
+//     bolted (410-001's JOINTS, B1), A's heads below, B's nuts above; the two 45 mm C-502 strakes in
+//     the block's blind slots, centred between the floors. The L2 collar's flange in the halves'
+//     groove, its neck and sleeve out along -X.
+//   - The Front Panel's foot on half B's underside, its two M3 screws down into half B's nuts; its
+//     two MR128 on the stainless tube's far end, whose length (C-507, 124) ends flush with the upper.
 //   - The code disk's raised hub on the pulley's end face (z 51), its flat face out, so it turns
-//     with the hub past the halves (008.7 step 14).
+//     with the hub past the halves; on it each rod's washer and thin jam nut (008.7).
 //   - The Cap in the hub's open end (z -38 .. -30), its flat to the opening's (008.7 step 20).
 //   - The L3 tube's end on the counterbore floor, the datum; the L3 Pinch Pad (#420-004) under it in
 //     the hub's K1 pocket, and K3's M3 set screw up through K2's nut onto the pad.
 //   - The Internal Inner Pulley's band in the hub's cavity, its journal up through the hub's 6703
 //     and the pulley's three 6703s; its boss's face on the hub 6703's inner race.
-//   - The External Inner Pulley's counterbore floor on that journal's end: the 81 mm C-503
-//     strakes, flush with the Internal Inner Pulley's band face, then end flush with its far face,
-//     as 008.7 step 6 has them.
+//   - The External Inner Pulley's counterbore floor on that journal's end, an MR128 in its B1 on the
+//     stainless tube; the 80.6 mm C-503 strakes dry in both pulleys, centred between the two
+//     spacers' faces that trap them (specs/004.1 row 15).
 //   - The stainless tube's lower end in the Cap's MR128; the Internal Outer Pulley's hub end on
 //     that bearing's inner race; a spacer between it and the Internal Inner Pulley; a second
 //     spacer, then the External Outer Pulley, beyond the External Inner (008.7 steps 9-11, 21-22).
-//     The tube's 113 mm then ends in the External Outer Pulley's bore. STACK below derives each z.
+//     The set screws' nuts in their crush-rib traps, each screw's cup point on the tube. STACK below
+//     derives each z.
 //   - Each bearing on the seat or shoulder named where its z is set.
 //
 // Provisional: the turns of the pulleys and of the code disk about J3 are their own frames';
@@ -46,6 +51,13 @@
 // <bearing>_inner, _outer and _shield, which `part` draws one at a time and PARTS does not list.
 
 use <420-001_EndArmHub.scad>
+use <410-001_AxisIntersectionHalf.scad>
+use <410-007_BearingShim.scad>
+use <410-008_L2ElbowCollar.scad>
+use <421-001_InternalOuterPulley.scad>
+use <430-001_ExternalOuterPulley.scad>
+use <430-002_ExternalInnerPulley.scad>
+use <430-003_FrontPanel.scad>
 
 part = "all";   // "all", or one name from PARTS for per-part export
 
@@ -73,7 +85,8 @@ CAP_Z       = -38.000;              // #420-002: its plain face on the opening's
 // holds the chain closed. The second chain is clamped on the stainless tube by #421-001's and
 // #430-001's set screws: #430-002's counterbore floor (own 27.5) on #421-002's journal end (-42.5),
 // the second spacer on #430-002's far face (19.0), and #430-001's top face (32) on that spacer. The
-// tube's lower end is 3.1 below #421-001's hub end (008.7 step 9).
+// tube's lower end is 3.1 below #421-001's hub end (008.7); its upper end is flush with the Front
+// Panel's upper MR128, and the assert below holds that span to the tube's cut length.
 SEAT_FLOOR  = -0.150;                           // #420-001 S1's floor
 SPACER_H    = 1.350;                            // #421-006 revised: 1.800 less STACK_TRIM
 CAP_FLOOR   = CAP_Z + 4.000;                    // #420-002 B2's floor
@@ -86,23 +99,33 @@ EXT_OUTER_Z = SPACER_B_Z + SPACER_H + 32.000;   // #430-001, end for end
 SPACER_Z    = [SPACER_A_Z, SPACER_B_Z];
 assert(abs(INT_INNER_Z - 16.500 - SEAT_FLOOR) < 1e-6, "the Cap-to-6703 chain does not close");
 
-TUBE        = [8.000, 6.000, 113.000, INT_OUTER_Z + 17.500 - 3.100];   // C-507: OD, ID, length, lower end z
-// Each bearing's lower face. 6807s: on the halves' pocket lips, under 410-002's shoulders (14, 44).
-// 6703s: the hub's on S1's floor; two on 410-002's lower pocket floor (12.5) and one on its upper
-// (45.5) (008.7 step 7). MR128s: the Cap's on its pocket floor; the other on #421-002's B2 floor
-// (own 25.8).
+PANEL_Z     = AI_Z[1] - under_face();   // #430-003: its z 0, half B's underside
+TUBE        = [8.000, 6.000, 124.000, INT_OUTER_Z + 17.500 - 3.100];   // C-507: OD, ID, length, lower end z
+assert(abs(TUBE[3] + TUBE[2] - (PANEL_Z + panel_tube_end())) < 1e-6,
+       str("the stainless tube's ", TUBE[2], " mm does not end flush with the Front Panel's upper MR128"));
+// Each bearing's lower face. 6807s: on the halves' pocket floors (half A's on the shim), under
+// 410-002's shoulders (14, 44). 6703s: the hub's on S1's floor; two on 410-002's lower pocket floor
+// (12.5) and one on its upper (45.5) (008.7 step 7). MR128s: the Cap's on its pocket floor; one on
+// #421-002's B2 floor (own 25.8); one on #430-002's B1 floor; two in the Front Panel.
 B6807_Z     = [7.000, 44.000];
 B6703_Z     = [SEAT_FLOOR, 12.500 - 2 * B6703[2], 12.500 - B6703[2], 45.500];
-MR128_Z     = [CAP_FLOOR, INT_INNER_Z - 25.800 - MR128[2]];
+MR128_Z     = [CAP_FLOOR, INT_INNER_Z - 25.800 - MR128[2], EXT_INNER_Z - ext_inner_mr128_floor(),
+               PANEL_Z + panel_bearing_z()[0], PANEL_Z + panel_bearing_z()[1]];
+SHIM        = 0.300;                    // #410-007 under half A's 6807, the set's middle ring
+assert(abs(AI_Z[0] + pocket_floor_z() - shim_room() + SHIM - B6807_Z[0]) < 1e-6,
+       "half A's 6807 does not stand on the shim on its pocket's floor");
 
-C502        = [2.337, 5.588];       // the 48 mm strakes' section: radial, tangential
-C502_AT     = [34.016, [54, 126, -54, -126], 48.000];   // #410-001 S1: r, angles in its frame, length
-C503        = [1.450, 4.500, 81.000];   // the 81 mm strakes: radial, tangential, length
+C502        = [2.337, 5.588];           // the block strakes' section: radial, tangential
+C503        = [1.450, 4.500, 80.600];   // the inner channel's strakes: radial, tangential, length (#421-004)
 C503_AT     = [7.091, [90, 210, 330]];  // #421-002 S1: r, angles in its frame
-ROD         = [3.000, 15.250, -30.000, 57.000];   // M3 all-thread: Ø, centre r, lower and upper z
+C503_BAY    = [SPACER_A_Z, SPACER_B_Z]; // the spacers' faces that trap them, z
+ROD         = [3.000, 15.250, -30.000]; // M3 all-thread: Ø, centre r, lower z
+ROD_TOP     = DISK_Z + fastener_washer_h("M3") + fastener_nut_h("M3", thin = true);   // flush with its jam nut
 
 L3_TUBE     = [22.000, 20.070, 28.500, -25.000, 40.000];   // C-505: OD, ID, butt x, axis z, stub length
-L2_TUBE     = [28.750, 26.213, -37.500, 29.000, 40.000];   // C-504: OD, ID, butt x, axis z, stub length
+// C-504's elbow end stops 1.0 short of the halves' blind end (x -37.5): its datum is the Arm Body's
+// socket floor (specs/004.1 row 9), and this end slides in the channel under the collar.
+L2_TUBE     = [28.750, 26.213, -38.500, 29.000, 40.000];   // C-504: OD, ID, end x, axis z, stub length
 
 // --- Frames -----------------------------------------------------------------------------------
 module flip() rotate([180, 0, 0]) children();
@@ -115,6 +138,11 @@ module spacer_frame(k)   translate([0, 0, SPACER_Z[k]]) if (k == 0) flip() child
 module int_inner_frame() translate([0, 0, INT_INNER_Z]) flip() children();
 module ext_inner_frame() translate([0, 0, EXT_INNER_Z]) flip() children();
 module ext_outer_frame() translate([0, 0, EXT_OUTER_Z]) flip() children();
+module panel_frame()     translate([0, 0, PANEL_Z]) children();
+// The L2 collar's frame (410-008's): its z = 0 on the halves' groove's inner face, its +Z out along
+// -X, its +Y (the ears) up toward half B.
+module collar_frame() multmatrix([[0, 0, -1, groove_y()[1]], [-1, 0, 0, 0], [0, 1, 0, AI_Z[0] + seat_z()], [0, 0, 0, 1]])
+    children();
 
 // --- Parts ------------------------------------------------------------------------------------
 module printed(id) import(str("out/asm/", id, ".stl"), convexity = 10);
@@ -122,7 +150,7 @@ module printed(id) import(str("out/asm/", id, ".stl"), convexity = 10);
 module hub()        color("#d4ad6b") printed("420-001");
 module cap()        color("#c98a3a") cap_frame() printed("420-002");
 module ai_a()       color("#9aa7b4") ai_frame(0) printed("410-001");
-module ai_b()       color("#8795a3") ai_frame(1) printed("410-001");
+module ai_b()       color("#8795a3") ai_frame(1) printed("410-001-B");
 module belt_pulley() color("#2f6db5") pulley_frame() printed("410-002");
 module code_disk()  color("#5c8fd6") disk_frame() printed("410-003");
 module int_outer()  color("#e0a458") int_outer_frame() printed("421-001");
@@ -131,22 +159,59 @@ module spacer_a()   color("#e8c87a") spacer_frame(0) printed("421-006");
 module spacer_b()   color("#e8c87a") spacer_frame(1) printed("421-006");
 module ext_inner()  color("#6a9d58") ext_inner_frame() printed("430-002");
 module ext_outer()  color("#d08c3a") ext_outer_frame() printed("430-001");
+module front_panel_part() color("#a7b8c9") panel_frame() printed("430-003");
+module l2_collar()  color("#c7a76b") collar_frame() printed("410-008");
+module shim()       color("#e0d8c0") ai_frame(0) translate([0, 0, pocket_floor_z() - shim_room()]) printed("410-007");
+
+// --- Fasteners, each in its sub-component's frame ----------------------------------------------
+FASTENER_COLOR = "#6f7782";
+// B1: the four face bolts, heads on half A's seats, nuts on half B's (410-001's JOINTS).
+module ai_bolts() color(FASTENER_COLOR) {
+    for (p = bolt_at()) ai_frame(0) translate([p.x, p.y, bolt_seat()]) mirror([0, 0, 1]) screw(bolt_size(), bolt_l());
+    for (i = [0 : 3]) let(p = bolt_at()[i]) ai_frame(1) translate([p.x, p.y, nut_seat()]) mirror([0, 0, 1])
+        rotate(bolt_turn()[i]) nut(bolt_size(), ribbed = true);
+}
+// The collar's two clamp screws and nuts.
+module collar_fasteners() color(FASTENER_COLOR) collar_frame() elbow_collar_hardware();
+// The Front Panel's two M3 x 8, heads on its foot, nuts on half B's B3 seats.
+module panel_fasteners() color(FASTENER_COLOR) {
+    for (p = panel_screw_at()) panel_frame() translate([p.x, p.y, panel_foot_t()]) screw("M3", panel_screw_l());
+    for (p = panel_nut_at()) ai_frame(1) translate([p.x, p.y, panel_nut_seat()]) rotate(p.x > 0 ? 0 : 180) nut("M3", ribbed = true);
+}
+// The set screws (M3 x 6, cup point) on the stainless tube, through their nuts: three in each
+// outer-channel pulley, the nut's bearing face on its trap's outer face.
+SET_SCREW_L = 6;
+module set_screws(at, slots) for (k = [0 : 2]) rotate(slots[0] + k * slots[1]) {
+    translate(at) rotate([0, -90, 0]) nut("M3");
+    translate([TUBE[0] / 2 + SET_SCREW_L, 0, at.z]) rotate([0, 90, 0]) set_screw("M3", SET_SCREW_L, "cup");
+}
+module int_outer_fasteners() color(FASTENER_COLOR) int_outer_frame() set_screws(int_outer_set_nut(), int_outer_set_slots());
+module ext_outer_fasteners() color(FASTENER_COLOR) ext_outer_frame() set_screws(ext_outer_set_nut(), ext_outer_set_slots());
+// Each rod's washer and thin jam nut on the code disk's flat face (008.7).
+module rod_nuts() color(FASTENER_COLOR) for (a = [0 : 90 : 270]) rotate(a) translate([ROD[1], 0, DISK_Z]) {
+    washer("M3");
+    translate([0, 0, fastener_washer_h("M3")]) nut("M3", thin = true);
+}
 
 module tube(od, id, h) difference() { cylinder(d = od, h = h); translate([0, 0, -1]) cylinder(d = id, h = h + 2); }
 
 module shaft() color("#b8bcc0") translate([0, 0, TUBE[3]]) tube(TUBE[0], TUBE[1], TUBE[2]);
 
-// The four 48 mm C-502 strakes, in the halves' slots, end to end with the bonded pair.
-module strakes_ai() color("#303030") ai_frame(0) for (a = C502_AT[1]) rotate(a)
-    translate([C502_AT[0] - C502[0] / 2, -C502[1] / 2, 0]) cube([C502[0], C502[1], C502_AT[2]]);
+// The two 45 mm C-502 strakes (#410-004) in the block's blind slots, centred between the seated
+// halves' slot floors.
+module strakes_ai() let(s = block_strakes(), z0 = s[4] + (2 * (seat_z() - s[4]) - s[3]) / 2)
+    color("#303030") ai_frame(0) for (a = s[1]) rotate(a)
+        translate([s[0] - C502[0] / 2, -C502[1] / 2, z0]) cube([C502[0], C502[1], s[3]]);
 
-// The three 81 mm C-503 strakes, flush with the Internal Inner Pulley's band face.
-module strakes_inner() color("#303030") int_inner_frame() for (a = C503_AT[1]) rotate(a)
-    translate([C503_AT[0] - C503[0] / 2, -C503[1] / 2, 30.000 - C503[2]]) cube([C503[0], C503[1], C503[2]]);
+// The three 80.6 mm C-503 strakes (#421-004), centred between the spacers' faces that trap them.
+module strakes_inner() let(z0 = (C503_BAY[0] + C503_BAY[1] - C503[2]) / 2)
+    color("#303030") for (a = C503_AT[1]) int_inner_frame() rotate(a) let(r = C503_AT[0])
+        translate([r - C503[0] / 2, -C503[1] / 2, INT_INNER_Z - z0 - C503[2]]) cube([C503[0], C503[1], C503[2]]);
 
-// The four M3 all-thread rods, threaded into the hub and out through the code disk.
+// The four M3 all-thread rods, from their lower anchor in the hub out through the code disk to
+// their jam nuts.
 module rods() color("#707070") for (a = [0 : 90 : 270]) rotate(a)
-    translate([ROD[1], 0, ROD[2]]) cylinder(d = ROD[0], h = ROD[3] - ROD[2], $fn = 24);
+    translate([ROD[1], 0, ROD[2]]) cylinder(d = ROD[0], h = ROD_TOP - ROD[2], $fn = 24);
 
 // Square CF tube stubs, square to Y and Z: C-505 on the spigot to the counterbore's floor, C-504
 // in the halves' channel to its blind end.
@@ -183,7 +248,7 @@ module race(b, race, z0, $fn = RACE_FN) translate([0, 0, z0]) {
 }
 
 BEARINGS = ["b6807_a", "b6807_b", "b6703_hub", "b6703_lower_a", "b6703_lower_b", "b6703_upper",
-            "mr128_cap", "mr128_inner"];
+            "mr128_cap", "mr128_inner", "mr128_ext", "mr128_panel_a", "mr128_panel_b"];
 function bearing_of(b) =
     b == "b6807_a"       ? [B6807, B6807_Z[0]] :
     b == "b6807_b"       ? [B6807, B6807_Z[1]] :
@@ -192,7 +257,10 @@ function bearing_of(b) =
     b == "b6703_lower_b" ? [B6703, B6703_Z[2]] :
     b == "b6703_upper"   ? [B6703, B6703_Z[3]] :
     b == "mr128_cap"     ? [MR128, MR128_Z[0]] :
-                           [MR128, MR128_Z[1]];
+    b == "mr128_inner"   ? [MR128, MR128_Z[1]] :
+    b == "mr128_ext"     ? [MR128, MR128_Z[2]] :
+    b == "mr128_panel_a" ? [MR128, MR128_Z[3]] :
+                           [MR128, MR128_Z[4]];
 RACE_PARTS = [for (b = BEARINGS, r = RACES) str(b, "_", r)];   // `part` only, not in PARTS
 
 module bearing_in(b, r) let (s = bearing_of(b)) race(s[0], r, s[1]);
@@ -201,7 +269,9 @@ module bearing(b) color("#dcdcdc") for (r = RACES) bearing_in(b, r);
 PARTS = ["hub", "cap", "ai_a", "ai_b", "belt_pulley", "code_disk", "int_outer", "int_inner",
          "spacer_a", "spacer_b", "ext_inner", "ext_outer", "shaft", "strakes_ai", "strakes_inner",
          "rods", "l3_tube", "l2_tube", "b6807_a", "b6807_b", "b6703_hub", "b6703_lower_a",
-         "b6703_lower_b", "b6703_upper", "mr128_cap", "mr128_inner", "pinch_pad", "pinch_fasteners"];
+         "b6703_lower_b", "b6703_upper", "mr128_cap", "mr128_inner", "mr128_ext", "mr128_panel_a",
+         "mr128_panel_b", "pinch_pad", "pinch_fasteners", "shim", "l2_collar", "front_panel", "ai_bolts",
+         "collar_fasteners", "panel_fasteners", "int_outer_fasteners", "ext_outer_fasteners", "rod_nuts"];
 
 module draw(p) {
   if (p == "hub")           hub();
@@ -224,6 +294,15 @@ module draw(p) {
   if (p == "l2_tube")       l2_tube();
   if (p == "pinch_pad")     pinch_pad();
   if (p == "pinch_fasteners") pinch_fasteners();
+  if (p == "shim")          shim();
+  if (p == "l2_collar")     l2_collar();
+  if (p == "front_panel")   front_panel_part();
+  if (p == "ai_bolts")      ai_bolts();
+  if (p == "collar_fasteners") collar_fasteners();
+  if (p == "panel_fasteners") panel_fasteners();
+  if (p == "int_outer_fasteners") int_outer_fasteners();
+  if (p == "ext_outer_fasteners") ext_outer_fasteners();
+  if (p == "rod_nuts")      rod_nuts();
   for (b = BEARINGS) if (p == b) bearing(b);
   for (b = BEARINGS, r = RACES) if (p == str(b, "_", r)) color("#dcdcdc") bearing_in(b, r);
 }

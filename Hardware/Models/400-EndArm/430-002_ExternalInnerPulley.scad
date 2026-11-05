@@ -1,9 +1,10 @@
 // #430-002 External Inner Pulley — parametric source.
 // The inner channel's stage-1 driven pulley at the elbow: 90T in "previous",
-// 108T in "revised" (DC-12). It slides onto the stainless tube (008.7 step 21)
-// and takes the Internal Inner Pulley's three C-503 strakes in its slots, which
-// carry its drive across the elbow. The shared definition, and what each
-// configuration builds, is in external_pulley.scad.
+// 108T in "revised" (DC-12). It turns on the stainless tube on an MR128 in its
+// B1 (revised; 008.7) and takes the Internal Inner Pulley's three C-503
+// strakes in its slots, which carry its drive across the elbow (specs/004.1 row
+// 15). The shared definition, and what each configuration builds, is in
+// external_pulley.scad.
 //
 // FRAME. The axis is +Z through the origin, the rim's lower face at z 19.0 and
 // the hub's top at z 35.5, the frame the End Arm group's J3-axis parts share.
@@ -51,10 +52,35 @@
 //                                                             parts; the
 //                                                             reference is line
 //                                                             to line)
+//     B1, on an MR128's Ø12 OD                                press: the
+//                                                             reference's pocket
+//                                                             is the seat, which
+//                                                             no step filled; its
+//                                                             cone becomes a flat
+//                                                             floor under the
+//                                                             outer race, relieved
+//                                                             FIT_RUN deep inside
+//                                                             FIT_SLIP past the
+//                                                             outer race's land,
+//                                                             as the Cap's B2; the
+//                                                             floor at z 23.0, so
+//                                                             the bearing's face
+//                                                             stands FIT_RUN inside
+//                                                             H1's face, which the
+//                                                             Pulley Spacer bears on
+//     S1, on the C-503 strake (1.45 x 4.50)                   press, both ways
+//                                                             (the reference's
+//                                                             slot stood 0.25 a
+//                                                             side, +-2 deg of
+//                                                             play with no epoxy).
+//                                                             Its inner face
+//                                                             stands 0.27 off B1
+//                                                             over B1's depth: the
+//                                                             strakes' radius is
+//                                                             #421-002's too
 //
-// S1 takes the C-503 strakes (1.45 x 4.50) of #421-002 with at least 0.25 a
-// side, and B1's Ø9.0 stands 0.5 a side off the Ø8 stainless tube, the running
-// clearance; both keep their size.
+// Below B1, the Ø9.0 bore stands 0.5 a side off the Ø8 stainless tube, the
+// running clearance, and keeps its size.
 
 include <external_pulley.scad>
 
@@ -84,13 +110,26 @@ SLOT      = [7.091, 5.000, 2.000, 0.250, 8.600];
                                                //     mouth chamfer into B2's floor,
                                                //     the radius that clips its corners
 SLOT_PLAIN = [0, -1, 0];                       // S1: each slot's unchamfered side, by k
+STRAKE    = [1.450, 4.500];                    // C-503: radial, tangential
+MR128     = [12.000, 5.333, 3.500];            // its OD, its outer race's land (d + 2 (D - d) / 3), its width
+
+FITS      = fit_clearances(config);
+function slot() = config == "previous" ? [SLOT[2], SLOT[1]] : [fit_bore(STRAKE[0], FITS[1]), fit_bore(STRAKE[1], FITS[1])];
+function seat_r() = fit_bore(MR128[0], FITS[1]) / 2;   // B1 revised
+// B1 revised: the MR128's seat, z, so the bearing's face stands FIT_RUN inside H1's face at z 19,
+// which the second Pulley Spacer's flange bears on (it turns with the other channel).
+function ext_inner_mr128_floor() = HUB[1] + MR128[2] + FIT_RUN;
+// B1 revised, from its mouth in: the seat's wall to its floor, the floor in to the relief, the
+// relief down to the bore.
+function seat_profile() = let(b = BORE, f = ext_inner_mr128_floor(), rl = MR128[1] + FITS[0], zr = f + FITS[2])
+    [[b[2] / 2, zr], [rl, zr], [rl, f], [seat_r(), f]];
 
 function body_profile() =
     let (rc = REF_ROOT_R - ROOT_CLEAR, f = FLANGES, b = BORE)
-    [[b[0] / 2, HUB[1]], [f[0], HUB[1]], [f[0], f[1]], [REF_TIP_R, f[2]], [rc, f[2]],
+    concat([[config == "previous" ? b[0] / 2 : seat_r(), HUB[1]], [f[0], HUB[1]], [f[0], f[1]], [REF_TIP_R, f[2]], [rc, f[2]],
      [rc, f[3]], [REF_TIP_R, f[3]], [f[0], f[4]], [f[0], WEB_TOP], [HUB[0], WEB_TOP],
      [HUB[0], HUB[2]], [counterbore_d() / 2, HUB[2]], [counterbore_d() / 2, b[4]],
-     [b[2] / 2, b[4]], [b[2] / 2, b[3]], [b[0] / 2, b[1]]];
+     [b[2] / 2, b[4]]], config == "previous" ? [[b[2] / 2, b[3]], [b[0] / 2, b[1]]] : seat_profile());
 
 // The 90T pulley.
 module body() {
@@ -102,7 +141,7 @@ module body() {
         for (k = [0 : 2]) rotate(WINDOW_AT[0] + k * WINDOW_AT[1]) {
             translate([0, 0, HUB[1] - 1]) linear_extrude(WEB_TOP - HUB[1] + 2) pulley_window_2d(WINDOW);
             translate([SLOT[0], 0, (HUB[1] - 1 + BORE[4] + 1) / 2])
-                cube([SLOT[2], SLOT[1], BORE[4] - HUB[1] + 2], center = true);
+                cube([slot()[0], slot()[1], BORE[4] - HUB[1] + 2], center = true);
             mouth_chamfer(SLOT_PLAIN[k]);
         }
     }
@@ -113,13 +152,13 @@ module body() {
 // floor, but not on a plain side (-1 for -Y), its outer corners clipped.
 module mouth_chamfer(plain) {
     c = SLOT[3] + epsilon;
-    y0 = -SLOT[1] / 2 - (plain == -1 ? 0 : c);
-    y1 = SLOT[1] / 2 + c;
+    y0 = -slot()[1] / 2 - (plain == -1 ? 0 : c);
+    y1 = slot()[1] / 2 + c;
     intersection() {
         cylinder(r = SLOT[4], h = 2 * BORE[4]);
         translate([SLOT[0], 0, BORE[4]]) hull() {
-            translate([0, 0, -SLOT[3]]) cube([SLOT[2], SLOT[1], epsilon], center = true);
-            translate([-SLOT[2] / 2 - c, y0, epsilon]) cube([SLOT[2] + 2 * c, y1 - y0, epsilon]);
+            translate([0, 0, -SLOT[3]]) cube([slot()[0], slot()[1], epsilon], center = true);
+            translate([-slot()[0] / 2 - c, y0, epsilon]) cube([slot()[0] + 2 * c, y1 - y0, epsilon]);
         }
     }
 }

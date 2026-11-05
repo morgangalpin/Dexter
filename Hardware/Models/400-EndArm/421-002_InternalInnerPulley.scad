@@ -1,9 +1,10 @@
 // #421-002 Internal Inner Pulley — parametric source.
 // The inner channel's stage-2 driver: a 40T GT2 pulley on a long tube. Three
-// C-503 strakes are epoxied into its slots (008.7 step 6) and carry the drive
-// across the elbow from the New Belt Pulley; the tube is the inner race seat
-// of the 6703 that supports it there (specs/004 § Wrist and differential), and
-// the stainless tube of the outer channel runs through its bore.
+// C-503 strakes sit dry in its slots, trapped end to end between the two Pulley
+// Spacers (008.7; specs/004.1 row 15), and carry the drive across the elbow
+// from the External Inner Pulley; the tube is the inner race seat of the 6703
+// that supports it there (specs/004 § Wrist and differential), and the
+// stainless tube of the outer channel runs through its bore.
 //
 //   config = "previous" — a faithful recreation of the reference mesh
 //                         (../Reference/meshes/400-EndArm/), in that mesh's
@@ -53,9 +54,13 @@
 //
 //     J1, in the 6703's 17 mm bore            press
 //     B2, on the MR128's Ø12 OD               press
-//     S1, on the C-503 strake (1.45 x 4.50)   press; the reference's slot
-//                                             already stands 0.25 off it a
-//                                             side, so it keeps its size
+//     S1, on the C-503 strake (1.45 x 4.50)   press, both ways: the reference's
+//                                             slot stood 0.25 off it a side,
+//                                             which with no epoxy is +-2 deg of
+//                                             play at r 7.09. Its inner face
+//                                             stands 0.27 off B2 over B2's depth:
+//                                             the strakes' radius is the External
+//                                             Inner Pulley's too, so it cannot move
 //     B1, round the Ø8 stainless tube         the reference's bore stands 0.5
 //                                             off it a side, which is the
 //                                             running clearance; it keeps its
@@ -90,10 +95,12 @@ SLOT       = [7.091, 5.000, 2.000];      // S1: centre r, tangential width, radi
 SLOT_AT    = [90, 120];                  // S1: first angle, pitch
 BEARING_ID = 17.000;              // 6703
 MR128_OD   = 12.000;
+STRAKE     = [1.450, 4.500];          // C-503: radial, tangential
 
 FITS = fit_clearances(config);
 function journal_d() = min(JOURNAL[0], fit_pin(BEARING_ID, FITS[1]));
 function pocket_d()  = max(POCKET[0], fit_bore(MR128_OD, FITS[1]));
+function slot()      = config == "previous" ? [SLOT[2], SLOT[1]] : [fit_bore(STRAKE[0], FITS[1]), fit_bore(STRAKE[1], FITS[1])];
 
 // The meridional outline [r, z], bore included; the band at the grooves'
 // bottom less ROOT_CLEAR, under the tooth ring.
@@ -119,7 +126,7 @@ module tooth_ring() {
 // One slot, on +X, run out past both end faces.
 module slot_cutter() {
     translate([SLOT[0], 0, (BOTTOM + TOP) / 2])
-        cube([SLOT[2], SLOT[1], TOP - BOTTOM + 2], center = true);
+        cube([slot()[0], slot()[1], TOP - BOTTOM + 2], center = true);
 }
 
 module internal_inner_pulley() {
