@@ -287,7 +287,7 @@ gt2_pulley.scad,(all),3111,,0d476ed9b53591d7bc5d5a72a62545798ccc41b0f1de9df08aa8
 print_fit.scad,(all),2290,,ebf0310f423264c8f7dc13509d01c6a6d55d80800870ff46d4d244d7c161b1e5
 render-check/Cargo.toml,(all),205,,42d9b47593b1c7d4932a6b342bec0fed421f94346634091272b8094ff9f76d10
 render-check/src/lib.rs,(all),19307,,780d0bdd2807f4e13bd08900d93de9516d6b46635c8e35882532d1872bfe2c8d
-robot_assembly.scad,(all),35813,,01a7dbc23c0d252e6c056de5770e09acd348babaa534e1a7e945ca66a505215f
+robot_assembly.scad,(all),37573,,d199f5657620f25b0ea0906ad2e9548e87e288fd1b7a5802dfe19c177422fbf9
 100-Base/100-001_BaseClamp.scad,100-Base,4989,,0f5a97b6c8eebb1a4dc3b81052a062971dbf76fd0d1fd6a20f3a2be59bb62ca1
 100-Base/100-001_BaseClamp.view.json,100-Base,1939,,51dda268cb92c1e7ec6dbdd25dd3dd2306e2d036d2611d5a9a237cb7ef66b8e7
 100-Base/100-002_BaseCodeDisc.scad,100-Base,4867,,aa8e2f55d5bc801c264248643ef98c107f5e14f3643d7af81377dd47de3e0400
@@ -576,7 +576,7 @@ render-check/src/reuse.rs,(all),13002,,f6947ff76fb6fd450ceaefa93cef7cf89debc968c
 950-Tooling/joint_coupon.scad,950-Tooling,7000,,c8addfc6f04fc5de8285c9fd8392b8976dd6d115ba5bfc9ce4e653445ce49777
 joints.scad,(all),48317,,6611a14389489a6718d2ac5aeaaf171295a7eeb7f5cb29fad5d9ccb31d9d6570
 joints_demo.scad,(all),9316,,d5c3d3d4964dd64e3db02af792984d910943f2b51858c2ef0bef4791d3cb0e89
-robot_assembly.view.json,(all),9016,,29d737e5f09e5594618d936fbf0fc85d7fd2b391aa7ab09e5b38defb45f8d0c1
+robot_assembly.view.json,(all),10858,,8b6826c5df80b1c6d68355dd25f3f3d1cb7904c38ec60d9b934ecd19570307d3
 200-ArmBody/200-007_L2TubeCollar.scad,200-ArmBody,691,,6665558a61ffbfdea70778479031951d6c0ce96791cd8a18c1e22f730bcf3c5f
 200-ArmBody/200-008_SpacerTubeCollar.scad,200-ArmBody,964,,e49b7ef71e3a0ccd42363b9a1a0b0b7cb6109af77358bb0de0aade8200b85875
 200-ArmBody/tube_collar.scad,200-ArmBody,6364,,5f7fa4575ad86643779d27e7ede8cd388bedf5407b2971fefce84b70f1fc40be

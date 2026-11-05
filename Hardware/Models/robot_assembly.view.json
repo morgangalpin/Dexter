@@ -21,14 +21,23 @@
       {"id": "l2_tube", "name": "L2 tube, 1 in CF square", "pn": "#200-005", "color": "#202020"}]},
     {"name": "End Arm, L2 side", "role": "fixed to L2, carries J3", "parts": [
       {"id": "ai_a", "name": "Axis Intersection Half, lower", "pn": "#410-001", "color": "#9aa7b4"},
-      {"id": "ai_b", "name": "Axis Intersection Half, upper", "pn": "#410-001", "color": "#8795a3"}]},
+      {"id": "ai_b", "name": "Axis Intersection Half, upper", "pn": "#410-001", "color": "#8795a3"},
+      {"id": "shim", "name": "6807 Shim, under half A's 6807", "pn": "#410-007", "color": "#e0d8c0"},
+      {"id": "elbow_collar", "name": "L2 Elbow Collar", "pn": "#410-008", "color": "#c7a76b"},
+      {"id": "front_panel", "name": "Front Panel, on half B", "pn": "#430-003", "color": "#a7b8c9"},
+      {"id": "panel_mr128s", "name": "Front Panel, two MR128", "color": "#8c99a8"},
+      {"id": "ai_bolts", "name": "Face bolts, 4 × M3 × 40 with nuts", "color": "#6f7782"},
+      {"id": "elbow_collar_fasteners", "name": "Elbow collar screws, 2 × M3 × 10 with nuts", "color": "#6f7782"},
+      {"id": "panel_fasteners", "name": "Front Panel screws, 2 × M3 × 8 with nuts", "color": "#6f7782"}]},
     {"name": "End Arm Hub", "role": "turns on J3", "parts": [
       {"id": "hub", "name": "End Arm Hub", "pn": "#420-001", "color": "#d4ad6b"},
       {"id": "cap", "name": "End Arm Hub Cap", "pn": "#420-002", "color": "#c98a3a"},
       {"id": "belt_pulley", "name": "New Belt Pulley", "pn": "#410-002", "color": "#2f6db5"},
       {"id": "code_disk", "name": "End Arm Code Disk", "pn": "#410-003", "color": "#5c8fd6"},
       {"id": "pinch_pad", "name": "L3 Pinch Pad, under the L3 tube (config revised)", "pn": "#420-004", "color": "#e3b060"},
-      {"id": "pinch_fasteners", "name": "Pinch set screw M3 × 4 and its nut (config revised)", "color": "#6f7782"}]},
+      {"id": "pinch_fasteners", "name": "Pinch set screw M3 × 4 and its nut (config revised)", "color": "#6f7782"},
+      {"id": "tie_rods", "name": "Tie rods, 4 × M3 all-thread × 95.0", "pn": "#410-006", "color": "#707070"},
+      {"id": "rod_nuts", "name": "Tie rod nuts in the Cap, washers and thin nuts at the code disk", "color": "#6f7782"}]},
     {"name": "End Arm, inner channel", "role": "turns on its own bearings", "parts": [
       {"id": "int_inner", "name": "Internal Inner Pulley", "pn": "#421-002", "color": "#7fb069"},
       {"id": "ext_inner", "name": "External Inner Pulley", "pn": "#430-002", "color": "#6a9d58"}]},
@@ -36,7 +45,9 @@
       {"id": "int_outer", "name": "Internal Outer Pulley", "pn": "#421-001", "color": "#e0a458"},
       {"id": "ext_outer", "name": "External Outer Pulley", "pn": "#430-001", "color": "#d08c3a"},
       {"id": "spacer_a", "name": "Pulley Spacer, internal", "pn": "#421-006", "color": "#e8c87a"},
-      {"id": "spacer_b", "name": "Pulley Spacer, external", "pn": "#421-006", "color": "#e8c87a"}]},
+      {"id": "spacer_b", "name": "Pulley Spacer, external", "pn": "#421-006", "color": "#e8c87a"},
+      {"id": "stainless_tube", "name": "Stainless tube, 8 × 6 × 124", "pn": "C-507", "color": "#b8bcc0"},
+      {"id": "outer_set_screws", "name": "Outer pulleys' set screws, 6 × M3 × 6 cup point with nuts", "color": "#6f7782"}]},
     {"name": "L3 tube", "role": "pinched at the End Arm Hub, clamped on Diff Body A's spigot", "parts": [
       {"id": "l3_tube", "name": "L3 tube, 0.75 in CF square", "pn": "#420-003", "color": "#202020"}]},
     {"name": "Differential, Body A", "role": "static, the wrist frame", "parts": [
@@ -50,11 +61,15 @@
     {"name": "Differential, input A", "role": "the CF rod and its bevel", "parts": [
       {"id": "720-002", "name": "Diff Gear Axle", "pn": "#720-002", "color": "#e07b39"},
       {"id": "720-003", "name": "Diff End Pulley", "pn": "#720-003", "color": "#d4ad6b"},
-      {"id": "cf_rod", "name": "CF rod", "pn": "C-506", "color": "#29292e"}]},
+      {"id": "cf_rod", "name": "CF rod, keyed both ends", "pn": "C-506", "color": "#29292e"},
+      {"id": "720-007", "name": "Diff Rod Collars, two", "pn": "#720-007", "color": "#9aa3ad"},
+      {"id": "rod_collar_screws", "name": "Rod collar screws, 2 × M2 × 8 into inserts", "color": "#6f7782"}]},
     {"name": "Differential, input B", "role": "the hollow shaft and its bevel", "parts": [
       {"id": "720-001", "name": "Diff Gear Shaft", "pn": "#720-001", "color": "#c99a4e"},
       {"id": "720-004", "name": "Diff Shaft Pulley", "pn": "#720-004", "color": "#b8873f"},
-      {"id": "brg_shaft", "name": "Shaft end seats, two MR128", "color": "#8c99a8"}]},
+      {"id": "720-008", "name": "Diff Shaft Cap", "pn": "#720-008", "color": "#a87a35"},
+      {"id": "brg_shaft", "name": "Shaft end seats, two MR128", "color": "#8c99a8"},
+      {"id": "shaft_pulley_screw", "name": "Shaft pulley lock, M2 × 10 set screw, nut", "color": "#6f7782"}]},
     {"name": "Differential, output", "role": "the split bevel, turns on J5", "parts": [
       {"id": "710-001", "name": "Split Gear Top", "pn": "#710-001", "color": "#d9b77a"},
       {"id": "710-002", "name": "Split Gear Bottom", "pn": "#710-002", "color": "#c4a265"},
@@ -63,7 +78,9 @@
       {"id": "strakes", "name": "CF strakes, three", "pn": "#710-005", "color": "#29292e"},
       {"id": "brg_split", "name": "Split Gear, two MR128 and a 6703", "color": "#8c99a8"},
       {"id": "thrust_stack", "name": "Needle thrust stack", "color": "#7d8794"},
-      {"id": "brads", "name": "Split Gear brads", "color": "#6f7782"}]},
+      {"id": "split_lock_screws", "name": "Split lock, 4 × M3 × 5 set screws, thin nuts", "color": "#6f7782"},
+      {"id": "strake_pinch_screws", "name": "Strake pinches, 3 × M2 × 3 set screws, nuts", "color": "#6f7782"},
+      {"id": "keeper_screw", "name": "Keeper collar screw, M2 × 8 with nut", "color": "#6f7782"}]},
     {"name": "Reference", "role": "not parts: the joint stations and the CAD cover boxes", "parts": [
       {"id": "frame", "name": "Joint stations and axes", "color": "#e6bf33"},
       {"id": "env_l3_skin", "name": "Forearm skin envelope", "color": "#7389b3", "shown": false},

@@ -129,7 +129,11 @@ use <400-EndArm/410-002_NewBeltPulley.scad>
 use <400-EndArm/410-003_EndArmCodeDisk.scad>
 use <400-EndArm/420-002_EndArmHubCap.scad>
 use <400-EndArm/421-006_PulleySpacer.scad>
-// The End Arm's part frames about J3, from its own assembly (endarm_assembly.scad § STACK).
+use <400-EndArm/410-007_BearingShim.scad>
+use <400-EndArm/410-008_L2ElbowCollar.scad>
+use <400-EndArm/430-003_FrontPanel.scad>
+// The End Arm's part frames about J3, and its hardware, stock and bearings, from its own assembly
+// (endarm_assembly.scad § STACK).
 use <400-EndArm/endarm_assembly.scad>
 // Converted base parts are sources too, drawn in the same configuration.
 use <100-Base/100-001_BaseClamp.scad>
@@ -431,8 +435,27 @@ module place_end_arm() {
         if (drawn("ext_outer"))   ext_outer_frame() external_outer_pulley();
         // The spigot's pinch, which the hub's file places (420-001 § PINCH).
         if (drawn("pinch_pad") && pinch_drawn()) translate(pinch_pad_at()) l3_pinch_pad();
+        // Half A's 6807 shim on its pocket's floor: the set's middle ring, as endarm_assembly draws it.
+        if (drawn("shim"))         ai_frame(0) translate([0, 0, pocket_floor_z() - shim_room()])
+                                       bearing_shim(shim_set()[1]);
+        if (drawn("elbow_collar")) collar_frame() elbow_collar();
+        if (drawn("front_panel"))  panel_frame() front_panel();
     }
     if (drawn("pinch_fasteners") && pinch_drawn()) color(STEEL_C) in_end_arm() pinch_hardware();
+    // The End Arm's hardware, stock and the Front Panel's bearings, each where endarm_assembly.scad
+    // places it: the face bolts, the L2 Elbow Collar's and the Front Panel's screws, the outer
+    // pulleys' set screws, the tie rods (C-508, 95.0) with their nuts in the Cap and at the code
+    // disk, and the stainless tube (C-507, 124) through the Front Panel's two MR128s.
+    color(STEEL_C) in_end_arm() {
+        if (drawn("ai_bolts"))               ai_bolts();
+        if (drawn("elbow_collar_fasteners")) collar_fasteners();
+        if (drawn("panel_fasteners"))        panel_fasteners();
+        if (drawn("outer_set_screws"))       { int_outer_fasteners(); ext_outer_fasteners(); }
+        if (drawn("tie_rods"))               rods();
+        if (drawn("rod_nuts"))               rod_nuts();
+        if (drawn("panel_mr128s"))           { bearing("mr128_panel_a"); bearing("mr128_panel_b"); }
+    }
+    if (drawn("stainless_tube")) color(STEEL_C) in_end_arm() shaft();
 }
 
 // The differential. The transform is the one wrist_matrix states and nothing
@@ -525,10 +548,12 @@ module place_envelopes() {
 BASE_PARTS    = ["base_mount", "base_clamp", "stator_holder", "base_long"];
 END_ARM_PARTS = ["hub", "ai_a", "ai_b", "belt_pulley", "code_disk", "cap",
                  "int_outer", "int_inner", "spacer_a", "spacer_b",
-                 "ext_inner", "ext_outer", "pinch_pad", "pinch_fasteners"];
+                 "ext_inner", "ext_outer", "pinch_pad", "pinch_fasteners",
+                 "shim", "elbow_collar", "front_panel", "ai_bolts", "elbow_collar_fasteners",
+                 "panel_fasteners", "outer_set_screws", "tie_rods", "rod_nuts", "panel_mr128s"];
 ARM_BODY_PARTS = ["arm_body", "l2_collar", "spacer_collar", "collar_fasteners"];
 PRINTED_PARTS = concat(BASE_PARTS, ["main_pivot"], ARM_BODY_PARTS, END_ARM_PARTS);
-STOCK_PARTS   = ["l2_tube", "l3_tube", "spacer_tube"];
+STOCK_PARTS   = ["l2_tube", "l3_tube", "spacer_tube", "stainless_tube"];
 ENV_PARTS     = ["env_diff_cover", "env_diff_cap", "env_gripper", "env_l3_skin",
                  "env_j3_cover"];
 DIFF_PARTS    = diff_parts();
