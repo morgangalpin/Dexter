@@ -1692,7 +1692,18 @@ anything version 3 does not independently specify
   [009 § Fastened joints](specs/009-Design-Completion.md#fastened-joints),
   [009.1 § 3.3](specs/009.1-Performance-Characterization-Protocol.md#test-33-j3-drive-stack); the parts
   `#510-001`, `#511-001`, `#520-001` and `#520-007` Ex Gear Tube Collar (new), and the external gear and
-  robot assemblies.
+  robot assemblies;
+  B5: [004.1](specs/004.1-Joints.md#differential-j4-j5) rows 22–28a,
+  [007 § 007.6](specs/007-Bill-of-Materials.md#0076-differential) and
+  [§ Aggregate](specs/007-Bill-of-Materials.md#aggregate-hardware-quantities-whole-robot),
+  [007.1 §5](specs/007.1-Parts-Catalog.md#5-structural-composites-and-metal-stock),
+  [§6](specs/007.1-Parts-Catalog.md#6-fasteners) and [§8](specs/007.1-Parts-Catalog.md#8-consumables-and-tooling),
+  [007.2](specs/007.2-Printed-Parts.md), [008.6](specs/008-Assembly.md#0086-differential) steps 4–21,
+  [009 § Fastened joints](specs/009-Design-Completion.md#fastened-joints),
+  [`Hardware/Models/PART-INDEX.md`](Hardware/Models/PART-INDEX.md) and
+  [`Hardware/Models/README.md`](Hardware/Models/README.md); the parts `#710-001`, `#710-002`, `#710-003`,
+  `#720-001` to `#720-004`, `#720-007` Diff Rod Collar (new), `#720-008` Diff Shaft Cap (new),
+  `#730-002` and `diff_params.scad`, and the differential and robot assemblies.
 - **Was:** 36 interfaces held by adhesive: 28 epoxy bonds (CF tubes in sockets, strakes in slots, motors
   in their end caps, end caps on the Main Pivot, the elbow halves, nuts in traps, pulleys on rods), 5
   cyanoacrylate and 3 hot glue. Tube lengths were set in glue rigs, and replacing a motor, bearing or link
@@ -1754,6 +1765,13 @@ anything version 3 does not independently specify
   the strakes' long edges are chamfered to clear the 6810 bores and the Flex Spline Attach's notch
   fillets. The Mount's spacer channel and strake slots go to press, its floor bosses grow to back the
   lower 6810, and `mesh-520-001`'s two pinch defects are fixed in `revised`.
+
+  **B5, the differential** (register #22–#28a): nothing is bonded. The Split Gear's halves are clocked by
+  four M3 set screws through trapped thin nuts (no nails, cyanoacrylate or zip ties); the strakes are
+  pinched by M2 set screws; `#720-004` is held by an M2 set screw; the rod's ends are keyed in sawn slots
+  and clamped by two new `#720-007` collars, which hold the rod between the MR128s (rod 101.5 mm); the Diff
+  Keeper `#710-003` is a printed slit collar; the new `#720-008` Diff Shaft Cap holds Body B on the Diff
+  Gear Shaft.
 - **Driver:** serviceability: a robot that is maintained has to come apart.
 - **Status:** `[TBD]` until every register row is fastened
   ([DC-22](specs/009-Design-Completion.md#fastened-joints)).

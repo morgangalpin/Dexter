@@ -839,7 +839,27 @@ replaces each with a fastened joint. Also open:
 - the residual between Diff Body A's spigot axis and the L3 tube's, which
   [004 § Differential interface](004-Mechanical-Architecture.md#differential-interface) states, against
   the spigot's slip clearance in the tube (#21), which is smaller: `robot_assembly.scad` draws the L3 Lap
-  Collar overlapping the tube by the difference. Confirm the two axes on the build.
+  Collar overlapping the tube by the difference. Confirm the two axes on the build;
+- the differential's wiring path: the tool wires run through Diff Body B's channels and out of the Diff
+  Gear Shaft's sides ([008.6](008-Assembly.md#0086-differential) step 14), but
+  [C-506](007.1-Parts-Catalog.md#c-506--carbon-fibre-round-tube-8-mm-od--6-mm-id) and `diff_params.scad`
+  name the CF rod's bore as the path. The rod's bore is kept open either way (#26, #27);
+- the CF rod's pulley-end tip stands at robot z 69.9, 4.87 mm above `ENV_L3_SKIN`'s top (65.001): the
+  rod's axle end grew 5.5 mm for its collar (#27), and its pulley end did not;
+- [007.6](007-Bill-of-Materials.md#0076-differential) lists three `#642-005` M3 × 6 set screws that no
+  step places;
+- what Diff Body A's two M3 screws at x −30, y ±8.7 fasten (#28a). They thread bare tap pilots, which
+  become M3 heat-set inserts once their mate is known;
+- the Split Gear Top's four cage windows and recessed band, which nothing uses now that the nails and zip
+  ties are gone (#22, #23);
+- the Rotate Code Disk `#710-004`, which no [008.6](008-Assembly.md#0086-differential) step places and
+  nothing holds toward the Split Gear Top's base (5 mm free);
+- a bench check of the Diff Shaft Cap `#720-008`'s thread (#28a), about 1.5 turns at P1.5 over 2.27 mm,
+  under the cap's snug torque and a pull on Body B;
+- a bench check that a 2 mm slot sawn through the CF rod's 1 mm wall holds its width, and that the Diff
+  End Pulley's and the Diff Gear Axle's lugs, at about 21 MPa in shear, survive a stall (#26, #27);
+- a bench check that the Diff Keeper's clamp does not crush Diff Body B's 0.95 mm tube wall before it
+  holds the thrust stack's 150–180 N (#28).
 
 **Definition of done:** every register row names a fastened joint, or records why it stays as it is;
 each joint is drawn in its group assembly and passes that assembly's clash check; [008](008-Assembly.md)

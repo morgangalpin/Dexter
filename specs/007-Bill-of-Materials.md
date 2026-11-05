@@ -176,7 +176,9 @@ parts list realizes the previous version's differential, built as a working subs
 | #720-002 | Diff Gear Axle | 3D print | 1 | |
 | #720-003 | Diff End Pulley | 3D print | 1 | **80T GT2** per [004 § Wrist](004-Mechanical-Architecture.md#wrist-and-differential-j4j5) |
 | #720-004 | Diff Shaft Pulley | 3D print | 1 | **80T GT2** — the Diff Gear Shaft's input ([DC-12](009-Design-Completion.md#wrist-pulley-rework)) |
-| #720-006 | 96 × 8 × 6 mm CF rod | Fabricate | 1 | |
+| #720-006 | 101.5 × 8 × 6 mm CF rod | Fabricate | 1 | **Was 96.** Slots are sawn in each end at assembly ([008.6](008-Assembly.md#0086-differential) step 16) |
+| #720-007 | Diff Rod Collar | 3D print | 2 | Hold the rod between the shaft's two MR128s ([004.1](004.1-Joints.md#differential-j4-j5) rows 26–27) |
+| #720-008 | Diff Shaft Cap | 3D print | 1 | Holds Body B on the Diff Gear Shaft ([004.1](004.1-Joints.md#differential-j4-j5) row 28a) |
 | #730-001 | Diff Body A | 3D print | 1 | Its spigot takes the L3 tube's far end ([004.1](004.1-Joints.md#links-l2-and-l3) row 21) |
 | #730-002 | Diff Body B | 3D print | 1 | |
 | #730-003 | L3 Lap Collar | 3D print | 1 | Clamps the L3 tube on Body A's spigot ([008.1](008-Assembly.md#0081-tube-spans)) |
@@ -186,12 +188,18 @@ parts list realizes the previous version's differential, built as a working subs
 | #642-005 | M3 × 6 mm set screws | Off the shelf | 3 | |
 | — | M3 × 10 mm bolts | Off the shelf | 2 | Across the L3 Lap Collar's slit ([C-609](007.1-Parts-Catalog.md#6-fasteners)) |
 | #660-002 | M3 nuts | Off the shelf | 2 | In the collar's far ear |
-| #680-001 | 1" #19 finishing nail | Off the shelf | 4 | Locking dowels |
+| — | M3 × 5 mm set screws (grub, flat point) | Off the shelf | 4 | The Split Gear's split lock ([C-629](007.1-Parts-Catalog.md#6-fasteners)) |
+| — | M3 thin nuts | Off the shelf | 4 | The split lock's, trapped on the Split Gear Top's bore face ([C-624](007.1-Parts-Catalog.md#6-fasteners)) |
+| — | M2 × 3 mm set screws (grub, flat point) | Off the shelf | 3 | The Split Gear Top's strake pinches ([C-632](007.1-Parts-Catalog.md#6-fasteners)) |
+| — | M2 × 10 mm set screw (grub, flat point) | Off the shelf | 1 | The Diff Shaft Pulley's band lock ([C-633](007.1-Parts-Catalog.md#6-fasteners)) |
+| — | M2 × 8 mm socket head screws | Off the shelf | 3 | Two Diff Rod Collars and the Diff Keeper ([C-634](007.1-Parts-Catalog.md#6-fasteners)) |
+| #660-001 | M2 nuts | Off the shelf | 5 | 3 strake pinches, 1 band lock, 1 Diff Keeper |
+| — | M2 heat-set inserts | Off the shelf | 2 | One in each Diff Rod Collar ([C-635](007.1-Parts-Catalog.md#6-fasteners)) |
 
 `#720-005`, five 60 × 4.4 × 1.5 mm CF strakes, is **withdrawn**: no part in this subassembly carries a slot
-that would take one, and no step places them ([DC-11(e)](009-Design-Completion.md#procurement-data)).
-
-Consumables: cyanoacrylate, hot glue, a small zip tie, epoxy.
+that would take one, and no step places them ([DC-11(e)](009-Design-Completion.md#procurement-data)). The
+four `#680-001` #19 finishing nails that locked the Split Gear's halves are **withdrawn**: the split lock's
+set screws replace them ([004.1](004.1-Joints.md#differential-j4-j5) row 22).
 
 ## 007.7 End Arm Hub
 L3 span (J3→J4), axis intersection, internal/external pulleys. The L3 tube length is
@@ -409,10 +417,12 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 
 | Part | Total | Catalog |
 |---|---|---|
-| M2 nuts | 58 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 nuts | 63 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 nuts | 102 | [C-612](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 thin nuts | 5 | [C-624](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 thin nuts | 9 | [C-624](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 heat-set inserts | 2 | [C-635](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 washers | 15 | [C-605](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 × 8 mm bolts | 3 | [C-634](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 washers | 14 | [C-613](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 12 mm bolts | 4 | [C-601](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 16 mm bolts | 22 | [C-602](007.1-Parts-Catalog.md#6-fasteners) |
@@ -420,9 +430,11 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | M2 × 20 mm countersunk bolts | 4 | [C-622](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 4 mm set screws, flat point | 4 | [C-623](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 4 mm set screws, cup point | 3 | [C-627](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 × 3 mm set screws, flat point | 3 | [C-632](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 × 10 mm set screws, flat point | 1 | [C-633](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 4 mm set screws, cup point | 11 | [C-618](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 4 mm set screws, flat point | 1 | [C-628](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 × 5 mm set screws, flat point | 2 | [C-629](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 5 mm set screws, flat point | 6 | [C-629](007.1-Parts-Catalog.md#6-fasteners) |
 | Fan screws, Ø5 × 10 mm self-tapping | 4 | [C-619](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 6 mm set screws | 13 | [C-606](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 8 mm bolts | 13 | [C-607](007.1-Parts-Catalog.md#6-fasteners) |
@@ -435,7 +447,7 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | M6 × 18 mm bolts | 8 | [C-616](007.1-Parts-Catalog.md#6-fasteners) |
 | M6 bolt + 2 washers + nut sets | 4 | [C-615](007.1-Parts-Catalog.md#6-fasteners) |
 | #6 washers | 13 | [C-614](007.1-Parts-Catalog.md#6-fasteners) |
-| 1" #19 finishing nail | 11 | [C-617](007.1-Parts-Catalog.md#6-fasteners) |
+| 1" #19 finishing nail | 7 | [C-617](007.1-Parts-Catalog.md#6-fasteners) |
 | 6703 bearing (17 × 23 × 4) | 11 | [C-404](007.1-Parts-Catalog.md#4-bearings) |
 | 6705 bearing (25 × 32 × 4) | 1 | [C-403](007.1-Parts-Catalog.md#4-bearings) |
 | 6807 bearing (35 × 47 × 7) | 2 | [C-402](007.1-Parts-Catalog.md#4-bearings) |
@@ -450,7 +462,7 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | Dynamixel XL-320 servo | 2 | [C-102](007.1-Parts-Catalog.md#c-102--dynamixel-xl-320-smart-servo) |
 | Optical Board | 5 | [C-703](007.1-Parts-Catalog.md#7-electronics-and-wiring) |
 | 6-pin connector | 10 | [C-708](007.1-Parts-Catalog.md#7-electronics-and-wiring) |
-| 3D printed parts | 122 pieces / 82 distinct | [007.2](007.2-Printed-Parts.md#totals) |
+| 3D printed parts | 125 pieces / 84 distinct | [007.2](007.2-Printed-Parts.md#totals) |
 
 ## Sourcing notes
 
