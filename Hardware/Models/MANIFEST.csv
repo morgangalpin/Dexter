@@ -18,7 +18,7 @@ path,group,bytes,stl_format_triangles,sha256
 200-ArmBody/210-005_LargeBeltDirector.view.json,200-ArmBody,1531,,f23115029e4a5026e996e6fbc0a2c6b8a7371e8818af68f69ffdd08156b5ef8f
 200-ArmBody/arm_body_outline.scad,200-ArmBody,1898,,60d9d564ddb3156513f7a3b0854fa24f1c045208ce701a1e2b5de425d7ee18b9
 200-ArmBody/200-001_ArmBody.scad,200-ArmBody,49063,,5c0b1ce87df045914a7ad0101fac1433da2e79b0a5f1726d155da29bc83f58ab
-200-ArmBody/belt_director.scad,200-ArmBody,7267,,cb693a5b54b90b272b2e48f9e137fc6db1358745bad8a3b307ae85be2d8073d2
+200-ArmBody/belt_director.scad,200-ArmBody,7468,,a6cf1d88b1aa76e4503a894958703e68de0bf8363c2a92d84108db5932fb361d
 400-EndArm/421-002_InternalInnerPulley.dwg,400-EndArm,158400,,ef306ce41e5e7026e18e1d2a894957aebfcccc28e2e0925a3745f4aa84a719e0
 400-EndArm/430-001_ExternalOuterPulley.scad,400-EndArm,9515,,584edc983aadfb2dcfcee6ec6c26ff3974cf3227aaba742913b5873ea380d601
 400-EndArm/430-002_ExternalInnerPulley.scad,400-EndArm,10064,,b6551fddaba3fb6c45f7d95b5dd425ef018532b3ba3b0704016fd484a499c22a
@@ -601,4 +601,4 @@ Reference/superseded/GlueRig_EndArmHubToDiff_B.stl,Reference,67884,binary/1356,6
 400-EndArm/430-003_FrontPanel.scad,400-EndArm,5997,,24d4220ca1204985fc4e913260f90f06439ff1780a6366b9f651ef45d0701c7f
 Reference/superseded/GlueRig_EpoxyHolder.stl,Reference,43484,binary/868,61cbc5552067bf9f9d933854f929b82b85fb23df102bbab83ab257677c4547f8
 Reference/superseded/GlueRig_EpoxyPlunger.stl,Reference,158284,binary/3164,6c33a22238b648c45145ea61bce863ac6011a777b9fc5e33f88c20640620515e
-tour.rs,(all),16103,,d2210a47a006046face31279f411bba7a68157653de7e67439326fbd0ec11822
+tour.rs,(all),38706,,7c8bba01c1bff792be762fbdda8b9b1c5aa45be7962695774b0ada7ee2bb87f6
