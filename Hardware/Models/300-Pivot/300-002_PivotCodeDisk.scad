@@ -66,8 +66,8 @@ include <BOSL2/std.scad>
 include <../joints.scad>
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 // What to draw: the part, or one layer's 2D profile
 layer = "part"; // [part, lower, upper]
 

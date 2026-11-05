@@ -98,8 +98,8 @@ include <../joints.scad>
 use <../end_cap_channel.scad>
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 
 /* [Hidden] */
 // Which part this file draws; #312-001 includes it and names its own.

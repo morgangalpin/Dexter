@@ -60,8 +60,8 @@ include <photo_shroud.scad>
 include <shroud_pivot.scad>
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 // 2D layer to draw alone, for outline checks; "part" draws the part
 layer = "part"; // [part, body, tongue]
 

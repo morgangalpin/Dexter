@@ -48,8 +48,8 @@ use <../c102_servo.scad>
 use <../100-Base/window_round.scad>
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 // What to draw: the part, or the block's 2D section above the ring's foot
 layer = "part"; // [part, B1]
 

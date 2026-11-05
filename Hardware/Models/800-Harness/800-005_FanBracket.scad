@@ -63,8 +63,8 @@ include <../print_fit.scad>
 include <fan_hardware.scad>
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 // What to draw: the part, one 2D profile, or the bought parts in place
 layer = "part"; // [part, plate, lip, boss, pad, fan, screws]
 

@@ -123,8 +123,8 @@ use <c201_spline_seat.scad>
 use <630-004_WaveGenCoupler.scad>
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 // Revised only: how far the hub face and recess drop, mm (J3 only; J1/J2 print at 0)
 hub_drop = 0.000;
 

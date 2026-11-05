@@ -99,8 +99,8 @@ use <../end_cap_channel.scad>
 use <../c101_motor.scad>
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 // Revised only: how far the seat rises into the cap, mm
 seat_raise = 2.000;
 

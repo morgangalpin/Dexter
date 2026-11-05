@@ -129,8 +129,8 @@ include <../joints.scad>
 use <../200-ArmBody/tube_collar.scad>
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 // What to draw: the part, or the plan section at a layer's middle
 layer = "part"; // [part, ring, teardrop, block]
 

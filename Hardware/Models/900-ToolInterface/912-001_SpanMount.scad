@@ -96,8 +96,8 @@ include <../joints.scad>
 use <../c102_servo.scad>
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 // What to draw: the part, or the base plate's or upright plate's 2D outline
 layer = "part"; // [part, F1, V1]
 

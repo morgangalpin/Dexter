@@ -90,8 +90,8 @@ include <../gt2_pulley.scad>
 include <../joints.scad>
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 
 /* [Hidden] */
 $fn = 180;

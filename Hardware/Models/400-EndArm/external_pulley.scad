@@ -21,8 +21,8 @@ include <../gt2_pulley.scad>
 include <../joints.scad>       // which includes print_fit.scad
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised (108T, DC-12)
-config = "previous"; // [previous, revised]
+// Parameter set: revised (108T, DC-12; the default) or previous (reference)
+config = "revised"; // [revised, previous]
 
 /* [Hidden] */
 $fn = 256;

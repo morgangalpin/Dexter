@@ -5,9 +5,9 @@
 // heads' counterbores, the Front Panel's two nut traps, and R2's floor at the
 // reference's depth where A's is deepened for the shim.
 //
-// Render it with -D config="revised", its only configuration ("previous" is the
-// reference half, which 410-001_AxisIntersectionHalf.scad draws); the included
-// file's `config` default is what -D overrides.
+// It exists in config="revised" only, the included file's default ("previous"
+// is the reference half, which 410-001_AxisIntersectionHalf.scad draws), so it
+// renders without a -D.
 
 $half = "B";
 

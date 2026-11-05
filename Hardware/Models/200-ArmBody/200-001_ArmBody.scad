@@ -135,8 +135,8 @@ include <../print_fit.scad>
 include <arm_body_outline.scad>
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 // What to draw: the part, or its section at one of the gated heights
 layer = "part"; // [part, flap, body, window, plates, web, upper, top, none]
 

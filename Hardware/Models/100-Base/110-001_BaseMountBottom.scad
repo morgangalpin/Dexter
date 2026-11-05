@@ -102,8 +102,8 @@ include <110-001_BaseMountBottom_floor.scad>
 use <window_round.scad>
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 // What to draw: the part, or one section in 2D
 layer = "part"; // [part, base, spigot]
 

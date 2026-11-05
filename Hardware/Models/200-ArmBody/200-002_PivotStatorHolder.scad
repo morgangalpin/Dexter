@@ -69,8 +69,8 @@ include <arm_body_outline.scad>
 use <../600-StrainWave/c201_spline_seat.scad>
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 
 /* [Hidden] */
 $fn = 144;

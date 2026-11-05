@@ -65,8 +65,8 @@ include <../print_fit.scad>
 include <photo_shroud.scad>
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 // 2D layer to draw alone, for outline checks; "part" draws the part
 layer = "part"; // [part, l1, l2, l3, l4, l5, l6]
 

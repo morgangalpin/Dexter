@@ -125,8 +125,8 @@
 include <../joints.scad>
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 // What to draw: the part, one layer's 2D profile, or the spigot's section
 layer = "part"; // [part, top, wall, bottom, spigot]
 

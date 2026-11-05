@@ -131,8 +131,8 @@ use <../200-ArmBody/tube_collar.scad>
 use <511-001_ExGearMotorEndCap.scad>
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 // What to draw: the part, or one plan profile in 2D
 layer = "part"; // [part, floor_lower, frame_low, walls, top_lip, top]
 
