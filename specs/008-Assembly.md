@@ -296,7 +296,7 @@ wrist, which does not match `AxisCal` ([DC-12](009-Design-Completion.md#wrist-pu
 
 ## 008.7 End Arm Hub
 Parts: [007.7](007-Bill-of-Materials.md#0077-end-arm-hub). Nothing is bonded: the Axis Intersection halves
-are bolted face to face, every strake goes in dry and is trapped, and every nut stands in a trap
+are bolted face to face, every strake goes in dry and is trapped, and every captive nut stands in a trap
 ([004.1](004.1-Joints.md) rows 10, 14 to 17 and 19). Each part's header owns its screws and where they go.
 Steps 1 to 6 build the Axis Intersection on the L2 tube's end; [008.1](#0081-tube-spans) step 5 then slides it
 to its span and clamps the collar.
@@ -330,13 +330,15 @@ to its span and clamps the collar.
     each stops on the spacer's flange.
 13. Feed the tube and pulleys through the End Arm Hub into the 6703s as far as they go.
 14. Place the End Arm Code Disk on the New Belt Pulley's end, raised side in.
-15. Thread each of the 4 M3 all-thread rods (#410-006) up into the End Arm Hub's rod holes from its Cap
-    face, which it taps, through the pulley and the code disk, until its lower end is flush with that face.
-    Add an M3 washer and a thin M3 nut with threadlocker on each, and snug the nut. A standard M3 nut stands
-    too tall: the External Inner Pulley turns 0.55 mm over the thin one.
+15. Press an M3 nut into each of the End Arm Hub Cap's four traps from its plain face, past the crush ribs,
+    until it stops on the trap's floor. Run a 95 mm M3 all-thread rod (#410-006) into each nut from the
+    Cap's pocket face, with removable threadlocker, until its end is flush with the plain face.
 16. Press an M3 nut into each of the External Outer Pulley's three traps from the web's underside, past the
     crush ribs, and start an M3 × 6 cup-point set screw into each from the rim, short of the bore.
-17. Snap the End Arm Hub Cap into place.
+17. Offer the Cap to the hub's open end, its flat to the opening's, feeding the four rods up through the
+    hub's rod holes, the pulley and the code disk. Add an M3 washer and a thin M3 nut on each rod at the code
+    disk, and tighten them evenly until the Cap seats on the hub. A standard M3 nut stands too tall: the
+    External Inner Pulley turns 0.55 mm over the thin one.
 18. Press an MR128 into the External Inner Pulley's pocket from its hub face until it stops on the floor.
     Slide the pulley onto the tube, its slots over the strakes' ends, until it stops on the Internal Inner
     Pulley's journal.
@@ -346,7 +348,7 @@ to its span and clamps the collar.
 22. Lower the Front Panel over the tube's end, its bearings onto the tube, until its foot sits on half B over
     the L2 channel's end. Fit 2 × M3 × 8 socket-head screws through the foot into half B's nuts.
 
-**Service.** Every step comes undone in reverse order with a hex key; nothing is cut and nothing cures. The
+**Service.** Every step comes undone in reverse order with a hex key; nothing is cut or bonded. The
 strakes and the shim lift out once the parts that trap them are off. Loosening the collar's two screws frees
 the L2 tube; [008.1](#0081-tube-spans) step 5 sets the span again.
 

@@ -185,14 +185,15 @@
      "scad": "420-001_EndArmHub.scad", "out": "out/revised/420-001.stl"},
     {"kind": "fits", "id": "fits-420-001", "part": "420-001 (revised)",
      "stl": "out/revised/420-001.stl", "after": ["render-420-001"],
-     "note": "The revised #420-001's print fits: the 6703's Ø23 OD in the seat on 22.5 deg, clear of the rod holes; the C-505 tube's 20.07 bore on the spigot's +Y face, and its 22.0 outside on the counterbore's bottom beside the pad's pocket (its sides open into the belt channels above z -30); the End Arm Hub Cap's Ø45 outline in the opening on -X; and the L3 Pinch Pad (#420-004, 3.4 x 7.0 about x 30.5) in its pocket K1, at its -X end and its -Y side.",
+     "note": "The revised #420-001's print fits: the 6703's Ø23 OD in the seat on 22.5 deg, clear of the rod holes; the C-505 tube's 20.07 bore on the spigot's +Y face, and its 22.0 outside on the counterbore's bottom beside the pad's pocket (its sides open into the belt channels above z -30); the End Arm Hub Cap's Ø45 outline in the opening on -X; the L3 Pinch Pad (#420-004, 3.4 x 7.0 about x 30.5) in its pocket K1, at its -X end and its -Y side; and the M3 all-thread in H1 on +X in the top plate.",
      "probes": [
        {"label": "S1 6703 seat", "at": [10.6247, 4.4009, 2.0], "toward": [-0.9239, -0.3827, 0.0], "fit": "press"},
        {"label": "T2 spigot in the C-505 bore", "at": [38.0, 10.035, -25.0], "toward": [0.0, 1.0, 0.0], "fit": "press"},
        {"label": "T1 counterbore's bottom under the C-505", "at": [30.5, 6.0, -36.0], "toward": [0.0, 0.0, 1.0], "fit": "press"},
        {"label": "B1 cap opening on -X", "at": [-22.5, 0.0, -34.0], "toward": [1.0, 0.0, 0.0], "fit": "slip"},
        {"label": "K1 pocket on the pad's -X end", "at": [28.8, 2.0, -36.5], "toward": [1.0, 0.0, 0.0], "fit": "slip"},
-       {"label": "K1 pocket on the pad's -Y side", "at": [30.5, -3.5, -36.5], "toward": [0.0, 1.0, 0.0], "fit": "slip"}
+       {"label": "K1 pocket on the pad's -Y side", "at": [30.5, -3.5, -36.5], "toward": [0.0, 1.0, 0.0], "fit": "slip"},
+       {"label": "H1 rod hole on +X, top plate", "at": [16.75, 0.0, 1.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"}
      ]},
     {"kind": "probes", "id": "probes-420-001-pinch", "part": "420-001 (revised)",
      "stl": "out/revised/420-001.stl", "after": ["render-420-001"],
@@ -257,10 +258,11 @@
      "scad": "420-002_EndArmHubCap.scad", "out": "out/revised/420-002.stl"},
     {"kind": "fits", "id": "fits-420-002", "part": "420-002 (revised)",
      "stl": "out/revised/420-002.stl", "after": ["render-420-002"],
-     "note": "The revised #420-002's print fits: the MR128's Ø12 OD in the pocket on +X, and the M3 all-thread in the rod hole on +X.",
+     "note": "The revised #420-002's print fits: the MR128's Ø12 OD in the pocket on +X; the M3 all-thread in the rod hole on +X; and N1's M3 nut on its flat toward the axis (the flat on +X carries a rib).",
      "probes": [
        {"label": "B2 MR128 pocket", "at": [6.0, 0.0, 6.0], "toward": [-1.0, 0.0, 0.0], "fit": "press"},
-       {"label": "H1 rod hole on +X", "at": [16.75, 0.0, 4.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"}
+       {"label": "H1 rod hole on +X", "at": [16.75, 0.0, 4.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
+       {"label": "N1 nut trap on +X, the nut's inner flat", "at": [12.5, 0.0, 1.0], "toward": [1.0, 0.0, 0.0], "fit": "slip"}
      ]},
     {"kind": "probes", "id": "probes-420-002-run", "part": "420-002 (revised)",
      "stl": "out/revised/420-002.stl", "after": ["render-420-002"],
@@ -269,6 +271,13 @@
        {"label": "B2 relief open", "at": [4.5, 0.0, 3.75], "solid": false},
        {"label": "B2 relief's floor", "at": [4.5, 0.0, 3.25], "solid": true},
        {"label": "B2 floor under the outer race", "at": [5.75, 0.0, 3.75], "solid": true}
+     ]},
+    {"kind": "probes", "id": "probes-420-002-nuts", "part": "420-002 (revised)",
+     "stl": "out/revised/420-002.stl", "after": ["render-420-002"],
+     "note": "The revised #420-002's N1 trap on +X: open from the plain face to its floor (nut_trap_depth, 2.55), the roof above it.",
+     "items": [
+       {"label": "N1 trap open under its floor", "at": [13.0, 0.0, 2.4], "solid": false},
+       {"label": "N1 trap's floor", "at": [13.0, 0.0, 2.7], "solid": true}
      ]},
 
     {"kind": "dist_gate", "id": "dist-421-001", "part": "421-001",

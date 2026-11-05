@@ -1,7 +1,7 @@
 // #420-002 End Arm Hub Cap — parametric source.
-// The cap that snaps over the End Arm Hub's open end (008.7 step 20). The four
-// M3 all-thread rods pass through it, and it carries the MR128 that holds the
-// stainless tube's outer end, pressed in before the Cap goes on (step 10).
+// The cap over the End Arm Hub's open end. In "revised" it is held there by the four M3
+// all-thread rods, each run into an M3 nut trapped in the Cap's plain face (N1; 008.7), and it
+// carries the MR128 that holds the stainless tube's outer end, pressed in before the Cap goes on.
 //
 //   config = "previous" — a faithful recreation of the reference mesh
 //                         (../Reference/meshes/400-EndArm/), in that mesh's
@@ -60,8 +60,14 @@
 //                                        end stand clear
 //
 // B2's floor is otherwise a face contact, which takes no clearance.
+//
+// JOINT, revised only (specs/004.1). N1: an M3 nut in a crush-rib trap
+// (joints.scad nut_trap) round each H1, pressed in from the plain face, its
+// flats radial so the -X flat keeps 1.35 and W4 1.65 at the corners. The rod
+// runs in from the hub side; its thin nut on the code disk draws the Cap onto
+// the hub's face at z 8, which replaces the reference's snap.
 
-include <../print_fit.scad>
+include <../joints.scad>       // which includes print_fit.scad
 
 /* [Configuration] */
 // Parameter set: previous (reference) or revised
@@ -88,6 +94,7 @@ HOLE       = [15.250, 3.000];           // H1: centre radius, diameter
 BORE       = [7.980, 2.500, 7.000, 3.000, 4.000];   // B1: Ø, z, Ø after the chamfer, z, z
 POCKET_D   = 12.000;                    // B2
 M3_D       = 3.000;                     // the all-thread
+ROD_NUT    = "M3";                      // N1: the all-thread's nut
 MR128_OD   = 12.000;
 OUTER_LAND_D = 10.667;                  // the MR128's outer race land, D - (D - d) / 3
                                         // (endarm_assembly.scad draws its races so)
@@ -95,6 +102,17 @@ OUTER_LAND_D = 10.667;                  // the MR128's outer race land, D - (D -
 FITS = fit_clearances(config);
 function hole_d()   = max(HOLE[1], fit_bore(M3_D, FITS[0]));
 function pocket_d() = max(POCKET_D, fit_bore(MR128_OD, FITS[1]));
+
+// N1, revised: each rod's nut, in a crush-rib trap from the plain face (z 0) round H1, its flats
+// radial, so the -X flat and the boss's edge keep their walls.
+function rod_nut_depth() = nut_trap_depth(ROD_NUT);
+let(af = nut_trap_af(ROD_NUT)) if (config == "revised") {
+    assert(BOSS_R - joint_hex_r(af) >= JOINT_MIN_WALL, "N1's corner is under 1 from W4");
+    assert(-HOLE[0] - af / 2 - FLAT_X >= JOINT_MIN_WALL, "N1 on -X is under 1 from O1's flat");
+    assert(HEIGHT - rod_nut_depth() >= JOINT_MIN_WALL, "N1's roof is under 1");
+}
+module rod_nut_traps() on_axes() translate([HOLE[0], 0, 0]) rotate(30) mirror([0, 0, 1])
+    nut_trap(ROD_NUT, rod_nut_depth(), $fn = 48);
 
 module on_axes() for (a = [0 : 90 : 270]) rotate(a) children();
 
@@ -166,6 +184,7 @@ module end_arm_hub_cap() {
     difference() {
         linear_extrude(HEIGHT) section_2d();
         bore_cutter();
+        if (config == "revised") rod_nut_traps();
     }
 }
 

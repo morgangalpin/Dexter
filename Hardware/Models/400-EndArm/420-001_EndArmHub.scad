@@ -93,8 +93,11 @@
 //     K2, K3, the M3 nut and set screw           slip (joints.scad)
 //
 // P1 takes the New Belt Pulley's pegs: their slip fit is drawn on the pegs
-// (410-002), so the holes keep their size. H1 is tapped by the all-thread
-// (008.7 step 15): it keeps the reference's size.
+// (410-002), so the holes keep their size. The M3 all-thread runs through H1
+// to its nut in the Cap (#420-002; 008.7): in the top plate (z -2 .. 4) H1
+// is at slip; in the wall below, tangent to C1, it keeps the reference's Ø3.0,
+// which cannot grow without opening into the bore, and the rod passes it line
+// to line.
 //
 // PINCH (revised only; specs/004.1 row 18). The counterbore's floor at x 28.5
 // is L3's length datum and does not move. The tube is held on the spigot by
@@ -136,6 +139,7 @@ Z          = [-38.000, -30.000, -2.000, 4.000];   // bottom, cavity's floor, pla
 SEAT       = [23.000, -0.150, 20.000, -1.650];    // S1: Ø, its floor z, lip Ø, the chamfer's foot z
 PEG_HOLE   = [14.500, 5.000, 0.000];     // P1: centre radius, Ø, floor z
 ROD_HOLE   = [15.250, 3.000];            // H1: centre radius, Ø
+M3_ROD     = 3.000;                      // the M3 all-thread through H1
 BORE_R     = 13.750;                     // C1
 CHANNEL    = [11.000, 13.500];           // C2: inner and outer |y|
 BLOCK_R    = 2.000;                      // C3's back corners
@@ -210,6 +214,9 @@ function seat_d()      = max(SEAT[0], fit_bore(BEARING_OD, FITS[1]));
 function spigot_w()    = min(SPIGOT[2], fit_pin(C505[0], FITS[1]));
 function counterbore() = max(TUBE[2], fit_bore(C505[1], FITS[1]));
 function cap_grow()    = (fit_bore(CAP[0], FITS[0]) - CAP[0]) / 2;
+// H1 in the top plate: revised, the all-thread's slip clearance (it passes to its nut in the Cap).
+function top_rod_d()   = config == "revised" ? fit_bore(M3_ROD, FITS[0]) : ROD_HOLE[1];
+assert(ROD_HOLE[0] - top_rod_d() / 2 - seat_d() / 2 >= JOINT_MIN_WALL, "H1 in the top plate is under 1 from S1");
 
 module outline_2d() {
     hull() {
@@ -226,8 +233,8 @@ module on_diagonals() for (a = [45 : 90 : 315]) rotate(a) children();
 // which is how the reference mesh came to be repaired. Each hole's polygon is
 // turned half a facet, so that a flat, not a vertex, faces the bore, and a
 // film of 0.003 stays between them.
-module rod_holes_2d()
-    on_axes() translate([ROD_HOLE[0], 0]) rotate(180 / ROD_FN) circle(d = ROD_HOLE[1], $fn = ROD_FN);
+module rod_holes_2d(d = ROD_HOLE[1])
+    on_axes() translate([ROD_HOLE[0], 0]) rotate(180 / ROD_FN) circle(d = d, $fn = ROD_FN);
 
 // C3: the block between the channels, from inside the bore to past the front
 // face. Its back corners were rounded against a circle of BLOCK_BACK, inside
@@ -260,7 +267,7 @@ module cavity_2d() {
 module top_2d(full = false) {
     difference() {
         outline_2d();
-        rod_holes_2d();
+        rod_holes_2d(top_rod_d());
         if (full) {
             on_diagonals() translate([PEG_HOLE[0], 0]) circle(d = PEG_HOLE[1], $fn = 60);
             circle(d = seat_d());

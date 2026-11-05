@@ -25,7 +25,9 @@
 //     two MR128 on the stainless tube's far end, whose length (C-507, 124) ends flush with the upper.
 //   - The code disk's raised hub on the pulley's end face (z 51), its flat face out, so it turns
 //     with the hub past the halves; on it each rod's washer and thin jam nut (008.7).
-//   - The Cap in the hub's open end (z -38 .. -30), its flat to the opening's (008.7 step 20).
+//   - The Cap in the hub's open end (z -38 .. -30), its flat to the opening's, drawn onto the hub's
+//     face at z -30 by the rods, which run from its plain face, through the nuts it traps, the hub
+//     (H1), the pulley and the code disk, to their thin jam nuts (008.7).
 //   - The L3 tube's end on the counterbore floor, the datum; the L3 Pinch Pad (#420-004) under it in
 //     the hub's K1 pocket, and K3's M3 set screw up through K2's nut onto the pad.
 //   - The Internal Inner Pulley's band in the hub's cavity, its journal up through the hub's 6703
@@ -119,8 +121,12 @@ C502        = [2.337, 5.588];           // the block strakes' section: radial, t
 C503        = [1.450, 4.500, 80.600];   // the inner channel's strakes: radial, tangential, length (#421-004)
 C503_AT     = [7.091, [90, 210, 330]];  // #421-002 S1: r, angles in its frame
 C503_BAY    = [SPACER_A_Z, SPACER_B_Z]; // the spacers' faces that trap them, z
-ROD         = [3.000, 15.250, -30.000]; // M3 all-thread: Ø, centre r, lower z
-ROD_TOP     = DISK_Z + fastener_washer_h("M3") + fastener_nut_h("M3", thin = true);   // flush with its jam nut
+ROD         = [3.000, 15.250, CAP_Z, 95.000];   // M3 all-thread (#410-006): Ø, centre r, lower z (flush
+                                        // with the Cap's plain face), length
+ROD_TOP     = DISK_Z + fastener_washer_h("M3") + fastener_nut_h("M3", thin = true);   // the jam nut's top
+ROD_NUT_Z   = CAP_Z + nut_trap_depth("M3");   // each rod's nut's face on its trap's floor in the Cap (N1)
+assert(ROD[2] + ROD[3] <= ROD_TOP + 1e-9 && ROD[2] + ROD[3] >= ROD_TOP - fastener_nut_h("M3", thin = true) / 2,
+       "the rod's top does not stand in its thin jam nut");
 
 L3_TUBE     = [22.000, 20.070, 28.500, -25.000, 40.000];   // C-505: OD, ID, butt x, axis z, stub length
 // C-504's elbow end stops 1.0 short of the halves' blind end (x -37.5): its datum is the Arm Body's
@@ -187,10 +193,15 @@ module set_screws(at, slots) for (k = [0 : 2]) rotate(slots[0] + k * slots[1]) {
 }
 module int_outer_fasteners() color(FASTENER_COLOR) int_outer_frame() set_screws(int_outer_set_nut(), int_outer_set_slots());
 module ext_outer_fasteners() color(FASTENER_COLOR) ext_outer_frame() set_screws(ext_outer_set_nut(), ext_outer_set_slots());
-// Each rod's washer and thin jam nut on the code disk's flat face (008.7).
-module rod_nuts() color(FASTENER_COLOR) for (a = [0 : 90 : 270]) rotate(a) translate([ROD[1], 0, DISK_Z]) {
-    washer("M3");
-    translate([0, 0, fastener_washer_h("M3")]) nut("M3", thin = true);
+// Each rod's washer and thin jam nut on the code disk's flat face, and its nut in the Cap's N1 trap
+// (008.7), as the Cap's rod_nut_traps() places it.
+module rod_nuts() color(FASTENER_COLOR) {
+    for (a = [0 : 90 : 270]) rotate(a) translate([ROD[1], 0, DISK_Z]) {
+        washer("M3");
+        translate([0, 0, fastener_washer_h("M3")]) nut("M3", thin = true);
+    }
+    cap_frame() for (a = [0 : 90 : 270]) rotate(a) translate([ROD[1], 0, ROD_NUT_Z - CAP_Z])
+        rotate(30) mirror([0, 0, 1]) nut("M3", ribbed = true);
 }
 
 module tube(od, id, h) difference() { cylinder(d = od, h = h); translate([0, 0, -1]) cylinder(d = id, h = h + 2); }
@@ -208,10 +219,10 @@ module strakes_inner() let(z0 = (C503_BAY[0] + C503_BAY[1] - C503[2]) / 2)
     color("#303030") for (a = C503_AT[1]) int_inner_frame() rotate(a) let(r = C503_AT[0])
         translate([r - C503[0] / 2, -C503[1] / 2, INT_INNER_Z - z0 - C503[2]]) cube([C503[0], C503[1], C503[2]]);
 
-// The four M3 all-thread rods, from their lower anchor in the hub out through the code disk to
-// their jam nuts.
+// The four M3 all-thread rods, from the Cap's plain face up through its nuts, the hub, the pulley
+// and the code disk into their thin jam nuts.
 module rods() color("#707070") for (a = [0 : 90 : 270]) rotate(a)
-    translate([ROD[1], 0, ROD[2]]) cylinder(d = ROD[0], h = ROD_TOP - ROD[2], $fn = 24);
+    translate([ROD[1], 0, ROD[2]]) cylinder(d = ROD[0], h = ROD[3], $fn = 24);
 
 // Square CF tube stubs, square to Y and Z: C-505 on the spigot to the counterbore's floor, C-504
 // in the halves' channel to its blind end.
