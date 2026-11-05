@@ -684,6 +684,22 @@ End Arm, `http://localhost:8080/tool_assembly/` for the tool interface and
 - A rebuild while `miniserve` runs needs only a browser refresh. `Ctrl+C` stops the server, and
   `miniserve -p <port> out/view` serves on another port when 8080 is taken.
 
+### The tour: every assembly in one page
+
+[tour.rs](tour.rs) builds the whole robot's view and every group's assembly view, then writes a page
+that shows them one at a time, like slides. A bar at the top holds the previous and next views and a
+list of them all, and ← and → step through them. Its header says which views it finds, in what order,
+and where it writes them. Each view's mesh caches must be built first, as above; a full
+`./render.rs all --meshes` builds them all. Then, from this directory:
+
+```
+./tour.rs
+miniserve --index index.html out/tour
+```
+
+`./tour.rs --only endarm` rebuilds one view. The whole-robot view takes the longest, at about as long
+as all of its parts' renders together.
+
 ### Making an assembly viewable
 
 1. **Write the assembly.** A group's assembly is `<group>/<short>_assembly.scad`; the arm's is
