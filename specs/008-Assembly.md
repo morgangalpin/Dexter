@@ -394,7 +394,7 @@ go; the joints are rows 12, 12a and 20 of [004.1](004.1-Joints.md).
     motor seats fully (no aluminum body exposed) — do not over-tighten the aluminum receivers.
 
 **On the spacer.** The spacer (#520-006) bottoms in the Arm Body and is clamped there by the Spacer Tube
-Collar ([008.1](#0081-glue-rig-assembly) steps 2–4). The Ex Gear Tube Collar (#520-007) butts that collar,
+Collar ([008.1](#0081-tube-spans) steps 2–4). The Ex Gear Tube Collar (#520-007) butts that collar,
 and the Mount stands off it on two jack screws, which set the four belts' tension in
 [008.9](#0089-belts).
 
