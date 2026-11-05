@@ -9,9 +9,9 @@ chain, and the joint-by-joint drivetrain and structure. It implements the struct
 
 ## Structural philosophy
 
-Dexter is built as a **3D-printed body stiffened by bonded pultruded carbon fiber**. Printed parts form the
+Dexter is built as a **3D-printed body stiffened by pultruded carbon fiber**. Printed parts form the
 complex joint housings, motor mounts, and pulleys; straight structural spans are carbon-fiber square tubes
-and flat "strakes" epoxy-bonded into printed sockets. This yields a light, stiff arm at low cost and with
+and flat "strakes" clamped, pinched or trapped in printed sockets ([004.1](004.1-Joints.md)). This yields a light, stiff arm at low cost and with
 desktop fabrication. The materials themselves are specified in the table below.
 
 The design deliberately **tolerates drivetrain compliance**: because the position loop closes on the
@@ -43,16 +43,15 @@ wrist; a two-axis tool interface acts at the end. Structural link spans L1–L5 
 | Element | Design |
 |---|---|
 | Printed body | **Onyx / carbon-fiber-reinforced nylon**, printed on a desktop CF-capable printer; CF reinforcement ("CF" parts) on the highest-load housings |
-| Structural spans | **Pultruded carbon fiber** — square tubes (1", 0.75") and flat strakes, epoxy-bonded into printed sockets |
-| Load-bearing metal | The [base mounting plate](#base-mounting-plate) only — the one part of the robot not printed or bonded |
+| Structural spans | **Pultruded carbon fiber** — square tubes (1", 0.75") and flat strakes, held in printed sockets |
+| Load-bearing metal | The [base mounting plate](#base-mounting-plate) only — the one structural part of the robot that is neither printed nor carbon fiber |
 | Reductions J1–J3 | 52:1 strain-wave (harmonic) drives |
-| Reduction J4–J5 | GT2 timing belts + printed/bonded pulleys driving a differential |
+| Reduction J4–J5 | GT2 timing belts + printed pulleys driving a differential |
 | Bearings | Standard metric ball bearings (trade sizes 68xx, 67xx, MRxxx) at every rotating interface |
 | Fastening | M2/M3 hardware; threadlocker on structural threads; cross-pattern tightening on all multi-bolt joints |
-| Joints | Every joint fastened and serviceable, with no adhesive: the policy and the connection register are [004.1](004.1-Joints.md); the interfaces still bonded are [DC-22](009-Design-Completion.md#fastened-joints)'s |
+| Joints | Every joint fastened and serviceable, with no adhesive: the policy and the connection register are [004.1](004.1-Joints.md); what remains open on them is [DC-22](009-Design-Completion.md#fastened-joints)'s |
 
-**Construction conventions** (apply throughout [008](008-Assembly.md)): bond CF spans with epoxy on both
-mating surfaces; never tighten a multi-bolt interface sequentially — always cross/star pattern to seat parts
+**Construction conventions** (apply throughout [008](008-Assembly.md)): never tighten a multi-bolt interface sequentially — always cross/star pattern to seat parts
 evenly; printed threads and aluminum motor bodies strip easily, so torque is limited and set screws are
 brought up incrementally around the circle.
 
@@ -240,7 +239,7 @@ end-effector wiring bundle passes through the differential's hollow bore.
   options, not to build to. The adopted width is the rendered `config="revised"` part. **108 / 80 is adopted** because it leaves margin on both risks rather than spending all of it
   on either. 90/96 preserves every load path at today's values but drives Body A past the
   78 × 73.5 × 50.5 mm cover envelope that the [interface below](#differential-interface) fixes; 120/72
-  keeps that envelope untouched but puts 33 % more torque through a printed tube bonded to three CF
+  keeps that envelope untouched but puts 33 % more torque through a printed tube keyed by three CF
   strakes, which nothing characterizes. The adopted split widens Body A from 60.0 to 63.0 mm inside a
   cover with 13.5 mm of headroom and raises the elbow torque 20 %; its stage 2 is exactly 2:1.
 

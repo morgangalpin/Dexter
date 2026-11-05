@@ -24,7 +24,7 @@
 //                         together, from inside the base
 //
 // FITS (revised). S1 slides over the column, a printed part: grown by FIT_SLIP. S2 takes the strake's top
-// (C-502, 2.337 x 5.588), bonded: fit_bore at FIT_PRESS. S3 slides over the upright plate: its +Y face and
+// (C-502, 2.337 x 5.588), pinched: fit_bore at FIT_PRESS. S3 slides over the upright plate: its +Y face and
 // +X end open by FIT_SLIP, so the plate's faces and its eye lobe clear the base. Beyond the plate, S3's
 // ceiling and its outer step stand over the span XL-320, a bought part: they follow ../c102_servo.scad's
 // case and pads, at FIT_PRESS. S4 takes the bolts and their heads at FIT_SLIP. "previous" draws the Static
@@ -46,7 +46,7 @@ function span_plate_face() = PLATE_SLOT[0];
 function span_driver_y() = -11.493;
 // The Span Mount's base plate F1 under a base: its circle's radius about the roll axis, and its top z.
 function span_base_disc() = [11.500, 5.500];
-// The strake's top (C-502 bonded in the column, tool_assembly.scad's STRAKE), level with V1's notch's top.
+// The strake's top (C-502 pinched in the column, tool_assembly.scad's STRAKE), level with V1's notch's top.
 function span_strake_top() = TONGUE[3];
 // How far the column socket S1 reaches from the roll axis along ±X, its corners' round included.
 function span_column_reach(cfg) = COLUMN[0] - COLUMN[1] * (sqrt(2) - 1) + fit_clearances(cfg)[0];

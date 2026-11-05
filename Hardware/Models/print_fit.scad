@@ -6,7 +6,7 @@
 // clearances, per side, chosen by what the mate is:
 //
 //     FIT_PRESS    a bought part the printed one is seated on, located by
-//                  or bonded to: bearings, motors, splines, CF rods, tubes
+//                  or clamped to: bearings, motors, splines, CF rods, tubes
 //                  and strakes
 //     FIT_SLIP     another printed part, and every fastener's clearance:
 //                  screw holes, nut traps and pockets

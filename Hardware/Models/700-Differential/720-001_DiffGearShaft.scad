@@ -45,7 +45,7 @@ Z0_MEASURED = -10.96;   // shaft start (front journal end), as measured
 Z1          = 49.64;    // shaft end (rear journal end)
 // The bearing fits take the PRESS clearance (diff_params.scad) in "revised":
 // the 6703 journals and the 6705's Ø25 seat shrink, the MR128 seats grow.
-// The band's bond to #720-004 takes its clearance in that part's bore.
+// The band's fit in #720-004 takes its clearance in that part's bore.
 JOURNAL_D   = fit_pin(17.0, PRESS);   // 6703 inner-race journals, both ends
 D6705_D     = fit_pin(BRG_6705[0], PRESS);   // the 6705's inner race, z 28.04..34.04
 // [z, Ø] steps before the gear. The Ø19 step is the shoulder Diff Body B's

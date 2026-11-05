@@ -258,7 +258,9 @@ the `l2_rig_joint.scad` and `l3_rig_joint.scad` they shared are in git history. 
 the part corrected by [CR-3A17](../../CHANGES.md#cr-3a17-dc-11-resolved-to-a-coupon-print), 2.000 mm
 shorter than the shipped body, which is kept beside it as `GlueRig_EndArmHubToDiff_B_span309500.stl`.
 
-`950-Tooling/` keeps `GlueRig_EpoxyHolder` and `GlueRig_EpoxyPlunger`, and holds the three span gauges that
+The epoxy cartridge tools, `GlueRig_EpoxyHolder` and `GlueRig_EpoxyPlunger`, are retired too, since
+nothing in the robot is bonded; their meshes are in `Reference/superseded/` and their sources in git
+history. `950-Tooling/` holds the three span gauges that
 replace the rigs, `SpanGauge_L2`, `SpanGauge_ExGear` and `SpanGauge_L3`, with `span_gauge.scad`. They are
 listed with the span each one sets in
 [007.2's tooling section](../../specs/007.2-Printed-Parts.md#tooling--span-gauges).

@@ -175,7 +175,7 @@ BRAD_ANG    = [0, 90, 180, 270];
 // 5.6 x 2.5 on inner and outer faces at r 13.000 and 15.500. The strake is
 // C-502's strip (diff_params.scad's STRAKE_25), so in "revised" each slot is the strip's
 // section plus the PRESS clearance per side, about the same centre, which
-// leaves the epoxy its gap. The reference's 2.5 already clears the strip's
+// lets the strip slide in for its pinch. The reference's 2.5 already clears the strip's
 // 2.337 by more than that, so it keeps its 2.5.
 STRIP     = [STRAKE_25[1], STRAKE_25[2]];
 SLOT_REF  = [5.6, 2.5];

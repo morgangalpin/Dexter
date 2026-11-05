@@ -58,7 +58,7 @@ the output, not the motor shaft. This is the defining performance requirement of
 
 | ID | Requirement | Target | Open item | Specified in |
 |---|---|---|---|---|
-| REQ-STR-1 | Lightweight, stiff structure | 3D-printed body stiffened by bonded pultruded carbon fiber | — | [004](004-Mechanical-Architecture.md#materials-and-construction-methods) |
+| REQ-STR-1 | Lightweight, stiff structure | 3D-printed body stiffened by pultruded carbon fiber | — | [004](004-Mechanical-Architecture.md#materials-and-construction-methods) |
 | REQ-STR-2 | Base-joint reduction | **52:1** strain-wave (harmonic) drive on J1–J3 | — | [004](004-Mechanical-Architecture.md#base-joints-j1j3-strain-wave-drive) |
 | REQ-STR-3 | Wrist reduction | Belt/pulley reduction driving the J4/J5 differential, **net 13.5:1** | [DC-12](009-Design-Completion.md#wrist-pulley-rework) | [004](004-Mechanical-Architecture.md#wrist-and-differential-j4j5) |
 | REQ-STR-4 | Rigid mounting | Bolted base to a stable work surface | — | [004](004-Mechanical-Architecture.md#base-j1) |

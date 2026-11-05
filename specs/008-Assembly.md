@@ -15,18 +15,19 @@ with the firmware/calibration bring-up in [008.12](#00812-firmware-configuration
 
 ```mermaid
 flowchart TD
-    A[008.1 Tube Spans] --> B[008.2 Base]
-    A --> C[008.3 Harmonic Drive Motors]
-    B --> D[008.4 Main Pivot]
-    C --> D
+    B[008.2 Base] --> D[008.4 Main Pivot]
+    C[008.3 Harmonic Drive Motors] --> D
     D --> E[008.5 Arm Body]
     E --> F[008.6 Differential]
     F --> G[008.7 End Arm Hub]
-    A --> G
-    G -.->|steps 1–6 before 008.1 step 5| A
     C --> H[008.8 External Gear]
-    A --> H
-    G --> I[008.9 Belts]
+    A[008.1 Tube Spans] -.->|step 1 before 008.5 closes the bore| E
+    E --> A
+    G -.->|steps 1–6 before 008.1 step 5| A
+    H -.->|steps 16–19 in 008.1 step 5| A
+    F -.->|Diff Body A before 008.1 step 8| A
+    A --> I[008.9 Belts]
+    G --> I
     H --> I
     E --> J[008.10 Wire Harness]
     I --> J
@@ -35,7 +36,7 @@ flowchart TD
 ```
 
 ## General tools and consumables
-- Two-part epoxy; cyanoacrylate ("super") glue; hot glue gun; threadlocker (e.g. Loctite 243)
+- Threadlocker (e.g. Loctite 243). No adhesive is used ([004.1 § Joint policy](004.1-Joints.md#joint-policy))
 - Rubber mallet; a short aluminum strake as a bearing drift; bearing/arbor press (for strain-wave flex-spline
   pressing)
 - Wave-generator depth-setting tool (a shop-made depth gauge; confirm form during 008.3)
@@ -45,7 +46,7 @@ flowchart TD
 - **Grounded anti-static wrist strap** whenever handling the FPGA board (present from 008.10 onward)
 - WinSCP and PuTTY (or equivalent) for 008.12
 
-**Conventions.** The bonding, tightening, and torque conventions in
+**Conventions.** The tightening and torque conventions in
 [004 § Materials and construction methods](004-Mechanical-Architecture.md#materials-and-construction-methods)
 apply to every step below and are not repeated per step.
 

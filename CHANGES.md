@@ -1703,7 +1703,18 @@ anything version 3 does not independently specify
   [`Hardware/Models/PART-INDEX.md`](Hardware/Models/PART-INDEX.md) and
   [`Hardware/Models/README.md`](Hardware/Models/README.md); the parts `#710-001`, `#710-002`, `#710-003`,
   `#720-001` to `#720-004`, `#720-007` Diff Rod Collar (new), `#720-008` Diff Shaft Cap (new),
-  `#730-002` and `diff_params.scad`, and the differential and robot assemblies.
+  `#730-002` and `diff_params.scad`, and the differential and robot assemblies;
+  close-out: [001](specs/001-Overview.md), [002](specs/002-Requirements.md) REQ-STR-1,
+  [004 § Structural philosophy](specs/004-Mechanical-Architecture.md#structural-philosophy) and
+  [§ Materials and construction methods](specs/004-Mechanical-Architecture.md#materials-and-construction-methods),
+  [007.1 §5](specs/007.1-Parts-Catalog.md#5-structural-composites-and-metal-stock) and
+  [§8](specs/007.1-Parts-Catalog.md#8-consumables-and-tooling), [007.2](specs/007.2-Printed-Parts.md),
+  [008 § Assembly order](specs/008-Assembly.md#assembly-order) and
+  [§ General tools](specs/008-Assembly.md#general-tools-and-consumables),
+  [009 § Fastened joints](specs/009-Design-Completion.md#fastened-joints),
+  [`Hardware/Models/PART-INDEX.md`](Hardware/Models/PART-INDEX.md) and
+  [`Hardware/Models/README.md`](Hardware/Models/README.md); `GlueRig_EpoxyHolder` and
+  `GlueRig_EpoxyPlunger` (retired), and the robot assembly.
 - **Was:** 36 interfaces held by adhesive: 28 epoxy bonds (CF tubes in sockets, strakes in slots, motors
   in their end caps, end caps on the Main Pivot, the elbow halves, nuts in traps, pulleys on rods), 5
   cyanoacrylate and 3 hot glue. Tube lengths were set in glue rigs, and replacing a motor, bearing or link
@@ -1772,6 +1783,11 @@ anything version 3 does not independently specify
   and clamped by two new `#720-007` collars, which hold the rod between the MR128s (rod 101.5 mm); the Diff
   Keeper `#710-003` is a printed slit collar; the new `#720-008` Diff Shaft Cap holds Body B on the Diff
   Gear Shaft.
+
+  **Close-out:** with nothing left bonded, the epoxy, cyanoacrylate and hot glue (C-801 to C-803) are
+  withdrawn, and the Epoxy Holder and Plunger are retired to `Reference/superseded/` beside the span rigs.
+  008's assembly order no longer starts at 008.1, whose steps now fall between the subassemblies they
+  join. `robot_assembly.scad` draws the End Arm parts and hardware B4 added.
 - **Driver:** serviceability: a robot that is maintained has to come apart.
 - **Status:** `[TBD]` until every register row is fastened
   ([DC-22](specs/009-Design-Completion.md#fastened-joints)).
