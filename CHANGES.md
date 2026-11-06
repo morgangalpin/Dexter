@@ -1731,6 +1731,13 @@ anything version 3 does not independently specify
   register rows name each joint. The roll bolts become countersunk so that the Roll Driver keeps its wall
   under its bearing, and the Pinion Gear takes a thin nut so that its bolt clears the Span Driver's.
 
+  **The idler on review** (register #13a): the Belt Director Pulley turns on two MR85s, one seated in each
+  end against a centre rib, instead of one. The Idler Plug is held at both ends by its M2 × 20 bolt and an
+  M2 nut under the lower plate, and two printed Idler Spacers `#210-006` stop the inner races; their
+  0.45 mm wall is the user's approved exception to the 1 mm minimum, since they carry only axial load. To
+  fit the second bearing, column D's gap widens to 8.6 mm about the unchanged belt line: the lower plate
+  is thinned from its inner face and the upper plate rises whole, and the plug's tube grows to 14.9 mm.
+
   **B2, the base and the Main Pivot** (register #1–#8b): nothing in the J1 and J2 tower is bonded. The
   strakes stand on their slot floors or are pinched by set screws in captured nuts, the Motor End Caps bolt
   to the Main Pivot, and a Motor Band round each motor presses its strakes onto the motor's flats; the

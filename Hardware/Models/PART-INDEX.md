@@ -31,17 +31,18 @@ matches rest on naming convention alone. Check the geometry before committing fi
 
 | PBS # | Part | Qty | File | |
 |---|---|---|---|---|
-| #200-001 | Arm Body | 1 | `200-001_ArmBody.scad` | `revised` fillets C onto the +Y box as D is, and the -Y ear onto its box as the +Y ear is, opens A and takes D through, and draws its print fits, the upper 6810's press bore from L2 up among them (the flap holes wait) |
+| #200-001 | Arm Body | 1 | `200-001_ArmBody.scad` | `revised` fillets C onto the +Y box as D is, and the -Y ear onto its box as the +Y ear is, opens A and takes D through, widens D's gap to 8.6 for the idler's two bearings, and draws its print fits, the upper 6810's press bore from L2 up among them (the flap holes wait) |
 | #200-002 | Pivot Stator Holder | 1 | `200-002_PivotStatorHolder.scad` | seats the C-201 spline in `revised`, its floor 0.3 deeper, where J2's drive closes on it (DC-19), and its body at the slip fit to the Arm Body's Ø65.1 bore |
 | #200-003 | Stator Balancer | 4 | `200-003_StatorBalancer.scad` | draws no fits of its own; the Arm Body's K1 and the holder's ear slot carry them |
 | #200-006 | Calibration Arrows | 2 | `200-006_CalibrationArrows.scad` | fits wait for the arm body's assembly |
 | #200-007 | L2 Tube Collar | 1 | `200-007_L2TubeCollar.scad` | `revised` only; `tube_collar.scad` owns the collar it and #200-008 share |
 | #200-008 | Spacer Tube Collar | 1 | `200-008_SpacerTubeCollar.scad` | `revised` only; as #200-007, shorter |
 | #210-001 | Belt Director Caps | 3 | `210-001_BeltDirectorCap.scad` | `revised` only: no reference mesh exists; Ø9.5 x 2.0 disc, 5.0 mm plug |
-| #210-002 | Belt Director Pulley | 1 | `210-002_BeltDirectorPulley.scad` | `revised` bores Ø8.1 for the MR85 |
-| #210-003 | Idler Plug | 1 | `210-003_IdlerPlug.scad` | `revised` is the tube the D column's through hole takes, Ø11 x 2.0 head; its reference mesh is `210-001_IdlerPlug.stl` |
+| #210-002 | Belt Director Pulley | 1 | `210-002_BeltDirectorPulley.scad` | `revised` seats an MR85 in each end, Ø8.1, either side of a Ø7.0 rib |
+| #210-003 | Idler Plug | 1 | `210-003_IdlerPlug.scad` | `revised` is the tube the D column's through hole takes, 14.9 long under a Ø11 x 2.0 head, held at both ends by its bolt; its reference mesh is `210-001_IdlerPlug.stl` |
 | #210-004 | Small Belt Director | 2 | `210-004_SmallBeltDirector.scad` | `revised`: Ø9.5 x 2.0 head, shank 16.7 at the press clearance |
 | #210-005 | Large Belt Director | 1 | `210-005_LargeBeltDirector.scad` | `revised`: Ø9.5 x 2.0 head, shank 26.0 at the press clearance |
+| #210-006 | Idler Spacer | 2 | `210-006_IdlerSpacer.scad` | `revised` only: no reference mesh exists; Ø6.1 x 1.054 ring on the Idler Plug, its 0.45 wall an approved exception |
 
 ## 300-Pivot — Main pivot and motor end caps
 

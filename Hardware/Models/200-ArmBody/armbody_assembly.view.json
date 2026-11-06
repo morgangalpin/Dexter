@@ -32,10 +32,17 @@
       {"id": "directors", "name": "Large (A) and Small (B, C) Belt Directors", "pn": "#210-005 / #210-004", "color": "#2f6db5"},
       {"id": "caps", "name": "Belt Director Caps ×3, on the shanks' ends", "pn": "#210-001", "color": "#5b9be0"},
       {"id": "bearings_mr128", "name": "MR128s in the plate pockets", "pn": "MR128", "color": "#dcdcdc"}]},
-    {"name": "Idler column D", "role": "provisional placement", "parts": [
+    {"name": "Idler column D", "role": "the pulley turns on two MR85s on the fixed plug", "parts": [
       {"id": "idler_plug", "name": "Idler Plug, through both plates", "pn": "#210-003", "color": "#5b9be0"},
-      {"id": "idler_bearing", "name": "MR85 on the plug", "pn": "MR85", "color": "#dcdcdc"},
-      {"id": "pulley", "name": "Belt Director Pulley", "pn": "#210-002", "color": "#4f86c6"}]}
+      {"id": "idler_spacer_lower", "name": "Idler Spacer on the lower plate", "pn": "#210-006", "color": "#e3b060"},
+      {"id": "idler_bearing_lower", "name": "Lower MR85, in the pulley's lower seat", "pn": "MR85", "color": "#dcdcdc"},
+      {"id": "pulley", "name": "Belt Director Pulley", "pn": "#210-002", "color": "#4f86c6"},
+      {"id": "idler_bearing_upper", "name": "Upper MR85, in the pulley's upper seat", "pn": "MR85", "color": "#dcdcdc"},
+      {"id": "idler_spacer_upper", "name": "Idler Spacer under the upper plate", "pn": "#210-006", "color": "#e3b060"},
+      {"id": "idler_bolt", "name": "M2 × 20 bolt through the plug", "pn": "C-603", "color": "#6f7782"},
+      {"id": "idler_washer_m3", "name": "M3 washer on the plug's end and the lower plate", "pn": "C-613", "color": "#8a929b"},
+      {"id": "idler_washer_m2", "name": "M2 washer", "pn": "C-605", "color": "#8a929b"},
+      {"id": "idler_nut", "name": "M2 nut", "pn": "C-604", "color": "#8a929b"}]}
   ],
   "labels": [
     {"at": [0, 0, 96], "text": "Holder's back face on the Balancers' lips, z 96"},
@@ -44,6 +51,7 @@
     {"at": [29, 0, 57.5], "text": "Upper 6810, on the L2 ledge, {j2_upper_6810_above_motor} mm over the motor's face"},
     {"at": [0, 6.0, 62.6], "text": "Coupler's M3 × 4 grub screw through its nut onto the shaft's flat, facing the Attach's access hole on +Y"},
     {"at": [21, 0, 87.7], "text": "Circular spline, face at z {j2_spline_face_z}; its flange {j2_drive_gap} mm off the holder's floor"},
+    {"at": [34.968, 51.546, 60.25], "text": "Idler pulley {idler_pulley_run} mm off each of D's plates; the bolt {idler_bolt_past_nut} mm past its nut"},
     {"at": [0, 0, 95.7], "text": "Wave generator's hub, outer face at z {j2_wg_outer_z}, {j2_wg_above_holder} mm off the holder's opening (negative: inside it)"}
   ],
   "presets": [
@@ -68,7 +76,6 @@
     {"heading": "Not drawn",
      "items": [
        "The Calibration Arrows (#200-006): no part or spec places them on the arm",
-       "The M2 bolt, washers and nut on the Idler Plug",
        "The Attach's four M3 × 12 motor screws and their washers, and the Main Pivot round the End Cap (pivot_assembly.scad)"]}
   ]
 }
