@@ -5,8 +5,9 @@
 //     210-005_LargeBeltDirector.scad   S1 27.000 long, revised 26.000
 //     210-001_BeltDirectorCap.scad     the cap, for either
 //
-// Two MR128s press onto S1, whose Ø8.000 is their bore, so their Ø12 outer races carry the belt; the
-// directors push through the Arm Body's lug columns front to back and a cap presses in behind
+// Two MR128s press onto S1, whose Ø8.000 is their bore, and their Ø12 outer races press into the Arm
+// Body's plate pockets, so the director turns with the inner races and the belt rides on S1 between the
+// plates; the directors push through the Arm Body's lug columns front to back and a cap screws in behind
 // (specs/008.5 step 7). Measured from both references with scadmesh profile/slice/radial; they agree
 // to 0.002, and their only difference is S1's length. The feature IDs are those of each part's
 // .view.json:
@@ -21,8 +22,8 @@
 // are tessellation rows, not faces. FRAME: the axis on +Z through the origin, H1's top at z = 0.
 //
 // THE DISCS. The head bears on the bearing at the front and the cap's disc on the one at the back, and a
-// disc that reaches the outer race brakes the bearing it locates, since the outer race is the one that
-// turns with the belt. `revised` therefore draws both discs at DISC_D, one diameter, between S1's Ø8 and
+// disc that reaches the outer race brakes the bearing it locates, since the disc turns with the shank and
+// the inner race while the plate's pocket holds the outer race still. `revised` therefore draws both discs at DISC_D, one diameter, between S1's Ø8 and
 // the Ø10 halfway line across the MR128's section (700-Differential/diff_params.scad, shoulder_bore), so
 // each touches the inner race alone and clears the outer race, DISC_T thick for strength, with the outer
 // face's edge rounded DISC_FILLET to be comfortable to handle. The bearing-side edge stays sharp: a round
@@ -40,9 +41,10 @@
 // female's root; the pitch is the finest whose depth (0.3 x pitch) still engages 0.2 past FIT_THREAD
 // (joints.scad, thread_fit). Both threads are drawn in the cap's frame, the female translated up the
 // shank's length, so they mate on either director.
-//   Hand: right. The director does not turn: its inner races are pressed on S1 and the outer races carry
-//   the belts, which run both ways, so the bearings' drag reaches the cap in both senses, and no hand is
-//   tightened by it. That drag is the bearings' rolling friction, carried to S1 through the races' press.
+//   Hand: right. The director turns: its inner races are pressed on S1, its outer races stand still in
+//   the plate pockets, and the belt, which runs both ways, rides on S1. The cap turns with the shank and
+//   the inner race its disc bears on, so no torque crosses the thread in either sense, and no hand is
+//   tightened or loosened by the drive.
 //   Lock: preload. The disc seats on the shank's end, a hard stop, and is tightened against it; no
 //   positive lock fits, since T1's wall is JOINT_MIN_WALL and thread_lock_screw needs a nut's depth plus
 //   two walls, and a cross-pin under the bearing could not be fitted after it.

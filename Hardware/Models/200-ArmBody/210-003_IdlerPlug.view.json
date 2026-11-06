@@ -11,8 +11,8 @@
   ],
   "labels": [
     {"at": [3.0, 0, 2.5], "text": "previous S1 shank Ø6.0, z 0–5, solid"},
-    {"at": [5.5, 0, 15.0], "text": "revised H1 head Ø11.0 x 2.0, edge R1, on the upper plate"},
-    {"at": [2.45, 0, 7.0], "text": "revised S1 tube Ø4.9, 14.6 long, B1 bore Ø2.3"}
+    {"at": [5.5, 0, 15.3], "text": "revised H1 head Ø11.0 x 2.0, edge R1, on the upper plate"},
+    {"at": [2.45, 0, 7.0], "text": "revised S1 tube Ø4.9, 14.9 long, B1 bore Ø2.3"}
   ],
   "presets": [
     {"label": "Section", "at": [0, 0, 7.5], "span": 20, "from": [0, -1, 0]}

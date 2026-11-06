@@ -67,6 +67,11 @@
 // upper plates) and a Ø9 hole through the rest; D's upper plate has a Ø5 hole. `revised` opens A's lower
 // pocket onto the face C's plate leaves over it, extends B's lower plate and pocket 0.7 down so its bearings stand as far
 // apart as C's (16.7 between their outer faces, one Small Belt Director for both), and gives D's lower plate the same Ø5 hole as its upper.
+// `revised` also widens D's gap about its centre (z 64.25) to 8.6 (D_REVISED): the lower plate is thinned
+// from its inner face to 4.3, and the upper plate rises whole, 2.0 thick, to z 68.55 .. 70.55, while the web
+// and E1 run on between them. The Belt Director Pulley (7.392 long) then runs 0.604 off each plate, past
+// the running clearance and half the idler's end play (armbody_assembly.scad asserts both), with its belt
+// line where it was.
 //
 // D's fill and the fillets. D's lower plate stands on a fill on the box (x 16..20, y to 42.4, from z 45,
 // its +X end corner R2). The plate's x = 16 edge is relieved across the belt slot: a 45° line from
@@ -223,6 +228,17 @@ PLATES = [
 A_OPEN_Z = 55.650;                          // revised: A's pocket opens at C's lower plate face
 B_OPEN_Z = 65.050;                          // revised: B's lower plate and pocket open here, so B's bearings stand as far apart as C's
 WEB_Z  = [60.250, 68.250];                  // C's and D's webs
+D_REVISED = [59.950, 68.550, 70.550];       // revised: D's lower plate's top, upper plate's bottom and top
+// The z span each plate is drawn over: in previous C's lower plate stands on its cone from C_BOSS[1]; in
+// revised B's lower plate opens at B_OPEN_Z, and D's plates take D_REVISED.
+function plate_span(p, cfg) =
+    cfg == "previous" ? (p[0] == "C" && p[1] == C_BOSS[0] ? [C_BOSS[1], p[2]] : [p[1], p[2]])
+  : p[0] == "B" && p[1] == PLATES[2][1] ? [B_OPEN_Z, p[2]]
+  : p[0] == "D" ? (p[1] < WEB_Z[0] ? [p[1], D_REVISED[0]] : [D_REVISED[1], D_REVISED[2]])
+  : [p[1], p[2]];
+// The web's z span: in revised it runs on into the room D's plates leave. C's plates cover the extra
+// heights, so only D's column changes.
+function web_z(cfg) = cfg == "previous" ? WEB_Z : [D_REVISED[0], D_REVISED[1]];
 HOLES = [
     ["A", COL_A, [[55.750, 6.0], [59.250, 4.5], [60.250, 6.0], [77.250, 4.5], [78.250, 6.0], [84.500, 6.0]]],
     ["B", COL_B, [[65.750, 6.0], [69.250, 4.5], [70.250, 6.0], [77.250, 4.5], [78.250, 6.0], [84.500, 6.0]]],
@@ -232,12 +248,12 @@ HOLES = [
 // over it; cut from A's own face, a 0.1 mm skin would close the pocket on -Z, and the bearing could not be
 // pressed in from there as it is at B and C. D's lower plate takes the upper plate's Ø5 hole through,
 // replacing its Ø12 pocket and Ø9 hole, so the Idler Plug passes through both plates and its head stands
-// on the upper one.
+// on the upper one; its steps follow D_REVISED.
 function column_steps(h, cfg) =
     cfg == "previous" ? h[2]
   : h[0] == "A" ? concat([[A_OPEN_Z, h[2][0][1]]], [for (i = [1 : len(h[2]) - 1]) h[2][i]])
   : h[0] == "B" ? concat([[B_OPEN_Z, h[2][0][1]], [B_OPEN_Z + h[2][1][0] - h[2][0][0], h[2][1][1]]], [for (i = [2 : len(h[2]) - 1]) h[2][i]])
-  : h[0] == "D" ? concat([[h[2][0][0], h[2][3][1]]], [for (i = [2 : len(h[2]) - 1]) h[2][i]])
+  : h[0] == "D" ? [[h[2][0][0], h[2][3][1]], [D_REVISED[0], h[2][2][1]], [D_REVISED[1], h[2][3][1]], [D_REVISED[2], h[2][4][1]]]
   : h[2];
 
 // The fits (print_fit.scad): the Ø12 pockets are the MR128s' seats at the press clearance, and D's Ø5 holes
@@ -407,15 +423,14 @@ module web_2d()
 // In previous, C's lower plate stands on a cone about C below z C_BOSS[1]; revised draws it whole,
 // on a fill and fillets onto the box as D's is.
 module lugs(cfg) {
-    for (p = PLATES) let(z0 = cfg == "previous" && p[0] == "C" && p[1] == C_BOSS[0] ? C_BOSS[1]
-        : cfg == "revised" && p[0] == "B" && p[1] == PLATES[2][1] ? B_OPEN_Z : p[1])
-        translate([0, 0, z0]) linear_extrude(p[2] - z0) plate_2d(p[0], p[1]);
+    for (p = PLATES) let(s = plate_span(p, cfg))
+        translate([0, 0, s[0]]) linear_extrude(s[1] - s[0]) plate_2d(p[0], p[1]);
     if (cfg == "previous") intersection() {
         translate([0, 0, C_BOSS[0]]) linear_extrude(C_BOSS[1] - C_BOSS[0] + epsilon) c_hull_2d();
         translate([COL_C[0], COL_C[1], C_BOSS[0]])
             cylinder(r1 = C_BOSS[2], r2 = C_BOSS[2] + C_BOSS[1] - C_BOSS[0] + epsilon, h = C_BOSS[1] - C_BOSS[0] + epsilon);
     }
-    translate([0, 0, WEB_Z[0] - epsilon]) linear_extrude(WEB_Z[1] - WEB_Z[0] + 2 * epsilon) web_2d();
+    let(w = web_z(cfg)) translate([0, 0, w[0] - epsilon]) linear_extrude(w[1] - w[0] + 2 * epsilon) web_2d();
 }
 
 // The fill under D's lower plate, on the box: x [0]..[1], y to [3], its +X end corner R[4].

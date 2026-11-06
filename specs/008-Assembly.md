@@ -245,10 +245,18 @@ Parts: [007.5](007-Bill-of-Materials.md#0075-arm-body).
       head. No glue. To service, unscrew the Cap
       ([`belt_director.scad`](../Hardware/Models/200-ArmBody/belt_director.scad) owns the thread and why
       it holds).
-8. Idler: fit the MR85 bearing onto the Idler Plug shaft, then screw in the M2 × 20 mm bolt back to front.
-9. Hold the Belt Director Pulley between the two halves, push the Idler Plug through back to front, and press
-    together.
-10. Place the M3 washer, then M2 washer, then M2 nut, and tighten.
+8. Idler: press an MR85 into each end of the Belt Director Pulley until its outer race seats on the rib
+   between the two seats. Put the M2 × 20 mm bolt through the Idler Plug from its head.
+9. Hold the pulley in the D column's gap with an Idler Spacer on each side of it, against each plate's
+   inner face over its hole, and push the Idler Plug in from the upper plate: through that plate, the upper
+   spacer, both bearings, the lower spacer and the lower plate, until its head seats on the upper plate.
+   The spacers locate the bearings' inner races, so the pulley cannot drift along the plug and turns
+   clear of both plates ([`210-006_IdlerSpacer.scad`](../Hardware/Models/200-ArmBody/210-006_IdlerSpacer.scad)
+   owns the end play).
+10. Under the lower plate, place the M3 washer across the plug's end and the plate, then the M2 washer, then
+    the M2 nut, and tighten with a 1.5 mm hex key in the bolt's head against a 4 mm nut driver
+    ([004.1](004.1-Joints.md#arm-body-and-end-arm) row 13a owns the joint). No glue. To service, undo the nut and draw the plug out from above; the spacers and the pulley then
+    come out of the gap.
 
 **Service.** The J2 Motor Band's set screws ([008.4](#0084-main-pivot) step 8) are reached through the Arm
 Body's windows.
