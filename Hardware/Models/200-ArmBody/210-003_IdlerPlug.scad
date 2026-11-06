@@ -1,7 +1,9 @@
 // #210-003 Idler Plug — parametric source.
-// The plug the Belt Director Pulley's bearing turns on. It passes through both plates of the Arm Body's D
-// column and the pulley's MR85 between them, its head on the upper plate, and an M2 x 20 bolt through its
-// bore carries the nut at the lower plate's face (specs/008.5 steps 8-10). The Belt Director Caps
+// The plug the Belt Director Pulley's two bearings turn on. It passes through both plates of the Arm Body's
+// D column, and between them through the two Idler Spacers (#210-006) and the pulley's two MR85s, its head
+// on the upper plate. An M2 x 20 bolt through its bore carries the nut at the lower plate's face (specs/008.5
+// steps 8-10) and clamps the head on the upper plate's outer face and the washers on the tube's end and the
+// lower plate's face, so the plug is held at both ends. The Belt Director Caps
 // (#210-001) are a separate part, belt_director.scad's.
 //
 //   config = "previous" — a faithful recreation of the reference mesh
@@ -27,7 +29,7 @@
 //     H1  head      Ø11.000, outer edge R1                 TUBE .. TUBE + 2
 //     B1  bolt bore Ø2.300, the M2 at the slip clearance   through
 //
-// TUBE is the D column's depth, z 55.650 .. 70.250, so the tube's end is flush with the lower plate's
+// TUBE is the D column's revised depth, z 55.650 .. 70.550 (200-001_ArmBody.scad, D_REVISED), so the tube's end is flush with the lower plate's
 // face when the head is on the upper plate's. The tube is Ø4.9 in the Arm Body's Ø5.2 holes
 // (200-001_ArmBody.scad, plug_hole_r), the slip clearance to it. The head is as thick as the Belt Director discs, with its outer edge rounded.
 
@@ -46,7 +48,7 @@ HEAD  = [5.500, 6.000];    // radius, top
 
 MR85_BORE = 5.000;
 BOLT_D    = 2.000;         // M2
-TUBE      = 14.600;        // revised: z 55.650 .. 70.250 of the Arm Body
+TUBE      = 14.900;        // revised: z 55.650 .. 70.550 of the Arm Body
 HEAD_T    = 2.000;         // revised: as the Belt Director discs
 HEAD_R    = 1.000;         // revised: the round on the head's outer edge
 

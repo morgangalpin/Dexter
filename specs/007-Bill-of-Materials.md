@@ -142,11 +142,13 @@ L2 span (J2→J3) plus belt-director sub-unit. The L2 tube length is specific to
 | #210-003 | Idler Plug | 3D print | 1 | |
 | #210-004 | Small Belt Director | 3D print | 2 | |
 | #210-005 | Large Belt Director | 3D print | 1 | |
-| #620-001 | MR85 bearing | Off the shelf | 1 | |
+| #210-006 | Idler Spacer | 3D print | **2** | One between each MR85's inner race and its plate ([008.5](008-Assembly.md#0085-arm-body) step 9) |
+| #620-001 | MR85 bearing | Off the shelf | **2** | **Was 1.** One in each end of the Belt Director Pulley |
 | #620-002 | MR128 bearing | Off the shelf | 6 | |
 | #641-003 | M2 × 20 mm bolt | Off the shelf | **9** | 1 Idler Plug; 8 through the Tube Collars' flanges ([C-603](007.1-Parts-Catalog.md#6-fasteners)) |
 | #660-001 | M2 nut | Off the shelf | **9** | 1 Idler Plug; 8 in the Arm Body's N2 traps, for the collars' flange bolts |
-| #670-001 | M2 washer | Off the shelf | 1 | |
+| #670-001 | M2 washer | Off the shelf | 1 | Under the Idler Plug's nut |
+| #670-002 | M3 washer | Off the shelf | 1 | Under the Idler Plug's M2 washer, across the plug's end and the lower plate ([C-613](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M3 × 10 mm bolts | Off the shelf | 4 | Two across each Tube Collar's slit ([C-609](007.1-Parts-Catalog.md#6-fasteners)) |
 | #660-002 | M3 nuts | Off the shelf | 4 | In the collars' far ears |
 
@@ -424,7 +426,7 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | M2 heat-set inserts | 2 | [C-635](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 washers | 15 | [C-605](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 8 mm bolts | 3 | [C-634](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 washers | 14 | [C-613](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 washers | 15 | [C-613](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 12 mm bolts | 6 | [C-601](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 16 mm bolts | 22 | [C-602](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 20 mm bolts | 23 | [C-603](007.1-Parts-Catalog.md#6-fasteners) |
@@ -453,7 +455,7 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | 6705 bearing (25 × 32 × 4) | 1 | [C-403](007.1-Parts-Catalog.md#4-bearings) |
 | 6807 bearing (35 × 47 × 7) | 2 | [C-402](007.1-Parts-Catalog.md#4-bearings) |
 | 6810 bearing (50 × 65 × 7) | 7 | [C-401](007.1-Parts-Catalog.md#4-bearings) |
-| MR85 bearing (5 × 8 × 2.5) | 1 | [C-406](007.1-Parts-Catalog.md#4-bearings) |
+| MR85 bearing (5 × 8 × 2.5) | 2 | [C-406](007.1-Parts-Catalog.md#4-bearings) |
 | MR128 bearing (8 × 12 × 3.5) | 17 | [C-405](007.1-Parts-Catalog.md#4-bearings) |
 | AXK0819 thrust bearing + AS0819 races | 1 + 2 | [C-407/408](007.1-Parts-Catalog.md#4-bearings) |
 | NEMA-17 stepper (0.9°/step) | 5 | [C-101](007.1-Parts-Catalog.md#c-101--nema-17-stepper-09step) |
@@ -463,7 +465,7 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | Dynamixel XL-320 servo | 2 | [C-102](007.1-Parts-Catalog.md#c-102--dynamixel-xl-320-smart-servo) |
 | Optical Board | 5 | [C-703](007.1-Parts-Catalog.md#7-electronics-and-wiring) |
 | 6-pin connector | 10 | [C-708](007.1-Parts-Catalog.md#7-electronics-and-wiring) |
-| 3D printed parts | 125 pieces / 84 distinct | [007.2](007.2-Printed-Parts.md#totals) |
+| 3D printed parts | 127 pieces / 85 distinct | [007.2](007.2-Printed-Parts.md#totals) |
 
 ## Sourcing notes
 

@@ -24,15 +24,26 @@
     {"id": "caps",           "kind": "printed", "side": "fixed"},
     {"id": "bearings_mr128", "kind": "bought",  "side": "fixed"},
     {"id": "idler_plug",     "kind": "printed", "side": "fixed"},
-    {"id": "idler_bearing",  "kind": "bought",  "side": "fixed"},
-    {"id": "pulley",         "kind": "printed", "side": "fixed"},
+    {"id": "idler_spacer_lower", "kind": "printed", "side": "fixed"},
+    {"id": "idler_spacer_upper", "kind": "printed", "side": "fixed"},
+    {"id": "idler_bearing_lower_inner",  "kind": "bought", "side": "fixed",   "bearing": "idler_bearing_lower", "race": "inner"},
+    {"id": "idler_bearing_lower_outer",  "kind": "bought", "side": "idler",   "bearing": "idler_bearing_lower", "race": "outer"},
+    {"id": "idler_bearing_lower_shield", "kind": "bought", "side": "idler",   "bearing": "idler_bearing_lower", "race": "shield"},
+    {"id": "idler_bearing_upper_inner",  "kind": "bought", "side": "fixed",   "bearing": "idler_bearing_upper", "race": "inner"},
+    {"id": "idler_bearing_upper_outer",  "kind": "bought", "side": "idler",   "bearing": "idler_bearing_upper", "race": "outer"},
+    {"id": "idler_bearing_upper_shield", "kind": "bought", "side": "idler",   "bearing": "idler_bearing_upper", "race": "shield"},
+    {"id": "pulley",         "kind": "printed", "side": "idler"},
+    {"id": "idler_bolt",      "kind": "fastener", "side": "fixed"},
+    {"id": "idler_washer_m3", "kind": "fastener", "side": "fixed"},
+    {"id": "idler_washer_m2", "kind": "fastener", "side": "fixed"},
+    {"id": "idler_nut",       "kind": "fastener", "side": "fixed"},
     {"id": "l2_tube",          "kind": "bought",   "side": "fixed"},
     {"id": "spacer_tube",      "kind": "bought",   "side": "fixed"},
     {"id": "l2_collar",        "kind": "printed",  "side": "fixed"},
     {"id": "spacer_collar",    "kind": "printed",  "side": "fixed"},
     {"id": "collar_fasteners", "kind": "fastener", "side": "fixed"}
   ],
-  "engaged": [["circular_spline", "flexspline"], ["flexspline", "wave_gen"], ["grub_screw", "coupler_nut"]],
+  "engaged": [["circular_spline", "flexspline"], ["flexspline", "wave_gen"], ["grub_screw", "coupler_nut"], ["idler_bolt", "idler_nut"]],
   "exceptions": [
     {"pair": ["l2_collar", "collar_fasteners"], "at": [3.2, 58.529, 47.124], "radius": 3.5, "reason": "the clamp ear's crush ribs bed into the M3 nut's flats line to line, as joints.scad draws a ribbed nut"},
     {"pair": ["l2_collar", "collar_fasteners"], "at": [3.2, 72.532, 47.124], "radius": 3.5, "reason": "the clamp ear's crush ribs bed into the M3 nut's flats line to line, as joints.scad draws a ribbed nut"},
@@ -55,6 +66,10 @@
     {"pair": ["directors", "caps"], "at": [40.638, 14.634, 79.25], "radius": 4,
      "reason": "the cap's plug presses into the director's core at the press clearance by design: a slip gap would let it fall out"},
     {"pair": ["directors", "caps"], "at": [-33.029, 38.547, 69.85], "radius": 4,
-     "reason": "the cap's plug presses into the director's core at the press clearance by design: a slip gap would let it fall out"}
+     "reason": "the cap's plug presses into the director's core at the press clearance by design: a slip gap would let it fall out"},
+    {"pair": ["idler_spacer_lower", "idler_bearing_lower_shield"], "at": [34.968, 51.546, 61.2], "radius": 3.7,
+     "reason": "the spacer's face bears on the MR85's inner ring, which is 0.45 wide: its edge stands 0.4 under the shield, which turns, and a face inside the running clearance of the shield's edge would end inside the spacer's bore"},
+    {"pair": ["idler_spacer_upper", "idler_bearing_upper_shield"], "at": [34.968, 51.546, 67.3], "radius": 3.7,
+     "reason": "the spacer's face bears on the MR85's inner ring, which is 0.45 wide: its edge stands 0.4 under the shield, which turns, and a face inside the running clearance of the shield's edge would end inside the spacer's bore"}
   ]
 }

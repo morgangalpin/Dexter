@@ -36,9 +36,13 @@
 //     against the pocket's end. Its cap sits on the upper MR128's face, plug down the core: the shank is the
 //     span between the two bearings' outer faces, so it ends flush with them (asserted).
 //     the disc bears on the inner race and on the shank end
-//   - The idler column D: the Idler Plug through both plates, its tube's end flush with the lower
-//     plate's face and its head on the upper plate's; the MR85 on the tube at the pulley's lower face,
-//     and the pulley centred in the gap between D's plates.
+//   - The idler column D (008.5 steps 8-10): the Idler Plug through both plates, its tube's end flush
+//     with the lower plate's face and its head on the upper plate's; the pulley centred in D's revised
+//     gap, an MR85 in each of its seats RECESS inside its end, against the rib; an Idler Spacer on each
+//     plate's inner face, half the stack's END_PLAY short of its bearing's inner race (asserted that the
+//     stack closes, and that at either end of its play the pulley stays FIT_RUN off the plates). The
+//     M2 x 20 bolt's head on the plug's head; under the lower plate's face the M3 washer, the M2 washer
+//     and the nut, the bolt's tip past it (asserted).
 //   - The tube ends (specs/004.1 rows 9 and 11, CR-3A21): the L2 tube (a 40 mm stub) in the +Y
 //     socket and the Ex Gear spacer (its whole 68 mm) in the -Y socket, each with its near face on
 //     the socket's floor, the length datum. Each tube's collar (#200-007, #200-008) stands with its
@@ -54,6 +58,7 @@ use <200-007_L2TubeCollar.scad>
 use <200-008_SpacerTubeCollar.scad>
 use <200-002_PivotStatorHolder.scad>
 use <../print_fit.scad>
+use <../joints.scad>
 use <../c101_motor.scad>
 use <../300-Pivot/311-001_MotorEndCapBase.scad>
 use <../600-StrainWave/630-004_WaveGenCoupler.scad>
@@ -85,17 +90,32 @@ A_BRG_LOWER = 55.750;  A_UPPER_FLOOR = 78.250;   // #200-001 PLATES: A's lower p
 B_LOWER = 65.050;                              // #200-001 B_OPEN_Z: revised extends B's lower plate 0.7 below PLATES' 65.75
 C_LOWER = 55.650;  C_UPPER_FLOOR = 68.850;
 D_LOWER = 55.650;                              // lower plate's outer face
-D_GAP   = [60.250, 68.250];                   // the plates' inner faces
-D_UPPER = 70.250;                             // D's upper plate, outer face
+D_GAP   = [59.950, 68.550];                   // #200-001 D_REVISED: the plates' inner faces
+D_UPPER = 70.550;                             // D's upper plate, outer face
 PULLEY  = [-8.136, -0.744];                   // #210-002 z span in its frame
-PLUG    = [14.600, 16.600];                   // #210-003 tube length (D's depth), head top
+RECESS  = 0.500;                              // #210-002 each bearing's face inside its end of the pulley
+RIB     = 1.392;                              // #210-002 B3, the rib between the seats
+PLUG    = [14.900, 16.900];                   // #210-003 tube length (D's depth), head top
+SPACER_T = 1.054;                             // #210-006 T
+END_PLAY = 0.100;                             // #210-006 the idler stack's axial play
+MR85_RING = [5.900, 7.100];                   // the MR85's inner ring OD and outer ring ID (diff_params.scad's BRG_RING)
+SHIELD    = 0.350;                            // how deep a shield sits below the races' faces
+IDLER_BOLT = ["M2", 20];                      // C-603, through the plug
 LARGE   = 26.000;  SMALL = 16.700;             // #210-005, #210-004 revised shank length: the span between the outer bearings (A; B and C)
 
 // --- Placement --------------------------------------------------------------
 HOLDER_Z      = HOLDER_BACK + HOLDER_FLANGE[0];  // holder turned over: world = HOLDER_Z - z
 PULLEY_Z      = (D_GAP[0] + D_GAP[1]) / 2 - (PULLEY[0] + PULLEY[1]) / 2;
 PULLEY_LOW    = PULLEY[0] + PULLEY_Z;
+PULLEY_HIGH   = PULLEY[1] + PULLEY_Z;
 PLUG_TIP_Z    = D_LOWER;                         // the tube's end flush with the lower plate's face
+IDLER_BRG     = [PULLEY_LOW + RECESS, PULLEY_HIGH - RECESS - MR85[2]];   // each MR85's lower face
+IDLER_SPACER  = [D_GAP[0], D_GAP[1] - SPACER_T];  // each Idler Spacer's lower face, on its plate
+BOLT_HEAD_Z   = PLUG_TIP_Z + PLUG[1];             // the bolt's head on the plug's
+WASHERS       = [fastener_washer_h("M3"), fastener_washer_h("M2")];
+NUT_FACE      = D_LOWER - WASHERS[0] - WASHERS[1];   // the nut's face on the M2 washer, looking up
+BOLT_PAST_NUT = NUT_FACE - fastener_nut_h("M2") - (BOLT_HEAD_Z - IDLER_BOLT[1]);   // the tip's reach past the nut
+IDLER_BEARINGS = [["idler_bearing_lower", IDLER_BRG[0]], ["idler_bearing_upper", IDLER_BRG[1]]];
 
 // J2's drive, from the Pivot Motor End Cap up. The cap's land is in the L1
 // 6810, its top face flush with the bearing's lower face; the motor's rear on
@@ -137,6 +157,16 @@ echo(holder_flange_gap = HOLDER_Z - HOLDER_FLANGE[1] - ARM_TOP);   // flange's f
 echo(holder_body_below_top = ARM_TOP - (HOLDER_Z - HOLDER_END));   // body's depth in the bore
 echo(pulley_span = str(PULLEY_LOW, " .. ", PULLEY[1] + PULLEY_Z));
 assert(abs(PLUG_TIP_Z + PLUG[0] - D_UPPER) < 1e-6, "the plug's tube does not span D");
+assert(abs(D_GAP[1] - D_GAP[0] - (2 * SPACER_T + 2 * MR85[2] + RIB + END_PLAY)) < 1e-6,
+       "the idler's stack (spacers, bearings, rib and end play) does not close across D's gap");
+assert(abs(IDLER_BRG[1] - IDLER_BRG[0] - MR85[2] - RIB) < 1e-6, "the MR85s do not seat on the pulley's rib");
+assert(abs(IDLER_BRG[0] - (IDLER_SPACER[0] + SPACER_T) - END_PLAY / 2) < 1e-6
+       && abs(IDLER_SPACER[1] - (IDLER_BRG[1] + MR85[2]) - END_PLAY / 2) < 1e-6, "the end play is not shared by the spacers");
+assert(min(PULLEY_LOW - D_GAP[0], D_GAP[1] - PULLEY_HIGH) - END_PLAY / 2 >= fit_clearances("revised")[2] - 1e-9,
+       "at the end of its play the pulley comes within the running clearance of D's plates");
+assert(BOLT_PAST_NUT >= fastener_pitch(IDLER_BOLT[0]) - 1e-9, "the idler's bolt does not reach a thread past its nut");
+echo(idler_pulley_run = min(PULLEY_LOW - D_GAP[0], D_GAP[1] - PULLEY_HIGH));   // the pulley's ends off the plates, centred
+echo(idler_bolt_past_nut = BOLT_PAST_NUT);
 
 // --- Parts ------------------------------------------------------------------
 module printed(id) import(str("out/asm/", id, ".stl"), convexity = 10);
@@ -176,7 +206,7 @@ module wave_gen()        color("#b58ac9") drive_frame() wave_generator_envelope(
 // "lower" under L1 on the End Cap's land, "upper" on L2 on the Attach's.
 BEARINGS   = [["bearing_lower", BRG_SEAT[0]], ["bearing_upper", BRG_UPPER]];
 RACES      = ["outer", "inner", "shield"];
-RACE_PARTS = [for (b = BEARINGS, r = RACES) str(b[0], "_", r)];   // `part` only, not in PARTS
+RACE_PARTS = [for (b = concat(BEARINGS, IDLER_BEARINGS), r = RACES) str(b[0], "_", r)];   // `part` only, not in PARTS
 module bearing_race(z0, race, $fn = 360) translate([0, 0, z0]) {
   if (race == "outer")  tube(B6810[1], 60.5, B6810[2]);
   if (race == "inner")  tube(54.5, B6810[0], B6810[2]);
@@ -201,8 +231,21 @@ module bearings_mr128() color("#dcdcdc") {
     translate([p[0][0], p[0][1], 0]) bearing(MR128, p[1]);
 }
 module idler_plug() color("#5b9be0") translate([COL_D[0], COL_D[1], PLUG_TIP_Z]) printed("210-003");
-module idler_bearing() color("#dcdcdc") translate([COL_D[0], COL_D[1], 0]) bearing(MR85, PULLEY_LOW);
 module pulley() color("#4f86c6") translate([COL_D[0], COL_D[1], PULLEY_Z]) printed("210-002");
+// The idler's two MR85s, split into races for the clash check as the 6810s are: the inner races stand
+// still on the plug, the outer races and shields turn with the pulley (IDLER_BEARINGS).
+module mr85_race(z0, race, $fn = 360) translate([COL_D[0], COL_D[1], z0]) {
+  if (race == "outer")  tube(MR85[1], MR85_RING[1], MR85[2]);
+  if (race == "inner")  tube(MR85_RING[0], MR85[0], MR85[2]);
+  if (race == "shield") translate([0, 0, SHIELD]) tube(MR85_RING[1], MR85_RING[0], MR85[2] - 2 * SHIELD);
+}
+module idler_bearing(z0) color("#dcdcdc") for (r = RACES) mr85_race(z0, r);
+module idler_spacer(i) color("#e3b060") translate([COL_D[0], COL_D[1], IDLER_SPACER[i]]) printed("210-006");
+// The bolt at the plug's bore's facets (210-003_IdlerPlug.scad's $fn), so the two meet face to face.
+module idler_bolt()     color("#6f7782") translate([COL_D[0], COL_D[1], BOLT_HEAD_Z]) screw(IDLER_BOLT[0], IDLER_BOLT[1], $fn = 144);
+module idler_washer_m3() color("#8a929b") translate([COL_D[0], COL_D[1], D_LOWER]) mirror([0, 0, 1]) washer("M3");
+module idler_washer_m2() color("#8a929b") translate([COL_D[0], COL_D[1], D_LOWER - WASHERS[0]]) mirror([0, 0, 1]) washer("M2");
+module idler_nut()      color("#8a929b") translate([COL_D[0], COL_D[1], NUT_FACE]) mirror([0, 0, 1]) nut("M2");
 
 // The tube ends, each in its collar's frame (tube_collar.scad's tube_collar_frame): s = 1 is the +Y
 // socket, -1 the -Y.
@@ -223,7 +266,8 @@ module collar_fasteners() color("#6f7782") {
 }
 
 PARTS = ["arm_body", "holder", "balancers", "bearing_lower", "bearing_upper", "directors", "caps",
-         "bearings_mr128", "idler_plug", "idler_bearing", "pulley", "j2_cap", "motor", "coupler", "grub_screw", "coupler_nut", "attach",
+         "bearings_mr128", "idler_plug", "idler_spacer_lower", "idler_bearing_lower", "pulley", "idler_bearing_upper",
+         "idler_spacer_upper", "idler_bolt", "idler_washer_m3", "idler_washer_m2", "idler_nut", "j2_cap", "motor", "coupler", "grub_screw", "coupler_nut", "attach",
          "hub_screws", "fs_cap", "flexspline", "wave_gen", "circular_spline",
          "l2_tube", "spacer_tube", "l2_collar", "spacer_collar", "collar_fasteners"];
 
@@ -249,7 +293,14 @@ module draw(p) {
   if (p == "caps")           caps();
   if (p == "bearings_mr128") bearings_mr128();
   if (p == "idler_plug")     idler_plug();
-  if (p == "idler_bearing")  idler_bearing();
+  for (b = IDLER_BEARINGS) if (p == b[0]) idler_bearing(b[1]);
+  for (b = IDLER_BEARINGS, r = RACES) if (p == str(b[0], "_", r)) color("#dcdcdc") mr85_race(b[1], r);
+  if (p == "idler_spacer_lower") idler_spacer(0);
+  if (p == "idler_spacer_upper") idler_spacer(1);
+  if (p == "idler_bolt")      idler_bolt();
+  if (p == "idler_washer_m3") idler_washer_m3();
+  if (p == "idler_washer_m2") idler_washer_m2();
+  if (p == "idler_nut")       idler_nut();
   if (p == "pulley")         pulley();
   if (p == "l2_tube")        l2_tube();
   if (p == "spacer_tube")    spacer_tube();
