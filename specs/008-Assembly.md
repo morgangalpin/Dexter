@@ -40,7 +40,8 @@ flowchart TD
 - Rubber mallet; a short aluminum strake as a bearing drift; bearing/arbor press (for strain-wave flex-spline
   pressing)
 - Wave-generator depth-setting tool (a shop-made depth gauge; confirm form during 008.3)
-- Cordless drill with small chuck (reaming; improvised reamer from cut pin stock)
+- Cordless drill with small chuck (reaming; improvised reamer from cut pin stock), and a 3.2 mm jobber
+  drill for the L3 tube's two holes ([008.1](#0081-tube-spans) step 6)
 - Soldering iron, solder, heat-shrink, wire strippers
 - Phillips and small flathead screwdrivers (the flathead spins M2 nuts too small for a wrench)
 - **Grounded anti-static wrist strap** whenever handling the FPGA board (present from 008.10 onward)
@@ -77,11 +78,15 @@ be re-gauged on the finished arm.
    the collar's two M3 × 10 screws (004.1 row 10). Set the External Gear Mount on the spacer as in
    [008.8](#0088-external-gear) steps 16–19 (row 12): its collar butts the Spacer Tube Collar and the
    Mount's jacks set the gap, so no gauge sets that span.
-6. At the End Arm Hub, slide an M3 nut into K2 through the boss's side slot, and thread an M3 × 4
-   flat-point set screw up through it from below until its point is level with the pad pocket's floor.
-   Slide the L3 Pinch Pad (#420-004) into the pocket from the hub's front face.
-7. Slide the L3 tube (#420-003) over the hub's spigot until it bottoms on the counterbore's floor, and
-   tighten the set screw onto the pad.
+6. Slide the L3 tube (#420-003) over the End Arm Hub's spigot, between its two brackets, until it bottoms
+   on the counterbore's floor. Holding it there, drill it from below with a 3.2 mm drill through each of
+   the lower bracket's two holes, on through the spigot and the tube's top wall into the upper bracket:
+   the hub's holes are the drill's guide, so the tube is drilled in place, seated on its datum. Wear a
+   dust mask, and vacuum the carbon dust out of the holes and the hub's channels.
+7. Press an M3 nut into each of the upper bracket's two traps from its top face, past the crush ribs. Put
+   an M3 washer on each of 2 × M3 × 30 socket-head screws, drive each up from below through the lower
+   bracket, the tube and the spigot into its nut with a 2.5 mm hex key, and tighten the two in turn
+   ([004.1](004.1-Joints.md#links-l2-and-l3) row 18).
 8. Slide the L3 Lap Collar (#730-003) onto the tube's far end, ears up, then Diff Body A's spigot into the
    tube. Lay SpanGauge_L3 beside the tube, level with its axis, its flat end on the hub's front face, and
    slide Body A until its top plate meets the gauge's arc.

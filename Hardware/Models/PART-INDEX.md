@@ -66,9 +66,8 @@ matches rest on naming convention alone. Check the geometry before committing fi
 | #410-003 | End Arm Code Disk | 1 | `410-003_EndArmCodeDisk.scad` | `revised` slips the rod holes on the M3 all-thread |
 | #410-007 | 6807 Shim | 3 | `410-007_BearingShim.scad` | `revised` only; `layer="set"` draws the 0.2, 0.3 and 0.4 mm rings |
 | #410-008 | L2 Elbow Collar | 1 | `410-008_L2ElbowCollar.scad` | `revised` only; `flanged_tube_clamp` on `tube_collar.scad`'s section, its flange trapped in the halves' groove |
-| #420-001 | End Arm Hub | 1 | `420-001_EndArmHub.scad` | ⚠️ `revised` presses the 6703 seat, the spigot and the tube's counterbore, slips the cap's opening and the tie rods' holes in the top plate, and pinches the L3 tube with a set screw and pad |
+| #420-001 | End Arm Hub | 1 | `420-001_EndArmHub.scad` | ⚠️ `revised` presses the 6703 seat, the spigot and the tube's counterbore, slips the cap's opening and the tie rods' holes in the top plate, and bolts the L3 tube between two brackets, the bolts' holes guiding the tube's drill and their nuts in crush-rib traps |
 | #420-002 | End Arm Hub Cap | 1 | `420-002_EndArmHubCap.scad` | `revised` presses the MR128 pocket, slips the rod holes, and traps the tie rods' M3 nuts in crush-rib traps in its plain face |
-| #420-004 | L3 Pinch Pad | 1 | `420-004_L3PinchPad.scad` | `revised` only; the hub's file owns its size and place |
 | #421-001 | Internal Outer Pulley | 1 | `421-001_InternalOuterPulley.scad` | 40T in both configs; `revised` presses the bore on the tube, slips the set-screw holes, and takes the set screws' nuts in side-slot crush-rib traps |
 | #421-002 | Internal Inner Pulley | 1 | `421-002_InternalInnerPulley.scad` | 40T in both configs; `revised` presses the journal, the MR128 pocket and the strake slots; the bore already clears the tube |
 | #421-006 | Pulley Spacer | 2 | `421-006_PulleySpacer.scad` | `revised` is `previous`: the bore already stands the press clearance off the tube |

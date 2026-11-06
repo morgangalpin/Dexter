@@ -34,8 +34,7 @@
       {"id": "cap", "name": "End Arm Hub Cap", "pn": "#420-002", "color": "#c98a3a"},
       {"id": "belt_pulley", "name": "New Belt Pulley", "pn": "#410-002", "color": "#2f6db5"},
       {"id": "code_disk", "name": "End Arm Code Disk", "pn": "#410-003", "color": "#5c8fd6"},
-      {"id": "pinch_pad", "name": "L3 Pinch Pad, under the L3 tube (config revised)", "pn": "#420-004", "color": "#e3b060"},
-      {"id": "pinch_fasteners", "name": "Pinch set screw M3 × 4 and its nut (config revised)", "color": "#6f7782"},
+      {"id": "l3_clamp_fasteners", "name": "L3 clamp bolts, 2 × M3 × 30 with washers and nuts (config revised)", "color": "#6f7782"},
       {"id": "tie_rods", "name": "Tie rods, 4 × M3 all-thread × 95.0", "pn": "#410-006", "color": "#707070"},
       {"id": "rod_nuts", "name": "Tie rod nuts in the Cap, washers and thin nuts at the code disk", "color": "#6f7782"}]},
     {"name": "End Arm, inner channel", "role": "turns on its own bearings", "parts": [
@@ -48,7 +47,7 @@
       {"id": "spacer_b", "name": "Pulley Spacer, external", "pn": "#421-006", "color": "#e8c87a"},
       {"id": "stainless_tube", "name": "Stainless tube, 8 × 6 × 124", "pn": "C-507", "color": "#b8bcc0"},
       {"id": "outer_set_screws", "name": "Outer pulleys' set screws, 3 × M3 × 6 and 3 × M3 × 4 cup point with nuts", "color": "#6f7782"}]},
-    {"name": "L3 tube", "role": "pinched at the End Arm Hub, clamped on Diff Body A's spigot", "parts": [
+    {"name": "L3 tube", "role": "bolted through the End Arm Hub's brackets, clamped on Diff Body A's spigot", "parts": [
       {"id": "l3_tube", "name": "L3 tube, 0.75 in CF square", "pn": "#420-003", "color": "#202020"}]},
     {"name": "Differential, Body A", "role": "static, the wrist frame", "parts": [
       {"id": "730-001", "name": "Diff Body A", "pn": "#730-001", "color": "#9aa3ad"},

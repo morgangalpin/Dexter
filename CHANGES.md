@@ -1746,8 +1746,8 @@ anything version 3 does not independently specify
   clamped at the other ([004.1 § Links L2 and L3](specs/004.1-Joints.md#links-l2-and-l3)). The L2 tube and
   the External Gear spacer bottom on the Arm Body's socket floors under the flanged Tube Collars `#200-007`
   and `#200-008`, whose flange screws take the Arm Body's M2 tie holes and nut traps, features no document
-  had given a mate. The L3 tube bottoms on the End Arm Hub's counterbore floor, pinched there by a set
-  screw on the L3 Pinch Pad `#420-004`, and its far end slides on Diff Body A's spigot, now at slip, under
+  had given a mate. The L3 tube bottoms on the End Arm Hub's counterbore floor, bolted there (below), and
+  its far end slides on Diff Body A's spigot, now at slip, under
   the L3 Lap Collar `#730-003`. Both links are cut short of stop to stop by the allowance
   [C-504](specs/007.1-Parts-Catalog.md#c-504--braided-carbon-fibre-square-tube-1) and
   [C-505](specs/007.1-Parts-Catalog.md#c-505--braided-carbon-fibre-square-tube-075) state, and the PCB
@@ -1756,6 +1756,14 @@ anything version 3 does not independently specify
   340.032 mm against 003's 339.0945 mm, and `SpanGauge_L2` is drawn from 003's figure. The collars at the
   Axis Intersection Half and the Ex Gear Mount (#10, #12) are B4's and B6's, below. 004's reading of a
   25.5 mm mandrel in the Arm Body's socket is withdrawn: the part has none.
+
+  **The L3 tube at the hub on review** (register #18): a set screw on one pad would not hold the tube, so
+  the hub grows a bracket above the tube and one below, and two M3 × 30, 12 mm apart along the tube, pass
+  up through the lower bracket, the tube, the spigot and the tube again into nuts in the upper bracket. The
+  tube is drilled in place on its datum, the hub's holes guiding the drill
+  ([008.1](specs/008-Assembly.md#0081-tube-spans) steps 6 and 7). The spigot is 10 mm longer so the holes
+  stand clear of the tube's end; the datum, and so C-505's cut, does not move. The pinch and its pad
+  `#420-004` are withdrawn, and the number is not reused.
 
   **B4, the elbow** (register #10, #14–#17 and #19): nothing at the elbow is bonded. The Axis Intersection
   halves print as an A/B pair and bolt face to face; their two block strakes become dry dowels in blind

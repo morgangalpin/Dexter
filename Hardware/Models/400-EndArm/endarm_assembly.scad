@@ -28,8 +28,9 @@
 //   - The Cap in the hub's open end (z -38 .. -30), its flat to the opening's, drawn onto the hub's
 //     face at z -30 by the rods, which run from its plain face, through the nuts it traps, the hub
 //     (H1), the pulley and the code disk, to their thin jam nuts (008.7).
-//   - The L3 tube's end on the counterbore floor, the datum; the L3 Pinch Pad (#420-004) under it in
-//     the hub's K1 pocket, and K3's M3 set screw up through K2's nut onto the pad.
+//   - The L3 tube's end on the counterbore floor, the datum, between the hub's brackets K1 and K2,
+//     drilled through K3; each of the hub's two M3 bolts up from its washer under K2 through the
+//     tube and the spigot into its nut in K4 (420-001 § CLAMP).
 //   - The Internal Inner Pulley's band in the hub's cavity, its journal up through the hub's 6703
 //     and the pulley's three 6703s; its boss's face on the hub 6703's inner race.
 //   - The External Inner Pulley's counterbore floor on that journal's end, an MR128 in its B1 on the
@@ -218,7 +219,16 @@ module key_sweep(k, b, stroke) let(w = k[0] / sqrt(3), ro = key_arm_r(b), r0 = T
 KEY_AT      = [300, 60];   // the windows the two poses are drawn in, the part's frame
 module ext_outer_keys() color("#c0392b") ext_outer_frame() for (i = [0 : 1]) let(p = ext_outer_key_poses()[i])
     rotate(KEY_AT[i]) translate([0, 0, ext_outer_set_nut().z]) key_sweep(ext_outer_key(), p[0], p[1]);
-PROBES = ["ext_outer_keys"];   // `part` only, not in PARTS
+// The L3 clamp's bolts are turned from below (008.1) with a 2.5 mm L-key (ISO 2936: short leg 18, long
+// arm 56): on each bolt, the short leg seated on the head's face, as the round its corners sweep, and the
+// long arm's full turn at its end.
+L3_KEY      = [2.5, 18.0, 56.0];        // across flats, short leg, long arm
+module l3_keys() color("#c0392b") let(w = L3_KEY[0] / sqrt(3), z0 = l3_clamp_low_z())
+    for (x = l3_clamp_x()) translate([x, 0, z0]) mirror([0, 0, 1]) {
+        cylinder(r = w, h = L3_KEY[1], $fn = 48);
+        translate([0, 0, L3_KEY[1] - 2 * w]) cylinder(r = L3_KEY[2], h = 2 * w, $fn = 180);
+    }
+PROBES = ["ext_outer_keys", "l3_keys"];   // `part` only, not in PARTS
 // Each rod's washer and thin jam nut on the code disk's flat face, and its nut in the Cap's N1 trap
 // (008.7), as the Cap's rod_nut_traps() places it.
 module rod_nuts() color(FASTENER_COLOR) {
@@ -256,11 +266,14 @@ module square_tube(od, id, len) difference() {
     linear_extrude(len) offset(r = 1) offset(delta = -1) square(od, center = true);
     translate([0, 0, -1]) linear_extrude(len + 2) offset(r = 0.5) offset(delta = -0.5) square(id, center = true);
 }
-module l3_tube() color("#202020") translate([L3_TUBE[2], 0, L3_TUBE[3]]) rotate([0, 90, 0]) square_tube(L3_TUBE[0], L3_TUBE[1], L3_TUBE[4]);
-// The spigot's pinch (specs/004.1 row 12): #420-004 on the tube's bottom face in the hub's pocket,
-// the M3 set screw's flat point on the pad, its nut on the side-slot trap's floor. The hub owns where.
-module pinch_pad()      color("#e3b060") translate(pinch_pad_at()) printed("420-004");
-module pinch_fasteners() color("#6f7782") pinch_hardware();
+// C-505 carries the two holes drilled through the hub's K3 (420-001 § CLAMP).
+module l3_tube() color("#202020") difference() {
+    translate([L3_TUBE[2], 0, L3_TUBE[3]]) rotate([0, 90, 0]) square_tube(L3_TUBE[0], L3_TUBE[1], L3_TUBE[4]);
+    l3_tube_holes();
+}
+// The L3 clamp (specs/004.1 row 18): each M3 x 30's washer and head under K2, its nut in K4. The hub owns
+// where.
+module l3_clamp_fasteners() color(FASTENER_COLOR) l3_clamp_hardware();
 module l2_tube() color("#202020") translate([L2_TUBE[2], 0, L2_TUBE[3]]) rotate([0, -90, 0]) square_tube(L2_TUBE[0], L2_TUBE[1], L2_TUBE[4]);
 
 // --- Bearings ---------------------------------------------------------------------------------
@@ -307,7 +320,7 @@ PARTS = ["hub", "cap", "ai_a", "ai_b", "belt_pulley", "code_disk", "int_outer", 
          "spacer_a", "spacer_b", "ext_inner", "ext_outer", "shaft", "strakes_ai", "strakes_inner",
          "rods", "l3_tube", "l2_tube", "b6807_a", "b6807_b", "b6703_hub", "b6703_lower_a",
          "b6703_lower_b", "b6703_upper", "mr128_cap", "mr128_inner", "mr128_ext", "mr128_panel_a",
-         "mr128_panel_b", "pinch_pad", "pinch_fasteners", "shim", "l2_collar", "front_panel", "ai_bolts",
+         "mr128_panel_b", "l3_clamp_fasteners", "shim", "l2_collar", "front_panel", "ai_bolts",
          "collar_fasteners", "panel_fasteners", "int_outer_fasteners", "ext_outer_fasteners", "rod_nuts"];
 
 module draw(p) {
@@ -329,8 +342,7 @@ module draw(p) {
   if (p == "rods")          rods();
   if (p == "l3_tube")       l3_tube();
   if (p == "l2_tube")       l2_tube();
-  if (p == "pinch_pad")     pinch_pad();
-  if (p == "pinch_fasteners") pinch_fasteners();
+  if (p == "l3_clamp_fasteners") l3_clamp_fasteners();
   if (p == "shim")          shim();
   if (p == "l2_collar")     l2_collar();
   if (p == "front_panel")   front_panel_part();
@@ -341,6 +353,7 @@ module draw(p) {
   if (p == "ext_outer_fasteners") ext_outer_fasteners();
   if (p == "rod_nuts")      rod_nuts();
   if (p == "ext_outer_keys") ext_outer_keys();
+  if (p == "l3_keys")       l3_keys();
   for (b = BEARINGS) if (p == b) bearing(b);
   for (b = BEARINGS, r = RACES) if (p == str(b, "_", r)) color("#dcdcdc") bearing_in(b, r);
 }

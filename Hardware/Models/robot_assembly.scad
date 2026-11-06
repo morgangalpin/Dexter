@@ -66,7 +66,7 @@
 // these measured parts already carry. Its 6 x 6 belt slot runs down the spigot
 // on x +/-3, z 32.5335..38.5335 -- inside the tube's 20.07 mm bore -- and opens
 // at the tip, facing the elbow the belts come from. The spigot is 21.000 mm
-// long, against the 16.0 mm of it C-505 laps at the hub.
+// long, against the L3_LAP that C-505 laps the hub's plug by.
 //
 // FOUR READINGS ARE WITHDRAWN, and all four were one mistake. This file drew
 // the differential four ways, on the grounds that specs/003 § DH model reads
@@ -99,8 +99,9 @@
 // axis, so the spigot crosses the whole 36.000 mm and reaches 15.000 mm inside
 // a tube cut stop to stop. C-505 is now cut 1.0 short of that (CR-3A21), so it
 // laps the spigot 14.000 mm, under the L3 Lap Collar. Both ends of C-505 are
-// therefore female over the same 20 x 20 R4 male plug, 16.0 mm of lap at the
-// hub and 14.000 mm here, and nothing is drawn for the span because nothing is
+// therefore female over the same 20 x 20 R4 male plug, L3_LAP at the hub
+// (longer, since the plug carries the hub's two clamp bolts) and 14.000 mm
+// here, and nothing is drawn for the span because nothing is
 // missing from it.
 //
 // RENDERING IT. A preview needs nothing but this file. A full render asks OpenSCAD
@@ -300,7 +301,7 @@ L3_TUBE_Z   = 36.000;                   // the hub's spigot axis, measured
 L3_TUBE_Y1  = L3_TUBE_Y0 + L3_TUBE_LEN; // 841.795
 L3_GAP      = J4_STN.y - L3_TUBE_Y1;    // 37.000: the 36.000 stop to stop, and C-505's 1.0 allowance
 L3_FAR_LAP  = L3_TUBE_Y1 - ARM_TIP_Y;   // 14.000 of tube over Body A's spigot, under the collar
-L3_LAP      = 16.0;                     // what C-505 laps the hub's plug by
+L3_LAP      = l3_spigot_lap();          // what C-505 laps the hub's plug by (420-001)
 
 // ---------------------------------------------------------------------------
 // Cover envelopes, as world extents measured on the CAD bodies. These are not
@@ -417,7 +418,8 @@ module place_arm_body() {
 // its own z = -25.000, lands on z = 36.000 — which is where specs/004
 // § Differential interface independently puts the L3 tube. The halves' L2
 // channel lands on z 90.000, 0.250 above the Arm Body socket's L2_TUBE_Z.
-module in_end_arm() { translate([0, J3_STN.y, 61.000]) zrot(90) children(); }
+END_ARM_Z = 61.000;   // the hub's z = 0, in this frame
+module in_end_arm() { translate([0, J3_STN.y, END_ARM_Z]) zrot(90) children(); }
 
 module place_end_arm() {
     color(PRINT_C) in_end_arm() {
@@ -433,15 +435,14 @@ module place_end_arm() {
         if (drawn("spacer_b"))    spacer_frame(1) pulley_spacer();
         if (drawn("ext_inner"))   ext_inner_frame() external_inner_pulley();
         if (drawn("ext_outer"))   ext_outer_frame() external_outer_pulley();
-        // The spigot's pinch, which the hub's file places (420-001 § PINCH).
-        if (drawn("pinch_pad") && pinch_drawn()) translate(pinch_pad_at()) l3_pinch_pad();
         // Half A's 6807 shim on its pocket's floor: the set's middle ring, as endarm_assembly draws it.
         if (drawn("shim"))         ai_frame(0) translate([0, 0, pocket_floor_z() - shim_room()])
                                        bearing_shim(shim_set()[1]);
         if (drawn("elbow_collar")) collar_frame() elbow_collar();
         if (drawn("front_panel"))  panel_frame() front_panel();
     }
-    if (drawn("pinch_fasteners") && pinch_drawn()) color(STEEL_C) in_end_arm() pinch_hardware();
+    // The L3 clamp's bolts, washers and nuts, which the hub's file places (420-001 § CLAMP).
+    if (drawn("l3_clamp_fasteners") && l3_clamp_drawn()) color(STEEL_C) in_end_arm() l3_clamp_hardware();
     // The End Arm's hardware, stock and the Front Panel's bearings, each where endarm_assembly.scad
     // places it: the face bolts, the L2 Elbow Collar's and the Front Panel's screws, the outer
     // pulleys' set screws, the tie rods (C-508, 95.0) with their nuts in the Cap and at the code
@@ -484,9 +485,11 @@ module place_stock() {
         // C-504, the L2 span.
         if (drawn("l2_tube")) translate([0, L2_TUBE_Y0, L2_TUBE_Z]) xrot(-90)
             square_tube(L2_TUBE_OD, L2_TUBE_ID, L2_TUBE_LEN);
-        // C-505, the L3 span.
-        if (drawn("l3_tube")) translate([0, L3_TUBE_Y0, L3_TUBE_Z]) xrot(-90)
-            square_tube(L3_TUBE_OD, L3_TUBE_ID, L3_TUBE_LEN);
+        // C-505, the L3 span, drilled through the End Arm Hub's bolt holes.
+        if (drawn("l3_tube")) difference() {
+            translate([0, L3_TUBE_Y0, L3_TUBE_Z]) xrot(-90) square_tube(L3_TUBE_OD, L3_TUBE_ID, L3_TUBE_LEN);
+            if (l3_clamp_drawn()) in_end_arm() l3_tube_holes();
+        }
         // #520-006, on the Arm Body's -Y socket floor, in its collar's frame.
         if (drawn("spacer_tube")) in_arm_body() tube_collar_frame(-1) up(tube_collar_floor_z())
             square_tube(L2_TUBE_OD, L2_TUBE_ID, SPACER_TUBE_LEN);
@@ -548,7 +551,7 @@ module place_envelopes() {
 BASE_PARTS    = ["base_mount", "base_clamp", "stator_holder", "base_long"];
 END_ARM_PARTS = ["hub", "ai_a", "ai_b", "belt_pulley", "code_disk", "cap",
                  "int_outer", "int_inner", "spacer_a", "spacer_b",
-                 "ext_inner", "ext_outer", "pinch_pad", "pinch_fasteners",
+                 "ext_inner", "ext_outer", "l3_clamp_fasteners",
                  "shim", "elbow_collar", "front_panel", "ai_bolts", "elbow_collar_fasteners",
                  "panel_fasteners", "outer_set_screws", "tie_rods", "rod_nuts", "panel_mr128s"];
 ARM_BODY_PARTS = ["arm_body", "l2_collar", "spacer_collar", "collar_fasteners"];
@@ -667,3 +670,7 @@ assert(ARM_TIP_Y < WRIST_C.y && L3_FAR_LAP > 0,
 // render, so this bounds the part as built in either configuration.
 assert(box_inside(BODY_A_W, ENV_L3_SKIN),
        "Diff Body A is outside the forearm skin");
+// The End Arm Hub's L3 clamp hangs its bolts' heads under the hub, its lowest
+// point.
+assert(!l3_clamp_drawn() || l3_clamp_low_z() + END_ARM_Z >= ENV_L3_SKIN[0].z,
+       "the L3 clamp's bolt heads hang below the forearm skin");

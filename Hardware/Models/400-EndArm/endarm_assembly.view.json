@@ -23,9 +23,8 @@
       {"id": "code_disk", "name": "End Arm Code Disk", "pn": "#410-003", "color": "#5c8fd6"},
       {"id": "rods", "name": "M3 all-thread ×4, 95 mm, from the Cap to the code disk", "pn": "#410-006", "color": "#707070"},
       {"id": "rod_nuts", "name": "Each rod's nut in the Cap's trap, and its washer and thin jam nut on the code disk", "color": "#6f7782"},
-      {"id": "l3_tube", "name": "L3 tube, its end", "pn": "C-505", "color": "#202020"},
-      {"id": "pinch_pad", "name": "L3 Pinch Pad, under the tube in the hub's pocket", "pn": "#420-004", "color": "#e3b060"},
-      {"id": "pinch_fasteners", "name": "Pinch set screw M3 × 4, flat point, and its nut", "color": "#6f7782"},
+      {"id": "l3_tube", "name": "L3 tube, its end, drilled through the hub's two bolt holes", "pn": "C-505", "color": "#202020"},
+      {"id": "l3_clamp_fasteners", "name": "L3 clamp bolts M3 × 30 ×2, washers under the lower bracket, nuts in the upper bracket's crush-rib traps", "color": "#6f7782"},
       {"id": "b6807_a", "name": "6807, lower", "pn": "6807", "color": "#dcdcdc"},
       {"id": "b6807_b", "name": "6807, upper", "pn": "6807", "color": "#dcdcdc"}]},
     {"name": "Inner channel", "role": "turns on the 6703s", "parts": [
@@ -58,6 +57,7 @@
     {"at": [0, 6, -32], "text": "Cap's MR128 under the stainless tube's end"},
     {"at": [6.141, 3.545, 63], "text": "C-503 strakes trapped dry between the Pulley Spacers, z -13.65..67.35"},
     {"at": [40, 0, -25], "text": "L3 tube on the spigot, butting the counterbore at x 28.5"},
+    {"at": [42.5, 0, -12], "text": "L3 clamp: the tube between the hub's brackets, two M3 bolts at x 36.5 and 48.5 through the tube and the spigot"},
     {"at": [-50, 0, 29], "text": "L2 tube in the halves' channel, 1.0 short of its end at x -37.5"},
     {"at": [-65, 0, 48], "text": "L2 Elbow Collar: flange trapped in the halves' groove, clamped on the tube outside"},
     {"at": [0, 8, 88], "text": "Front Panel's two MR128 on the stainless tube's end, z 83.4..90.4"}
@@ -67,7 +67,7 @@
     {"label": "J3 bearings", "at": [15, 0, 28], "span": 70},
     {"label": "Hub cavity", "at": [0, 0, -16], "span": 50},
     {"label": "External pulleys", "at": [15, 0, 68], "span": 60},
-    {"label": "Spigot", "at": [36, 0, -25], "span": 40},
+    {"label": "Spigot", "at": [42, 0, -25], "span": 45},
     {"label": "Front Panel and collar", "at": [-35, 0, 60], "span": 90}
   ],
   "notes": [

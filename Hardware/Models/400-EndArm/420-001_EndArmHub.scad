@@ -89,8 +89,8 @@
 //     T2, in the C-505 tube's 20.07 bore         press
 //     T1, round the C-505 tube's 22.0 OD         press
 //     B1, round the End Arm Hub Cap's outline    slip (two printed parts)
-//     K1, round the L3 Pinch Pad                 slip (two printed parts)
-//     K2, K3, the M3 nut and set screw           slip (joints.scad)
+//     K1, K2, on the C-505 tube's 22.0 outside   slip
+//     K3, K4, the M3 bolt and nut                slip (joints.scad)
 //
 // P1 takes the New Belt Pulley's pegs: their slip fit is drawn on the pegs
 // (410-002), so the holes keep their size. The M3 all-thread runs through H1
@@ -99,28 +99,47 @@
 // which cannot grow without opening into the bore, and the rod passes it line
 // to line.
 //
-// PINCH (revised only; specs/004.1 row 18). The counterbore's floor at x 28.5
-// is L3's length datum and does not move. The tube is held on the spigot by
-// one M3 x 4 flat-point set screw driven up from below, through an M3 nut,
-// onto the L3 Pinch Pad (#420-004), which presses the tube's bottom wall onto
-// the spigot. The tube's sides and top are the stage-2 belts' lanes (C2), so
-// below is the only side a screw reaches. Each piece is a joints.scad cutter:
+// CLAMP (revised only; specs/004.1 row 18). The counterbore's floor at x 28.5
+// is L3's length datum and does not move. Two brackets stand out of the front
+// face along +X, one above the tube and one below it; the tube slides over
+// the spigot and between them to the datum, and two M3 bolts, 12.0 apart
+// along the tube, pass up through the lower bracket, the tube's bottom wall,
+// the spigot, the tube's top wall and the upper bracket into nuts trapped in
+// it. Each bolt sandwiches both walls between a bracket and the spigot, and
+// two along the tube hold it square in yaw and pitch even where it does not
+// bottom on the datum. The tube is drilled in place through K3, its guide
+// (specs/008 § 008.1), with TUBE_DRILL. Revised, the spigot runs on to
+// SPIGOT_TIP, so the second bolt stands inside it:
 //
-//     K1  pad pocket   PAD at the slip clearance, under the counterbore, from
-//                      x 28.65 out through the front face, so the pad slides
-//                      in from the front; 1.0 of lip below it. It runs through
-//                      because an M3 screw at the slip clearance does not fit
-//                      between the datum floor and a 1.0 front wall
-//     K2  nut trap     nut_trap(), from the hub's bottom face down, its side
-//                      slot out of the boss's +Y face
-//     K3  screw hole   bolt_hole(), from the boss's face up into K1
-//     K4  boss         BOSS, below the bottom plate, 1.0 round K2; it stands
-//                      out 1.9 past the front face, under the tube
+//     K1  upper bracket  |y| <= 4.5, its face FIT_SLIP over the tube's top
+//                        (z -13.85), 3.75 thick, from the front face to x 53.5
+//     K2  lower bracket  |y| <= 13.0, its face FIT_SLIP under the tube's bottom
+//                        (z -36.15) down to the hub's bottom face (z -38.0),
+//                        from the front face to x 53.5; the bolt's washer and
+//                        head seat on its underside
+//     K3  bolt holes     bolt_hole() at x 36.5 and 48.5 on y = 0, from K2's
+//                        underside up through the spigot to K4
+//     K4  nut traps      nut_trap(), axial, crush-ribbed, open at K1's top
+//                        face, 1.2 of floor over the tube
+//     K5  columns        T3 left solid Ø7.0 round each K3, so each bolt clamps
+//                        through plastic and not across the bore's void
 //
-// The walls are asserted. The boss's face (z -41.56) stays 1.44 inside the
-// forearm skin's envelope (robot_assembly.scad ENV_L3_SKIN). The hub prints
-// with its top face (z 4) on the bed, so the boss is printed last; the
-// spigot needs support in either orientation.
+// The walls are asserted. The tube's first hole stands 8.0 from its end, so
+// the carbon beyond it is 6.4, twice TUBE_DRILL, and the two are 12.0 apart.
+// The stage-2 belts leave C2 at |y| 11.70 and more (BELT_Y: the 40T's teeth,
+// strands parallel; they diverge toward the 80T), the upper belt over
+// z -12.65 .. -3.65 and the lower over z -28.25 .. -20.75, so above the tube
+// they run beside K1, 7.2 clear, and nothing runs between them. Below, the
+// bolt's head is the lowest point (z -41.5), 1.5 inside the forearm skin's
+// envelope (robot_assembly.scad ENV_L3_SKIN, which asserts it).
+//
+// PRINT. The hub prints with its top face (z 4) on the bed. K1's top face and
+// the spigot's beside it stand on support from the bed. The two 1.17 slots
+// the tube's walls slide in take no support (block it there): the spigot's
+// top face bridges 9.0 across Y under K1, and K2's face bridges 22.3 across Y
+// between its two edge strips outside the tube (|y| 11.15 .. 13.0), which
+// stand on support from the bed, as the counterbore's floor already bridges
+// 22.1 between its slopes.
 
 include <../joints.scad>
 
@@ -157,59 +176,79 @@ ROD_FN     = 48;                         // H1's facets
 C505       = [20.070, 22.000];           // the tube's ID and OD
 BEARING_OD = 23.000;                     // 6703
 LAP        = 0.005;                      // layers lap this far into each other
-PINCH_X    = 30.500;                     // the set screw's axis, along the tube
-PAD        = [3.400, 7.000, 0.800];      // #420-004: along X, across Y, thick
-BOSS       = [26.600, 34.400, 4.350, -41.560];
-                                         // K4: x from, x to, half-width, face z
-PINCH_SCREW = "M3";
-PINCH_SET_L = 4;                         // the set screw's length, flat point
+CLAMP_X    = [36.500, 48.500];           // K3: the two bolts' axes along the tube, on y = 0
+CLAMP_SCREW = "M3";
+CLAMP_L    = 30;                         // the bolts' length (007.1 C-625)
+BRACKET    = [53.500, 4.500, 13.000, 1.200];
+                                         // K1, K2: tip x, K1's half-width, K2's half-width,
+                                         //     K1's floor under K4
+COLUMN_D   = 7.000;                      // K5
+SPIGOT_TIP = 54.500;                     // T2's tip, revised
+TUBE_DRILL = 3.200;                      // the drill the tube's holes are cut with, through K3
+BELT_Y     = 11.698;                     // the stage-2 belts' teeth, |y|: #421-001's and #421-002's
+                                         //     40T root radius, the strands parallel to X
 
 FITS = fit_clearances(config);
 
-// The pinch's cutters' extents: K1's x and z spans, and K2's top.
-function pocket_x()   = [PINCH_X - PAD[0] / 2 - FIT_SLIP, OUTLINE[1] + 1];
-function pocket_z()   = [TUBE[3] - (counterbore() - TUBE[2]) / 2 - PAD[2] - FIT_SLIP, TUBE[3] + 0.1];
-function trap_top()   = Z[0] - LAP;
-function pad_pocket_half_w() = PAD[1] / 2 + FIT_SLIP;
+// The clamp's extents: K1's face and top, K2's underside and face, the nut's seat, the bolt's head
+// face (on its washer under K2) and tip, and its head's underside, the lowest point.
+function k1_z()         = [TUBE[4] + FIT_SLIP, TUBE[4] + FIT_SLIP + BRACKET[3] + nut_trap_depth(CLAMP_SCREW)];
+function k2_z()         = [Z[0], TUBE[3] - FIT_SLIP];
+function clamp_nut_z()  = k1_z()[0] + BRACKET[3];
+function clamp_head_z() = Z[0] - fastener_washer_h(CLAMP_SCREW);
+function clamp_tip_z()  = clamp_head_z() + CLAMP_L;
+function spigot_tip()   = config == "revised" ? SPIGOT_TIP : SPIGOT[1];
 
-module pinch_walls() let(af = nut_trap_af(PINCH_SCREW), n = nut_trap_depth(PINCH_SCREW)) {
-    assert(pocket_z()[0] - Z[0] >= JOINT_MIN_WALL, "the lip under the pad's pocket is under 1");
-    assert(pocket_x()[0] > TUBE[1], "the pad's pocket reaches the datum floor");
-    assert(PINCH_X - fastener_d(PINCH_SCREW) / 2 - FIT_SLIP >= pocket_x()[0] - 1e-9, "the set screw's tip is not clear inside the pad's pocket");
-    assert(PINCH_X - fastener_d(PINCH_SCREW) / 2 >= PINCH_X - PAD[0] / 2 && PINCH_X + PAD[0] / 2 <= OUTLINE[1],
-           "the pad does not cover the set screw's tip inside the front face");
-    assert(trap_top() - n - BOSS[3] >= JOINT_MIN_WALL, "the boss's floor under the nut is under 1");
-    assert(PINCH_X - af / 2 - BOSS[0] >= JOINT_MIN_WALL - 1e-9 && BOSS[1] - PINCH_X - af / 2 >= JOINT_MIN_WALL - 1e-9,
-           "the boss's wall beside the nut's flats is under 1");
-    assert(BOSS[2] - joint_hex_r(af) >= JOINT_MIN_WALL - 1e-9, "the boss's wall at the nut's corner is under 1");
-    assert(BOSS[2] >= pad_pocket_half_w(), "the boss does not floor the pad's pocket");
+module clamp_walls() let(af = nut_trap_af(CLAMP_SCREW), mouth = joint_hex_r(nut_trap_af(CLAMP_SCREW) + 2 * JOINT_LEAD_IN),
+                         cd = fastener_clear_d(CLAMP_SCREW), w = fastener_washer_od(CLAMP_SCREW) / 2) {
+    assert(BRACKET[3] >= JOINT_MIN_WALL, "K1's floor under the nut is under 1");
+    assert(BRACKET[1] - af / 2 - JOINT_LEAD_IN >= JOINT_MIN_WALL - 1e-9, "K1's wall beside K4's flats is under 1");
+    assert(BRACKET[0] - CLAMP_X[1] - mouth >= JOINT_MIN_WALL - 1e-9, "K1's wall past K4's corner at its tip is under 1");
+    assert(CLAMP_X[0] - mouth >= OUTLINE[1], "K4 runs into the front face");
+    assert(k2_z()[1] - k2_z()[0] >= JOINT_MIN_WALL, "K2 is under 1 thick");
+    assert((COLUMN_D - cd) / 2 >= JOINT_MIN_WALL, "K5's wall round K3 is under 1");
+    assert(CLAMP_X[0] - COLUMN_D / 2 > TUBE[1] && CLAMP_X[1] + COLUMN_D / 2 + JOINT_MIN_WALL <= spigot_tip(),
+           "K5 does not stand inside the spigot");
+    assert(BRACKET[0] < spigot_tip(), "the brackets reach the spigot's tip, so the tube meets them first");
+    assert(CLAMP_X[0] - w >= OUTLINE[1] && CLAMP_X[1] + w <= BRACKET[0] && w <= BRACKET[2], "K2 does not seat the washers");
+    assert(CLAMP_X[0] - TUBE[1] - TUBE_DRILL / 2 >= 2 * TUBE_DRILL - 1e-9, "the tube's first hole is under 2 diameters from its end");
+    assert(CLAMP_X[1] - CLAMP_X[0] - TUBE_DRILL >= 2 * TUBE_DRILL, "the tube's holes are under 2 diameters apart");
+    assert(clamp_tip_z() >= clamp_nut_z() + fastener_nut_h(CLAMP_SCREW) + fastener_pitch(CLAMP_SCREW) - 1e-9,
+           str("an ", CLAMP_SCREW, " x ", CLAMP_L, " does not reach a thread through its nut"));
+    assert(BRACKET[1] + FIT_RUN <= BELT_Y, "K1 does not clear the stage-2 belts' teeth by the running gap");
 }
 
-module boss_2d() translate([BOSS[0], -BOSS[2]])
-    offset(r = 1) offset(delta = -1) square([BOSS[1] - BOSS[0], 2 * BOSS[2]]);
-
-module pinch_cut() {
-    translate([pocket_x()[0], -pad_pocket_half_w(), pocket_z()[0]])
-        cube([pocket_x()[1] - pocket_x()[0], 2 * pad_pocket_half_w(), pocket_z()[1] - pocket_z()[0]]);
-    translate([PINCH_X, 0, trap_top()]) rotate(90) nut_trap(PINCH_SCREW, nut_trap_depth(PINCH_SCREW), BOSS[2] + 1);
-    translate([PINCH_X, 0, BOSS[3]]) mirror([0, 0, 1]) bolt_hole(PINCH_SCREW, pocket_z()[0] - BOSS[3], head = "none");
+// K1 and K2, from the front face out along +X.
+module brackets() let(l = BRACKET[0] - OUTLINE[1] + LAP) {
+    translate([OUTLINE[1] - LAP, -BRACKET[1], k1_z()[0]]) cube([l, 2 * BRACKET[1], k1_z()[1] - k1_z()[0]]);
+    translate([OUTLINE[1] - LAP, -BRACKET[2], k2_z()[0]]) cube([l, 2 * BRACKET[2], k2_z()[1] - k2_z()[0]]);
 }
 
-// Where #420-004 and the set screw sit, for the assembly: the pad on the tube's
-// bottom face, the screw's tip on the pad, the nut on the trap's floor.
-function pinch_pad()      = PAD;
-function pinch_pad_at()   = [PINCH_X, 0, TUBE[3] - PAD[2]];
-function pinch_screw_at() = pinch_pad_at();
-function pinch_nut_at()   = [PINCH_X, 0, trap_top() - nut_trap_depth(PINCH_SCREW)];
-function pinch_drawn()    = config == "revised";   // only the revised hub has the pinch
+// K3 from the nut's seat down out of K2's underside, and K4 down from K1's top face.
+module clamp_cut() for (x = CLAMP_X) translate([x, 0, 0]) {
+    translate([0, 0, clamp_nut_z()]) bolt_hole(CLAMP_SCREW, clamp_nut_z() - Z[0] + 1, head = "none");
+    translate([0, 0, k1_z()[1]]) nut_trap(CLAMP_SCREW, k1_z()[1] - clamp_nut_z());
+}
+
+// K5: the columns T3 is not cut through.
+module columns() for (x = CLAMP_X) translate([x, 0, TUBE[0]])
+    cylinder(d = COLUMN_D, h = 2 * (SPIGOT_BORE[1] + SPIGOT_BORE[2] + 1), center = true);
+
+// For the assemblies: whether the hub has the clamp, the bolts' x, the tube's drilled holes as a
+// cutter, the bolts, washers and nuts as K2 and K4 seat them, and the lowest point they reach.
+function l3_clamp_drawn() = config == "revised";
+function l3_clamp_x()     = CLAMP_X;
+function l3_clamp_low_z() = clamp_head_z() - fastener_head_h(CLAMP_SCREW);
+function l3_bracket_half_w() = BRACKET[2];   // K2's, the wider, in the hub's bottom plate's band
+function l3_spigot_lap()  = spigot_tip() - TUBE[1];
+module l3_tube_holes() for (x = CLAMP_X) translate([x, 0, TUBE[0]]) cylinder(d = TUBE_DRILL, h = TUBE[2] + 2, center = true);
+module l3_clamp_hardware() for (x = CLAMP_X) translate([x, 0, 0]) {
+    translate([0, 0, clamp_head_z()]) { washer(CLAMP_SCREW); mirror([0, 0, 1]) screw(CLAMP_SCREW, CLAMP_L); }
+    translate([0, 0, clamp_nut_z()]) nut(CLAMP_SCREW, ribbed = true);
+}
 // The front face, for SpanGauge_L3: its x and half-width, and the bottom plate's z span below the cavity.
 function hub_front_face() = [OUTLINE[1], OUTLINE[2]];
 function hub_bottom_plate() = [Z[0], Z[1]];
-module l3_pinch_pad() translate([-PAD[0] / 2, -PAD[1] / 2, 0]) cube(PAD);   // #420-004, in its own frame
-module pinch_hardware() {
-    translate(pinch_screw_at()) screw(PINCH_SCREW, PINCH_SET_L, head = "none");
-    translate(pinch_nut_at()) rotate(90) nut(PINCH_SCREW);
-}
 function seat_d()      = max(SEAT[0], fit_bore(BEARING_OD, FITS[1]));
 function spigot_w()    = min(SPIGOT[2], fit_pin(C505[0], FITS[1]));
 function counterbore() = max(TUBE[2], fit_bore(C505[1], FITS[1]));
@@ -333,17 +372,20 @@ module end_arm_hub() {
                     translate([0, 0, Z[0]]) linear_extrude(Z[1] - Z[0] + LAP) bottom_2d();
                     translate([0, 0, Z[1]]) linear_extrude(Z[2] - Z[1] + LAP) wall_2d();
                     translate([0, 0, Z[2]]) linear_extrude(Z[3] - Z[2]) top_2d();
-                    if (config == "revised") translate([0, 0, BOSS[3]]) linear_extrude(Z[0] - BOSS[3] + LAP) boss_2d();
+                    if (config == "revised") brackets();
                 }
-                if (config == "revised") { pinch_walls(); pinch_cut(); }
                 seat_cutter();
                 on_diagonals() translate([PEG_HOLE[0], 0, PEG_HOLE[2]])
                     cylinder(d = PEG_HOLE[1], h = Z[3] - PEG_HOLE[2] + 1, $fn = 60);
                 along_x(TUBE[1], OUTLINE[1] + 1) counterbore_2d();
             }
-            along_x(SPIGOT[0], SPIGOT[1]) translate([0, TUBE[0]]) spigot_2d();
+            along_x(SPIGOT[0], spigot_tip()) translate([0, TUBE[0]]) spigot_2d();
         }
-        along_x(TUBE[1], SPIGOT[1] + 1) translate([0, TUBE[0]]) spigot_bore_2d();
+        difference() {
+            along_x(TUBE[1], spigot_tip() + 1) translate([0, TUBE[0]]) spigot_bore_2d();
+            if (config == "revised") columns();
+        }
+        if (config == "revised") { clamp_walls(); clamp_cut(); }
     }
 }
 
