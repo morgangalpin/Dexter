@@ -228,7 +228,15 @@ module l3_keys() color("#c0392b") let(w = L3_KEY[0] / sqrt(3), z0 = l3_clamp_low
         cylinder(r = w, h = L3_KEY[1], $fn = 48);
         translate([0, 0, L3_KEY[1] - 2 * w]) cylinder(r = L3_KEY[2], h = 2 * w, $fn = 180);
     }
-PROBES = ["ext_outer_keys", "l3_keys"];   // `part` only, not in PARTS
+// The stage-2 belts' lanes beside the hub's brackets, #421-001's belt (lower) and #421-002's, as the
+// hub's l3_belt_lanes() states them: both strands, parallel to X (the worst case), from 1.0 past the
+// front face, clear of the C2 channels' mouths, to past the brackets' tips. The clash check holds
+// the brackets and the tube the running gap off them.
+BELT_LANE_X = [hub_front_face()[0] + 1.0, 60.0];
+module belt_lane(k) color("#3a3a3a") let(y = l3_belt_lanes()[0], z = l3_belt_lanes()[1][k])
+    for (s = [-1, 1]) translate([BELT_LANE_X[0], s > 0 ? y[0] : -y[1], z[0]])
+        cube([BELT_LANE_X[1] - BELT_LANE_X[0], y[1] - y[0], z[1] - z[0]]);
+PROBES = ["ext_outer_keys", "l3_keys", "belt_lane_lower", "belt_lane_upper"];   // `part` only, not in PARTS
 // Each rod's washer and thin jam nut on the code disk's flat face, and its nut in the Cap's N1 trap
 // (008.7), as the Cap's rod_nut_traps() places it.
 module rod_nuts() color(FASTENER_COLOR) {
@@ -354,6 +362,8 @@ module draw(p) {
   if (p == "rod_nuts")      rod_nuts();
   if (p == "ext_outer_keys") ext_outer_keys();
   if (p == "l3_keys")       l3_keys();
+  if (p == "belt_lane_lower") belt_lane(0);
+  if (p == "belt_lane_upper") belt_lane(1);
   for (b = BEARINGS) if (p == b) bearing(b);
   for (b = BEARINGS, r = RACES) if (p == str(b, "_", r)) color("#dcdcdc") bearing_in(b, r);
 }

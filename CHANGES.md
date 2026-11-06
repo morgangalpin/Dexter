@@ -1770,7 +1770,10 @@ anything version 3 does not independently specify
   tube is drilled in place on its datum, the hub's holes guiding the drill
   ([008.1](specs/008-Assembly.md#0081-tube-spans) steps 6 and 7). The spigot is 10 mm longer so the holes
   stand clear of the tube's end; the datum, and so C-505's cut, does not move. The pinch and its pad
-  `#420-004` are withdrawn, and the number is not reused.
+  `#420-004` are withdrawn, and the number is not reused. Both brackets are then made the tube's width,
+  the upper one keeping the depth its nut traps need, with their free edges rounded and the upper one's
+  root filleted into the hub; with no edge left to bridge from, the tube's two slots print on support
+  material ([007.2](specs/007.2-Printed-Parts.md)).
 
   **B4, the elbow** (register #10, #14–#17 and #19): nothing at the elbow is bonded. The Axis Intersection
   halves print as an A/B pair and bolt face to face; their two block strakes become dry dowels in blind

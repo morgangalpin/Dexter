@@ -8,6 +8,8 @@
     {"id": "l3_tube",           "kind": "bought",   "side": "l3"},
     {"id": "l3_clamp_fasteners", "kind": "fastener", "side": "l3"},
     {"id": "l3_keys",           "kind": "fastener", "side": "l3"},
+    {"id": "belt_lane_lower",   "kind": "bought",   "side": "outer"},
+    {"id": "belt_lane_upper",   "kind": "bought",   "side": "inner"},
     {"id": "ai_a",              "kind": "printed",  "side": "l2"},
     {"id": "ai_b",              "kind": "printed",  "side": "l2"},
     {"id": "strakes_ai",        "kind": "bought",   "side": "l2"},
