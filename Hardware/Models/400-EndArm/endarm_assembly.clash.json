@@ -21,6 +21,7 @@
     {"id": "rod_nuts",          "kind": "fastener", "side": "l3"},
     {"id": "int_outer_fasteners", "kind": "fastener", "side": "outer"},
     {"id": "ext_outer_fasteners", "kind": "fastener", "side": "outer"},
+    {"id": "ext_outer_keys",    "kind": "fastener", "side": "outer"},
     {"id": "int_inner",         "kind": "printed",  "side": "inner"},
     {"id": "ext_inner",         "kind": "printed",  "side": "inner"},
     {"id": "strakes_inner",     "kind": "bought",   "side": "inner"},

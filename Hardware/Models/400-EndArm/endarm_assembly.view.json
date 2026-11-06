@@ -42,7 +42,7 @@
       {"id": "int_outer", "name": "Internal Outer Pulley", "pn": "#421-001", "color": "#e0a458"},
       {"id": "int_outer_fasteners", "name": "Its set screws M3 × 6, cup point, ×3, in crush-rib nuts", "color": "#6f7782"},
       {"id": "ext_outer", "name": "External Outer Pulley, 108T", "pn": "#430-001", "color": "#d08c3a"},
-      {"id": "ext_outer_fasteners", "name": "Its set screws M3 × 6, cup point, ×3, in crush-rib nuts", "color": "#6f7782"},
+      {"id": "ext_outer_fasteners", "name": "Its set screws M3 × 4, cup point, ×3, in crush-rib nuts", "color": "#6f7782"},
       {"id": "spacer_a", "name": "Pulley Spacer, internal", "pn": "#421-006", "color": "#e8c87a"},
       {"id": "spacer_b", "name": "Pulley Spacer, external", "pn": "#421-006", "color": "#e8c87a"},
       {"id": "mr128_cap", "name": "MR128 in the Cap", "pn": "MR128", "color": "#dcdcdc"},

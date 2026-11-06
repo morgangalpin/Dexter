@@ -17,12 +17,12 @@
 // its inner corners rounded R3 and its outer R4 by two openings (rung 5), cut
 // through the web, with its top edge's 45 deg chamfer as that outline summed
 // with a cone. The nut slots and the set-screw holes are primitive cutters
-// (rung 2), patterned; each hole runs from the bore out through the rim, which
-// is how a key reaches the set screw.
+// (rung 2), patterned. In "previous" each hole runs from the bore out through
+// the rim and its teeth, as the reference's does; in "revised" it stops in its
+// window, and the key reaches the set screw through the window (ACCESS below).
 //
 // "revised" keeps everything inside R_CUT, which is the whole web and the
-// inner 2 mm of the rim, and adds the 108T rim; the holes are drilled through
-// the new rim at their fit.
+// inner 2 mm of the rim, and adds the 108T rim, whole: no hole crosses it.
 //
 // Measured from the reference with scadmesh planes/slice/arcs/profile/teeth.
 // The feature IDs are those of 430-001_ExternalOuterPulley.view.json, which
@@ -65,7 +65,25 @@
 //     S1, on the M3 set screw                            slip; revised at SCREW_Z,
 //                                                        1.15 higher, so the
 //                                                        ribs stand inside the
-//                                                        web (asserted)
+//                                                        web (asserted), from
+//                                                        the bore to the
+//                                                        window only
+//
+// ACCESS, revised. Each S1 holds an M3 x SET_L cup-point set screw, turned by a
+// 1.5 mm L-key through the window S1 opens into: the key's short leg runs down
+// S1 to the socket, and its long arm stands in the window and leaves it past
+// the web's underside (z 23.5), which faces the Front Panel in the End Arm.
+// KEY's short leg, over the long arm's outer face, is the longest the ISO 2936
+// and DIN 911 keys on sale have (14 to 16), engaged to ISO 4029's least socket
+// depth. The arm's outer face then stands at key_arm_r(), inside the rim's
+// r 24, and the key turns KEY_STROKE either side of axial, with the screw home
+// and backed off BACKOFF, before the arm's corner comes FIT_SLIP off the rim
+// at the web's underside (asserted; endarm_assembly.scad's key probes check the
+// swept arm against the assembled group). Under the underside the rim's lower
+// chamfer opens away from the arm. An M3 x 6 would put the arm at r 24.8,
+// through the rim. No key on sale starts a screw from the window, which would
+// take a short leg of 13.4, so the screw goes in from the bore, socket
+// outward, and the key draws it out through its nut (008.7).
 
 include <external_pulley.scad>
 
@@ -93,6 +111,12 @@ M3_D       = 3.000;
 NUT_IN     = 5.100;                    // N1 revised: the trap's inner face, r
 SCREW_Z    = 27.650;                   // S1 revised: its z
 SET_SCREW  = "M3";
+SET_L      = 4;                        // S1 revised: the set screw's length (C-618, cup point)
+KEY        = [1.500, 16.000, 46.000, 1.200];
+                                       // S1 revised, its L-key: across flats, short leg over the
+                                       //     long arm's outer face, long arm, engagement in the socket
+KEY_STROKE = [50, 40];                 // the key's swing either side of axial, deg: screw home, backed off
+BACKOFF    = 0.500;                    // the cup point's travel off the tube that frees the pulley
 
 FITS = fit_clearances(config);
 function screw_z() = config == "previous" ? SCREW[1] : SCREW_Z;
@@ -102,12 +126,25 @@ function nut_out() = NUT_IN + nut_trap_depth(SET_SCREW);   // N1 revised: the tr
 // the slot on +X; and the slots' first angle and pitch.
 function ext_outer_set_nut()   = [NUT_IN + nut_trap_depth(SET_SCREW), 0, SCREW_Z];
 function ext_outer_set_slots() = WINDOW_AT;
+// The set screws' length; the key; and the key's poses, each [the screw's distance off home, its
+// stroke either side of axial].
+function ext_outer_set_screw_l() = SET_L;
+function ext_outer_key()         = KEY;
+function ext_outer_key_poses()   = [[0, KEY_STROKE[0]], [BACKOFF, KEY_STROKE[1]]];
+// S1 revised: the key's long arm's outer face, r, with the screw b off home (its cup on the tube);
+// and the r of the arm's outer corner where it passes the web's underside, turned a deg off axial.
+function key_arm_r(b) = TUBE_D / 2 + SET_L + b - KEY[3] + KEY[1];
+function key_corner_r(b, a) = let(h = SCREW_Z - WEB[0], c = KEY[0] / sqrt(3))
+    norm([key_arm_r(b), h * tan(a) + c / cos(a)]);
 
 let(hr = joint_hex_r(nut_trap_af(SET_SCREW))) if (config != "previous") {
     assert(NUT_IN - bore_d() / 2 >= JOINT_MIN_WALL, "N1's wall to the bore is under 1");
     assert(WINDOW[0] - nut_out() >= JOINT_MIN_WALL, "N1's wall to the window is under 1");
     assert(WEB[1] - screw_z() - hr >= JOINT_MIN_WALL - 1e-9, "N1's roof under the top face is under 1");
     assert(screw_z() - hr - JOINT_RIB_R >= WEB[0], "N1's ribs stand below the web");
+    assert(TUBE_D / 2 + SET_L >= nut_out(), "S1's set screw, home, does not reach through its nut");
+    for (p = ext_outer_key_poses()) assert(key_corner_r(p[0], p[1]) + FIT_SLIP <= WINDOW[1],
+        str("S1's key comes within FIT_SLIP of the rim inside its stroke, ", p[1], " deg, ", p[0], " off home"));
 }
 function bore_d()  = max(BORE_D, fit_bore(TUBE_D, FITS[1]));
 function slot()    = [max(SLOT[1], fit_bore(NUT[1], FITS[0])), max(SLOT[2], fit_bore(NUT[0], FITS[0]))];
@@ -154,7 +191,7 @@ module slot_cutter(out) {
     translate([BORE_D / 2 - 1, 0, screw_z()]) rotate([0, 90, 0]) cylinder(d = screw_d(), h = out - BORE_D / 2 + 1, $fn = 48);
 }
 
-// The 90T pulley, before the slots' holes are run out through the rim.
+// The 90T pulley, before the slots and their holes are cut.
 module body() {
     difference() {
         union() {
@@ -166,7 +203,7 @@ module body() {
 }
 
 module external_outer_pulley() {
-    out = config == "previous" ? FLANGES[6] + 1 : EXT_TIP_R + 2;
+    out = config == "previous" ? FLANGES[6] + 1 : WINDOW[0] + 1;   // through the rim, or into the window
     difference() {
         external_pulley(R_CUT, RIM_LOWER, RIM_UPPER) body();
         at_windows() slot_cutter(out);

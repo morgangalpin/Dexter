@@ -108,8 +108,8 @@ J2 shoulder structure ([004](004-Mechanical-Architecture.md#main-pivot-j2-and-ar
 |---|---|---|---|---|
 | #300-001 | Main Pivot (printed body) | 3D print | 1 | |
 | #300-002 | Pivot Code Disk | 3D print | 1 | |
-| #641-001 | M2 × 12 mm bolts | Off the shelf | 2 | Pivot Code Disk to the Main Pivot ([008.4](008-Assembly.md#0084-main-pivot) step 5) |
-| #660-001 | M2 nuts | Off the shelf | 2 | In the Main Pivot's +X face, for the code disk's bolts |
+| #641-001 | M2 × 12 mm bolts | Off the shelf | 4 | Pivot Code Disk to the Main Pivot ([008.4](008-Assembly.md#0084-main-pivot) step 5) |
+| #660-001 | M2 nuts | Off the shelf | 4 | In the Main Pivot's +X face, for the code disk's bolts |
 | #300-003 | 126 × 12.6 × 3.2 mm CF strake | Fabricate | 2 | Cut from [C-501](007.1-Parts-Catalog.md#c-501--carbon-fibre-strip-125--500) — .125″ × .500″ stock. Unchanged in length; the strakes set no link length. L1 is set by the base stack in [004 § Base mounting plate](004-Mechanical-Architecture.md#base-mounting-plate) |
 | #300-006 | 81 × 12.6 × 3.2 mm CF strake | Fabricate | 2 | Cut from [C-501](007.1-Parts-Catalog.md#c-501--carbon-fibre-strip-125--500) — .125″ × .500″ stock. The J1 strakes in the two slots that stop short of the J2 strakes ([008.4](008-Assembly.md#0084-main-pivot) step 1) |
 | #300-004 | 146 × 12.6 × 3.2 mm CF strake | Fabricate | 4 | Cut from [C-501](007.1-Parts-Catalog.md#c-501--carbon-fibre-strip-125--500) — .125″ × .500″ stock |
@@ -231,7 +231,8 @@ specific to this version.
 | #620-002 | MR128 bearing | Off the shelf | 5 | **Was 2.** The Cap, `#421-002`, `#430-002` and two in the Front Panel |
 | #620-003 | 6703 bearing | Off the shelf | 3 | |
 | #620-005 | 6807 bearing | Off the shelf | 2 | |
-| #642-005 | M3 × 6 mm set screws (cup point) | Off the shelf | 6 | Three in each outer pulley, on the stainless tube |
+| #642-005 | M3 × 6 mm set screws (cup point) | Off the shelf | 3 | The Internal Outer Pulley's three, on the stainless tube |
+| #642-006 | M3 × 4 mm set screws (cup point) | Off the shelf | 3 | The External Outer Pulley's three, on the stainless tube, turned through its windows ([C-618](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M3 × 4 mm set screw (grub, flat point) | Off the shelf | 1 | The L3 tube's pinch at the hub ([C-628](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M3 × 8 mm bolts | Off the shelf | 2 | The Front Panel's foot ([C-607](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M3 × 10 mm bolts | Off the shelf | 2 | Across the L2 Elbow Collar's slit ([C-609](007.1-Parts-Catalog.md#6-fasteners)) |
@@ -417,14 +418,14 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 
 | Part | Total | Catalog |
 |---|---|---|
-| M2 nuts | 63 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 nuts | 65 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 nuts | 102 | [C-612](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 thin nuts | 9 | [C-624](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 heat-set inserts | 2 | [C-635](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 washers | 15 | [C-605](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 8 mm bolts | 3 | [C-634](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 washers | 14 | [C-613](007.1-Parts-Catalog.md#6-fasteners) |
-| M2 × 12 mm bolts | 4 | [C-601](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 × 12 mm bolts | 6 | [C-601](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 16 mm bolts | 22 | [C-602](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 20 mm bolts | 23 | [C-603](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 20 mm countersunk bolts | 4 | [C-622](007.1-Parts-Catalog.md#6-fasteners) |
@@ -432,11 +433,11 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | M2 × 4 mm set screws, cup point | 3 | [C-627](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 3 mm set screws, flat point | 3 | [C-632](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 10 mm set screws, flat point | 1 | [C-633](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 × 4 mm set screws, cup point | 11 | [C-618](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 4 mm set screws, cup point | 14 | [C-618](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 4 mm set screws, flat point | 1 | [C-628](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 5 mm set screws, flat point | 6 | [C-629](007.1-Parts-Catalog.md#6-fasteners) |
 | Fan screws, Ø5 × 10 mm self-tapping | 4 | [C-619](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 × 6 mm set screws | 13 | [C-606](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 6 mm set screws | 10 | [C-606](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 8 mm bolts | 13 | [C-607](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 10 mm bolts | 17 | [C-609](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 12 mm socket head screws | 34 | [C-610](007.1-Parts-Catalog.md#6-fasteners) |

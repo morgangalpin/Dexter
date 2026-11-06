@@ -50,7 +50,8 @@
 // out/asm/ (revised), so run it first. Vendor parts are envelopes at catalogue size.
 //
 // CLASH. assembly-clash.rs against endarm_assembly.clash.json. A bearing is three parts,
-// <bearing>_inner, _outer and _shield, which `part` draws one at a time and PARTS does not list.
+// <bearing>_inner, _outer and _shield, which `part` draws one at a time and PARTS does not list; so
+// are the tool probes (PROBES), which check that a tool reaches its fastener.
 
 use <420-001_EndArmHub.scad>
 use <410-001_AxisIntersectionHalf.scad>
@@ -184,15 +185,40 @@ module panel_fasteners() color(FASTENER_COLOR) {
     for (p = panel_screw_at()) panel_frame() translate([p.x, p.y, panel_foot_t()]) screw("M3", panel_screw_l());
     for (p = panel_nut_at()) ai_frame(1) translate([p.x, p.y, panel_nut_seat()]) rotate(p.x > 0 ? 0 : 180) nut("M3", ribbed = true);
 }
-// The set screws (M3 x 6, cup point) on the stainless tube, through their nuts: three in each
-// outer-channel pulley, the nut's bearing face on its trap's outer face.
+// The set screws (cup point) on the stainless tube, through their nuts: three in each outer-channel
+// pulley, the nut's bearing face on its trap's outer face; M3 x 6 in #421-001, and in #430-001 the
+// length its S1 sets for the key (ext_outer_set_screw_l()).
 SET_SCREW_L = 6;
-module set_screws(at, slots) for (k = [0 : 2]) rotate(slots[0] + k * slots[1]) {
+module set_screws(at, slots, l = SET_SCREW_L) for (k = [0 : 2]) rotate(slots[0] + k * slots[1]) {
     translate(at) rotate([0, -90, 0]) nut("M3");
-    translate([TUBE[0] / 2 + SET_SCREW_L, 0, at.z]) rotate([0, 90, 0]) set_screw("M3", SET_SCREW_L, "cup");
+    translate([TUBE[0] / 2 + l, 0, at.z]) rotate([0, 90, 0]) set_screw("M3", l, "cup");
 }
 module int_outer_fasteners() color(FASTENER_COLOR) int_outer_frame() set_screws(int_outer_set_nut(), int_outer_set_slots());
-module ext_outer_fasteners() color(FASTENER_COLOR) ext_outer_frame() set_screws(ext_outer_set_nut(), ext_outer_set_slots());
+module ext_outer_fasteners() color(FASTENER_COLOR) ext_outer_frame()
+    set_screws(ext_outer_set_nut(), ext_outer_set_slots(), ext_outer_set_screw_l());
+
+// --- Tool probes: not parts of the robot. `part` draws them for the clash check; "all" does not -----
+// #430-001's L-key (ext_outer_key()) on one set screw, as the part's ACCESS states it: the short leg
+// down S1 from the window, its end on the screw's drive end (the KEY[3] it engages inside the socket
+// is not drawn, as the screw's socket is not), and the long arm's envelope swept about S1 through the
+// stroke either side of axial, out past the web's underside toward the Front Panel. The leg is the
+// round its corners sweep as it turns, and the arm a square of the key's across-corners. Pose 0 is
+// the screw home, in the window on 300 deg of the part's frame, its leg seated on the drawn screw;
+// pose 1 is the screw backed off, in the window on 60 deg. Both windows stand clear of the Front
+// Panel's beam; the window on 180 deg, under the beam, is reached once the outer channel turns it
+// clear (008.7). Every gap the probe leaves is checked at the fastener's clearance against the pulley
+// and at the running one against the panel.
+module key_sweep(k, b, stroke) let(w = k[0] / sqrt(3), ro = key_arm_r(b), r0 = TUBE[0] / 2 + ext_outer_set_screw_l() + b)
+    // The key's own frame: +Z out along S1, the long arm along +X at axial; mapped so +X is the part's -z.
+    multmatrix([[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 0, 1]]) {
+        translate([0, 0, r0]) cylinder(r = w, h = ro - r0, $fn = 48);
+        rotate(-stroke) rotate_extrude(angle = 2 * stroke, $fn = 180) translate([0, ro - 2 * w]) square([k[2], 2 * w]);
+        for (a = [-stroke, stroke]) rotate(a) translate([0, -w, ro - 2 * w]) cube([k[2], 2 * w, 2 * w]);
+    }
+KEY_AT      = [300, 60];   // the windows the two poses are drawn in, the part's frame
+module ext_outer_keys() color("#c0392b") ext_outer_frame() for (i = [0 : 1]) let(p = ext_outer_key_poses()[i])
+    rotate(KEY_AT[i]) translate([0, 0, ext_outer_set_nut().z]) key_sweep(ext_outer_key(), p[0], p[1]);
+PROBES = ["ext_outer_keys"];   // `part` only, not in PARTS
 // Each rod's washer and thin jam nut on the code disk's flat face, and its nut in the Cap's N1 trap
 // (008.7), as the Cap's rod_nut_traps() places it.
 module rod_nuts() color(FASTENER_COLOR) {
@@ -314,9 +340,10 @@ module draw(p) {
   if (p == "int_outer_fasteners") int_outer_fasteners();
   if (p == "ext_outer_fasteners") ext_outer_fasteners();
   if (p == "rod_nuts")      rod_nuts();
+  if (p == "ext_outer_keys") ext_outer_keys();
   for (b = BEARINGS) if (p == b) bearing(b);
   for (b = BEARINGS, r = RACES) if (p == str(b, "_", r)) color("#dcdcdc") bearing_in(b, r);
 }
 
 for (p = PARTS) if (part == "all" || part == p) draw(p);
-for (p = RACE_PARTS) if (part == p) draw(p);
+for (p = concat(RACE_PARTS, PROBES)) if (part == p) draw(p);

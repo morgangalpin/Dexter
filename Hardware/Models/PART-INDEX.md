@@ -72,7 +72,7 @@ matches rest on naming convention alone. Check the geometry before committing fi
 | #421-001 | Internal Outer Pulley | 1 | `421-001_InternalOuterPulley.scad` | 40T in both configs; `revised` presses the bore on the tube, slips the set-screw holes, and takes the set screws' nuts in side-slot crush-rib traps |
 | #421-002 | Internal Inner Pulley | 1 | `421-002_InternalInnerPulley.scad` | 40T in both configs; `revised` presses the journal, the MR128 pocket and the strake slots; the bore already clears the tube |
 | #421-006 | Pulley Spacer | 2 | `421-006_PulleySpacer.scad` | `revised` is `previous`: the bore already stands the press clearance off the tube |
-| #430-001 | External Outer Pulley | 1 | `430-001_ExternalOuterPulley.scad` | 108T in `revised`, which takes the set screws' nuts in side-slot crush-rib traps; `previous` is a parametric recreation of the 90T mesh |
+| #430-001 | External Outer Pulley | 1 | `430-001_ExternalOuterPulley.scad` | 108T in `revised`, which takes the set screws' nuts in side-slot crush-rib traps and turns the set screws through the windows, the teeth whole; `previous` is a parametric recreation of the 90T mesh |
 | #430-002 | External Inner Pulley | 1 | `430-002_ExternalInnerPulley.scad` | 108T in `revised`, which presses the strake slots and the MR128 seat; `previous` is a parametric recreation of the 90T mesh |
 | #430-003 | Front Panel | 1 | `430-003_FrontPanel.scad` | `revised` only; authored from the HD build notes: two MR128 pressed behind a printed lip, its foot screwed to half B |
 
