@@ -371,8 +371,8 @@ Reference/meshes/950-Tooling/830-002_SolderJigLEDRig.stl,Reference,161484,binary
 400-EndArm/410-002_NewBeltPulley.view.json,400-EndArm,2450,,84137fa2f5bdc48bfb75158687df1f83a7a833a5198a91de54cb62d0c6d3fcb3
 400-EndArm/410-003_EndArmCodeDisk.scad,400-EndArm,7700,,123dfe156e870a72179dc0ea4be5f0865ddec1bddf680ca6db1a0ca492ce8906
 400-EndArm/410-003_EndArmCodeDisk.view.json,400-EndArm,2259,,01135862626d474f7870c9ad4398cfdfcddbb10a231b36e2343b986baf82d219
-400-EndArm/420-001_EndArmHub.scad,400-EndArm,22002,,a5a8496add6c75f9cf1fb3d1919471e28b6af28dcfb731c68ac37ed2dc2de371
-400-EndArm/420-001_EndArmHub.view.json,400-EndArm,3819,,0ccf948c0e33b93e6b4232ac31561d4aba11267c158fd1bb297847c3a5a7988c
+400-EndArm/420-001_EndArmHub.scad,400-EndArm,25566,,8abc3d7814685ec192b4e30c825af5a5e7113284d2c41344d6b0159e5444c9a7
+400-EndArm/420-001_EndArmHub.view.json,400-EndArm,3936,,0925b1b02e410ef12814ee7186a473bc0abdd30f6dbf78d20a947deb3e046cca
 400-EndArm/420-002_EndArmHubCap.scad,400-EndArm,8752,,0b74b8a85a8ef5f5a350b2f722e3cc65ec635538cb4c01b39a844637e76d7bf8
 400-EndArm/420-002_EndArmHubCap.view.json,400-EndArm,2423,,10df07c2a949e24483d808f16eaf84c50b8359bf7817646131c623fe8b6ce3d3
 400-EndArm/421-001_InternalOuterPulley.scad,400-EndArm,11822,,5f937d3b0f0bce62d728f2484f4403f8a4eb4cb3cfd209a072c899cb618be105
@@ -383,8 +383,8 @@ Reference/meshes/950-Tooling/830-002_SolderJigLEDRig.stl,Reference,161484,binary
 400-EndArm/421-006_PulleySpacer.view.json,400-EndArm,1692,,c95523b9856f7a89e12c5cc0fa47adf3ba069f25fcc405271d8f9002637f1903
 400-EndArm/430-001_ExternalOuterPulley.view.json,400-EndArm,2571,,30a1ec0e21a10702c41e7510176572954e6cf82a3cbeb38e903dc41d435919b7
 400-EndArm/430-002_ExternalInnerPulley.view.json,400-EndArm,2648,,72c82cd6e3f71810cbab6838853f0344eecd0e7cfd93f74a5fc665d42a7223a7
-400-EndArm/endarm_assembly.clash.json,400-EndArm,12352,,83dabcc5422a4a0985fec61daf180603945dfecb9fd5812708750a7786d5c3eb
-400-EndArm/endarm_assembly.scad,400-EndArm,24293,,e4b435674a20cb2ed417c83d8d7505a986d8bdafb9dd43dd7a75a95160942463
+400-EndArm/endarm_assembly.clash.json,400-EndArm,12492,,c4c8fbd5b0c339767cb7ab50e4a98316d134be1bc52136f07277aeb11124b626
+400-EndArm/endarm_assembly.scad,400-EndArm,25071,,683fab6a5dbc3852a8abe3ac01984b8009c1c076a1fdc59fb61bd231ef0a7766
 400-EndArm/endarm_assembly.view.json,400-EndArm,7316,,28220e63a414a635aaa4281f272bbdb50a446012ad75bee176eb51dbac709768
 500-ExternalGear/510-001_ExternalGear.scad,500-ExternalGear,10355,,766499f57d5cb03628c1f929731a7d75c6c6b89653032870e7c1f6ece617f78d
 500-ExternalGear/510-001_ExternalGear.view.json,500-ExternalGear,2777,,69c18e748918d726437e02b8a3b84bccaae964e5ca13b6c5fd0f5851d7b7ff59

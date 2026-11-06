@@ -22,10 +22,10 @@
     {"at": [31, 0, -14], "text": "T1 tube counterbore 22.0 × 22.0 about the tube axis, z -36…-14, from x 28.5 out"},
     {"at": [40, 10, -25], "text": "T2 spigot 20.0 × 20.0, R4.0 corners, x 28.5…44.5 on z -25"},
     {"at": [40, 3, -25], "text": "T3 spigot's I-shaped bore, waist 6.0 wide over z -22…-28"},
-    {"at": [45, 4.5, -11], "text": "Revised: K1 upper bracket |y| ≤ 4.5 over the tube, to x 53.5; the spigot runs to x 54.5"},
-    {"at": [45, 13, -37], "text": "Revised: K2 lower bracket |y| ≤ 13.0 under the tube, z -38…-36.15"},
+    {"at": [45, 11, -11], "text": "Revised: K1 upper bracket |y| ≤ 11.0, the tube's width, over the tube, to x 53.5, its top's edges rounded and its root filleted; the spigot runs to x 54.5"},
+    {"at": [45, 11, -37], "text": "Revised: K2 lower bracket |y| ≤ 11.0 under the tube, z -38…-36.15, its underside's edges rounded 1.5"},
     {"at": [36.5, 0, -38], "text": "Revised: K3 M3 bolt holes at x 36.5 and 48.5, the tube's drill guide"},
-    {"at": [48.5, 2.9, -10.1], "text": "Revised: K4 M3 nut traps, crush-ribbed, open at K1's top"},
+    {"at": [51.4, 0, -10.1], "text": "Revised: K4 M3 nut traps, crush-ribbed, open at K1's top, flats to the tip"},
     {"at": [48.5, 3.5, -25], "text": "Revised: K5 columns Ø7.0 left solid across T3 round each bolt"}
   ],
   "presets": [
