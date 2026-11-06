@@ -1,7 +1,7 @@
 // SpanGauge_L3 — the L3 span gauge — parametric source.
 // A printed bar laid beside the L3 tube (#420-003) that sets J3..J4 when the tube's sliding end is
-// clamped. The tube bottoms on the End Arm Hub's counterbore floor, its datum, and is pinched there
-// (#420-001 § PINCH); Diff Body A (#730-001) slides its spigot into the far end until its Ø60 top plate
+// clamped. The tube bottoms on the End Arm Hub's counterbore floor, its datum, and is bolted there
+// (#420-001 § CLAMP), the bar passing beside the hub's lower bracket; Diff Body A (#730-001) slides its spigot into the far end until its Ø60 top plate
 // meets the bar's concave far end, the near end on the hub's front face; the L3 Lap Collar (#730-003)
 // then clamps it. span_gauge.scad owns the frame and the print.
 //
@@ -37,6 +37,7 @@ function end_x(y) = axis_x() - sqrt(rim_r() * rim_r() - y * y);
 
 assert(bar_y()[1] - bar_y()[0] >= 2.5, "the bar is under 2.5 wide");
 assert(hub_bottom_plate()[1] - hub_bottom_plate()[0] >= GAUGE_H, "the hub's bottom plate is lower than the bar");
+assert(l3_bracket_half_w() + GAUGE_CLEAR <= bar_y()[0], "the hub's lower bracket stands in the bar's way");
 echo(span_gauge_l3 = [end_x(bar_y()[0]), end_x(bar_y()[1])]);
 
 module plan_2d() let(y = bar_y(), n = 24)

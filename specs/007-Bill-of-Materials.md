@@ -219,7 +219,6 @@ specific to this version.
 | #420-001 | End Arm Hub (printed) | 3D print | 1 | Holds the L3 tube ([004.1](004.1-Joints.md#links-l2-and-l3) row 18) |
 | #420-002 | End Arm Hub Cap | 3D print | 1 | |
 | #420-003 | 0.75" CF square tube | Fabricate | 1 | **Cut length 242.0 mm.** This span is L3 ([C-505](007.1-Parts-Catalog.md#c-505--braided-carbon-fibre-square-tube-075)) |
-| #420-004 | L3 Pinch Pad | 3D print | 1 | The hub's set screw drives it onto the L3 tube ([008.1](008-Assembly.md#0081-tube-spans)) |
 | #421-001 | Internal Outer Pulley | 3D print | 1 | **40T GT2** — unchanged; the count [004 § Wrist](004-Mechanical-Architecture.md#wrist-and-differential-j4j5) holds fixed |
 | #421-002 | Internal Inner Pulley | 3D print | 1 | **40T GT2** — unchanged. Its Ø17 6703 seat is the constraint that floors this count |
 | #421-003 | 124 × 8 × 6 mm stainless steel rod | Fabricate | 1 | **Was 113.** Its far end runs in the Front Panel's MR128s ([C-507](007.1-Parts-Catalog.md#c-507--stainless-steel-tube-8-mm-od--6-mm-id)) |
@@ -235,13 +234,16 @@ specific to this version.
 | #620-005 | 6807 bearing | Off the shelf | 2 | |
 | #642-005 | M3 × 6 mm set screws (cup point) | Off the shelf | 3 | The Internal Outer Pulley's three, on the stainless tube |
 | #642-006 | M3 × 4 mm set screws (cup point) | Off the shelf | 3 | The External Outer Pulley's three, on the stainless tube, turned through its windows ([C-618](007.1-Parts-Catalog.md#6-fasteners)) |
-| — | M3 × 4 mm set screw (grub, flat point) | Off the shelf | 1 | The L3 tube's pinch at the hub ([C-628](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M3 × 8 mm bolts | Off the shelf | 2 | The Front Panel's foot ([C-607](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M3 × 10 mm bolts | Off the shelf | 2 | Across the L2 Elbow Collar's slit ([C-609](007.1-Parts-Catalog.md#6-fasteners)) |
+| — | M3 × 30 mm socket head screws | Off the shelf | 2 | The L3 tube's clamp at the hub, up through its brackets ([004.1](004.1-Joints.md#links-l2-and-l3) row 18, [C-625](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M3 × 40 mm socket head screws | Off the shelf | 4 | The halves' face bolts ([C-631](007.1-Parts-Catalog.md#6-fasteners)) |
-| #660-002 | M3 nuts | Off the shelf | **19** | 4 face bolts, 2 Front Panel, 2 L2 Elbow Collar, 6 set screws, 4 tie rods in the Cap, and 1 in the hub's boss for the L3 pinch |
+| #660-002 | M3 nuts | Off the shelf | **20** | 4 face bolts, 2 Front Panel, 2 L2 Elbow Collar, 6 set screws, 4 tie rods in the Cap, and 2 in the hub's upper bracket for the L3 clamp |
 | — | M3 thin nuts | Off the shelf | 4 | The tie rods' nuts at the code disk ([C-624](007.1-Parts-Catalog.md#6-fasteners)) |
-| #670-002 | M3 washers | Off the shelf | 4 | **Was 8.** One under each tie rod's thin nut |
+| #670-002 | M3 washers | Off the shelf | 6 | **Was 8.** One under each tie rod's thin nut, and one under each L3 clamp bolt's head |
+
+`#420-004`, the L3 Pinch Pad, is **withdrawn** and its number is not reused: the L3 tube is bolted through
+the End Arm Hub's brackets ([004.1](004.1-Joints.md#links-l2-and-l3) row 18), not pinched by a set screw.
 
 `#410-005`, two 48 × 5.6 × 2.5 mm CF strakes in the halves' post slots, is **withdrawn**: the face bolts
 stand where the post slots were ([004.1](004.1-Joints.md#arm-body-and-end-arm) row 14). The second Diff
@@ -421,12 +423,12 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | Part | Total | Catalog |
 |---|---|---|
 | M2 nuts | 65 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 nuts | 102 | [C-612](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 nuts | 103 | [C-612](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 thin nuts | 9 | [C-624](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 heat-set inserts | 2 | [C-635](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 washers | 15 | [C-605](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 8 mm bolts | 3 | [C-634](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 washers | 15 | [C-613](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 washers | 17 | [C-613](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 12 mm bolts | 6 | [C-601](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 16 mm bolts | 22 | [C-602](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 20 mm bolts | 23 | [C-603](007.1-Parts-Catalog.md#6-fasteners) |
@@ -436,7 +438,6 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | M2 × 3 mm set screws, flat point | 3 | [C-632](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 10 mm set screws, flat point | 1 | [C-633](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 4 mm set screws, cup point | 14 | [C-618](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 × 4 mm set screws, flat point | 1 | [C-628](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 5 mm set screws, flat point | 6 | [C-629](007.1-Parts-Catalog.md#6-fasteners) |
 | Fan screws, Ø5 × 10 mm self-tapping | 4 | [C-619](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 6 mm set screws | 10 | [C-606](007.1-Parts-Catalog.md#6-fasteners) |
@@ -445,6 +446,7 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | M3 × 12 mm socket head screws | 34 | [C-610](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 16 mm bolts | 9 | [C-620](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 20 mm bolts | 9 | [C-611](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 30 mm bolts | 2 | [C-625](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 40 mm bolts | 4 | [C-631](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 12 mm hex head screws, fully threaded | 2 | [C-630](007.1-Parts-Catalog.md#6-fasteners) |
 | M6 × 18 mm bolts | 8 | [C-616](007.1-Parts-Catalog.md#6-fasteners) |
@@ -465,7 +467,7 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | Dynamixel XL-320 servo | 2 | [C-102](007.1-Parts-Catalog.md#c-102--dynamixel-xl-320-smart-servo) |
 | Optical Board | 5 | [C-703](007.1-Parts-Catalog.md#7-electronics-and-wiring) |
 | 6-pin connector | 10 | [C-708](007.1-Parts-Catalog.md#7-electronics-and-wiring) |
-| 3D printed parts | 127 pieces / 85 distinct | [007.2](007.2-Printed-Parts.md#totals) |
+| 3D printed parts | 126 pieces / 84 distinct | [007.2](007.2-Printed-Parts.md#totals) |
 
 ## Sourcing notes
 
