@@ -340,19 +340,18 @@ wrist, which does not match `AxisCal` ([DC-12](009-Design-Completion.md#wrist-pu
     Split Gear still turns freely. Tighten the screw only until the keeper no longer slides: the tube's
     wall is thin. **The keeper does not butt the Split Gear** — the stack stands between them, on the tube,
     bearing on the Split Gear Top's base face. Expect about 0.9 mm of tube still proud of the keeper. The
-    elbow has no Diff Keeper: its Front Panel holds its MR128s in a lipped pocket
-    ([008.7](#0087-end-arm-hub) step 21).
+    elbow has no Diff Keeper: the stainless tube ends in the External Outer Pulley, which clamps it
+    ([008.7](#0087-end-arm-hub) step 20).
 
 ## 008.7 End Arm Hub
 Parts: [007.7](007-Bill-of-Materials.md#0077-end-arm-hub). Nothing is bonded: the Axis Intersection halves
 are bolted face to face, every strake goes in dry and is trapped, and every captive nut stands in a trap
-([004.1](004.1-Joints.md) rows 10, 14 to 17 and 19). Each part's header owns its screws and where they go.
+([004.1](004.1-Joints.md) rows 10 and 14 to 17). Each part's header owns its screws and where they go.
 Steps 1 to 6 build the Axis Intersection on the L2 tube's end; [008.1](#0081-tube-spans) step 5 then slides it
 to its span and clamps the collar.
 
 1. Press an M3 nut into each of Axis Intersection half B's four face-bolt traps from its outer face, past the
-   crush ribs, until it stops on the trap's floor. Slide an M3 nut into each of its two panel-nut traps
-   through the side slot in the channel end's chamfer.
+   crush ribs, until it stops on the trap's floor.
 2. Press a 6807 into half B's pocket. Lay a 0.3 mm 6807 Shim (#410-007) on half A's pocket floor and press
    the other 6807 onto it.
 3. Press the two 45 mm strakes (#410-004) into half A's blind block slots until they bottom.
@@ -368,7 +367,7 @@ to its span and clamps the collar.
 8. Align the End Arm Hub's 4 back holes with the 4 pegs on the New Belt Pulley and push together.
 9. Press an M3 nut into each of the Internal Outer Pulley's three traps from its top face, past the crush
    ribs, and start an M3 × 6 cup-point set screw into each from the rim, short of the bore. Slide the pulley
-   onto the 124 mm stainless tube (#421-003), traps toward the tube's long end, and lock it 3.1 mm from the
+   onto the 113 mm stainless tube (#421-003), traps toward the tube's long end, and lock it 3.1 mm from the
    end; tighten the set screws incrementally and evenly.
 10. Press one MR128 into the Internal Inner Pulley's pocket and another into the End Arm Hub Cap. Both
     pockets are closed off later: the pulley's by step 11, the Cap's by step 17
@@ -399,16 +398,13 @@ to its span and clamps the collar.
 19. Add the second Pulley Spacer, which traps the strakes' upper ends, then the External Outer Pulley.
 20. Tighten the External Outer Pulley's 3 set screws with the same key through the web's windows, its short
     leg down each hole and its long arm out past the web's underside, pressing the pulley toward the spacer
-    while tightening evenly.
-21. Press 2 MR128 into the Front Panel's pocket from below until the upper one stops on the lip.
-22. Lower the Front Panel over the tube's end, its bearings onto the tube, until its foot sits on half B over
-    the L2 channel's end. Fit 2 × M3 × 8 socket-head screws through the foot into half B's nuts.
+    while tightening evenly. The tube's end stands just past the pulley's far face, and nothing goes
+    outside it.
 
 **Service.** Every step comes undone in reverse order with a hex key; nothing is cut or bonded. The
-strakes and the shim lift out once the parts that trap them are off. With the Front Panel on, the External
-Outer Pulley's set screws are reached through each window once the outer channel turns it clear of the
-panel's beam; a turn back frees the tube, and a screw comes out only into the bore, driven clockwise,
-once the pulley is off the tube. Loosening the collar's two screws frees
+strakes and the shim lift out once the parts that trap them are off. The External Outer Pulley's set
+screws are reached through any of its three windows; a turn back frees the tube, and a screw comes out only
+into the bore, driven clockwise, once the pulley is off the tube. Loosening the collar's two screws frees
 the L2 tube; [008.1](#0081-tube-spans) step 5 sets the span again.
 
 ## 008.8 External Gear

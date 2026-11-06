@@ -81,7 +81,7 @@
 //         wall: 28.75 outside)                      reference's 29.0; it already
 //                                                   stands 0.125 off the tube
 //     K1, K2, round the L2 collar (#410-008)        slip (two printed parts)
-//     B1-B3, the M3 screws and nuts                 slip (joints.scad)
+//     B1, the M3 screws and nuts                    slip (joints.scad)
 //
 // JOINTS, revised only (specs/004.1 rows 10 and 14; CR-3A21). The halves seat
 // face to face at z 24, which is the 6807s' spacing: that face is the datum
@@ -117,11 +117,6 @@
 //                                   taken up at assembly by a #410-007 shim
 //                                   under the 6807's outer race (Q2 of the
 //                                   review; 008.7)
-//     B3  panel nuts                half B only: two M3 nuts in side-slot traps
-//                                   in the floor under the channel, their slots
-//                                   out through the chamfer, for the Front
-//                                   Panel's (#430-003) foot; each screw's hole
-//                                   stops 1.0 under the channel's floor
 //
 // Every wall these leave is asserted at JOINT_MIN_WALL or more.
 
@@ -174,8 +169,6 @@ STRAKE_L      = 45.000;               // #410-004
 SHIM_ROOM     = 0.300;                // B2: half A's R2 floor this much deeper
 MOUTH_T       = 3.000;                // K1: deep from the end face
 GROOVE        = [17.500, 2.150, 3.000];   // K2: the collar flange's half-width, corner R, thickness
-PANEL_NUT     = [12.000, -46.000, 5.200]; // B3: x (and its mirror), y, the nuts' seat z
-PANEL_SCREW_L = 8;                    // M3 x 8 through the panel's foot
 
 FITS = fit_clearances(config);
 function revised()  = config == "revised";
@@ -208,10 +201,6 @@ function mouth_half() = sleeve_half() + FIT_SLIP;
 function sleeve_corner() = let(t = tube_collar_tube()) t[1] + FIT_PRESS + sleeve_half() - (t[0] / 2 + FIT_PRESS);
 function groove() = GROOVE;
 function groove_y() = [END_Y + MOUTH_T, END_Y + MOUTH_T + GROOVE[2] + 2 * FIT_SLIP];   // outer face, inner face
-function panel_nut_at() = [for (s = [1, -1]) [s * PANEL_NUT.x, PANEL_NUT.y]];
-function panel_nut_seat() = PANEL_NUT.z;
-function panel_screw_l() = PANEL_SCREW_L;
-function under_face() = END[1];        // the block's underside, where the panel's foot stands
 
 // --- Wall checks (revised) --------------------------------------------------------------------
 // The distance from p to a rectangle of half-sizes h, centred c, turned a.
@@ -251,15 +240,7 @@ module joint_walls() let(hr = joint_hex_r(nut_trap_af(BOLT)), af = nut_trap_af(B
     assert(chamfer_wall(m, sleeve_corner() + FIT_SLIP) >= JOINT_MIN_WALL, "K1's corner is under 1 from C2's chamfer");
     assert(g - m >= JOINT_MIN_WALL, "K2 leaves under 1 of ledge round K1");
     assert(groove_y()[1] <= END[2] - JOINT_MIN_WALL, "K2 runs past C2's section");
-    // B3 in the floor under C1: below and above the nut, the screw's hole under C1, and the groove
-    assert(PANEL_NUT.z - END[1] >= JOINT_MIN_WALL, "B3's nut is under 1 from the underside");
-    assert(CHANNEL[1] - PANEL_NUT.z - nut_trap_depth(BOLT) >= JOINT_MIN_WALL, "B3's nut is under 1 from C1's floor");
-    assert(CHANNEL[1] - panel_hole_top() >= JOINT_MIN_WALL - 1e-9, "B3's screw hole is under 1 from C1's floor");
-    assert(PANEL_NUT.y - af / 2 - groove_y()[1] >= JOINT_MIN_WALL, "B3's nut is under 1 from K2");
-    assert(PANEL_NUT.x - hr >= JOINT_MIN_WALL, "B3's two nuts are under 2 apart");
 }
-// B3: the screw's hole stops this far up: its tip, through the foot from the underside.
-function panel_hole_top() = CHANNEL[1] - JOINT_MIN_WALL;
 
 // E1: the ring's circle and its two tangents down past the channel's end.
 module h_2d() {
@@ -345,7 +326,7 @@ module cutters() {
 module collar_cut(h, r, y0, y1) translate([0, y1, TOP]) rotate([90, 0, 0]) linear_extrude(y1 - y0)
     offset(r = r) offset(delta = -r) square(2 * h, center = true);
 
-// B1, K1, K2, and in half B, B3.
+// B1, K1 and K2.
 module joint_cutters() {
     for (i = [0 : 3]) translate(bolt_at()[i]) mirror([0, 0, 1]) {
         bolt_hole(BOLT, TOP + 1, "socket", half() == "A" ? BOLT_SEAT : 0, $fn = 48);
@@ -353,11 +334,6 @@ module joint_cutters() {
     }
     collar_cut(mouth_half(), sleeve_corner() + FIT_SLIP, END_Y - 1, groove_y()[0] + LAP);
     collar_cut(GROOVE[0] + FIT_SLIP, GROOVE[1] + FIT_SLIP, groove_y()[0], groove_y()[1]);
-    if (half() == "B") for (p = panel_nut_at()) translate(p) {
-        translate([0, 0, END[1]]) mirror([0, 0, 1]) bolt_hole(BOLT, panel_hole_top() - END[1], head = "none", $fn = 48);
-        translate([0, 0, PANEL_NUT.z + nut_trap_depth(BOLT)]) rotate(p.x > 0 ? 0 : 180)
-            nut_trap(BOLT, nut_trap_depth(BOLT), END[0] - abs(p.x) + 1, $fn = 48);
-    }
 }
 
 module axis_intersection_half() difference() {

@@ -72,8 +72,8 @@
 // ACCESS, revised. Each S1 holds an M3 x SET_L cup-point set screw, turned by a
 // 1.5 mm L-key through the window S1 opens into: the key's short leg runs down
 // S1 to the socket, and its long arm stands in the window and leaves it past
-// the web's underside (z 23.5), which faces the Front Panel in the End Arm.
-// KEY's short leg, over the long arm's outer face, is the longest the ISO 2936
+// the web's underside (z 23.5), the End Arm's outer end, beyond which only the
+// stainless tube's end stands, so every window is reachable. KEY's short leg, over the long arm's outer face, is the longest the ISO 2936
 // and DIN 911 keys on sale have (14 to 16), engaged to ISO 4029's least socket
 // depth. The arm's outer face then stands at key_arm_r(), inside the rim's
 // r 24, and the key turns KEY_STROKE either side of axial, with the screw home
@@ -126,6 +126,8 @@ function nut_out() = NUT_IN + nut_trap_depth(SET_SCREW);   // N1 revised: the tr
 // the slot on +X; and the slots' first angle and pitch.
 function ext_outer_set_nut()   = [NUT_IN + nut_trap_depth(SET_SCREW), 0, SCREW_Z];
 function ext_outer_set_slots() = WINDOW_AT;
+// The part's far face from its top face: the rim's lower edge, z.
+function ext_outer_far_face() = RIM[2];
 // The set screws' length; the key; and the key's poses, each [the screw's distance off home, its
 // stroke either side of axial].
 function ext_outer_set_screw_l() = SET_L;

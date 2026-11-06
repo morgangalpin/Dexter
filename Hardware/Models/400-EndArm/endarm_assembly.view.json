@@ -11,11 +11,7 @@
       {"id": "strakes_ai", "name": "45 mm strakes ×2, dry dowels in the block's blind slots", "pn": "#410-004", "color": "#303030"},
       {"id": "l2_tube", "name": "L2 tube, its end", "pn": "C-504", "color": "#202020"},
       {"id": "l2_collar", "name": "L2 Elbow Collar, its flange in the halves' groove", "pn": "#410-008", "color": "#c7a76b"},
-      {"id": "collar_fasteners", "name": "Collar clamp screws M3 ×2 and nuts", "color": "#6f7782"},
-      {"id": "front_panel", "name": "Front Panel, on half B over the L2 channel's end", "pn": "#430-003", "color": "#a7b8c9"},
-      {"id": "panel_fasteners", "name": "Panel screws M3 × 8 ×2, nuts in half B's side-slot traps", "color": "#6f7782"},
-      {"id": "mr128_panel_a", "name": "MR128 in the Front Panel, lower", "pn": "MR128", "color": "#dcdcdc"},
-      {"id": "mr128_panel_b", "name": "MR128 in the Front Panel, upper", "pn": "MR128", "color": "#dcdcdc"}]},
+      {"id": "collar_fasteners", "name": "Collar clamp screws M3 ×2 and nuts", "color": "#6f7782"}]},
     {"name": "L3 side", "role": "turns about J3", "parts": [
       {"id": "hub", "name": "End Arm Hub, revised", "pn": "#420-001", "color": "#d4ad6b"},
       {"id": "cap", "name": "End Arm Hub Cap", "pn": "#420-002", "color": "#c98a3a"},
@@ -37,7 +33,7 @@
       {"id": "b6703_lower_b", "name": "6703 in the pulley's lower pocket, inner", "pn": "6703", "color": "#dcdcdc"},
       {"id": "b6703_upper", "name": "6703 in the pulley's upper pocket", "pn": "6703", "color": "#dcdcdc"}]},
     {"name": "Outer channel", "role": "turns on the MR128s", "parts": [
-      {"id": "shaft", "name": "Stainless tube, 124 mm", "pn": "#421-003", "color": "#b8bcc0"},
+      {"id": "shaft", "name": "Stainless tube, 113 mm", "pn": "#421-003", "color": "#b8bcc0"},
       {"id": "int_outer", "name": "Internal Outer Pulley", "pn": "#421-001", "color": "#e0a458"},
       {"id": "int_outer_fasteners", "name": "Its set screws M3 × 6, cup point, ×3, in crush-rib nuts", "color": "#6f7782"},
       {"id": "ext_outer", "name": "External Outer Pulley, 108T", "pn": "#430-001", "color": "#d08c3a"},
@@ -60,7 +56,7 @@
     {"at": [42.5, 0, -12], "text": "L3 clamp: the tube between the hub's brackets, two M3 bolts at x 36.5 and 48.5 through the tube and the spigot"},
     {"at": [-50, 0, 29], "text": "L2 tube in the halves' channel, 1.0 short of its end at x -37.5"},
     {"at": [-65, 0, 48], "text": "L2 Elbow Collar: flange trapped in the halves' groove, clamped on the tube outside"},
-    {"at": [0, 8, 88], "text": "Front Panel's two MR128 on the stainless tube's end, z 83.4..90.4"}
+    {"at": [0, 6, 79.4], "text": "Stainless tube's end at z 79.4, 1.2 past the External Outer Pulley, which clamps it"}
   ],
   "presets": [
     {"label": "Whole stack", "at": [0, 0, 20], "span": 160},
@@ -68,7 +64,7 @@
     {"label": "Hub cavity", "at": [0, 0, -16], "span": 50},
     {"label": "External pulleys", "at": [15, 0, 68], "span": 60},
     {"label": "Spigot", "at": [42, 0, -25], "span": 45},
-    {"label": "Front Panel and collar", "at": [-35, 0, 60], "span": 90}
+    {"label": "L2 Elbow Collar", "at": [-60, 0, 35], "span": 60}
   ],
   "notes": [
     {"heading": "Provisional placements", "emphasis": true,

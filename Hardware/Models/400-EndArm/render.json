@@ -13,8 +13,7 @@
     {"id": "430-002", "scad": "430-002_ExternalInnerPulley.scad"},
     {"id": "410-001-B", "scad": "410-001_AxisIntersectionHalf_B.scad", "configs": ["revised"]},
     {"id": "410-007", "scad": "410-007_BearingShim.scad", "configs": ["revised"]},
-    {"id": "410-008", "scad": "410-008_L2ElbowCollar.scad", "configs": ["revised"]},
-    {"id": "430-003", "scad": "430-003_FrontPanel.scad", "configs": ["revised"]}
+    {"id": "410-008", "scad": "410-008_L2ElbowCollar.scad", "configs": ["revised"]}
   ],
   "checks": [
     {"kind": "outline", "id": "outline-410-001-ring", "part": "410-001", "config": "previous",
@@ -68,22 +67,17 @@
      ]},
     {"kind": "render", "id": "render-410-001-B", "config": "revised",
      "scad": "410-001_AxisIntersectionHalf_B.scad", "out": "out/revised/410-001-B.stl",
-     "note": "Half B: the same part with B1's nut traps for half A's counterbores, no shim room, and B3's panel nuts."},
+     "note": "Half B: the same part with B1's nut traps for half A's counterbores, and no shim room."},
     {"kind": "probes", "id": "probes-410-001-B", "part": "410-001-B (revised)",
      "stl": "out/revised/410-001-B.stl", "after": ["render-410-001-B"],
-     "note": "Half B's joints: B1's nut trap on +X beside the channel's end, open to a free flat (255 deg off its axis, clear of the ribs) and walled 0.3 past it, and its floor NUT_SEAT in; R2's floor at z 2 (no shim room); B3's panel nut on +X, its trap open to a flat and walled past it, its side slot open out along +X, its screw's hole open above the trap and closed 1.0 under the channel's floor.",
+     "note": "Half B's joints: B1's nut trap on +X beside the channel's end, open to a free flat (255 deg off its axis, clear of the ribs) and walled 0.3 past it, and its floor NUT_SEAT in; and R2's floor at z 2 (no shim room).",
      "items": [
        {"label": "B1 trap open at its flat", "at": [17.327, -37.511, 5.0], "solid": false},
        {"label": "B1 wall past the flat", "at": [17.172, -38.091, 5.0], "solid": true},
        {"label": "B1 trap open above its floor", "at": [17.327, -37.511, 6.8], "solid": false},
        {"label": "B1 trap's floor", "at": [17.327, -37.511, 7.2], "solid": true},
        {"label": "R2 pocket open above its floor", "at": [23.0, 0.0, 2.2], "solid": false},
-       {"label": "R2 pocket's floor", "at": [23.0, 0.0, 1.8], "solid": true},
-       {"label": "B3 trap open at its flat", "at": [12.0, -43.4, 6.5], "solid": false},
-       {"label": "B3 wall past the flat", "at": [12.0, -42.8, 6.5], "solid": true},
-       {"label": "B3 side slot open", "at": [15.5, -46.0, 6.5], "solid": false},
-       {"label": "B3 screw's hole open above the trap", "at": [12.0, -46.0, 8.2], "solid": false},
-       {"label": "B3 floor under the channel", "at": [12.0, -46.0, 8.8], "solid": true}
+       {"label": "R2 pocket's floor", "at": [23.0, 0.0, 1.8], "solid": true}
      ]},
     {"kind": "render", "id": "render-410-007", "config": "revised",
      "scad": "410-007_BearingShim.scad", "out": "out/revised/410-007.stl",
@@ -430,22 +424,6 @@
         "args": ["--band", "33.0,34.3", "--slice-at", "25.25", "--center", "0,0"], "key": "radius_peaks", "expect": 108},
        {"label": "430-002 108T GT2 (revised)", "stl": "out/revised/430-002.stl",
         "args": ["--band", "33.0,34.3", "--slice-at", "24.0", "--center", "0,0"], "key": "radius_peaks", "expect": 108}
-     ]},
-
-    {"kind": "render", "id": "render-430-003", "config": "revised",
-     "scad": "430-003_FrontPanel.scad", "out": "out/revised/430-003.stl"},
-    {"kind": "fits", "id": "fits-430-003", "part": "430-003 (revised)", "stl": "out/revised/430-003.stl", "after": ["render-430-003"],
-     "note": "The Front Panel's print fits: the MR128s' Ø12 OD in B2 on +X, and the M3 screw in F2's hole on +Y, on the screw's -X side.",
-     "probes": [
-       {"label": "B2 MR128 pocket on +X", "at": [6.0, 0.0, 38.0], "toward": [-1.0, 0.0, 0.0], "fit": "press"},
-       {"label": "F2 screw hole on +Y", "at": [-47.5, 12.0, 2.0], "toward": [1.0, 0.0, 0.0], "fit": "slip"}
-     ]},
-    {"kind": "probes", "id": "probes-430-003", "part": "430-003 (revised)", "stl": "out/revised/430-003.stl", "after": ["render-430-003"],
-     "note": "The Front Panel's B3 lip on +X: B2 open under it to the upper bearing's face, the lip over the outer race, and its bore open inside the outer race's land.",
-     "items": [
-       {"label": "B2 open under the lip", "at": [5.8, 0.0, 41.2], "solid": false},
-       {"label": "B3 lip over the outer race", "at": [5.8, 0.0, 42.2], "solid": true},
-       {"label": "B3 lip's bore", "at": [5.2, 0.0, 42.2], "solid": false}
      ]}
   ]
 }
