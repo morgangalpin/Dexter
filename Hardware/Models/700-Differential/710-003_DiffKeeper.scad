@@ -5,8 +5,8 @@
 //   config = "revised"  — a printed slit clamp collar on the same Ø8 tube, in
 //     the same place (004.1 row 28): slid down onto the thrust stack to set its
 //     preload, then closed by one tangential M2 x 8 screw into a trapped nut.
-//     See SLIT COLLAR below. The Front Panel's copy is gone in "revised": the
-//     elbow holds its MR128s in a lipped pocket (400-EndArm).
+//     See SLIT COLLAR below. The elbow's copy is gone in "revised": the
+//     stainless tube ends at the External Outer Pulley (specs/004.1 row 19).
 //
 // The bore profile is stepped and filleted: a sliding Ø8.0 seat, an R0.7
 // concave fillet out to a short Ø8.5 relief, then an R0.7 quarter round

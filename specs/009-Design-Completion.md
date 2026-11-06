@@ -619,9 +619,9 @@ places each part by a feature it carries, and shows:
 Pulley. `[Specified]`.
 
 **Since:** [CR-3A21](../CHANGES.md#cr-3a21-bonded-joints-replaced-with-fasteners) found a third Ø12 seat
-that no step filled, in the External Inner Pulley (`#430-002`), and authored the Front Panel, which carries
-two more. 008.7 now fills all five End Arm MR128 seats (steps 10, 18 and 21), and
-[007.7](007-Bill-of-Materials.md#0077-end-arm-hub) counts them.
+that no step filled, in the External Inner Pulley (`#430-002`). It also authored a Front Panel carrying
+two more, then withdrew it ([004.1](004.1-Joints.md#arm-body-and-end-arm) row 19). 008.7 now fills all three End Arm MR128 seats
+(steps 10 and 18), and [007.7](007-Bill-of-Materials.md#0077-end-arm-hub) counts them.
 
 ## Wave Gen Coupler stub
 **DC-18 · P2 · Requirement: buildability · Specified in [007.1 C-201](007.1-Parts-Catalog.md#c-201--521-strain-wave-component-set)** — **superseded by [DC-19](#strain-wave-drive-spacing)**,

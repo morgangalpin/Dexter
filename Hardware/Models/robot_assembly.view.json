@@ -24,11 +24,8 @@
       {"id": "ai_b", "name": "Axis Intersection Half, upper", "pn": "#410-001", "color": "#8795a3"},
       {"id": "shim", "name": "6807 Shim, under half A's 6807", "pn": "#410-007", "color": "#e0d8c0"},
       {"id": "elbow_collar", "name": "L2 Elbow Collar", "pn": "#410-008", "color": "#c7a76b"},
-      {"id": "front_panel", "name": "Front Panel, on half B", "pn": "#430-003", "color": "#a7b8c9"},
-      {"id": "panel_mr128s", "name": "Front Panel, two MR128", "color": "#8c99a8"},
       {"id": "ai_bolts", "name": "Face bolts, 4 × M3 × 40 with nuts", "color": "#6f7782"},
-      {"id": "elbow_collar_fasteners", "name": "Elbow collar screws, 2 × M3 × 10 with nuts", "color": "#6f7782"},
-      {"id": "panel_fasteners", "name": "Front Panel screws, 2 × M3 × 8 with nuts", "color": "#6f7782"}]},
+      {"id": "elbow_collar_fasteners", "name": "Elbow collar screws, 2 × M3 × 10 with nuts", "color": "#6f7782"}]},
     {"name": "End Arm Hub", "role": "turns on J3", "parts": [
       {"id": "hub", "name": "End Arm Hub", "pn": "#420-001", "color": "#d4ad6b"},
       {"id": "cap", "name": "End Arm Hub Cap", "pn": "#420-002", "color": "#c98a3a"},
@@ -45,7 +42,7 @@
       {"id": "ext_outer", "name": "External Outer Pulley", "pn": "#430-001", "color": "#d08c3a"},
       {"id": "spacer_a", "name": "Pulley Spacer, internal", "pn": "#421-006", "color": "#e8c87a"},
       {"id": "spacer_b", "name": "Pulley Spacer, external", "pn": "#421-006", "color": "#e8c87a"},
-      {"id": "stainless_tube", "name": "Stainless tube, 8 × 6 × 124", "pn": "C-507", "color": "#b8bcc0"},
+      {"id": "stainless_tube", "name": "Stainless tube, 8 × 6 × 113", "pn": "C-507", "color": "#b8bcc0"},
       {"id": "outer_set_screws", "name": "Outer pulleys' set screws, 3 × M3 × 6 and 3 × M3 × 4 cup point with nuts", "color": "#6f7782"}]},
     {"name": "L3 tube", "role": "bolted through the End Arm Hub's brackets, clamped on Diff Body A's spigot", "parts": [
       {"id": "l3_tube", "name": "L3 tube, 0.75 in CF square", "pn": "#420-003", "color": "#202020"}]},

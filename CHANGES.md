@@ -1681,7 +1681,7 @@ anything version 3 does not independently specify
   [009 § End Arm bearing order](specs/009-Design-Completion.md#end-arm-bearing-order) and
   [§ Fastened joints](specs/009-Design-Completion.md#fastened-joints); the parts `#410-001` (now an A/B
   pair), `#410-007` 6807 Shim (new), `#410-008` L2 Elbow Collar (new), `#420-001`, `#420-002`, `#421-001`,
-  `#421-002`, `#430-001`, `#430-002` and `#430-003` Front Panel (new), and the end arm and robot
+  `#421-002`, `#430-001`, `#430-002` and `#430-003` Front Panel (new, then withdrawn), and the end arm and robot
   assemblies;
   B6: [007 § 007.8](specs/007-Bill-of-Materials.md#0078-external-gear),
   [§ 007.9](specs/007-Bill-of-Materials.md#0079-external-gear-mount--differential-motors) and
@@ -1784,9 +1784,10 @@ anything version 3 does not independently specify
   the Pulley Spacers in slots narrowed to press, and the set-screw nuts stand in crush-rib traps. The tie
   rods run from nuts trapped in the End Arm Hub Cap to a thin nut at the code disk, which shortens them
   ([C-508](specs/007.1-Parts-Catalog.md#c-508--m3-threaded-rod-all-thread)). The Front Panel, which
-  existed only in the HD build notes, is authored as `#430-003` on a stainless tube recut to reach it: it
-  carries the tube's far end on two MR128 behind a printed lip, so the second Diff Keeper is withdrawn.
-  With `#430-002`'s empty MR128 seat now filled, the End Arm takes five
+  existed only in the HD build notes, was authored as `#430-003` and then withdrawn (user, 2026-11-06)
+  with its two MR128s, its two M3 × 8 screws and half B's traps for their nuts: the stainless tube keeps
+  its 113 mm and ends at the External Outer Pulley, which clamps it, so the second Diff Keeper is
+  withdrawn and, with `#430-002`'s empty MR128 seat now filled, the End Arm takes three
   ([DC-17](specs/009-Design-Completion.md#end-arm-bearing-order)). The External Outer Pulley's set screws,
   now M3 × 4, are turned by a 1.5 mm L-key through its web's windows, so their holes stop there and its
   108T teeth are whole ([008.7](specs/008-Assembly.md#0087-end-arm-hub) steps 16 and 20).
