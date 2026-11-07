@@ -3,25 +3,27 @@
   "title": "Wrist differential",
   "subtitle": "diff_assembly.scad · config {config} · geometry {geometry} · J4 at {j4_ang}° · orthographic",
   "groups": [
-    {"name": "Body A", "role": "static, the wrist frame", "parts": [
+    {"name": "Body", "role": "Body A static, the wrist frame; Body B the carrier, turns on J4", "parts": [
       {"id": "730-001", "name": "Diff Body A", "pn": "#730-001", "color": "#9aa3ad"},
-      {"id": "brg_body_a", "name": "J4 pivot, 6703 and 6705", "color": "#8c99a8"},
       {"id": "730-003", "name": "L3 Lap Collar, on the spigot", "pn": "#730-003", "color": "#9aa3ad"},
-      {"id": "l3_collar_screws", "name": "Collar screws, 2 × M3 × 10 with nuts", "color": "#6f7782"}]},
-    {"name": "Body B", "role": "the carrier, turns on J4", "parts": [
+      {"id": "l3_collar_screws", "name": "Collar screws, 2 × M3 × 10 with nuts", "color": "#6f7782"},
+      {"id": "l3_tube_end", "name": "L3 tube, its end, on the spigot under the Lap Collar", "pn": "#420-003", "color": "#202020"},
       {"id": "730-002", "name": "Diff Body B", "pn": "#730-002", "color": "#b8bdc7"},
-      {"id": "brg_body_b", "name": "Tunnel and column, three 6703", "color": "#8c99a8"}]},
+      {"id": "brg_split_tube", "name": "Split Gear's two MR128, on Body B's Ø8 tube", "color": "#8c99a8"},
+      {"id": "thrust_stack", "name": "Needle thrust stack, on Body B's Ø8 tube", "color": "#7d8794"}]},
     {"name": "Input A", "role": "the CF rod and its bevel", "parts": [
       {"id": "720-002", "name": "Diff Gear Axle", "pn": "#720-002", "color": "#e07b39"},
       {"id": "720-003", "name": "Diff End Pulley", "pn": "#720-003", "color": "#d4ad6b"},
       {"id": "cf_rod", "name": "CF rod, keyed both ends", "pn": "C-506", "color": "#29292e"},
+      {"id": "brg_shaft", "name": "Rod bearings, two MR128 in the shaft's end seats", "color": "#8c99a8"},
       {"id": "720-007", "name": "Diff Rod Collars, two", "pn": "#720-007", "color": "#9aa3ad"},
       {"id": "rod_collar_screws", "name": "Rod collar screws, 2 × M2 × 8 into inserts", "color": "#6f7782"}]},
     {"name": "Input B", "role": "the hollow shaft and its bevel", "parts": [
       {"id": "720-001", "name": "Diff Gear Shaft", "pn": "#720-001", "color": "#c99a4e"},
       {"id": "720-004", "name": "Diff Shaft Pulley", "pn": "#720-004", "color": "#b8873f"},
       {"id": "720-008", "name": "Diff Shaft Cap", "pn": "#720-008", "color": "#a87a35"},
-      {"id": "brg_shaft", "name": "Shaft end seats, two MR128", "color": "#8c99a8"},
+      {"id": "brg_body_a", "name": "J4 pivot in Body A, 6703 and 6705", "color": "#8c99a8"},
+      {"id": "brg_tunnel", "name": "Body B's tunnel, two 6703", "color": "#8c99a8"},
       {"id": "shaft_pulley_screw", "name": "Shaft pulley lock, M2 × 10 set screw, nut", "color": "#6f7782"}]},
     {"name": "Output", "role": "the split bevel, turns on J5", "parts": [
       {"id": "710-001", "name": "Split Gear Top", "pn": "#710-001", "color": "#d9b77a"},
@@ -29,8 +31,8 @@
       {"id": "710-004", "name": "Rotate Code Disk", "pn": "#710-004", "color": "#4d525c"},
       {"id": "710-003", "name": "Diff Keeper", "pn": "#710-003", "color": "#a7adb8"},
       {"id": "strakes", "name": "CF strakes, three", "pn": "#710-005", "color": "#29292e"},
-      {"id": "brg_split", "name": "Split Gear, two MR128 and a 6703", "color": "#8c99a8"},
-      {"id": "thrust_stack", "name": "Needle thrust stack", "color": "#7d8794"},
+      {"id": "brg_column", "name": "J5 bearing, 6703 on Body B's column", "color": "#8c99a8"},
+      {"id": "brg_split", "name": "6703 between the Split Gear's halves", "color": "#8c99a8"},
       {"id": "split_lock_screws", "name": "Split lock, 4 × M3 × 5 set screws, thin nuts", "color": "#6f7782"},
       {"id": "strake_pinch_screws", "name": "Strake pinches, 3 × M2 × 3 set screws, nuts", "color": "#6f7782"},
       {"id": "keeper_screw", "name": "Keeper collar screw, M2 × 8 with nut", "color": "#6f7782"}]}
@@ -42,7 +44,7 @@
   "notes": [
     {"heading": "The Diff Gear Axle's boss", "emphasis": true,
      "text": "The boss is the Ø{axle_boss_d} collar, 2 mm tall, that hangs below the axle's hub around the CF rod. It is the spacer that stops the axle on the Diff Gear Shaft's front MR128: its tip face lands on the bearing's inner race, and a chamfer takes its edge clear of the shield. That holds the hub off the shaft's end, which turns with the other input. The rod bore is Ø{axle_rod_bore}, so the boss has {axle_boss_wall} mm of wall around it, and {axle_boss_face_wall} mm across its tip face, against {axle_boss_wall_measured} mm on the reference part. The boss runs from z {axle_boss_z_low} to {axle_boss_z_high}. In \"revised\" the CF rod is keyed to lugs in the bore and held by a collar on the axle's flat back.",
-     "focus": {"label": "Show the boss in section", "preset": "Axle boss", "hide": ["730-002", "brg_body_b"]}},
+     "focus": {"label": "Show the boss in section", "preset": "Axle boss", "hide": ["730-002", "brg_tunnel", "brg_column"]}},
     {"heading": "Checked",
      "text": "assembly-clash.rs checks every pair of this assembly against diff_assembly.clash.json, from the out/asm/ cache that render.rs --meshes builds. It draws each bearing as its two rings and its shield, one part each, so the check can hold that nothing touches both rings; this page draws each bearing whole."},
     {"heading": "Not drawn",
