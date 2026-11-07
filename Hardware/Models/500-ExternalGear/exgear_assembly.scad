@@ -304,6 +304,14 @@ OFFSETS  = [-spacer_collar_travel(), 0, spacer_collar_travel()];
 BELT_PITCH_R = 100 * 2 / (2 * PI);
 BELT_Y       = [BELT_PITCH_R - 0.254 - 0.75, BELT_PITCH_R - 0.254 + 0.63];
 BELT_BANDS   = [for (b = gear_bands()) b + [GEAR_C, GEAR_C]];
+// What the collar's lugs and a jack's spanner stand off J3's belts' teeth, at least. The belts' long span
+// past the spacer flaps, and their strands may converge on it, since nothing places the elbow pulley
+// (DC-3); so the lugs are pulled in as close to the tube as the spanner allows (tube_collar.scad), and
+// these hold what that leaves, more than the running clearance, so a change that gives it back fails.
+BELT_LUG_CLEAR     = 5.000;
+BELT_SPANNER_CLEAR = 2.900;
+function belts_off_lugs()    = BELT_Y[0] - tube_collar_lug_x()[1];
+function belts_off_spanner() = BELT_Y[0] - abs(tube_collar_jack_axes()[0].x) - spacer_collar_spanner()[0];
 
 assert(abs(CS_NOM - CS_FACE) < 1e-9, "the drive does not close between its motor and its holder");
 assert(BRG_UP > MOTOR_F, "upper 6810 inner race passes below the motor face");
@@ -347,8 +355,8 @@ for (s = OFFSETS) {
   assert(in_k1(s) >= tube_collar_flange_nut() + nut_trap_depth(tube_collar_flange_screw()), str("at an offset of ", s, " the spacer no longer closes the flange nuts' slots"));
   assert(BACK_X + in_k1(s) + RUN <= -sqrt(ROTOR_R * ROTOR_R - pow(tube_collar_tube()[0] / 2, 2)), str("at an offset of ", s, " the spacer reaches the External Gear"));
 }
-assert(tube_collar_lug_x()[1] + RUN <= BELT_Y[0], "the collar's lugs come within the running clearance of J3's belts");
-assert(abs(tube_collar_jack_axes()[0].x) + spacer_collar_spanner()[0] + RUN <= BELT_Y[0], "a jack's spanner comes within the running clearance of J3's belts");
+assert(belts_off_lugs() >= BELT_LUG_CLEAR, str("the collar's lugs stand ", belts_off_lugs(), " off J3's belts, under ", BELT_LUG_CLEAR));
+assert(belts_off_spanner() >= BELT_SPANNER_CLEAR, str("a jack's spanner stands ", belts_off_spanner(), " off J3's belts, under ", BELT_SPANNER_CLEAR));
 
 // Named, so scripts and the section viewer (exgear_assembly.view.json) read
 // them; every length is mm.
@@ -390,7 +398,8 @@ echo(spacer_in_k1 = in_k1(span_offset));                  // the spacer's end in
 echo(jack_gap = spacer_collar_gap(span_offset));          // the two collars' ends apart, where the jacks stand
 echo(jack_load = jack_load());                            // each jack's share of the belts' pull, N
 echo(jack_load_worst = jack_load_worst());                // one jack's, if the jacks alone took J3's stall moment, N
-echo(belts_off_spanner = BELT_Y[0] - abs(tube_collar_jack_axes()[0].x) - spacer_collar_spanner()[0]);  // J3's belts off a jack's spanner's jaw
+echo(belts_off_lugs = belts_off_lugs());                  // J3's belts off the collar's lugs' outer faces
+echo(belts_off_spanner = belts_off_spanner());            // J3's belts off a jack's spanner's jaw
 
 // --- Parts ------------------------------------------------------------------
 module mount()     color("#9aa7b4") ex_gear_mount("revised");

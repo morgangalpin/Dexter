@@ -199,8 +199,8 @@
        {"label": "bore, +X face, in the sleeve", "at": [14.375, 0.0, 10.0], "toward": [-1.0, 0.0, 0.0], "fit": "press"},
        {"label": "bore, -X face, in the flange", "at": [-14.375, 0.0, 1.5], "toward": [1.0, 0.0, 0.0], "fit": "press"},
        {"label": "M2 flange screw in its hole", "at": [-9.0, 18.75, 1.5], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
-       {"label": "M3 jack in its hole, in front of the trap", "at": [24.0, 3.0, 13.75], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
-       {"label": "M3 nut's flat in the lug's trap", "at": [22.5, 5.75, 11.725], "toward": [0.0, -1.0, 0.0], "fit": "slip"}
+       {"label": "M3 jack in its hole, in front of the trap", "at": [22.875, 3.0, 13.75], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
+       {"label": "M3 nut's flat in the lug's trap", "at": [21.375, 5.75, 11.725], "toward": [0.0, -1.0, 0.0], "fit": "slip"}
      ]}
   ]
 }

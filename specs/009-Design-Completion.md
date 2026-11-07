@@ -834,8 +834,9 @@ CR-3A20, Diff Body B in Body A, the Split Gear's halves and the Roll Driver in t
   is expected to carry; if the jacks took it all at J3's motor stall ([003](003-Kinematics.md) gives the
   stall torque), one jack's bearing would exceed that allowable, as the part echoes. Bench-check the
   lugs under the tensioned belts and at a J3 stall; if a lug's face marks, wash the jacks' heads and the
-  jam nuts with M3 washers. The 5.5 mm spanner's jaw thickness that sets the collars' gap is an
-  assumption the part's header states; check it on the tool used;
+  jam nuts with M3 washers. The 5.5 mm spanner's size is an assumption `tube_collar.scad` states: its
+  jaw's thickness sets the collars' gap, and its head's width sets how close the jacks, and so the lugs,
+  stand to the tube, which is the lugs' clearance to J3's belts. Check both on the tool used;
 - a bench check of the Roll Driver's solid drive bosses (register #32) at the roll XL-320's stall torque
   and under a crash load;
 - a bench check that each silicone grip tube (#35, #36) neither slides nor rolls off at full grip, and a
