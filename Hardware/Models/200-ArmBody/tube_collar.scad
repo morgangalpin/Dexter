@@ -28,6 +28,16 @@
 // facing lug's solid face, clear of that lug's own hole and trap (asserted), not on the hole it does not
 // use. 200-008_SpacerTubeCollar.scad owns the jacks and their load.
 //
+// The jacks stand as close to the tube as a 5.5 open-end spanner (SPANNER) can turn their heads and jam
+// nuts beside it, between the two collars, its jaw FIT_RUN off the tube (user, 2026-11-07: the lugs
+// pulled in, clear of J3's belts, which pass the spacer either side at the jacks' height). The nut, its
+// trap and the jam nut alone would let the axes in to |x| 18.8; the spanner comes in from above, since
+// the belts bar its handle from the side, and its jaw is a disc round the hex whichever flats it takes,
+// so it sets them. Each lug runs out only as far as its trap's crush ribs need (LUG_RIB_COVER), and is
+// filleted to the sleeve, under it and over it, as large as the lug's faces allow: the fillet under it
+// runs out to where the lug's outer corner round begins, and the one over it, the same radius, meets the
+// sleeve's corner round below the clamp's key path (asserted).
+//
 // FRAME, joints.scad's: the tube on +Z, z = 0 the flange's back face (on the mating face), the sleeve out
 // to z = len, the slit and the clamp ears on +Y. On the Arm Body the collar's +Y is the part's +Z (up) at
 // either socket, its z the socket's outward ±Y; on the Ex Gear Mount its +Y is the Mount's +z, its +X the
@@ -51,7 +61,8 @@
 // long arm swept from +Y toward +Z (away from the face).
 //
 // PRINT. Flange face down; the sleeve, ears and lugs stand up from it, the M3 holes across the ears print
-// as horizontal bridges, and so do the lugs' trap roofs.
+// as horizontal bridges, and so do the lugs' trap roofs. The lugs' fillets are prisms along the tube, so
+// they stand up from the bed with the lugs and add no overhang.
 
 include <../joints.scad>
 
@@ -86,14 +97,20 @@ CLAMP_SCREW_L = 10;                   // M3 x 10 across the ears
 // column's back face from the drive axis (#520-001 BACK_X); the four belts' nominal centre distance, a
 // frozen datum.
 SPACER_SPAN   = 37.000;
-// The jack lugs: the jacks' axis |x|, the holes' y on +X and on -X, the lugs' outer face x, the wall in
-// front of each trap, and the lugs' walls beyond the traps' flats, in y.
+// The 5.5 open-end spanner that turns the jacks (DIN 3110 proportions, to be confirmed on the tool): its
+// jaw's radius about the screw, its handle's width, its thickness and its reach from the screw.
+SPANNER       = [6.5, 7.0, 3.0, 85.0];
+// The jack lugs: the jacks' axis |x|, the spanner's jaw FIT_RUN off the tube; the holes' y on +X and on
+// -X; the wall in front of each trap, and the lugs' walls beyond the traps' flats, in y; how far the
+// trap's slot runs on past its crush ribs to the lug's outer face, and the lug's outer corners' round.
 JACK_SIZE     = "M3";
-JACK_X        = 22.500;
+JACK_X        = C504[0] / 2 + SPANNER[0] + FIT_RUN;
 JACK_Y        = [3.000, 9.500];
-LUG_OUT       = 27.000;
 LUG_FRONT     = 1.500;
 LUG_WALL      = 1.200;
+LUG_RIB_COVER = 0.250;
+LUG_ROUND     = 1.000;
+LUG_OUT       = JACK_X + joint_hex_r(nut_trap_af(JACK_SIZE)) + 2 * JOINT_RIB_R + LUG_RIB_COVER;
 // The hex keys (ISO 2936): across flats, short leg, long arm; and the long arm's stroke.
 KEY_M2        = [1.5, 14.0, 45.0];
 KEY_M3        = [2.5, 18.0, 56.0];
@@ -132,9 +149,13 @@ function tube_collar_ear_zs(len) = flanged_tube_clamp_ear_zs(len, BOLTS, FLANGE_
 function flange_half_h(x) = (BOX_CONE[1] - SOCKET_Z) - norm([BOX_FACE, x]) - FLANGE_INSET;
 function flange_half_w() = BOX_HALF - FLANGE_INSET;
 function collar_bore_half() = C504[0] / 2 + FIT_PRESS;
-// The distance from p to the sleeve's outside, a rounded square.
-function sleeve_dist(p) = let(rc = C504[1] + FIT_PRESS + WALL, h = tube_collar_sleeve_half() - rc, q = [abs(p.x) - h, abs(p.y) - h])
+// The distance from p to a rounded square about the axis, `half` its half-side and rc its corners' radius;
+// to the sleeve's outside, and to the tube's.
+function rounded_square_dist(p, half, rc) = let(h = half - rc, q = [abs(p.x) - h, abs(p.y) - h])
     norm([max(q.x, 0), max(q.y, 0)]) + min(max(q.x, q.y), 0) - rc;
+function sleeve_corner_r() = C504[1] + FIT_PRESS + WALL;
+function sleeve_dist(p) = rounded_square_dist(p, tube_collar_sleeve_half(), sleeve_corner_r());
+function tube_collar_tube_dist(p) = rounded_square_dist(p, C504[0] / 2, C504[1]);
 function head_clear(p) = sleeve_dist(p) - fastener_head_d(FLANGE_SCREW) / 2;
 // The clamp screws: their heads' top face (on the +X ear), and their tips' x (past the -X ear).
 function ear_face_x()   = GAP / 2 + clamp_ear_t("M3");
@@ -143,6 +164,16 @@ function clamp_tip_x()  = ear_face_x() - CLAMP_SCREW_L;
 // The lugs: their inner face, inside the sleeve's wall, and their y extent round both holes' traps.
 function lug_in() = collar_bore_half() + WALL / 2;
 function lug_y() = [min(JACK_Y) - nut_trap_af(JACK_SIZE) / 2 - LUG_WALL, max(JACK_Y) + nut_trap_af(JACK_SIZE) / 2 + LUG_WALL];
+// The lugs' fillets to the sleeve, on +X: their radius, which runs the one under the lug out to where the
+// lug's outer corner round begins; the sleeve's corner round's centre (x = y) by its flat sides' end; and
+// the one over the lug, tangent to the lug's top face and to that round: its centre, and where it meets
+// the round.
+function lug_fillet_r() = LUG_OUT - LUG_ROUND - tube_collar_sleeve_half();
+function sleeve_corner_c() = tube_collar_sleeve_half() - sleeve_corner_r();
+function over_fillet_c() = let(R = lug_fillet_r(), c = sleeve_corner_c(), yf = lug_y()[1] + R)
+    [c + sqrt(pow(sleeve_corner_r() + R, 2) - pow(yf - c, 2)), yf];
+function over_fillet_t() = let(c = [sleeve_corner_c(), sleeve_corner_c()], f = over_fillet_c())
+    c + sleeve_corner_r() * (f - c) / norm(f - c);
 // An ISO 4017 hex head's corner circle (e min) and bearing face (dw min), for the landing on the facing lug.
 JACK_HEAD_E = 6.010;
 function key_r(k) = k[0] / sqrt(3);
@@ -161,17 +192,31 @@ for (h = FLANGE_HOLES) let(r = fastener_clear_d(FLANGE_SCREW) / 2, hr = fastener
     assert(h.x >= 0 || abs(h.x) - hr - abs(clamp_tip_x()) >= HEAD_CLEAR || abs(h.y - tube_collar_ear_y()) >= hr + fastener_d("M3") / 2 + HEAD_CLEAR,
            str("the M2 head at ", h, " meets a clamp screw's tip"));
 }
-// The lugs: the trap's flats and the hole inside the rib in y; the trap's inner corner off the bore, and
-// its outer corner's crush ribs inside the rib's outer face; the wall in front of the trap; and the head
-// a facing lug's jack lands on it with: inside its face, and clear of its own hole and trap.
+// The lugs: the trap's flats and the hole inside the rib in y; the trap's inner corner off the bore (its
+// outer corner's crush ribs stand LUG_RIB_COVER inside the rib's outer face, by LUG_OUT); the wall in
+// front of the trap; and the head a facing lug's jack lands on it with: inside its face, and clear of its
+// own hole and trap.
 let(af = nut_trap_af(JACK_SIZE), hr = joint_hex_r(af), y = lug_y()) {
     for (j = JACK_Y) assert(j - af / 2 - y[0] >= JOINT_MIN_WALL && y[1] - j - af / 2 >= JOINT_MIN_WALL, "a lug's wall beside its trap is under 1");
     assert(JACK_X - hr - collar_bore_half() >= JOINT_MIN_WALL, "a lug's trap leaves under 1 to the bore");
-    assert(LUG_OUT - JACK_X - hr - 2 * JOINT_RIB_R >= JOINT_MIN_WALL / 4, "a lug's trap's crush ribs reach its outer face");
     assert(LUG_FRONT >= JOINT_MIN_WALL, "the wall in front of a lug's trap is under 1");
     assert(abs(JACK_Y[1] - JACK_Y[0]) - JACK_HEAD_E / 2 - af / 2 >= 0.5, "a jack's head lands within 0.5 of the facing lug's trap");
     assert(min(JACK_Y) - JACK_HEAD_E / 2 >= y[0] && max(JACK_Y) + JACK_HEAD_E / 2 <= y[1], "a jack's head runs off the facing lug's face");
     assert(JACK_X - JACK_HEAD_E / 2 >= lug_in() && JACK_X + JACK_HEAD_E / 2 <= LUG_OUT, "a jack's head runs off the facing lug's face");
+}
+// The lugs' fillets, which lie outside the lug's y extent, so clear of its hole, trap, jam nut and head
+// landing, and inside the collar's length, so clear of the spanners between the collars: the one under
+// the lug ends on the sleeve's flat side, clear of the lower flange screws' heads, which stand inside the
+// sleeve's sides; the one over it starts above the flat (so it meets the corner round), and stays below
+// the clamp screws' key path across the top +X quadrant and the upper flange screw's head on -X.
+let(R = lug_fillet_r(), y = lug_y(), s = tube_collar_sleeve_half(), hr = fastener_head_d(FLANGE_SCREW) / 2, t = over_fillet_t()) {
+    assert(R >= LUG_ROUND, str("the lugs' fillet is ", R, ", under the lug's corner round"));
+    assert(y[0] - R >= -sleeve_corner_c(), "the fillet under a lug runs off the sleeve's flat side");
+    assert(FLANGE_HOLE_X + hr + HEAD_CLEAR <= s, "the fillet under a lug meets a lower flange screw's head");
+    assert(y[1] >= sleeve_corner_c(), "a lug's top face stands below the sleeve's corner round; the fillet over it is not drawn for that");
+    assert(over_fillet_c().x <= LUG_OUT - LUG_ROUND, "the fillet over a lug runs off its top face");
+    assert(t.y <= tube_collar_ear_y() - key_r(KEY_M3) - HEAD_CLEAR, "the fillet over a lug meets the clamp screws' key");
+    assert(t.y <= FLANGE_HOLE_Y - hr - HEAD_CLEAR, "the fillet over a lug meets the upper flange screw's head");
 }
 
 module flange_2d() let(w = flange_half_w(), n = 40)
@@ -179,10 +224,21 @@ module flange_2d() let(w = flange_half_w(), n = 40)
         polygon(concat([for (i = [0 : n]) let(x = -w + 2 * w * i / n) [x, -flange_half_h(x)]],
                        [for (i = [n : -1 : 0]) let(x = -w + 2 * w * i / n) [x, flange_half_h(x)]]));
 
-// A lug's rib, on +X; and its hole and trap at y, the slot opening on +X.
+// A lug's rib, on +X, and its two fillets to the sleeve: each the corner between the lug's face and the
+// sleeve's, less the fillet's circle; and its hole and trap at y, the slot opening on +X.
 module lug_2d() let(y = lug_y()) hull() {
     translate([lug_in(), y[0]]) square([1, y[1] - y[0]]);
-    for (v = [y[0] + 1, y[1] - 1]) translate([LUG_OUT - 1, v]) circle(r = 1, $fn = 24);
+    for (v = [y[0] + LUG_ROUND, y[1] - LUG_ROUND]) translate([LUG_OUT - LUG_ROUND, v]) circle(r = LUG_ROUND, $fn = 24);
+}
+module lug_fillets_2d() let(R = lug_fillet_r(), y = lug_y(), s = tube_collar_sleeve_half(), f = over_fillet_c(), t = over_fillet_t(), e = JOINT_LAP) {
+    difference() {
+        translate([s - e, y[0] - R]) square([R + e, R + e]);
+        translate([s + R, y[0] - R]) circle(r = R);
+    }
+    difference() {
+        translate([t.x, y[1] - e]) square([f.x - t.x, t.y - y[1] + e]);
+        translate(f) circle(r = R);
+    }
 }
 module lug_cut(len, y) translate([JACK_X, y, 0]) {
     translate([0, 0, len]) bolt_hole(JACK_SIZE, len, $fn = 48);
@@ -197,7 +253,7 @@ module tube_collar(len, lugs = false) {
     difference() {
         union() {
             flanged_tube_clamp(C504, len, WALL, GAP, "M3", BOLTS, FLANGE_T, FLANGE_HOLES, FLANGE_SCREW, FIT_PRESS, slit_y = 40) flange_2d();
-            if (lugs) for (m = [0, 1]) mirror([m, 0, 0]) joint_prism(0, len) lug_2d();
+            if (lugs) for (m = [0, 1]) mirror([m, 0, 0]) joint_prism(0, len) { lug_2d(); lug_fillets_2d(); }
         }
         if (lugs) {
             lug_cut(len, JACK_Y[0]);

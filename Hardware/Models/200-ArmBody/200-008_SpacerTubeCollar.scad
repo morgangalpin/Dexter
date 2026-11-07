@@ -28,7 +28,9 @@
 // SIZES. Both collars are this part, so their ends stand GAP between them, SPACER_SPAN less two collars,
 // and the jacks move the Mount TRAVEL either way about the nominal span (specs/008.9). At the narrowest
 // gap a jaw SPANNER[2] thick fits on the head and another on the jam nut together, so the jam nut can be
-// locked with the head held; the collar's length is what that leaves. JACK_L reaches through its nut at
+// locked with the head held; the collar's length is what that leaves. tube_collar.scad owns the
+// spanner's size, since its jaw also sets the jacks' axes; its jaw and its handle, swung SWING toward the
+// tube, are asserted to turn the running clearance clear of it. JACK_L reaches through its nut at
 // the widest gap and stays inside the lug at the narrowest. The jacks' load is the belts' pull at the top
 // of the joint catalogue's B6 estimate (0.3 to 0.8 kN with pretension; specs/009 DC-22 has it open), shared
 // equally; its bearing under the heads, on the facing lug's face, and under the nuts, on the lug's faces,
@@ -52,9 +54,7 @@ $fn = 96;
 TRAVEL      = 2.000;                  // the Mount's travel either way about the nominal span
 JACK_L      = 16;                     // M3 x 16 hex head, fully threaded (ISO 4017, C-636)
 JACK_HEAD   = [5.5, 2.0, 4.57];       // ISO 4017 M3: s, k, dw min
-// A 5.5 open-end spanner (DIN 3110 proportions, to be confirmed on the tool): its jaw's radius about the
-// screw, its handle's width, its thickness and its reach from the screw; and its swing either way.
-SPANNER     = [6.5, 7.0, 3.0, 85.0];
+// The 5.5 open-end spanner's swing either way about its handle pointing +Y (tube_collar.scad's SPANNER).
 SWING       = 15;
 BELT_PULL   = 800;                    // N: the four belts' pull on the Mount, at most (B6)
 J3_REACTION = 16.7;                   // N·m: J3's drive output at motor stall (specs/003, C-101)
@@ -79,6 +79,12 @@ function jack_load_worst() = jack_load() + J3_REACTION * 1000 / (2 * JACK_X);
 function head_stress(f = jack_load()) = f / hole_area(JACK_HEAD[2]);
 function nut_stress(f = jack_load()) = let(s = tube_collar_jack_size(), af = fastener_nut_af(s))
     f / (sqrt(3) / 2 * af * af - hole_area(fastener_clear_d(s)));
+// The spanner's least clearance to the tube, over both jacks and its swing: its jaw, and its handle's
+// inner edge swung SWING toward the tube, along its reach.
+function spanner_jaw_clear(a) = tube_collar_tube_dist(a) - SPANNER[0];
+function spanner_handle_clear(a) = let(w = SPANNER[1] / 2)
+    min([for (r = [0 : 0.25 : SPANNER[3]]) tube_collar_tube_dist([abs(a.x) - r * sin(SWING) - w * cos(SWING), a.y + r * cos(SWING) - w * sin(SWING)])]);
+function spanner_tube_clear() = min([for (a = tube_collar_jack_axes()) min(spanner_jaw_clear(a), spanner_handle_clear(a))]);
 
 let(s = tube_collar_jack_size(), n = fastener_nut_h(s), g0 = gap_min(), g1 = gap_nom() + TRAVEL, L = SPACER_COLLAR_LEN) {
     assert(SPANNER[2] >= max(n, JACK_HEAD[1]), "the spanner's jaw is thinner than the hex it turns");
@@ -90,8 +96,8 @@ let(s = tube_collar_jack_size(), n = fastener_nut_h(s), g0 = gap_min(), g1 = gap
     // a flange screw's key reaches its socket past the facing collar's end at the narrowest gap
     assert(tube_collar_flange_t() + fastener_head_h(tube_collar_flange_screw()) + KEY_M2[1] <= L + g0,
            "a flange screw's key meets the facing collar");
-    // the spanner's jaw turns clear of the tube
-    assert(JACK_X - SPANNER[0] - tube_collar_tube()[0] / 2 >= JOINT_MIN_WALL, "the spanner's jaw meets the tube");
+    // the spanner turns clear of the tube by the running clearance, its jaw (which sets JACK_X) and its handle
+    assert(spanner_tube_clear() >= FIT_RUN - 1e-9, str("the spanner comes ", spanner_tube_clear(), " off the tube"));
     assert(head_stress() <= BEARING_ALLOW, str("a jack's head bears ", head_stress(), " MPa on the facing lug"));
     assert(nut_stress() <= BEARING_ALLOW, str("a jack's nut bears ", nut_stress(), " MPa on its lug"));
 }
@@ -130,4 +136,6 @@ module spacer_collar_spanners(gap) let(L = SPACER_COLLAR_LEN, t = SPANNER[2])
 spacer_tube_collar();
 echo(spacer_collar_len = SPACER_COLLAR_LEN, spacer_collar_gap = [spacer_collar_gap(-TRAVEL), spacer_collar_gap(), spacer_collar_gap(TRAVEL)]);
 echo(jack_load = jack_load(), jack_head_stress = head_stress(), jack_nut_stress = nut_stress());
+echo(jack_axes = tube_collar_jack_axes(), lug_x = tube_collar_lug_x(), lug_fillet_r = lug_fillet_r(), spanner_tube_clear = spanner_tube_clear(),
+     spanner_handle_clear = min([for (a = tube_collar_jack_axes()) spanner_handle_clear(a)]));
 echo(jack_load_worst = jack_load_worst(), jack_head_stress_worst = head_stress(jack_load_worst()), jack_nut_stress_worst = nut_stress(jack_load_worst()));
