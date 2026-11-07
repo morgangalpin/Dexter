@@ -47,8 +47,11 @@
 //     socket and the Ex Gear spacer (its whole 68 mm) in the -Y socket, each with its near face on
 //     the socket's floor, the length datum. Each tube's collar (#200-007, #200-008) stands with its
 //     flange's back face on the box's front face, turned so its slit and clamp ears are on +Z; its
-//     four M2 screws reach through the tie holes into nuts on the N2 traps' outer ends, and its two
-//     M3 screws cross the slit (tube_collar.scad owns both).
+//     three M2 screws reach through M1 into nuts on the N2 pockets' outer ends, and its two
+//     M3 screws cross the slit (tube_collar.scad owns both). #200-008's jack lugs take the heads of
+//     the Ex Gear Mount's collar's jacks, which ../500-ExternalGear/exgear_assembly.scad draws.
+//   - The keys (`keys`, a probe drawn by `part` only): tube_collar_keys() on both collars, the hex
+//     keys that turn their flange and clamp screws as they stand.
 //
 // GEOMETRY. The printed parts are the binary mesh cache `render.rs 200-ArmBody --meshes`
 // builds in out/asm/, so run it first. Vendor parts are envelopes at catalogue size.
@@ -264,6 +267,12 @@ module collar_fasteners() color("#6f7782") {
   tube_collar_frame(1) tube_collar_hardware(l2_collar_len());
   tube_collar_frame(-1) tube_collar_hardware(spacer_collar_len());
 }
+// Not parts of the robot: the keys on both collars' screws (a probe, `part` only).
+module keys() color("#c0392b") {
+  tube_collar_frame(1) tube_collar_keys(l2_collar_len());
+  tube_collar_frame(-1) tube_collar_keys(spacer_collar_len());
+}
+PROBES = ["keys"];
 
 PARTS = ["arm_body", "holder", "balancers", "bearing_lower", "bearing_upper", "directors", "caps",
          "bearings_mr128", "idler_plug", "idler_spacer_lower", "idler_bearing_lower", "pulley", "idler_bearing_upper",
@@ -307,7 +316,8 @@ module draw(p) {
   if (p == "l2_collar")      l2_collar();
   if (p == "spacer_collar")  spacer_collar();
   if (p == "collar_fasteners") collar_fasteners();
+  if (p == "keys")           keys();
 }
 
 for (p = PARTS) if (part == "all" || part == p) draw(p);
-for (p = RACE_PARTS) if (part == p) draw(p);
+for (p = concat(RACE_PARTS, PROBES)) if (part == p) draw(p);

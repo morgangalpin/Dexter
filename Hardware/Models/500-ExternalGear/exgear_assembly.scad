@@ -118,14 +118,19 @@
 // fixes which motor drives which lane: the +y motor is drawn on the upper.
 //
 // THE SPACER. The spacer tube (#520-006) bottoms on the Arm Body's -Y socket
-// floor and is clamped there by the Spacer Tube Collar (#200-008), which is
+// floor and is clamped there by a Spacer Tube Collar (#200-008), which is
 // drawn in ../200-ArmBody/armbody_assembly.scad, not here; its length still
 // sets where the Arm Body's box face stands, SPAN behind the column's back
-// face. The Ex Gear Tube Collar (#520-007) grips the spacer, its flange bolted
-// flush on the column and its sleeve's end `standoff` off #200-008's
-// (520-007_ExGearTubeCollar.scad). `standoff` runs over
-// ex_gear_collar_standoff(); the clash manifest checks its ends as well as its
-// nominal.
+// face. A second #200-008, turned to face the first with its clamp ears on
+// top, is bolted flush on the column's back face by its three M2 flange
+// screws into the column's traps (520-001_ExGearMount.scad) and clamped on
+// the spacer. Its two jack screws, their captured nuts and their jam nuts
+// (200-008_SpacerTubeCollar.scad, THE JACKS) are drawn whole: each head stands
+// on the plane of the Arm Body's collar's lug face, which is not drawn here.
+// `span_offset` moves the Mount along the spacer off its nominal span
+// (tube_collar_spacer_span()), over the jacks' travel; the clash check runs
+// at its ends as well as at 0. The tool probes (`tools`) and the J3 belts'
+// lanes beside the spacer (`belt_lanes`) are drawn by `part` only.
 //
 // THE COUPLER. The Wave Gen Coupler (#630-004, revised) is pressed on the
 // motor's shaft with its bottom wgc_above_motor() over the motor face, where
@@ -139,8 +144,9 @@
 //
 // NOT DRAWN. The four belts the group drives, J3's two C-303 on the gear's
 // bands and J4/J5's two C-302 on the motors' pulleys, whose routes no file
-// places (007.1 § 3); the Arm Body and #200-008 beyond the spacer; the
-// pulleys' set screws; and the motors' wires.
+// places (007.1 § 3), but for the lanes J3's take past the spacer; the Arm
+// Body and its #200-008 beyond the spacer; the pulleys' set screws; and the
+// motors' wires.
 //
 // CLASH. assembly-clash.rs checks the whole assembly against
 // exgear_assembly.clash.json. A bearing there is three parts, <bearing>_inner,
@@ -162,7 +168,6 @@ use <511-001_ExGearMotorEndCap.scad>
 use <511-002_ExGearStatorHolder.scad>
 use <520-002_ExGearMountTop.scad>
 use <520-003_ExGearNutHold.scad>
-use <520-007_ExGearTubeCollar.scad>
 use <../200-ArmBody/tube_collar.scad>
 use <../200-ArmBody/200-008_SpacerTubeCollar.scad>
 use <../joints.scad>
@@ -177,7 +182,7 @@ use <../c101_motor.scad>
 part     = "all";    // "all", or one name from PARTS for per-part export
 section  = false;    // true cuts the model on the XZ plane to show the stack
 clash    = [];       // two names from PARTS: render their intersection
-standoff = ex_gear_collar_standoff()[1];   // #520-007's sleeve end off #200-008's: where the Mount is slid to
+span_offset = 0;     // the Mount off its nominal span, as the jacks set it: -spacer_collar_travel() .. +
 
 // The parts' own resolution: a coarser one here reaches every `use`d part
 // and turns their 0.05 fits into facet-deep false contacts.
@@ -283,14 +288,22 @@ DIFF_LANES = [ARM_LANES[1] + LANE_RISE, ARM_LANES[0] + LANE_RISE];   // band cen
 BOX        = mount_motor_box();                // P2's top, P3's underside
 function pulley_hub(lane) = lane - PULLEY[0] / 2 - PULLEY[2] - PULLEY[3];   // its hub's end, toward the motor
 function pulley_top(lane) = lane + PULLEY[0] / 2 + PULLEY[2];
-// The spacer: the Arm Body's box face from the column's back face, and the
-// Mount's back face, as the collars and the standoff set them; and the
-// spacer's end inside K1 at a standoff.
+// The spacer: the Arm Body's box face from the column's back face at an
+// offset s off the nominal span, and the box face's x here; the spacer's end
+// inside K1 at s; and the offsets the jacks reach.
 BACK_X   = mount_back_x();
-function span(s) = ex_gear_collar_len() + spacer_collar_len() + s;
-SPAN     = span(standoff);
+function span(s) = tube_collar_spacer_span() + s;
+SPAN     = span(span_offset);
 BOX_X    = BACK_X - SPAN;
 function in_k1(s) = tube_collar_floor_z() + SPACER_LEN - span(s);
+OFFSETS  = [-spacer_collar_travel(), 0, spacer_collar_travel()];
+// J3's belts past the spacer: each strand parallel to x (the worst case), on
+// a band's height, from its teeth's tips inside the 100T's pitch radius to
+// its back; GT2's pitch line stands 0.254 outside the teeth's tips, the
+// belt's teeth are 0.75 high and its back 0.63 thick over them.
+BELT_PITCH_R = 100 * 2 / (2 * PI);
+BELT_Y       = [BELT_PITCH_R - 0.254 - 0.75, BELT_PITCH_R - 0.254 + 0.63];
+BELT_BANDS   = [for (b = gear_bands()) b + [GEAR_C, GEAR_C]];
 
 assert(abs(CS_NOM - CS_FACE) < 1e-9, "the drive does not close between its motor and its holder");
 assert(BRG_UP > MOTOR_F, "upper 6810 inner race passes below the motor face");
@@ -327,12 +340,15 @@ for (l = DIFF_LANES) {
   assert(pulley_top(l) + RUN <= BOX[1], "a pulley comes within the running clearance of P3");
   assert(pulley_hub(l) - RUN >= DIFF_FACE + 2, "a pulley comes within the running clearance of the motor's boss");
 }
-// The spacer over the standoff's range: its end stays in K1 past the draw nuts' slots, which it closes,
-// and short of the turning gear.
-for (s = ex_gear_collar_standoff()) {
-  assert(in_k1(s) >= mount_draw_nut() + nut_trap_depth(mount_draw_size()), str("at a standoff of ", s, " the spacer no longer closes the draw nuts' slots"));
-  assert(BACK_X + in_k1(s) + RUN <= -sqrt(ROTOR_R * ROTOR_R - pow(tube_collar_tube()[0] / 2, 2)), str("at a standoff of ", s, " the spacer reaches the External Gear"));
+// The spacer over the jacks' travel: its end stays in K1 past the flange nuts' slots, which it closes,
+// and short of the turning gear. The jacks, their spanners and the collar's lugs stand clear of J3's
+// belts' lanes, beside them.
+for (s = OFFSETS) {
+  assert(in_k1(s) >= tube_collar_flange_nut() + nut_trap_depth(tube_collar_flange_screw()), str("at an offset of ", s, " the spacer no longer closes the flange nuts' slots"));
+  assert(BACK_X + in_k1(s) + RUN <= -sqrt(ROTOR_R * ROTOR_R - pow(tube_collar_tube()[0] / 2, 2)), str("at an offset of ", s, " the spacer reaches the External Gear"));
 }
+assert(tube_collar_lug_x()[1] + RUN <= BELT_Y[0], "the collar's lugs come within the running clearance of J3's belts");
+assert(abs(tube_collar_jack_axes()[0].x) + spacer_collar_spanner()[0] + RUN <= BELT_Y[0], "a jack's spanner comes within the running clearance of J3's belts");
 
 // Named, so scripts and the section viewer (exgear_assembly.view.json) read
 // them; every length is mm.
@@ -370,8 +386,11 @@ echo(diff_lane_lower = DIFF_LANES[1] - DIFF_FACE);        // the -y pulley's ban
 echo(diff_pulley_under_p3 = BOX[1] - pulley_top(DIFF_LANES[0]));  // the upper pulley's flange under P3
 echo(diff_hub_on_shaft = DIFF_TIP - pulley_hub(DIFF_LANES[0]));    // the upper pulley's bore on the shaft
 echo(spacer_span = SPAN);                                 // the Arm Body's box face to the column's back face
-echo(spacer_in_k1 = in_k1(standoff));                     // the spacer's end inside K1
-echo(collar_grip = ex_gear_collar_grip());                // #520-007's clamp's hold along the tube, N
+echo(spacer_in_k1 = in_k1(span_offset));                  // the spacer's end inside K1
+echo(jack_gap = spacer_collar_gap(span_offset));          // the two collars' ends apart, where the jacks stand
+echo(jack_load = jack_load());                            // each jack's share of the belts' pull, N
+echo(jack_load_worst = jack_load_worst());                // one jack's, if the jacks alone took J3's stall moment, N
+echo(belts_off_spanner = BELT_Y[0] - abs(tube_collar_jack_axes()[0].x) - spacer_collar_spanner()[0]);  // J3's belts off a jack's spanner's jaw
 
 // --- Parts ------------------------------------------------------------------
 module mount()     color("#9aa7b4") ex_gear_mount("revised");
@@ -423,19 +442,35 @@ module pinch_screws() color("#7d7d7d") let(z = end_cap_pinch_size(), r = end_cap
       nut(z, $fn = 24);
   }
 
-// The spacer and the Mount's collar: the Arm Body's side in #200-008's frame
-// (the tube on +Z from the box face, its slit up), the Mount's in #520-007's
-// (the tube on +Z toward the Arm Body from the flange's face, flush on the
-// column's back face, its slit on +y).
+// The spacer and the Mount's collar, each in tube_collar.scad's frame (the
+// tube on +Z from the flange's back face, its slit on +Y): the Arm Body's
+// collar's, its +Y up and its +X on +y; the Mount's, its flange flush on the
+// column's back face, its +Y up and its +X on -y.
 module arm_side() multmatrix([[0, 0, 1, BOX_X], [1, 0, 0, 0], [0, 1, 0, mount_tube_z()], [0, 0, 0, 1]]) children();
-module collar_side() multmatrix([[0, 0, -1, BACK_X], [0, 1, 0, 0], [1, 0, 0, mount_tube_z()], [0, 0, 0, 1]]) children();
+module collar_side() multmatrix([[0, 0, -1, BACK_X], [-1, 0, 0, 0], [0, 1, 0, mount_tube_z()], [0, 0, 0, 1]]) children();
 module spacer() color("#202020") arm_side() let(t = tube_collar_tube())
   translate([0, 0, tube_collar_floor_z()]) linear_extrude(SPACER_LEN) difference() {
     offset(r = t[1]) square(t[0] - 2 * t[1], center = true);
     square(C504_ID, center = true);
   }
-module collar()     color("#c98a3a") collar_side() ex_gear_tube_collar($fn = 96);
-module collar_hw(p) color("#7d7d7d") collar_side() ex_gear_collar_hardware(part = p, $fn = 24);
+module spacer_collar() color("#e3b060") collar_side() spacer_tube_collar($fn = 96);
+module collar_hw(p)    color("#7d7d7d") collar_side() tube_collar_hardware(spacer_collar_len(), p, $fn = 24);
+module jack_hw(p)      color("#7d7d7d") collar_side() spacer_collar_jacks(spacer_collar_gap(span_offset), p);
+
+// --- Probes: not parts of the robot. `part` draws them for the clash check; "all" does not ------------
+// The tools, as one part, since no two are in use at once: the Mount's collar's keys
+// (tube_collar_keys(): the flange screws' from their heads along the tube, the clamp screws' from the +y
+// ear) and the jacks' spanners (spacer_collar_spanners(): one on each head, one on each jam nut, the
+// handles up, swung either way). Every gap a tool leaves is checked at the fastener's clearance.
+module tools() color("#c0392b") collar_side() {
+  tube_collar_keys(spacer_collar_len());
+  spacer_collar_spanners(spacer_collar_gap(span_offset));
+}
+// J3's two belts' four strands past the spacer, each on its band's height (BELT_Y, BELT_BANDS), from the
+// box face to the running clearance short of the column's back face.
+module belt_lanes() color("#3a3a3a") for (s = [-1, 1], b = BELT_BANDS)
+  translate([BOX_X, s > 0 ? BELT_Y[0] : -BELT_Y[1], b[0]]) cube([SPAN - RUN, BELT_Y[1] - BELT_Y[0], b[1] - b[0]]);
+PROBES = ["tools", "belt_lanes"];   // `part` only, not in PARTS
 
 module coupler() color("#e3b060") translate([0, 0, COUPLER_Z]) wave_gen_coupler("revised");
 // The coupler's M3 x 4 grub screw and its nut, in the coupler's frame.
@@ -512,7 +547,7 @@ PARTS = ["mount", "mount_top", "end_cap", "motor", "attach", "fs_cap", "flexspli
          "gear", "stator", "nut_holder_a", "nut_holder_b", "trap_nuts", "rods", "locknuts",
          "endcap_screws", "endcap_nuts", "hub_screws", "cap_nuts", "attach_screws", "attach_washers",
          "spline_screws", "spline_nuts", "strakes", "pinch_screws",
-         "spacer", "collar", "draw_bolts", "collar_clamp",
+         "spacer", "spacer_collar", "flange_screws", "collar_clamp", "jacks", "jack_nuts", "jam_nuts",
          "diff_motors", "diff_bolts", "diff_washers", "diff_pulleys"];
 RACE_PARTS = [for (b = BEARINGS, r = RACES) str(b, "_", r)];   // `part` only, not in PARTS
 
@@ -549,9 +584,14 @@ module draw(p) {
   if (p == "strakes")         strakes();
   if (p == "pinch_screws")    pinch_screws();
   if (p == "spacer")          spacer();
-  if (p == "collar")          collar();
-  if (p == "draw_bolts")      collar_hw("draw");
+  if (p == "spacer_collar")   spacer_collar();
+  if (p == "flange_screws")   collar_hw("flange");
   if (p == "collar_clamp")    collar_hw("clamp");
+  if (p == "jacks")           jack_hw("jacks");
+  if (p == "jack_nuts")       jack_hw("nuts");
+  if (p == "jam_nuts")        jack_hw("jam_nuts");
+  if (p == "tools")           tools();
+  if (p == "belt_lanes")      belt_lanes();
   if (p == "diff_motors")     diff_motors();
   if (p == "diff_bolts")      diff_bolts();
   if (p == "diff_washers")    diff_washers();
@@ -560,7 +600,7 @@ module draw(p) {
 
 module assembly() {
   for (p = PARTS) if (part == "all" || part == p) draw(p);
-  for (p = RACE_PARTS) if (part == p) draw(p);
+  for (p = concat(RACE_PARTS, PROBES)) if (part == p) draw(p);
 }
 
 if (len(clash) == 2)

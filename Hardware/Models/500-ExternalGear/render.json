@@ -6,8 +6,7 @@
     {"id": "511-002", "scad": "511-002_ExGearStatorHolder.scad"},
     {"id": "520-001", "scad": "520-001_ExGearMount.scad"},
     {"id": "520-002", "scad": "520-002_ExGearMountTop.scad"},
-    {"id": "520-003", "scad": "520-003_ExGearNutHold.scad"},
-    {"id": "520-007", "scad": "520-007_ExGearTubeCollar.scad", "configs": ["revised"]}
+    {"id": "520-003", "scad": "520-003_ExGearNutHold.scad"}
   ],
   "checks": [
     {"kind": "outline", "id": "outline-510-001-band", "part": "510-001", "config": "previous",
@@ -65,7 +64,7 @@
     {"kind": "render", "id": "render-520-001", "config": "revised",
      "scad": "520-001_ExGearMount.scad", "out": "out/revised/520-001.stl"},
     {"kind": "fits", "id": "fits-520-001", "part": "520-001 (revised)", "stl": "out/revised/520-001.stl", "after": ["render-520-001"],
-     "note": "The revised #520-001's print fits: an End Cap screw (M3) in M1 through a boss, an all-thread in H2, a motor screw in G2's Ø3 part and its M3 washer in G2's upper parts, in P2 and in P3, on +y, the Nut Holder's two sides in N1 on +y, the +y motor's body in P1's pocket on its three faces; then the spacer tube in K1, a strake in S1 on +y as it lies on the motor's flat, and the collar's joint: the lower +y draw bolt's hole and nut trap.",
+     "note": "The revised #520-001's print fits: an End Cap screw (M3) in M1 through a boss, an all-thread in H2, a motor screw in G2's Ø3 part and its M3 washer in G2's upper parts, in P2 and in P3, on +y, the Nut Holder's two sides in N1 on +y, the +y motor's body in P1's pocket on its three faces; then the spacer tube in K1, a strake in S1 on +y as it lies on the motor's flat, and the collar's joint: the lower +y flange screw's hole (M2) and nut trap.",
      "probes": [
        {"label": "M1 on an M3 screw, in the boss", "at": [17.0, 15.5, 5.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
        {"label": "H2 on the all-thread", "at": [-44.778, 10.0, 72.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
@@ -83,8 +82,8 @@
        {"label": "S1 on a strake lying on the motor's flat, its outer face", "at": [0.0, 24.321, 2.5], "toward": [0.0, -1.0, 0.0], "fit": "press"},
        {"label": "S1 on the strake's inner face", "at": [0.0, 21.146, 2.5], "toward": [0.0, 1.0, 0.0], "fit": "press"},
        {"label": "S1 on the strake's edge", "at": [6.35, 22.7, 2.5], "toward": [-1.0, 0.0, 0.0], "fit": "press"},
-       {"label": "a draw bolt's hole on its M3", "at": [-65.0, 12.5, 21.255], "toward": [0.0, -1.0, 0.0], "fit": "slip"},
-       {"label": "a draw bolt's nut trap, on the nut's flat", "at": [-60.184, 13.75, 21.255], "toward": [0.0, -1.0, 0.0], "fit": "slip"}
+       {"label": "a flange screw's hole on its M2", "at": [-65.0, 11.0, 22.505], "toward": [0.0, -1.0, 0.0], "fit": "slip"},
+       {"label": "a flange screw's nut trap, on the nut's flat", "at": [-56.5, 12.0, 22.505], "toward": [0.0, -1.0, 0.0], "fit": "slip"}
      ]},
     {"kind": "probes", "id": "probes-520-001-wide", "part": "520-001 (revised)", "stl": "out/revised/520-001.stl", "after": ["render-520-001"],
      "note": "The revised #520-001's fits the reference already draws wider than their class, which 007.2 lets them keep: M1's counterbores (Ø6.99 over an M3 head's Ø5.5, slip), G1 in the lower plate (Ø23 over the motor's Ø22 pilot), N1's height (4.0 over the holder's 3.5) and the bore (R38 about (-0.655, 0)) beyond the running clearance off the External Gear's R36.977, here on y 10 at z 20.",
@@ -231,18 +230,6 @@
        {"label": "core in the socket", "at": [30.0263, 12.4374, 8.0], "toward": [0.92388, 0.38268, 0.0], "fit": "slip"},
        {"label": "pilot on the step", "at": [19.0, 0.0, -5.9], "toward": [-1.0, 0.0, 0.0], "fit": "press"},
        {"label": "M3 nut pocket", "at": [21.4341, 12.375, -3.5], "toward": [-0.866025, -0.5, 0.0], "fit": "slip"}
-     ]},
-
-    {"kind": "render", "id": "render-520-007", "config": "revised",
-     "scad": "520-007_ExGearTubeCollar.scad", "out": "out/revised/520-007.stl",
-     "note": "The Ex Gear Tube Collar: tube_collar.scad's sleeve on a flange on #520-001's back face, with the draw bolts' holes, the slit running on through it. Its walls are asserted in the source."},
-    {"kind": "fits", "id": "fits-520-007", "part": "520-007 (revised)", "stl": "out/revised/520-007.stl", "after": ["render-520-007"],
-     "note": "The bore on the C-504 tube in the sleeve and the flange, as fits-200-008; a draw bolt's hole in the flange.",
-     "probes": [
-       {"label": "bore, -Y face, in the sleeve", "at": [0.0, -14.375, 10.0], "toward": [0.0, 1.0, 0.0], "fit": "press"},
-       {"label": "bore, +X face, in the sleeve", "at": [14.375, 0.0, 10.0], "toward": [-1.0, 0.0, 0.0], "fit": "press"},
-       {"label": "bore, -X face, in the flange", "at": [-14.375, 0.0, 1.5], "toward": [1.0, 0.0, 0.0], "fit": "press"},
-       {"label": "a draw bolt's hole in the flange", "at": [-20.0, -12.5, 1.5], "toward": [0.0, 1.0, 0.0], "fit": "slip"}
      ]},
 
     {"kind": "render", "id": "assembly-echo", "scad": "exgear_assembly.scad", "out": "out/assembly.echo",

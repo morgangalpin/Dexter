@@ -36,7 +36,7 @@ matches rest on naming convention alone. Check the geometry before committing fi
 | #200-003 | Stator Balancer | 4 | `200-003_StatorBalancer.scad` | draws no fits of its own; the Arm Body's K1 and the holder's ear slot carry them |
 | #200-006 | Calibration Arrows | 2 | `200-006_CalibrationArrows.scad` | fits wait for the arm body's assembly |
 | #200-007 | L2 Tube Collar | 1 | `200-007_L2TubeCollar.scad` | `revised` only; `tube_collar.scad` owns the collar it and #200-008 share |
-| #200-008 | Spacer Tube Collar | 1 | `200-008_SpacerTubeCollar.scad` | `revised` only; as #200-007, shorter |
+| #200-008 | Spacer Tube Collar | 2 | `200-008_SpacerTubeCollar.scad` | `revised` only; as #200-007, shorter, with the jack lugs: one on the Arm Body, one on the Ex Gear Mount carrying the jacks |
 | #210-001 | Belt Director Caps | 3 | `210-001_BeltDirectorCap.scad` | `revised` only: no reference mesh exists; Ø9.5 x 2.0 disc, 5.0 mm plug |
 | #210-002 | Belt Director Pulley | 1 | `210-002_BeltDirectorPulley.scad` | `revised` seats an MR85 in each end, Ø8.1, either side of a Ø7.0 rib |
 | #210-003 | Idler Plug | 1 | `210-003_IdlerPlug.scad` | `revised` is the tube the D column's through hole takes, 14.9 long under a Ø11 x 2.0 head, held at both ends by its bolt; its reference mesh is `210-001_IdlerPlug.stl` |
@@ -84,11 +84,10 @@ matches rest on naming convention alone. Check the geometry before committing fi
 | #510-001 | External Gear | 1 | `510-001_ExternalGear.scad` | `revised` presses both 6810s into their seats |
 | #511-001 | Ex Gear Motor End Cap | 1 | `511-001_ExGearMotorEndCap.scad` | seat and nut traps deepened in `revised`, and the three strake notches bridged, each with the M2 set screw that pinches its strake |
 | #511-002 | Ex Gear Stator Holder | 1 | `511-002_ExGearStatorHolder.scad` | seats the C-201 spline on a boss in `revised`, where J3's stack closes; spigot's end counterbored over the Attach |
-| #520-001 | Ex Gear Mount | 1 | `520-001_ExGearMount.scad` | `revised`: slip fits on the screws, the all-threads and the Nut Holder slots; press fits on the angle and rotate motors' bodies in P1, K1 and S1; G2's upper parts slip on the motor bolts' washers; the Tube Collar's nut traps in the column |
+| #520-001 | Ex Gear Mount | 1 | `520-001_ExGearMount.scad` | `revised`: slip fits on the screws, the all-threads and the Nut Holder slots; press fits on the angle and rotate motors' bodies in P1, K1 and S1; G2's upper parts slip on the motor bolts' washers; the Spacer Tube Collar's flange-screw holes and nut traps in the column |
 | #520-002 | Ex Gear Mount Top | 1 | `520-002_ExGearMountTop.scad` | `revised` presses the 6810 into its seat and slips the all-threads |
 | #520-003 | Nut Holder A | 1 | `520-003_ExGearNutHold.scad` | `holder="A"`; `revised` draws slip fits on the all-thread and the nut |
 | #520-004 | Nut Holder B | 1 | `520-003_ExGearNutHold.scad` | `holder="B"`, A's mirror image; `revised` draws slip fits on the all-thread and the nut |
-| #520-007 | Ex Gear Tube Collar | 1 | `520-007_ExGearTubeCollar.scad` | `revised` only; `tube_collar.scad`'s sleeve gripping #520-006, with a flange bolted flush on the Mount by the draw bolts |
 
 ## 600-StrainWave — Strain-wave drive adapters
 

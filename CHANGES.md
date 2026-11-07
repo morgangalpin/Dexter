@@ -1691,7 +1691,8 @@ anything version 3 does not independently specify
   [008.8](specs/008-Assembly.md#0088-external-gear), [008.9](specs/008-Assembly.md#0089-belts),
   [009 § Fastened joints](specs/009-Design-Completion.md#fastened-joints),
   [009.1 § 3.3](specs/009.1-Performance-Characterization-Protocol.md#test-33-j3-drive-stack); the parts
-  `#510-001`, `#511-001`, `#520-001` and `#520-007` Ex Gear Tube Collar (new), and the external gear and
+  `#510-001`, `#511-001`, `#520-001`, `#200-008` (a second copy, on the Mount) and `#520-007` Ex Gear
+  Tube Collar (authored, then withdrawn), and the external gear and
   robot assemblies;
   B5: [004.1](specs/004.1-Joints.md#differential-j4-j5) rows 22–28a,
   [007 § 007.6](specs/007-Bill-of-Materials.md#0076-differential) and
@@ -1752,8 +1753,9 @@ anything version 3 does not independently specify
   **B1, the tube ends** (register #9–#12, #18, #21 and #29): each tube bottoms on a datum at one end and is
   clamped at the other ([004.1 § Links L2 and L3](specs/004.1-Joints.md#links-l2-and-l3)). The L2 tube and
   the External Gear spacer bottom on the Arm Body's socket floors under the flanged Tube Collars `#200-007`
-  and `#200-008`, whose flange screws take the Arm Body's M2 tie holes and nut traps, features no document
-  had given a mate. The L3 tube bottoms on the End Arm Hub's counterbore floor, bolted there (below), and
+  and `#200-008`, whose three M2 × 20 flange screws, in one pattern `tube_collar.scad` owns, pass slip
+  holes into nut pockets new in the Arm Body's box faces (`config="previous"` keeps the old tie holes and
+  traps, which no document had given a mate). The L3 tube bottoms on the End Arm Hub's counterbore floor, bolted there (below), and
   its far end slides on Diff Body A's spigot, now at slip, under
   the L3 Lap Collar `#730-003`. Both links are cut short of stop to stop by the allowance
   [C-504](specs/007.1-Parts-Catalog.md#c-504--braided-carbon-fibre-square-tube-1) and
@@ -1792,12 +1794,15 @@ anything version 3 does not independently specify
   now M3 × 4, are turned by a 1.5 mm L-key through its web's windows, so their holes stop there and its
   108T teeth are whole ([008.7](specs/008-Assembly.md#0087-end-arm-hub) steps 16 and 20).
 
-  **B6, the External Gear** (register #12, #12a and #20): the Ex Gear Tube Collar `#520-007` grips the
-  spacer, its flange bolted flush on the Mount's column by four bolts, and the Mount and collar slide
-  along the spacer to tension the four belts, the robot's only belt-tensioning adjustment
-  ([008.9](specs/008-Assembly.md#0089-belts) step 5); the clamp's friction carries the belts' pull, and
-  pins through the tube are the fallback if it slips (the user's decision, 2026-11-07, which withdrew the
-  jack screws first drawn here). `SpanGauge_ExGear` no longer sets a span and is kept as a check gauge. Bridges across the Ex Gear Motor End Cap's strake notches carry set
+  **B6, the External Gear** (register #12, #12a and #20): the Mount's end of the spacer takes a second
+  Spacer Tube Collar `#200-008`, turned to face the Arm Body's, its flange bolted flush on the Mount's
+  column by the same three M2 × 20 screws into side-slot nut traps; `#520-007` Ex Gear Tube Collar, first
+  authored for that end, is withdrawn (user, 2026-11-07). Two M3 × 16 hex head jack screws (C-636)
+  thread through nuts in the Mount's collar's lugs, bear on the Arm Body's collar's lugs and are locked by
+  jam nuts. They carry the four belts' pull in compression, so no clamp's grip carries it, and turning
+  them moves the Mount along the spacer to tension the belts, the robot's only belt-tensioning
+  adjustment ([008.9](specs/008-Assembly.md#0089-belts) step 5). The nominal span moves to
+  `tube_collar.scad`, and `SpanGauge_ExGear` sets it before the jacks take the pull. Bridges across the Ex Gear Motor End Cap's strake notches carry set
   screws that press the J3 motor's three strakes onto its flats, holding the motor axially and keying it;
   the strakes' long edges are chamfered to clear the 6810 bores and the Flex Spline Attach's notch
   fillets. The Mount's spacer channel and strake slots go to press, its floor bosses grow to back the

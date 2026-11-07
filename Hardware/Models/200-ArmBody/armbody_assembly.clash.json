@@ -41,14 +41,15 @@
     {"id": "spacer_tube",      "kind": "bought",   "side": "fixed"},
     {"id": "l2_collar",        "kind": "printed",  "side": "fixed"},
     {"id": "spacer_collar",    "kind": "printed",  "side": "fixed"},
-    {"id": "collar_fasteners", "kind": "fastener", "side": "fixed"}
+    {"id": "collar_fasteners", "kind": "fastener", "side": "fixed"},
+    {"id": "keys",             "kind": "fastener", "side": "fixed"}
   ],
   "engaged": [["circular_spline", "flexspline"], ["flexspline", "wave_gen"], ["grub_screw", "coupler_nut"], ["idler_bolt", "idler_nut"]],
   "exceptions": [
-    {"pair": ["l2_collar", "collar_fasteners"], "at": [3.2, 58.529, 47.124], "radius": 3.5, "reason": "the clamp ear's crush ribs bed into the M3 nut's flats line to line, as joints.scad draws a ribbed nut"},
-    {"pair": ["l2_collar", "collar_fasteners"], "at": [3.2, 72.532, 47.124], "radius": 3.5, "reason": "the clamp ear's crush ribs bed into the M3 nut's flats line to line, as joints.scad draws a ribbed nut"},
-    {"pair": ["spacer_collar", "collar_fasteners"], "at": [-3.2, -55.029, 47.124], "radius": 3.5, "reason": "the clamp ear's crush ribs bed into the M3 nut's flats line to line, as joints.scad draws a ribbed nut"},
-    {"pair": ["spacer_collar", "collar_fasteners"], "at": [-3.2, -62.032, 47.124], "radius": 3.5, "reason": "the clamp ear's crush ribs bed into the M3 nut's flats line to line, as joints.scad draws a ribbed nut"},
+    {"pair": ["l2_collar", "collar_fasteners"], "at": [3.2, 58.379, 47.124], "radius": 3.5, "reason": "the clamp ear's crush ribs bed into the M3 nut's flats line to line, as joints.scad draws a ribbed nut"},
+    {"pair": ["l2_collar", "collar_fasteners"], "at": [3.2, 72.482, 47.124], "radius": 3.5, "reason": "the clamp ear's crush ribs bed into the M3 nut's flats line to line, as joints.scad draws a ribbed nut"},
+    {"pair": ["spacer_collar", "collar_fasteners"], "at": [-3.2, -54.254, 47.124], "radius": 3.5, "reason": "the clamp ear's crush ribs bed into the M3 nut's flats line to line, as joints.scad draws a ribbed nut"},
+    {"pair": ["spacer_collar", "collar_fasteners"], "at": [-3.2, -60.107, 47.124], "radius": 3.5, "reason": "the clamp ear's crush ribs bed into the M3 nut's flats line to line, as joints.scad draws a ribbed nut"},
     {"pair": ["motor", "coupler"], "at": [0, 0, 65.5], "radius": 12.0,
      "reason": "the coupler's bore, down to its blind end, is pressed on the motor's shaft, which turns with it; the motor envelope draws shaft and body as one solid, so the shaft reads as the other side"},
     {"pair": ["motor", "grub_screw"], "at": [0, 0, 65.5], "radius": 12.0,
