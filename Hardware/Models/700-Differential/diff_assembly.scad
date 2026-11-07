@@ -323,11 +323,13 @@ function diff_arm_axis() = [0, 0, ARM_Z];
 module in_l3_collar()
     multmatrix([[0, 0, 1, diff_body_a_box()[0].x], [-1, 0, 0, 0], [0, -1, 0, ARM_Z], [0, 0, 0, 1]]) children();
 
-// The L3 tube's end on the spigot, its end under the collar's inner end, for
-// the clash check alone (part = "l3_tube_end"): ../robot_assembly.scad draws
-// the whole tube, so PARTS does not list it.
+// The L3 tube's end on the spigot, its end under the collar's inner end: a
+// stand-in stub, drawn as the other assemblies draw their tube ends, for the
+// view and the clash check (part = "l3_tube_end"). ../robot_assembly.scad
+// draws the whole tube, so PARTS does not list the stub and diff_assembly()
+// draws it under "all" only when this file is opened on its own.
 L3_END = [22.000, 20.070, 30.000];   // C-505: OD, ID, the stub drawn
-module l3_tube_end() color(CARBON_C) in_l3_collar() translate([0, 0, l3_collar_len() - L3_END[2]])
+module l3_tube_end() color("#202020") in_l3_collar() translate([0, 0, l3_collar_len() - L3_END[2]])
     linear_extrude(L3_END[2]) difference() {
         offset(r = 1) offset(delta = -1) square(L3_END[0], center = true);
         offset(r = 0.5) offset(delta = -0.5) square(L3_END[1], center = true);
@@ -423,8 +425,8 @@ PARTS = concat(
     ["730-001", "730-002", "720-001", "720-004", "720-002", "720-003",
      "710-001", "710-002", "710-004", "710-003", "730-003"],
     config == "previous" ? [] : ["720-007", "720-008"],
-    ["cf_rod", "brg_body_a", "brg_body_b", "brg_shaft", "brg_split",
-     "thrust_stack", "strakes", "l3_collar_screws"],
+    ["cf_rod", "brg_body_a", "brg_tunnel", "brg_column", "brg_shaft", "brg_split",
+     "brg_split_tube", "thrust_stack", "strakes", "l3_collar_screws"],
     config == "previous" ? [] : ["split_lock_screws", "strake_pinch_screws", "keeper_screw",
                                  "shaft_pulley_screw", "rod_collar_screws"]);
 
@@ -432,11 +434,12 @@ PARTS = concat(
 // parent composition can place it: ../robot_assembly.scad reaches it with
 // `use` and positions it by diff_centre(). Called at the end of this file, so
 // opening this file on its own is unchanged. `part` narrows it to one id, or to
-// one bearing's race for the clash check (RACE_PARTS, below).
-module diff_assembly() {
+// one bearing's race for the clash check (RACE_PARTS, below). `l3_tube` adds
+// the L3 tube's stub under "all"; a parent that draws the tube leaves it off.
+module diff_assembly(l3_tube = false) {
     for (p = PARTS) if (part == "all" || part == p) draw(p);
     for (p = RACE_PARTS) if (part == p) draw(p);
-    if (part == "l3_tube_end") l3_tube_end();
+    if (part == "l3_tube_end" || (part == "all" && l3_tube)) l3_tube_end();
 }
 
 // One id, in its assembled place. Body A alone is static: it is the wrist
@@ -538,18 +541,21 @@ module rod_and_stacks(p) {
 // catalogue triple. A set is one id for the section viewer; a bearing's name
 // is the stem of its three race parts for the clash check
 // (diff_assembly.clash.json), which `part` draws and PARTS does not list.
+// A set holds the bearings of one view group (diff_assembly.view.json): the
+// group of the shaft or axle its inner race sits on, except where the user
+// placed a bearing by name (brg_column, in Output).
 BEARINGS = [
-    ["brg_a_6703",     "brg_body_a",   BRG_6703],
-    ["brg_a_6705",     "brg_body_a",   BRG_6705],
-    ["brg_b_front",    "brg_body_b",   BRG_6703],
-    ["brg_b_rear",     "brg_body_b",   BRG_6703],
-    ["brg_b_col",      "brg_body_b",   BRG_6703],
-    ["brg_shaft_f",    "brg_shaft",    BRG_MR128],
-    ["brg_shaft_r",    "brg_shaft",    BRG_MR128],
-    ["brg_split_top",  "brg_split",    BRG_MR128],
-    ["brg_split_bot",  "brg_split",    BRG_MR128],
-    ["brg_split_6703", "brg_split",    BRG_6703],
-    ["thrust",         "thrust_stack", THRUST_AXK0819],
+    ["brg_a_6703",     "brg_body_a",     BRG_6703],    // on the shaft
+    ["brg_a_6705",     "brg_body_a",     BRG_6705],    // on the shaft
+    ["brg_b_front",    "brg_tunnel",     BRG_6703],    // on the shaft
+    ["brg_b_rear",     "brg_tunnel",     BRG_6703],    // on the shaft
+    ["brg_b_col",      "brg_column",     BRG_6703],    // on Body B's column
+    ["brg_shaft_f",    "brg_shaft",      BRG_MR128],   // on the CF rod
+    ["brg_shaft_r",    "brg_shaft",      BRG_MR128],   // on the CF rod
+    ["brg_split_top",  "brg_split_tube", BRG_MR128],   // on Body B's Ø8 tube
+    ["brg_split_bot",  "brg_split_tube", BRG_MR128],   // on Body B's Ø8 tube
+    ["brg_split_6703", "brg_split",      BRG_6703],    // on 710-002's stub
+    ["thrust",         "thrust_stack",   THRUST_AXK0819],   // on Body B's Ø8 tube
 ];
 RACES = ["inner", "outer", "shield"];
 RACE_PARTS = [for (b = BEARINGS, r = RACES) str(b[0], "_", r)];
@@ -623,7 +629,7 @@ module placed(id) {
 if (len(interference) == 2)
     intersection() { draw(interference[0]); draw(interference[1]); }
 else
-    diff_assembly();
+    diff_assembly(l3_tube = true);
 
 // ---------------------------------------------------------------------------
 // What the placement computes.
