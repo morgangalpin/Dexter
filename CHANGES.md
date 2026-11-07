@@ -1792,11 +1792,12 @@ anything version 3 does not independently specify
   now M3 × 4, are turned by a 1.5 mm L-key through its web's windows, so their holes stop there and its
   108T teeth are whole ([008.7](specs/008-Assembly.md#0087-end-arm-hub) steps 16 and 20).
 
-  **B6, the External Gear** (register #12, #12a and #20): the Ex Gear Tube Collar `#520-007` butts B1's
-  Spacer Tube Collar, so the four belts' pull passes collar to collar in bearing. Its flange is drawn to
-  the Mount's column by four bolts and stood off it by two jack screws, the robot's only belt-tensioning
-  adjustment ([008.9](specs/008-Assembly.md#0089-belts) step 5); `SpanGauge_ExGear` no longer sets a span
-  and is kept as a check gauge. Bridges across the Ex Gear Motor End Cap's strake notches carry set
+  **B6, the External Gear** (register #12, #12a and #20): the Ex Gear Tube Collar `#520-007` grips the
+  spacer, its flange bolted flush on the Mount's column by four bolts, and the Mount and collar slide
+  along the spacer to tension the four belts, the robot's only belt-tensioning adjustment
+  ([008.9](specs/008-Assembly.md#0089-belts) step 5); the clamp's friction carries the belts' pull, and
+  pins through the tube are the fallback if it slips (the user's decision, 2026-11-07, which withdrew the
+  jack screws first drawn here). `SpanGauge_ExGear` no longer sets a span and is kept as a check gauge. Bridges across the Ex Gear Motor End Cap's strake notches carry set
   screws that press the J3 motor's three strakes onto its flats, holding the motor axially and keying it;
   the strakes' long edges are chamfered to clear the 6810 bores and the Flex Spline Attach's notch
   fillets. The Mount's spacer channel and strake slots go to press, its floor bosses grow to back the

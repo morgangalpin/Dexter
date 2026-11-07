@@ -823,12 +823,18 @@ CR-3A20, Diff Body B in Body A, the Split Gear's halves and the Roll Driver in t
   0.27 mm off each part's MR128 pocket, where the reference left 0.06–0.1 mm;
 - a bench check of the outer pulleys' cup-point set screws' grip on the smooth Ø8 stainless tube (#16,
   #17) at the wrist's stall torque ([004 § Wrist](004-Mechanical-Architecture.md#wrist-and-differential-j4j5));
-- one setting of the Ex Gear Mount's jacks tensions J3's two C-303 belts and J4/J5's two C-302 belts
+- one place of the Ex Gear Mount on its spacer tensions J3's two C-303 belts and J4/J5's two C-302 belts
   (#12, [008.9](008-Assembly.md#0089-belts) step 5), J3's first. Confirm on the first build that one
   setting serves both; if not, the angle and rotate motors' holes need slots;
-- `SpanGauge_ExGear` sets nothing now that the Ex Gear Tube Collar butts the Spacer Tube Collar (#12), and
-  is kept as a check gauge because `#520-007`'s length reads its `span()`. That span needs an owner that
-  stays, such as `tube_collar.scad` or a robot-level constants file;
+- the Ex Gear Tube Collar's grip (#12): its clamp's friction alone holds the Mount against the four
+  belts' pull. `520-007_ExGearTubeCollar.scad` echoes the hold it is drawn for; the belts' pretension is
+  not specified, so the pull it must carry is open. The working tension difference alone, which the pull
+  is never below, already exceeds that hold at J3's motor stall on the External Gear's 100T bands
+  ([003](003-Kinematics.md) gives the stall torque). Bench-check the grip under the tensioned belts; if
+  it slips, pin the tube through both collars;
+- `SpanGauge_ExGear` sets nothing now that the belts' tension places the Ex Gear Tube Collar on the spacer
+  (#12), and is kept as a check gauge because `#520-007`'s length reads its `span()`. That span needs an
+  owner that stays, such as `tube_collar.scad` or a robot-level constants file;
 - a bench check of the Roll Driver's solid drive bosses (register #32) at the roll XL-320's stall torque
   and under a crash load;
 - a bench check that each silicone grip tube (#35, #36) neither slides nor rolls off at full grip, and a

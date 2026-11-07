@@ -592,7 +592,7 @@ UNPLACED = [
   ["600-StrainWave, the J2 and J3 stator holders, motor end caps",
    "the drives at J1, J2 and J3, but for the Base Stator Holder, which is in the base stack; no mating feature measured yet"],
   ["500-ExternalGear, 7 parts",
-   "the spacer #520-006 places it: drive axis parallel to J2, 155.917 behind it (B1's span), z +13.505 from the Arm Body's socket centre, turned by the square tube; #520-007 butts #200-008 and the jacks stand the Mount 2.0 off it at the nominal span. The S1 slots hold the J3 motor's own strakes; they are not a mate with the Main Pivot"],
+   "the spacer #520-006 places it: drive axis parallel to J2, 155.917 behind it (B1's span), z +13.505 from the Arm Body's socket centre, turned by the square tube; #520-007 grips the tube, bolted flush on the Mount, its sleeve 2.0 off #200-008's at the nominal span. The S1 slots hold the J3 motor's own strakes; they are not a mate with the Main Pivot"],
   ["800-Harness, 14 part numbers (17 files)",
    "harness parts placed by 008.10 against parts not yet in this file: plugs in the Main Pivot's H1; PCB brackets on the L2 1\" tube 37.5 mm above the Arm Body joint; fan bracket on the Motor Control PCB; shrouds on each joint's code disk (#825's clip on Diff Body B's Ø31 shell); wire entry's mate open (DC-14)"],
   ["900-ToolInterface, 920-ParallelGripper, 930-ClawGripper, 950-Tooling",

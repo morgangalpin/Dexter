@@ -15,6 +15,18 @@ function c101_len() = 48.000;
 function c101_half() = 21.150;
 function c101_corner_r() = 25.400;
 
+// The mounting face's four tapped M3 holes, on the 31.000 square, and their size: drawn at the screws'
+// own Ø3.0, so a screw meets its hole line to line, and 4.5 deep, the common NEMA 17 drawing's depth,
+// until the delivered motor is measured (specs/009 DC-22).
+function c101_hole_axes() = [for (x = [-15.5, 15.5], y = [-15.5, 15.5]) [x, y]];
+function c101_tap() = [3.000, 4.500];
+
+// The envelope with those holes, for an assembly that draws the screws in them.
+module c101_motor_tapped(len) difference() {
+  c101_motor_envelope(len);
+  for (p = c101_hole_axes()) translate([p.x, p.y, len - c101_tap()[1]]) cylinder(d = c101_tap()[0], h = c101_tap()[1] + 1);
+}
+
 module c101_motor_envelope(len) {
   intersection() {
     translate([-c101_half(), -c101_half(), 0]) cube([2 * c101_half(), 2 * c101_half(), len]);

@@ -1,10 +1,10 @@
 // 500-ExternalGear assembly — placement model.
 // Places the External Gear group, the J3 motor and strain-wave drive inside it,
-// and the three 6810 bearings, so the stack can be reviewed by looking at it
-// and so the question "what turns inside the Mount Top's bearing" is answered
-// from the built geometry rather than argued. It is also where J3's stack is
-// closed: the two printed parts that close it take their revised values from
-// here.
+// the three 6810 bearings and the angle and rotate motors, so the stack can be
+// reviewed by looking at it and so the question "what turns inside the Mount
+// Top's bearing" is answered from the built geometry rather than argued. It is
+// also where J3's stack is closed: the two printed parts that close it take
+// their revised values from here.
 //
 // FRAME. The Ex Gear Mount's own frame, unchanged: floor on z = 0, the drive
 // axis on +Z through the origin. The Mount Top (#520-002) is authored in the
@@ -78,6 +78,16 @@
 // the rotating spline and the fixed Mount. Every clearance the placement
 // produces is echoed, not chosen.
 //
+// THE DRIVE'S SCREWS. The Attach's four M3 x 12 motor screws (#642-003,
+// C-610) stand on #6 washers (#670-003) on its counterbore floors (008.3 step
+// 11): attach_washer_over_6810 is how far a washer's underside, overhanging
+// the land, stands off the upper 6810's inner race, and attach_screw_in_motor
+// how far each screw reaches into the motor's tapped hole. The circular
+// spline's six M3 x 12 (#642-003, 007.8) come down through its flange into M3
+// nuts on the ends of the Stator Holder's pockets (008.3 step 12), and turn
+// with the output. An M2 nut sits on each of the Flex Spline Cap's trap
+// floors, on a hub screw (008.3 step 6).
+//
 // THE TIE-DOWN. Nut Holders A and B (#520-003/-004) lie in the Mount's two
 // slots, each on its slot's floor with its curved face on the Mount's bore
 // (008.8 step 9), an M3 nut in each trap. An M3 x 46 all-thread runs from each
@@ -89,13 +99,33 @@
 // endcap_screw_head_proud is how far each head stands below the floor's
 // underside: a DIN 912 head is 3.0 tall, the M1 counterbore 2.0 deep.
 //
+// THE DIFFERENTIAL MOTORS. The angle and rotate motors (#610-001, C-101),
+// plain steppers, hang under the Mount's lower plates, each with its face on
+// P2's underside and its body square to the Mount's axes in P1's pocket;
+// 520-001_ExGearMount.scad (THE MOTORS) owns why they sit there. Four M3 x 8
+// (#642-004) on M3 washers (#670-002) come down through P3 onto G2's
+// counterbore floors and into each motor's tapped holes (008.8 steps 14-15);
+// diff_bolt_in_motor is how far each reaches. A 16T pulley (#6A0-001, C-304)
+// sits on each shaft between P2 and P3, its hub toward the motor. Its height
+// is the belt line it drives: 008.9 step 2 lines the belts up with the Arm
+// Body's belt directors, whose lug columns leave two lanes, the lower between
+// C's plates and the upper between B's (200-001_ArmBody.scad). The spacer,
+// square in both parts, puts the Arm Body's socket centre on the Mount's tube
+// axis, so a lane's height here is its height there plus the difference
+// (robot_assembly.scad's UNPLACED states the same +13.505). Both lanes then
+// fall between P2 and P3, and the External Gear's bands in the Arm Body's W1
+// windows; the Mount turned over would put the lanes below its floor. No file
+// fixes which motor drives which lane: the +y motor is drawn on the upper.
+//
 // THE SPACER. The spacer tube (#520-006) bottoms on the Arm Body's -Y socket
-// floor and is clamped there by #200-008, drawn here with the tube as
-// neighbours: the Arm Body's box face stands SPAN behind the column's back
-// face. The Ex Gear Tube Collar (#520-007) butts #200-008's sleeve, and two
-// jack screws hold the Mount `gap` off its flange, four draw bolts locking it
-// (520-007_ExGearTubeCollar.scad). `gap` runs over ex_gear_collar_gap();
-// the clash manifest checks its ends as well as its nominal.
+// floor and is clamped there by the Spacer Tube Collar (#200-008), which is
+// drawn in ../200-ArmBody/armbody_assembly.scad, not here; its length still
+// sets where the Arm Body's box face stands, SPAN behind the column's back
+// face. The Ex Gear Tube Collar (#520-007) grips the spacer, its flange bolted
+// flush on the column and its sleeve's end `standoff` off #200-008's
+// (520-007_ExGearTubeCollar.scad). `standoff` runs over
+// ex_gear_collar_standoff(); the clash manifest checks its ends as well as its
+// nominal.
 //
 // THE COUPLER. The Wave Gen Coupler (#630-004, revised) is pressed on the
 // motor's shaft with its bottom wgc_above_motor() over the motor face, where
@@ -107,22 +137,24 @@
 // the wave generator's set screws by 1.5, and its bore's blind end past the
 // shaft's tip.
 //
-// NOT DRAWN. The angle and rotate motors, which bolt to the Mount's two
-// motor boxes. The six M3 screws and nuts that hold the spline in the Stator
-// Holder, and the M2 nuts in the Cap's traps. The
-// Attach's four M3 x 12 motor screws (C-610) and their #6 washers, on the
-// counterbore floors (008.3 step 11, 008.8 step 6): attach_washer_over_6810
-// is how far a washer's underside, overhanging the land, stands off the
-// upper 6810's inner race.
+// NOT DRAWN. The four belts the group drives, J3's two C-303 on the gear's
+// bands and J4/J5's two C-302 on the motors' pulleys, whose routes no file
+// places (007.1 § 3); the Arm Body and #200-008 beyond the spacer; the
+// pulleys' set screws; and the motors' wires.
 //
 // CLASH. assembly-clash.rs checks the whole assembly against
 // exgear_assembly.clash.json. A bearing there is three parts, <bearing>_inner,
 // _outer and _shield, which `part` draws one at a time and PARTS does not
 // list. Set clash to two names from PARTS and the file renders their
 // intersection instead; an empty top-level object means the pair is clear.
+// The manifest's engaged pairs are the threads drawn line to line (a screw in
+// its nut or its motor's tapped hole, an all-thread in its nuts, a grub screw
+// in its nut), the pulleys' bores on their motors' shafts, which the motor
+// envelope draws as one solid with the body, and the drive's own meshes.
 //
 // Vendor parts are envelopes: the drive from the manufacturer drawing, the
-// motor from C-101, the bearings from their catalogue size.
+// motors from C-101 (c101_motor.scad, with their tapped holes), the pulleys
+// from C-304, the bearings from their catalogue size.
 
 use <510-001_ExternalGear.scad>
 use <520-001_ExGearMount.scad>
@@ -135,16 +167,17 @@ use <../200-ArmBody/tube_collar.scad>
 use <../200-ArmBody/200-008_SpacerTubeCollar.scad>
 use <../joints.scad>
 use <../print_fit.scad>
+use <../gt2_pulley.scad>
 use <../600-StrainWave/630-004_WaveGenCoupler.scad>
 use <../600-StrainWave/630-005_FlexSplineAttach.scad>
 use <../600-StrainWave/630-006_FlexSplineCap.scad>
 use <../600-StrainWave/c201_spline_seat.scad>
 use <../c101_motor.scad>
 
-part    = "all";    // "all", or one name from PARTS for per-part export
-section = false;    // true cuts the model on the XZ plane to show the stack
-clash   = [];       // two names from PARTS: render their intersection
-gap     = ex_gear_collar_gap()[1];   // the Mount's gap off its collar's flange: the jacks' setting
+part     = "all";    // "all", or one name from PARTS for per-part export
+section  = false;    // true cuts the model on the XZ plane to show the stack
+clash    = [];       // two names from PARTS: render their intersection
+standoff = ex_gear_collar_standoff()[1];   // #520-007's sleeve end off #200-008's: where the Mount is slid to
 
 // The parts' own resolution: a coarser one here reaches every `use`d part
 // and turns their 0.05 fits into facet-deep false contacts.
@@ -188,6 +221,18 @@ STRAKE_L         = 73.000;                     // #511-003: C-501 cut to length 
 STRAKE_CHAMFER   = 0.800;                      // its long edges, 45 deg: the outer clear of the 6810s' Ø50 bores, the inner of the Attach's notch fillets
 SPACER_LEN       = 68.000;                     // #520-006: C-504 cut to length (007.8)
 C504_ID          = 26.213;                     // C-504 (007.1): 1.032 in inside
+ATTACH_SCREW     = 12;                         // #642-003 M3 x 12 (C-610), the Attach's motor screws
+NO6_WASHER       = [3.500, 9.500, 1.000];      // #670-003 #6 washer (C-614): ID and OD, and its thickness, assumed until measured
+DIFF_BOLT        = 8;                          // #642-004 M3 x 8 (C-607), the differential motors' bolts
+// The 16T pulley (C-304): its teeth and the belt's width, and an envelope of a vendor's usual body for
+// it: the toothed band, a flange each side and the set screws' hub, on the Ø5 bore.
+PULLEY_TEETH     = 16;
+PULLEY           = [7.000, 13.000, 1.000, 7.000, 5.000];   // band length (the 6 mm belt and 0.5 each side), flange and hub Ø, flange thickness, hub length, bore
+// The Arm Body's stage-1 belt lanes (200-001_ArmBody.scad A..C, its frame): the lower between C's plates
+// (z 60.25..68.25), where D's idler is centred too, and the upper between B's (70.25..77.25); and its
+// socket's centre (Q1), where the spacer's axis runs.
+ARM_LANES        = [64.250, 73.750];
+ARM_SOCKET_Z     = 27.750;
 
 // --- Placement --------------------------------------------------------------
 ENDCAP_Z = BOSS_TOP + ENDCAP_TOP;              // End Cap flipped: world = ENDCAP_Z - z
@@ -218,16 +263,39 @@ LOCKNUT_Z = mount_top_z()[1];                  // the locknuts' underside, on th
 ENDCAP_NUT_Z = ENDCAP_Z - end_cap_trap_floor("revised");  // the End Cap's nuts' underside, on their traps' floor
 BRIDGE_TOP = ENDCAP_Z - end_cap_lug_end();     // the End Cap's strake bridges' end, the lugs', under the gear's cone
 PINCH_W  = ENDCAP_Z - end_cap_pinch_z();       // the lock screws' axis
+// The drive's screws: the Attach's on their washers, on the counterbore floors; the circular spline's
+// heads on its outer face, their nuts on the pockets' ends seat_nut_top() under the holder's floor; the
+// Cap's nuts on its traps' floors.
+ATTACH_WASHER = ATTACH_Z + cbore_floor("revised");
+ATTACH_HEAD   = ATTACH_WASHER + NO6_WASHER[2];
+SPLINE_SCREW  = seat_screw_tip() + spline_flange()[1];   // M3 x 12, under the head
+SPLINE_NUT    = CS_FACE - spline_flange()[1] - seat_nut_top();   // each nut's face toward its head
+CAP_NUT       = CAP_Z - cap_trap("revised");
+// The differential motors: each face on P2's underside, the bolts' washers on G2's floors, and each
+// pulley's band on its lane, carried from the Arm Body's frame along the spacer's axis.
+DIFF_AXES  = mount_motor_axes();               // [+y, -y]
+DIFF_FACE  = mount_motor_face();
+DIFF_Z0    = DIFF_FACE - MOTOR_LEN;            // the motors' rear
+DIFF_HEAD  = mount_motor_cbore_floor() + fastener_washer_h("M3");
+DIFF_TIP   = DIFF_FACE + SHAFT_LEN;
+LANE_RISE  = mount_tube_z() - ARM_SOCKET_Z;    // the Arm Body's z to this frame's
+DIFF_LANES = [ARM_LANES[1] + LANE_RISE, ARM_LANES[0] + LANE_RISE];   // band centres: +y motor's, -y motor's
+BOX        = mount_motor_box();                // P2's top, P3's underside
+function pulley_hub(lane) = lane - PULLEY[0] / 2 - PULLEY[2] - PULLEY[3];   // its hub's end, toward the motor
+function pulley_top(lane) = lane + PULLEY[0] / 2 + PULLEY[2];
 // The spacer: the Arm Body's box face from the column's back face, and the
-// Mount's back face, as the collars and the jacks' gap set them.
+// Mount's back face, as the collars and the standoff set them; and the
+// spacer's end inside K1 at a standoff.
 BACK_X   = mount_back_x();
-SPAN     = ex_gear_collar_len() + spacer_collar_len() + gap;
+function span(s) = ex_gear_collar_len() + spacer_collar_len() + s;
+SPAN     = span(standoff);
 BOX_X    = BACK_X - SPAN;
+function in_k1(s) = tube_collar_floor_z() + SPACER_LEN - span(s);
 
 assert(abs(CS_NOM - CS_FACE) < 1e-9, "the drive does not close between its motor and its holder");
 assert(BRG_UP > MOTOR_F, "upper 6810 inner race passes below the motor face");
 assert(BRG_UP + B6810[2] < HUB_F, "upper 6810 inner race runs off the Attach's land");
-assert(ATTACH_Z + cbore_floor("revised") > BRG_UP + B6810[2], "the Attach's motor-screw washers bear on the upper 6810's inner race");
+assert(ATTACH_WASHER > BRG_UP + B6810[2], "the Attach's motor-screw washers bear on the upper 6810's inner race");
 assert(ATTACH_HUB_DROP >= 0, "the drive stands lower on its motor than on its holder; the Attach cannot rise");
 assert(ATTACH_HUB_DROP <= max_hub_drop(), "the Attach's hub face drops onto the coupler's grip");
 assert(MOTOR_Z0 > BRG_LOW + B6810[2], "the motor's corners reach the lower 6810's inner race");
@@ -245,6 +313,26 @@ assert(gear_cone_r(BRIDGE_TOP - GEAR_C) - end_cap_bridge_r() >= RUN, "the End Ca
 assert(STRAKE_L <= HOLDER_END - RUN, "the strakes reach the turning Stator Holder");
 assert(let(s = end_cap_strake(), r = end_cap_strake_r()) norm([r, s[1] / 2 - STRAKE_CHAMFER]) < B6810[0] / 2,
        "the strakes' chamfered corners reach the 6810s' bores");
+// The drive's screws reach their threads: the Attach's into the motor, the spline's through their nuts,
+// the hub screws through the Cap's.
+assert(let(r = MOTOR_F - (ATTACH_HEAD - ATTACH_SCREW)) r > 0 && r <= c101_tap()[1], "an Attach motor screw misses the motor's tapped hole or bottoms in it");
+assert(CS_FACE - SPLINE_SCREW <= SPLINE_NUT - fastener_nut_h("M3"), "a circular spline screw stops inside its nut");
+assert(ATTACH_Z + attach_head_seat("revised") + M2_SCREW[3] >= CAP_NUT + fastener_nut_h("M2"), "a hub screw stops inside its nut");
+// The differential motors: each bolt reaches into its motor's tapped hole without bottoming; each
+// pulley's hub stays on the shaft, so its set screws grip it, and the pulley turns the running clearance
+// clear of P3 and of the motor's boss.
+assert(let(r = DIFF_FACE - (DIFF_HEAD - DIFF_BOLT)) r > 0 && r <= c101_tap()[1], "a differential motor's bolt misses its tapped hole or bottoms in it");
+for (l = DIFF_LANES) {
+  assert(pulley_hub(l) + PULLEY[3] <= DIFF_TIP, "a pulley's hub runs off the motor's shaft");
+  assert(pulley_top(l) + RUN <= BOX[1], "a pulley comes within the running clearance of P3");
+  assert(pulley_hub(l) - RUN >= DIFF_FACE + 2, "a pulley comes within the running clearance of the motor's boss");
+}
+// The spacer over the standoff's range: its end stays in K1 past the draw nuts' slots, which it closes,
+// and short of the turning gear.
+for (s = ex_gear_collar_standoff()) {
+  assert(in_k1(s) >= mount_draw_nut() + nut_trap_depth(mount_draw_size()), str("at a standoff of ", s, " the spacer no longer closes the draw nuts' slots"));
+  assert(BACK_X + in_k1(s) + RUN <= -sqrt(ROTOR_R * ROTOR_R - pow(tube_collar_tube()[0] / 2, 2)), str("at a standoff of ", s, " the spacer reaches the External Gear"));
+}
 
 // Named, so scripts and the section viewer (exgear_assembly.view.json) read
 // them; every length is mm.
@@ -254,7 +342,9 @@ echo(j3_hub_drop = ATTACH_HUB_DROP);                     // print J3's Attach: -
 echo(motor_above_lower_6810 = MOTOR_Z0 - BRG_LOW - B6810[2]);  // the motor's rear over the lower 6810
 echo(upper_6810_above_motor = BRG_UP - MOTOR_F);         // inner race bottom over the motor face
 echo(upper_6810_below_hub = HUB_F - BRG_UP - B6810[2]);  // inner race top under the hub face
-echo(attach_washer_over_6810 = ATTACH_Z + cbore_floor("revised") - BRG_UP - B6810[2]);  // motor screws' washers over the upper 6810's inner race
+echo(attach_washer_over_6810 = ATTACH_WASHER - BRG_UP - B6810[2]);  // motor screws' washers over the upper 6810's inner race
+echo(attach_screw_in_motor = MOTOR_F - (ATTACH_HEAD - ATTACH_SCREW));  // an Attach motor screw's reach past the motor face
+echo(spline_screw_past_nut = SPLINE_NUT - fastener_nut_h("M3") - (CS_FACE - SPLINE_SCREW));  // a circular spline screw's tip beyond its nut
 echo(top_6810_on_spline = CS_FACE - BRG_TOP);            // the circular spline's Ø50h6 within the Mount Top's bore
 echo(stator_below_top = BRG_TOP - HOLDER_RIM);           // Stator Holder rim under the Mount Top's 6810
 echo(stator_above_hub = HOLDER_END - HUB_F);             // Stator Holder's counterbore over the Attach's hub face
@@ -274,8 +364,14 @@ echo(endcap_screw_head_proud = SCREW[3] - CBORE_FLOOR);  // the head below the M
 echo(boss_under_6810 = mount_boss_reach() - B6810[0] / 2);  // the floor bosses' reach under the lower 6810's inner race
 echo(bridge_inside_gear = gear_cone_r(BRIDGE_TOP - GEAR_C) - end_cap_bridge_r());  // the strake bridges' end inside the gear's cone, radial
 echo(strakes_under_stator = HOLDER_END - STRAKE_L);       // the strakes' top under the Stator Holder's counterbore
+echo(diff_bolt_in_motor = DIFF_FACE - (DIFF_HEAD - DIFF_BOLT));  // a differential motor's bolt's reach past its face
+echo(diff_lane_upper = DIFF_LANES[0] - DIFF_FACE);        // the +y pulley's band centre over its motor's face
+echo(diff_lane_lower = DIFF_LANES[1] - DIFF_FACE);        // the -y pulley's band centre over its motor's face
+echo(diff_pulley_under_p3 = BOX[1] - pulley_top(DIFF_LANES[0]));  // the upper pulley's flange under P3
+echo(diff_hub_on_shaft = DIFF_TIP - pulley_hub(DIFF_LANES[0]));    // the upper pulley's bore on the shaft
 echo(spacer_span = SPAN);                                 // the Arm Body's box face to the column's back face
-echo(spacer_in_k1 = BOX_X + tube_collar_floor_z() + SPACER_LEN - BACK_X);  // the spacer's end inside K1
+echo(spacer_in_k1 = in_k1(standoff));                     // the spacer's end inside K1
+echo(collar_grip = ex_gear_collar_grip());                // #520-007's clamp's hold along the tube, N
 
 // --- Parts ------------------------------------------------------------------
 module mount()     color("#9aa7b4") ex_gear_mount("revised");
@@ -327,19 +423,19 @@ module pinch_screws() color("#7d7d7d") let(z = end_cap_pinch_size(), r = end_cap
       nut(z, $fn = 24);
   }
 
-// The spacer and its collars: the Arm Body's side in #200-008's frame (the
-// tube on +Z from the box face, its slit up), the Mount's in #520-007's (the
-// tube on +Z toward the Arm Body from the flange's face, its slit on +y).
+// The spacer and the Mount's collar: the Arm Body's side in #200-008's frame
+// (the tube on +Z from the box face, its slit up), the Mount's in #520-007's
+// (the tube on +Z toward the Arm Body from the flange's face, flush on the
+// column's back face, its slit on +y).
 module arm_side() multmatrix([[0, 0, 1, BOX_X], [1, 0, 0, 0], [0, 1, 0, mount_tube_z()], [0, 0, 0, 1]]) children();
-module collar_side() multmatrix([[0, 0, -1, BACK_X - gap], [0, 1, 0, 0], [1, 0, 0, mount_tube_z()], [0, 0, 0, 1]]) children();
+module collar_side() multmatrix([[0, 0, -1, BACK_X], [0, 1, 0, 0], [1, 0, 0, mount_tube_z()], [0, 0, 0, 1]]) children();
 module spacer() color("#202020") arm_side() let(t = tube_collar_tube())
   translate([0, 0, tube_collar_floor_z()]) linear_extrude(SPACER_LEN) difference() {
     offset(r = t[1]) square(t[0] - 2 * t[1], center = true);
     square(C504_ID, center = true);
   }
-module arm_collar() color("#e3b060") arm_side() tube_collar(spacer_collar_len(), $fn = 96);
 module collar()     color("#c98a3a") collar_side() ex_gear_tube_collar($fn = 96);
-module collar_hw(p) color("#7d7d7d") collar_side() ex_gear_collar_hardware(gap, part = p, $fn = 24);
+module collar_hw(p) color("#7d7d7d") collar_side() ex_gear_collar_hardware(part = p, $fn = 24);
 
 module coupler() color("#e3b060") translate([0, 0, COUPLER_Z]) wave_gen_coupler("revised");
 // The coupler's M3 x 4 grub screw and its nut, in the coupler's frame.
@@ -352,6 +448,22 @@ module hub_screws() color("#7d7d7d") translate([0, 0, ATTACH_Z]) fs_hub_holes()
     translate([0, 0, -M2_SCREW[2]]) cylinder(d = M2_SCREW[1], h = M2_SCREW[2], $fn = 48);
     translate([0, 0, -0.005]) cylinder(d = M2_SCREW[0], h = M2_SCREW[3] + 0.005, $fn = 24);
   }
+// The Cap's M2 nuts on its traps' floors, a flat facing the axis as the traps
+// have theirs, their bores at the hub screws' facets.
+module cap_nuts() color("#8a929b") fs_hub_holes() translate([0, 0, CAP_NUT]) rotate(30) nut("M2", $fn = 24);
+// The Attach's four motor screws on their #6 washers, on the counterbore floors.
+module attach_screws() color("#7d7d7d") for (p = c101_hole_axes())
+  translate([p.x, p.y, ATTACH_HEAD]) screw("M3", ATTACH_SCREW, $fn = 48);
+module attach_washers() color("#a7adb3") for (p = c101_hole_axes())
+  translate([p.x, p.y, ATTACH_WASHER]) joint_prism(0, NO6_WASHER[2]) difference() {
+    circle(d = NO6_WASHER[1], $fn = 96);
+    circle(d = NO6_WASHER[0], $fn = 48);
+  }
+// The circular spline's six screws, heads on its outer face, and their nuts,
+// each on its pocket's end with a flat facing the axis, as the pockets have
+// theirs.
+module spline_screws() color("#7d7d7d") seat_holes() translate([0, 0, CS_FACE]) screw("M3", SPLINE_SCREW, $fn = 48);
+module spline_nuts() color("#8a929b") seat_holes() translate([0, 0, SPLINE_NUT]) mirror([0, 0, 1]) rotate(30) nut("M3", $fn = 48);
 
 module tube(od, id, h) difference() { cylinder(d = od, h = h); translate([0, 0, -1]) cylinder(d = id, h = h + 2); }
 
@@ -366,7 +478,28 @@ module bearing_race(b, race) color("#d9d9d9") translate([0, 0, bearing_z(b)]) {
 }
 module bearing(b) for (r = RACES) bearing_race(b, r);
 
-module motor() color("#5a5a5a") translate([0, 0, MOTOR_Z0]) c101_motor_envelope(MOTOR_LEN);
+// The J3 motor, its tapped holes taking the Attach's screws.
+module motor() color("#5a5a5a") translate([0, 0, MOTOR_Z0]) c101_motor_tapped(MOTOR_LEN, $fn = 48);
+
+// The angle and rotate motors, square to the Mount's axes; their bolts on M3
+// washers on G2's floors; and their pulleys, each band on its lane, its hub
+// toward the motor.
+module each_diff_motor() for (a = DIFF_AXES) translate([a.x, a.y, 0]) children();
+module diff_motors() color("#50565c") each_diff_motor() translate([0, 0, DIFF_Z0]) c101_motor_tapped(MOTOR_LEN, $fn = 48);
+module diff_bolts() color("#7d7d7d") each_diff_motor() for (p = c101_hole_axes())
+  translate([p.x, p.y, DIFF_HEAD]) screw("M3", DIFF_BOLT, $fn = 48);
+module diff_washers() color("#a7adb3") each_diff_motor() for (p = c101_hole_axes())
+  translate([p.x, p.y, DIFF_HEAD - fastener_washer_h("M3")]) washer("M3", $fn = 96);
+module diff_pulley(lane) translate([0, 0, pulley_hub(lane)]) difference() {
+  union() {
+    cylinder(d = PULLEY[1], h = PULLEY[3] + 0.005, $fn = 96);
+    translate([0, 0, PULLEY[3]]) cylinder(d = PULLEY[1], h = PULLEY[2] + 0.005, $fn = 96);
+    translate([0, 0, PULLEY[3] + PULLEY[2]]) linear_extrude(PULLEY[0] + 0.005) gt2_teeth_2d(PULLEY_TEETH, $fn = 48);
+    translate([0, 0, PULLEY[3] + PULLEY[2] + PULLEY[0]]) cylinder(d = PULLEY[1], h = PULLEY[2], $fn = 96);
+  }
+  translate([0, 0, -1]) cylinder(d = PULLEY[4], h = PULLEY[3] + 2 * PULLEY[2] + PULLEY[0] + 2, $fn = 48);
+}
+module diff_pulleys() color("#c0c4c8") for (i = [0, 1]) translate([DIFF_AXES[i].x, DIFF_AXES[i].y, 0]) diff_pulley(DIFF_LANES[i]);
 
 module flexspline() color("#8c8c8c") translate([0, 0, HUB_F]) flexspline_envelope();
 
@@ -377,8 +510,10 @@ module wave_gen() color("#a0a0a0") translate([0, 0, CS_FACE]) wave_generator_env
 PARTS = ["mount", "mount_top", "end_cap", "motor", "attach", "fs_cap", "flexspline",
          "circular_spline", "wave_gen", "coupler", "grub_screw", "coupler_nut", "bearing_lower", "bearing_upper", "bearing_top",
          "gear", "stator", "nut_holder_a", "nut_holder_b", "trap_nuts", "rods", "locknuts",
-         "endcap_screws", "endcap_nuts", "hub_screws", "strakes", "pinch_screws",
-         "spacer", "arm_collar", "collar", "draw_bolts", "jacks", "collar_clamp"];
+         "endcap_screws", "endcap_nuts", "hub_screws", "cap_nuts", "attach_screws", "attach_washers",
+         "spline_screws", "spline_nuts", "strakes", "pinch_screws",
+         "spacer", "collar", "draw_bolts", "collar_clamp",
+         "diff_motors", "diff_bolts", "diff_washers", "diff_pulleys"];
 RACE_PARTS = [for (b = BEARINGS, r = RACES) str(b, "_", r)];   // `part` only, not in PARTS
 
 module draw(p) {
@@ -395,6 +530,11 @@ module draw(p) {
   if (p == "grub_screw")      grub_screw();
   if (p == "coupler_nut")     coupler_nut();
   if (p == "hub_screws")      hub_screws();
+  if (p == "cap_nuts")        cap_nuts();
+  if (p == "attach_screws")   attach_screws();
+  if (p == "attach_washers")  attach_washers();
+  if (p == "spline_screws")   spline_screws();
+  if (p == "spline_nuts")     spline_nuts();
   for (b = BEARINGS) if (p == b) bearing(b);
   for (b = BEARINGS, r = RACES) if (p == str(b, "_", r)) bearing_race(b, r);
   if (p == "gear")            gear();
@@ -409,11 +549,13 @@ module draw(p) {
   if (p == "strakes")         strakes();
   if (p == "pinch_screws")    pinch_screws();
   if (p == "spacer")          spacer();
-  if (p == "arm_collar")      arm_collar();
   if (p == "collar")          collar();
   if (p == "draw_bolts")      collar_hw("draw");
-  if (p == "jacks")           collar_hw("jack");
   if (p == "collar_clamp")    collar_hw("clamp");
+  if (p == "diff_motors")     diff_motors();
+  if (p == "diff_bolts")      diff_bolts();
+  if (p == "diff_washers")    diff_washers();
+  if (p == "diff_pulleys")    diff_pulleys();
 }
 
 module assembly() {

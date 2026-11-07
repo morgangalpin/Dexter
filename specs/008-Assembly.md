@@ -56,8 +56,8 @@ apply to every step below and are not repeated per step.
 ## 008.1 Tube Spans
 Parts: [007.1](007-Bill-of-Materials.md#0071-span-gauges). Joins each carbon tube to the parts at
 its two ends ([004.1](004.1-Joints.md) rows 9 to 12, 18 and 21). Nothing is bonded: each tube bottoms on a
-datum at one end and slides at the other, where a span gauge (at the spacer, a butted collar and the
-Mount's jacks) sets the span before a clamp closes. The gauges
+datum at one end and slides at the other, where a span gauge sets the span before a clamp closes (at the
+spacer, the belts' tension sets it). The gauges
 and the span each one sets are listed in [007.2 § Tooling](007.2-Printed-Parts.md#tooling--span-gauges); each
 part's header owns its screws and where they go. Every joint here comes apart for service, and a span can
 be re-gauged on the finished arm.
@@ -76,8 +76,8 @@ be re-gauged on the finished arm.
    tube until the halves' end face meets the gauge's far end, beside the L2 Elbow Collar's sleeve and clear
    of its ears; the collar's flange is trapped inside the halves, so the gauge reads their end face. Tighten
    the collar's two M3 × 10 screws (004.1 row 10). Set the External Gear Mount on the spacer as in
-   [008.8](#0088-external-gear) steps 16–19 (row 12): its collar butts the Spacer Tube Collar and the
-   Mount's jacks set the gap, so no gauge sets that span.
+   [008.8](#0088-external-gear) steps 16–19 (row 12): its collar grips the spacer where the belts' tension
+   in [008.9](#0089-belts) puts it, so no gauge sets that span.
 6. Slide the L3 tube (#420-003) over the End Arm Hub's spigot, between its two brackets, until it bottoms
    on the counterbore's floor. Holding it there, drill it from below with a 3.2 mm drill through each of
    the lower bracket's two holes, on through the spigot and the tube's top wall into the upper bracket:
@@ -449,22 +449,19 @@ go; the joints are rows 12, 12a and 20 of [004.1](004.1-Joints.md).
     motor seats fully (no aluminum body exposed) — do not over-tighten the aluminum receivers.
 
 **On the spacer.** The spacer (#520-006) bottoms in the Arm Body and is clamped there by the Spacer Tube
-Collar ([008.1](#0081-tube-spans) steps 2–4). The Ex Gear Tube Collar (#520-007) butts that collar,
-and the Mount stands off it on two jack screws, which set the four belts' tension in
-[008.9](#0089-belts).
+Collar ([008.1](#0081-tube-spans) steps 2–4). The Ex Gear Tube Collar (#520-007) grips the spacer, its
+flange bolted flush on the Mount's column, so where the Mount is clamped along the spacer sets the four
+belts' tension in [008.9](#0089-belts). The collar's header owns the order its screws are tightened in.
 
 16. From inside the Mount's K1 channel, slide an M3 nut into each of the four draw-bolt traps in the column's
-    back through its side slot until it stops; the spacer closes the slots. Press an M3 washer flush into
-    each of the two jack seats on the column's back face.
-17. Press an M3 nut into each of the Tube Collar's two jack traps, on the flange's face toward the Mount, and
-    run an M3 × 12 hex-head jack screw in from the boss on the far side until its point stands 2.0 mm past
-    that face. Press an M3 nut into each of the far clamp ear's two traps.
-18. Slide the Tube Collar onto the spacer, flange last and clamp ears on Nut Holder A's side, until its
-    sleeve's end butts the Spacer Tube Collar's. Tighten its two M3 × 10 screws across its slit, each into
-    its nut.
-19. Slide the Mount's K1 over the spacer's end until the column's back face meets both jacks' points. Fit
-    4 × M3 × 20 socket-head screws through the flange into the column's nuts, and tighten them cross-pattern
-    until the back face bears on both jacks. The flange now stands 2.0 mm off the column: the nominal span.
+    back through its side slot until it stops; the spacer closes the slots.
+17. Press an M3 nut into each of the Tube Collar's far clamp ear's two traps. Slide the Tube Collar onto the
+    spacer, flange last and clamp ears on Nut Holder A's side, until its sleeve's end stands about 2 mm off
+    the Spacer Tube Collar's: the nominal span.
+18. Slide the Mount's K1 over the spacer's end until the column's back face meets the flange. Fit
+    4 × M3 × 20 socket-head screws through the flange into the column's nuts, finger-tight.
+19. Tighten the Tube Collar's two M3 × 10 screws across its slit, each into its nut, then the four draw
+    bolts cross-pattern.
 
 **Service: J3 motor replacement.** The spacer joint is not touched and nothing is cut.
 1. Loosen the two locknut pairs and lift the Mount Top off; lift the Stator Holder and circular spline off
@@ -492,16 +489,16 @@ calibration regardless.
 3. Tighten one set screw against the flat of each motor shaft.
 4. Fit the two 1320 mm belts to the External Gear's bands, the two 1140 mm belts to the External pulleys and
    the two 940 mm belts to the differential inputs. Confirm each against its measured centre distance before
-   committing. The Mount's jacks move the first four belts' centre distance 2 mm either way from the nominal
-   span (4 mm of belt), so a belt further off than that is not tensionable; nothing adjusts the 940 mm belts.
-5. **Tension.** One setting of the Mount's jacks tensions J3's two belts and J4/J5's two stage-1 belts
+   committing. Sliding the Mount on the spacer moves the first four belts' centre distance 2 mm either way
+   from the nominal span (4 mm of belt), so a belt further off than that is not tensionable; nothing adjusts
+   the 940 mm belts.
+5. **Tension.** One place of the Mount on the spacer tensions J3's two belts and J4/J5's two stage-1 belts
    together ([DC-22](009-Design-Completion.md#fastened-joints)). Tension J3's belts first: they carry the larger load.
-   1. Loosen the four M3 × 20 draw bolts on the Tube Collar's flange ([008.8](#0088-external-gear) step 19)
-      a full turn each.
-   2. Drive both jack screws toward the Mount by the same amount, half a turn at a time, with a 5.5 mm
-      spanner on their heads, until J3's two belts are taut. Each turn moves the Mount 0.5 mm. Keep the
-      flange's gap off the column between 0 and 4 mm.
-   3. Tighten the four draw bolts cross-pattern until the column bears on both jacks again.
+   1. Back the four M3 × 20 draw bolts on the Tube Collar's flange ([008.8](#0088-external-gear) step 19)
+      off half a turn each, and loosen the collar's two M3 × 10 clamp screws.
+   2. Slide the Mount and the collar away from the Arm Body until J3's two belts are taut, keeping the
+      collar's sleeve end between 0 and 4 mm off the Spacer Tube Collar's.
+   3. Tighten the two clamp screws, then the four draw bolts cross-pattern.
    4. Check J4/J5's two 1140 mm belts at this setting. If either is slack or over-tight while J3's are right,
       record it against DC-22; do not move the Mount for them.
 

@@ -13,14 +13,20 @@
       {"id": "nut_holder_a", "name": "Nut Holder A", "pn": "#520-003", "color": "#d99a45"},
       {"id": "nut_holder_b", "name": "Nut Holder B", "pn": "#520-004", "color": "#d99a45"},
       {"id": "strakes", "name": "Motor strakes ×3", "pn": "#511-003", "color": "#303030"},
-      {"id": "pinch_screws", "name": "End Cap lock screws, M2 × 4, and nuts", "pn": "C-623", "color": "#7d7d7d"}]},
+      {"id": "pinch_screws", "name": "End Cap lock screws, M2 × 4, and nuts", "pn": "C-623", "color": "#7d7d7d"},
+      {"id": "attach_screws", "name": "Attach motor screws, 4 × M3 × 12", "pn": "C-610", "color": "#7d7d7d"},
+      {"id": "attach_washers", "name": "#6 washers under the Attach's motor screws ×4", "pn": "C-614", "color": "#a7adb3"},
+      {"id": "cap_nuts", "name": "M2 nuts in the Cap's traps ×6", "pn": "C-604", "color": "#8a929b"}]},
     {"name": "Spacer", "role": "fixed: the Mount on the arm", "parts": [
       {"id": "spacer", "name": "Spacer tube", "pn": "#520-006", "color": "#202020"},
       {"id": "collar", "name": "Ex Gear Tube Collar", "pn": "#520-007", "color": "#c98a3a"},
       {"id": "draw_bolts", "name": "Draw bolts, 4 × M3 × 20, and nuts", "pn": "C-611", "color": "#7d7d7d"},
-      {"id": "jacks", "name": "Jack screws, 2 × M3 × 12 hex, nuts and washers", "color": "#6f7782"},
-      {"id": "collar_clamp", "name": "Collar clamp, 2 × M3 × 10, and nuts", "pn": "C-609", "color": "#7d7d7d"},
-      {"id": "arm_collar", "name": "Spacer Tube Collar (Arm Body)", "pn": "#200-008", "color": "#e3b060"}]},
+      {"id": "collar_clamp", "name": "Collar clamp, 2 × M3 × 10, and nuts", "pn": "C-609", "color": "#7d7d7d"}]},
+    {"name": "Differential motors", "role": "fixed: the J4/J5 drive's two steppers", "parts": [
+      {"id": "diff_motors", "name": "Angle and rotate motors, NEMA 17", "pn": "#610-001", "color": "#50565c"},
+      {"id": "diff_bolts", "name": "Motor bolts, 8 × M3 × 8", "pn": "C-607", "color": "#7d7d7d"},
+      {"id": "diff_washers", "name": "M3 washers under the motor bolts ×8", "pn": "C-613", "color": "#a7adb3"},
+      {"id": "diff_pulleys", "name": "16T GT2 pulleys ×2", "pn": "C-304", "color": "#c0c4c8"}]},
     {"name": "Fasteners", "role": "fixed", "parts": [
       {"id": "rods", "name": "M3 × 46 all-threads", "pn": "#520-005", "color": "#7d7d7d"},
       {"id": "trap_nuts", "name": "M3 nuts in the Nut Holders", "pn": "C-612", "color": "#7d7d7d"},
@@ -38,7 +44,9 @@
       {"id": "circular_spline", "name": "Circular spline", "pn": "C-201", "color": "#2a9d8f"}]},
     {"name": "Output", "role": "turns", "parts": [
       {"id": "stator", "name": "Stator Holder", "pn": "#511-002", "color": "#c65f4f"},
-      {"id": "gear", "name": "External Gear", "pn": "#510-001", "color": "#4f86c6"}]},
+      {"id": "gear", "name": "External Gear", "pn": "#510-001", "color": "#4f86c6"},
+      {"id": "spline_screws", "name": "Circular spline screws, 6 × M3 × 12", "pn": "C-610", "color": "#7d7d7d"},
+      {"id": "spline_nuts", "name": "M3 nuts in the Stator Holder ×6", "pn": "C-612", "color": "#8a929b"}]},
     {"name": "Bearings", "role": "6810, 50 × 65 × 7", "parts": [
       {"id": "bearing_lower", "name": "Lower, on End Cap land", "pn": "6810", "color": "#dcdcdc"},
       {"id": "bearing_upper", "name": "Upper, on Attach land", "pn": "6810", "color": "#dcdcdc"},
@@ -49,7 +57,8 @@
     {"label": "Upper 6810", "at": [26, 0], "part": "bearing_upper", "span": 28},
     {"label": "Lower 6810", "at": [26, 0], "part": "bearing_lower", "span": 28},
     {"label": "Coupler", "at": [0, 0], "part": "coupler", "span": 30},
-    {"label": "Nut Holder", "at": [-46.278, 10], "part": "nut_holder_a", "span": 30}
+    {"label": "Nut Holder", "at": [-46.278, 10], "part": "nut_holder_a", "span": 30},
+    {"label": "Angle and rotate motors", "at": [-45.346, 0], "part": "diff_motors", "span": 170}
   ],
   "notes": [
     {"heading": "What turns in the Mount Top's bearing", "emphasis": true,
@@ -92,19 +101,32 @@
        {"text": "Floor bosses under the lower 6810's inner race", "value": "{boss_under_6810}"},
        {"text": "Strake bridges inside the gear's cone, radial", "value": "{bridge_inside_gear}"},
        {"text": "Strakes' top under the Stator Holder", "value": "{strakes_under_stator}"}]},
+    {"heading": "The drive's screws",
+     "text": "The Attach's four M3 × 12 stand on #6 washers on its counterbore floors and reach into the motor's tapped holes. The circular spline's six M3 × 12 come down through its flange into nuts on the ends of the Stator Holder's pockets, and turn with the output. An M2 nut sits on each of the Flex Spline Cap's trap floors, on a hub screw.",
+     "rows": [
+       {"text": "Attach motor screw into the motor", "value": "{attach_screw_in_motor}"},
+       {"text": "Circular spline screw's tip beyond its nut", "value": "{spline_screw_past_nut}"}]},
+    {"heading": "The angle and rotate motors",
+     "text": "Each hangs under the Mount's lower plate P2, its face on P2's underside and its body in P1's pocket, square to the Mount's axes. Four M3 × 8 on M3 washers come down through P3 onto G2's counterbore floors and into the motor. A 16T pulley on each shaft turns between P2 and P3, its band on a belt lane of the Arm Body's belt directors, carried along the spacer's axis; which motor drives which lane is not fixed, and the +y motor is drawn on the upper.",
+     "rows": [
+       {"text": "Motor bolt into the motor", "value": "{diff_bolt_in_motor}"},
+       {"text": "+y pulley's band above its motor's face", "value": "{diff_lane_upper}"},
+       {"text": "-y pulley's band above its motor's face", "value": "{diff_lane_lower}"},
+       {"text": "Upper pulley's flange under P3", "value": "{diff_pulley_under_p3}"},
+       {"text": "Upper pulley's bore on the shaft", "value": "{diff_hub_on_shaft}"}],
+     "focus": {"label": "Show the motors in section", "preset": "Angle and rotate motors", "hide": ["mount_top"]}},
     {"heading": "The spacer",
-     "text": "The spacer tube bottoms in the Arm Body and is clamped there by #200-008. The Ex Gear Tube Collar (#520-007) butts #200-008's sleeve; two jack screws in its flange hold the Mount off it and four draw bolts lock the Mount on them. The gap sets the centre distance of all four belts; the belts' pull goes collar to collar into the Arm Body.",
+     "text": "The spacer tube bottoms in the Arm Body and is clamped there by #200-008, drawn in the Arm Body assembly. The Ex Gear Tube Collar (#520-007) grips the spacer, its flange bolted flush on the Mount's column, its sleeve's end standing off #200-008's. To tension the belts the collar's clamp is let go, the Mount slid away from the Arm Body and the clamp closed again; the standoff then sets the centre distance of all four belts, and the clamp's friction carries their pull.",
      "rows": [
        {"text": "Arm Body box face to the Mount's back face", "value": "{spacer_span}"},
-       {"text": "Spacer's end inside K1", "value": "{spacer_in_k1}"}]},
+       {"text": "Spacer's end inside K1", "value": "{spacer_in_k1}"},
+       {"text": "Collar clamp's hold along the tube, N", "value": "{collar_grip}"}]},
     {"heading": "Not drawn",
      "items": [
-       "Angle and rotate motors in the Mount's front pockets",
-       "The six M3 screws and nuts that hold the circular spline in the Stator Holder",
-       "The M2 nuts in the Cap's traps, on the hub screws",
-       "The Attach's four M3 × 12 motor screws (C-610) and their #6 washers, on its counterbore floors",
-       "The coupler's grub screw and nut (the motor envelope's shaft has no flat for the screw to meet)",
-       "Vendor parts are envelopes: motor from C-101, drive from the XB1-AS-C-32 drawing, bearings at catalogue size"]}
+       "The four belts: J3's two on the gear's bands and J4/J5's two on the motors' pulleys",
+       "The Arm Body, and #200-008 beyond the spacer",
+       "The pulleys' set screws, and the motors' wires",
+       "Vendor parts are envelopes: motors from C-101, pulleys from C-304, drive from the XB1-AS-C-32 drawing, bearings at catalogue size"]}
   ],
   "overlap": ["bearing_top", "circular_spline"]
 }

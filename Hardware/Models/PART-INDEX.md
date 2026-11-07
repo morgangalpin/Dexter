@@ -84,11 +84,11 @@ matches rest on naming convention alone. Check the geometry before committing fi
 | #510-001 | External Gear | 1 | `510-001_ExternalGear.scad` | `revised` presses both 6810s into their seats |
 | #511-001 | Ex Gear Motor End Cap | 1 | `511-001_ExGearMotorEndCap.scad` | seat and nut traps deepened in `revised`, and the three strake notches bridged, each with the M2 set screw that pinches its strake |
 | #511-002 | Ex Gear Stator Holder | 1 | `511-002_ExGearStatorHolder.scad` | seats the C-201 spline on a boss in `revised`, where J3's stack closes; spigot's end counterbored over the Attach |
-| #520-001 | Ex Gear Mount | 1 | `520-001_ExGearMount.scad` | `revised`: slip fits on the screws, the all-threads and the Nut Holder slots; press fits on the motors' pilots, K1 and S1; the Tube Collar's nut traps and jack seats in the column |
+| #520-001 | Ex Gear Mount | 1 | `520-001_ExGearMount.scad` | `revised`: slip fits on the screws, the all-threads and the Nut Holder slots; press fits on the angle and rotate motors' bodies in P1, K1 and S1; G2's upper parts slip on the motor bolts' washers; the Tube Collar's nut traps in the column |
 | #520-002 | Ex Gear Mount Top | 1 | `520-002_ExGearMountTop.scad` | `revised` presses the 6810 into its seat and slips the all-threads |
 | #520-003 | Nut Holder A | 1 | `520-003_ExGearNutHold.scad` | `holder="A"`; `revised` draws slip fits on the all-thread and the nut |
 | #520-004 | Nut Holder B | 1 | `520-003_ExGearNutHold.scad` | `holder="B"`, A's mirror image; `revised` draws slip fits on the all-thread and the nut |
-| #520-007 | Ex Gear Tube Collar | 1 | `520-007_ExGearTubeCollar.scad` | `revised` only; `tube_collar.scad`'s sleeve butting #200-008, with a flange carrying the jack screws and draw bolts |
+| #520-007 | Ex Gear Tube Collar | 1 | `520-007_ExGearTubeCollar.scad` | `revised` only; `tube_collar.scad`'s sleeve gripping #520-006, with a flange bolted flush on the Mount by the draw bolts |
 
 ## 600-StrainWave — Strain-wave drive adapters
 
