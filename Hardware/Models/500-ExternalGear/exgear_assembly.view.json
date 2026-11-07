@@ -19,9 +19,12 @@
       {"id": "cap_nuts", "name": "M2 nuts in the Cap's traps ×6", "pn": "C-604", "color": "#8a929b"}]},
     {"name": "Spacer", "role": "fixed: the Mount on the arm", "parts": [
       {"id": "spacer", "name": "Spacer tube", "pn": "#520-006", "color": "#202020"},
-      {"id": "collar", "name": "Ex Gear Tube Collar", "pn": "#520-007", "color": "#c98a3a"},
-      {"id": "draw_bolts", "name": "Draw bolts, 4 × M3 × 20, and nuts", "pn": "C-611", "color": "#7d7d7d"},
-      {"id": "collar_clamp", "name": "Collar clamp, 2 × M3 × 10, and nuts", "pn": "C-609", "color": "#7d7d7d"}]},
+      {"id": "spacer_collar", "name": "Spacer Tube Collar, the Mount's", "pn": "#200-008", "color": "#e3b060"},
+      {"id": "flange_screws", "name": "Flange screws, 3 × M2 × 20, and nuts", "pn": "C-603", "color": "#7d7d7d"},
+      {"id": "collar_clamp", "name": "Collar clamp, 2 × M3 × 10, and nuts", "pn": "C-609", "color": "#7d7d7d"},
+      {"id": "jacks", "name": "Jack screws, 2 × M3 × 16 hex head", "pn": "C-636", "color": "#6f7782"},
+      {"id": "jack_nuts", "name": "Jack nuts in the lugs, 2 × M3", "pn": "C-612", "color": "#8a929b"},
+      {"id": "jam_nuts", "name": "Jam nuts on the lugs, 2 × M3", "pn": "C-612", "color": "#8a929b"}]},
     {"name": "Differential motors", "role": "fixed: the J4/J5 drive's two steppers", "parts": [
       {"id": "diff_motors", "name": "Angle and rotate motors, NEMA 17", "pn": "#610-001", "color": "#50565c"},
       {"id": "diff_bolts", "name": "Motor bolts, 8 × M3 × 8", "pn": "C-607", "color": "#7d7d7d"},
@@ -116,15 +119,16 @@
        {"text": "Upper pulley's bore on the shaft", "value": "{diff_hub_on_shaft}"}],
      "focus": {"label": "Show the motors in section", "preset": "Angle and rotate motors", "hide": ["mount_top"]}},
     {"heading": "The spacer",
-     "text": "The spacer tube bottoms in the Arm Body and is clamped there by #200-008, drawn in the Arm Body assembly. The Ex Gear Tube Collar (#520-007) grips the spacer, its flange bolted flush on the Mount's column, its sleeve's end standing off #200-008's. To tension the belts the collar's clamp is let go, the Mount slid away from the Arm Body and the clamp closed again; the standoff then sets the centre distance of all four belts, and the clamp's friction carries their pull.",
+     "text": "The spacer tube bottoms in the Arm Body and is clamped there by a Spacer Tube Collar (#200-008), drawn in the Arm Body assembly. A second #200-008, turned to face it with its clamp ears on top, is bolted flush on the Mount's column by three M2 screws and clamped on the spacer. Two jack screws through nuts in its lugs bear with their heads on the Arm Body's collar's lugs, and jam nuts lock them: they carry the four belts' pull, and set their centre distance. To tension the belts the jam nuts and this collar's clamp are let go, its flange staying bolted, and both jacks turned equally; the jam nuts are then locked and the clamp closed again.",
      "rows": [
        {"text": "Arm Body box face to the Mount's back face", "value": "{spacer_span}"},
        {"text": "Spacer's end inside K1", "value": "{spacer_in_k1}"},
-       {"text": "Collar clamp's hold along the tube, N", "value": "{collar_grip}"}]},
+       {"text": "The two collars' ends apart, where the jacks stand", "value": "{jack_gap}"},
+       {"text": "Each jack's share of the belts' pull, N", "value": "{jack_load}"}]},
     {"heading": "Not drawn",
      "items": [
-       "The four belts: J3's two on the gear's bands and J4/J5's two on the motors' pulleys",
-       "The Arm Body, and #200-008 beyond the spacer",
+       "The four belts: J3's two on the gear's bands and J4/J5's two on the motors' pulleys (the clash check draws J3's lanes past the spacer)",
+       "The Arm Body, and its #200-008, beyond the spacer",
        "The pulleys' set screws, and the motors' wires",
        "Vendor parts are envelopes: motors from C-101, pulleys from C-304, drive from the XB1-AS-C-32 drawing, bearings at catalogue size"]}
   ],

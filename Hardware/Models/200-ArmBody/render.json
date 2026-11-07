@@ -71,13 +71,28 @@
      ]},
     {"kind": "render", "id": "render-200-001", "config": "revised",
      "scad": "200-001_ArmBody.scad", "out": "out/revised/200-001.stl",
-     "note": "Revised gives C the fill and the fillets onto the +Y box that D has, the -Y ear the +Y ear's fillet, and X1 its top round. A's lower pocket opens on -Z through the face C's plate leaves over it, and D's lower plate takes the upper plate's Ø5 hole through, with D's gap widened to 8.6 (probes-200-001-d). It is drawn at its print fits: the two 6810 seats, the MR128 pockets, K1, Q1 and D's holes, the tie holes and nut traps (the flap's holes wait)."},
+     "note": "Revised gives C the fill and the fillets onto the +Y box that D has, the -Y ear the +Y ear's fillet, and X1 its top round. A's lower pocket opens on -Z through the face C's plate leaves over it, and D's lower plate takes the upper plate's Ø5 hole through, with D's gap widened to 8.6 (probes-200-001-d). It is drawn at its print fits: the two 6810 seats, the MR128 pockets, K1, Q1 and D's holes, and the collars' flange screw holes (M1) and nut pockets (N2), which replace the reference's tie holes and traps (probes-200-001-flange; the flap's holes wait)."},
     {"kind": "fits", "id": "fits-200-001", "part": "200-001 (revised)", "stl": "out/revised/200-001.stl", "after": ["render-200-001"],
      "note": "The revised #200-001's 6810 seats, probed at 45 deg: the lower one below L1, and the upper one on L2, whose bore runs on up through the collar so the bearing is pressed in from the top (008.5 step 1).",
      "probes": [
        {"label": "lower 6810 seat", "at": [22.9810, 22.9810, -3.5], "toward": [-0.7071, -0.7071, 0.0], "fit": "press"},
        {"label": "upper 6810 seat", "at": [22.9810, 22.9810, 57.5], "toward": [-0.7071, -0.7071, 0.0], "fit": "press"},
        {"label": "bore under the collar", "at": [22.9810, 22.9810, 85.0], "toward": [-0.7071, -0.7071, 0.0], "fit": "press"}
+     ]},
+    {"kind": "probes", "id": "probes-200-001-flange", "part": "200-001 (revised)", "stl": "out/revised/200-001.stl", "after": ["render-200-001"],
+     "note": "The collars' flange screws (tube_collar.scad's pattern): M1 (Ø2.3) from the box face and N2 (4.3 AF, corners on ±Z) from the bore out to y ±35.533, on the +Y socket's hole above the tube (x 10, z 46.5) and the -Y socket's on -X below it (x -10, z 9.0); and the reference's tie hole at (17.25, 44.379) closed.",
+     "items": [
+       {"label": "+Y top M1, open inside r 1.15", "at": [11.05, 45.0, 46.5], "solid": false},
+       {"label": "+Y top M1's wall outside r 1.15", "at": [11.25, 45.0, 46.5], "solid": true},
+       {"label": "+Y top N2, open inside its flat", "at": [12.1, 34.5, 46.5], "solid": false},
+       {"label": "+Y top N2's wall past its flat", "at": [12.25, 34.5, 46.5], "solid": true},
+       {"label": "+Y top N2, open short of its end", "at": [12.0, 35.4, 46.5], "solid": false},
+       {"label": "+Y top N2's end wall", "at": [12.0, 35.65, 46.5], "solid": true},
+       {"label": "-Y bottom M1, open inside r 1.15", "at": [-11.05, -45.0, 9.0], "solid": false},
+       {"label": "-Y bottom M1's wall outside r 1.15", "at": [-11.25, -45.0, 9.0], "solid": true},
+       {"label": "-Y bottom N2, open inside its flat", "at": [-12.1, -34.5, 9.0], "solid": false},
+       {"label": "-Y bottom N2's wall past its flat", "at": [-12.25, -34.5, 9.0], "solid": true},
+       {"label": "the reference's tie hole, closed", "at": [17.25, 45.0, 44.379], "solid": true}
      ]},
     {"kind": "probes", "id": "probes-200-001-d", "part": "200-001 (revised)", "stl": "out/revised/200-001.stl", "after": ["render-200-001"],
      "note": "D's revised gap (D_REVISED): the lower plate's inner face at z 59.95 and the upper plate at 68.55 .. 70.55, probed 4 off D's axis on +X, inside the web's R11 clearance; and both Ø5.2 holes at the slip clearance to the plug's Ø4.9.",
@@ -167,23 +182,25 @@
      "scad": "200-007_L2TubeCollar.scad", "out": "out/revised/200-007.stl",
      "note": "The L2 Tube Collar: tube_collar.scad's collar, 31 long. Its walls are asserted in the source."},
     {"kind": "fits", "id": "fits-200-007", "part": "200-007 (revised)", "stl": "out/revised/200-007.stl", "after": ["render-200-007"],
-     "note": "The collar's bore on the C-504 tube (press), on three faces clear of the slit, in the flange and in the sleeve; and an M2 tie screw in its flange hole (slip).",
+     "note": "The collar's bore on the C-504 tube (press), on three faces clear of the slit, in the flange and in the sleeve; and an M2 flange screw in its hole above the tube (slip).",
      "probes": [
        {"label": "bore, -Y face, in the sleeve", "at": [0.0, -14.375, 20.0], "toward": [0.0, 1.0, 0.0], "fit": "press"},
        {"label": "bore, +X face, in the sleeve", "at": [14.375, 0.0, 20.0], "toward": [-1.0, 0.0, 0.0], "fit": "press"},
        {"label": "bore, -X face, in the flange", "at": [-14.375, 0.0, 1.5], "toward": [1.0, 0.0, 0.0], "fit": "press"},
-       {"label": "M2 tie screw in the flange", "at": [18.25, 16.629, 1.5], "toward": [-1.0, 0.0, 0.0], "fit": "slip"}
+       {"label": "M2 flange screw in its hole", "at": [-9.0, 18.75, 1.5], "toward": [-1.0, 0.0, 0.0], "fit": "slip"}
      ]},
     {"kind": "render", "id": "render-200-008", "config": "revised",
      "scad": "200-008_SpacerTubeCollar.scad", "out": "out/revised/200-008.stl",
-     "note": "The Spacer Tube Collar: tube_collar.scad's collar, 17 long. Its walls are asserted in the source."},
+     "note": "The Spacer Tube Collar: tube_collar.scad's collar, 14.5 long, with the jack lugs. Its walls, the lugs' walls and bearing, and the jacks' reach and load are asserted in the source."},
     {"kind": "fits", "id": "fits-200-008", "part": "200-008 (revised)", "stl": "out/revised/200-008.stl", "after": ["render-200-008"],
-     "note": "As fits-200-007, on the shorter collar.",
+     "note": "As fits-200-007, on the shorter collar; and in the +X lug, an M3 jack in its hole in front of the trap and an M3 nut's flat in the trap (slip).",
      "probes": [
        {"label": "bore, -Y face, in the sleeve", "at": [0.0, -14.375, 10.0], "toward": [0.0, 1.0, 0.0], "fit": "press"},
        {"label": "bore, +X face, in the sleeve", "at": [14.375, 0.0, 10.0], "toward": [-1.0, 0.0, 0.0], "fit": "press"},
        {"label": "bore, -X face, in the flange", "at": [-14.375, 0.0, 1.5], "toward": [1.0, 0.0, 0.0], "fit": "press"},
-       {"label": "M2 tie screw in the flange", "at": [18.25, 16.629, 1.5], "toward": [-1.0, 0.0, 0.0], "fit": "slip"}
+       {"label": "M2 flange screw in its hole", "at": [-9.0, 18.75, 1.5], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
+       {"label": "M3 jack in its hole, in front of the trap", "at": [24.0, 3.0, 13.75], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
+       {"label": "M3 nut's flat in the lug's trap", "at": [22.5, 5.75, 11.725], "toward": [0.0, -1.0, 0.0], "fit": "slip"}
      ]}
   ]
 }

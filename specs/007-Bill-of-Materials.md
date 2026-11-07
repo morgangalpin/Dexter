@@ -135,7 +135,7 @@ L2 span (J2→J3) plus belt-director sub-unit. The L2 tube length is specific to
 | #200-005 | 1" CF square tube | Fabricate | 1 | **Cut length 263.0 mm.** This span is L2 ([C-504](007.1-Parts-Catalog.md#c-504--braided-carbon-fibre-square-tube-1)) |
 | #200-006 | Calibration Arrows | 3D print | 2 | |
 | #200-007 | L2 Tube Collar | 3D print | 1 | Clamps the L2 tube at the Arm Body ([008.1](008-Assembly.md#0081-tube-spans)) |
-| #200-008 | Spacer Tube Collar | 3D print | 1 | Clamps the spacer `#520-006` at the Arm Body ([008.1](008-Assembly.md#0081-tube-spans)) |
+| #200-008 | Spacer Tube Collar | 3D print | **2** | **Was 1.** One clamps the spacer `#520-006` at the Arm Body ([008.1](008-Assembly.md#0081-tube-spans)); the second, turned to face it, holds the Ex Gear Mount on the spacer with its jacks, its hardware in [007.9](#0079-external-gear-mount--differential-motors) ([004.1](004.1-Joints.md#links-l2-and-l3) rows 11 and 12) |
 | #620-006 | 6810 bearing | Off the shelf | 1 | |
 | #210-001 | Belt Director Caps | 3D print | 3 | |
 | #210-002 | Belt Director Pulley | 3D print | 1 | |
@@ -145,8 +145,8 @@ L2 span (J2→J3) plus belt-director sub-unit. The L2 tube length is specific to
 | #210-006 | Idler Spacer | 3D print | **2** | One between each MR85's inner race and its plate ([008.5](008-Assembly.md#0085-arm-body) step 9) |
 | #620-001 | MR85 bearing | Off the shelf | **2** | **Was 1.** One in each end of the Belt Director Pulley |
 | #620-002 | MR128 bearing | Off the shelf | 6 | |
-| #641-003 | M2 × 20 mm bolt | Off the shelf | **9** | 1 Idler Plug; 8 through the Tube Collars' flanges ([C-603](007.1-Parts-Catalog.md#6-fasteners)) |
-| #660-001 | M2 nut | Off the shelf | **9** | 1 Idler Plug; 8 in the Arm Body's N2 traps, for the collars' flange bolts |
+| #641-003 | M2 × 20 mm bolt | Off the shelf | **7** | 1 Idler Plug; 6 through the Tube Collars' flanges, 3 each ([C-603](007.1-Parts-Catalog.md#6-fasteners)) |
+| #660-001 | M2 nut | Off the shelf | **7** | 1 Idler Plug; 6 in the Arm Body's N2 pockets, for the collars' flange bolts |
 | #670-001 | M2 washer | Off the shelf | 1 | Under the Idler Plug's nut |
 | #670-002 | M3 washer | Off the shelf | 1 | Under the Idler Plug's M2 washer, across the plug's end and the lower plate ([C-613](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M3 × 10 mm bolts | Off the shelf | 4 | Two across each Tube Collar's slit ([C-609](007.1-Parts-Catalog.md#6-fasteners)) |
@@ -292,12 +292,14 @@ Mounts the two plain **J4/J5 (angle + rotate) steppers** that drive the differen
 | #520-004 | Nut Holder B | 3D print | 1 | |
 | #520-005 | M3 × 46 mm all-thread | Fabricate | 2 | |
 | #520-006 | 1" × 68 mm CF square tube | Fabricate | 1 | The spacer; its joints are [004.1](004.1-Joints.md#links-l2-and-l3) rows 11 and 12 |
-| #520-007 | Ex Gear Tube Collar | 3D print | 1 | Grips the spacer; its flange is bolted flush on the Mount's column by the draw bolts ([004.1](004.1-Joints.md#links-l2-and-l3) row 12) |
+| #520-007 | Ex Gear Tube Collar | 3D print | 0 | **Withdrawn.** The Mount's collar is a second Spacer Tube Collar `#200-008`, counted in [007.5](#0075-arm-body) ([004.1](004.1-Joints.md#links-l2-and-l3) row 12) |
 | #620-006 | 6810 bearing | Off the shelf | 1 | The Ex Gear Mount Top's seat ([008.8](008-Assembly.md#0088-external-gear) step 13) |
 | #642-003 | M3 × 12 mm socket head screws | Off the shelf | 4 | |
-| — | M3 × 10 mm bolts | Off the shelf | 2 | Across the Tube Collar's slit ([C-609](007.1-Parts-Catalog.md#6-fasteners)) |
-| — | M3 × 20 mm bolts | Off the shelf | 4 | The Tube Collar's draw bolts ([C-611](007.1-Parts-Catalog.md#6-fasteners)) |
-| #660-002 | M3 nuts | Off the shelf | 10 | **Was 4.** 4, and 4 draw-bolt and 2 clamp nuts for the Tube Collar |
+| #641-003 | M2 × 20 mm bolts | Off the shelf | 3 | The Mount's Spacer Tube Collar's flange screws, into the column ([C-603](007.1-Parts-Catalog.md#6-fasteners)) |
+| #660-001 | M2 nuts | Off the shelf | 3 | In the column's flange-screw traps |
+| — | M3 × 10 mm bolts | Off the shelf | 2 | Across the Mount's Spacer Tube Collar's slit ([C-609](007.1-Parts-Catalog.md#6-fasteners)) |
+| — | M3 × 16 mm hex head screws, fully threaded | Off the shelf | 2 | The jacks, in the Mount's collar's lugs ([C-636](007.1-Parts-Catalog.md#6-fasteners)) |
+| #660-002 | M3 nuts | Off the shelf | 10 | **Was 4.** 4, and for the Mount's Spacer Tube Collar 2 clamp nuts, 2 jack nuts and 2 jam nuts |
 | #670-003 | #6 washers | Off the shelf | 2 | |
 | #610-001 | NEMA-17 stepper (angle + rotate) | Off the shelf | 2 | Plain steppers, no strain-wave drive |
 | #642-004 | M3 × 8 mm bolts | Off the shelf | 8 | |
@@ -423,7 +425,7 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 
 | Part | Total | Catalog |
 |---|---|---|
-| M2 nuts | 65 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 nuts | 66 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 nuts | 99 | [C-612](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 thin nuts | 9 | [C-624](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 heat-set inserts | 2 | [C-635](007.1-Parts-Catalog.md#6-fasteners) |
@@ -432,7 +434,7 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | M3 washers | 15 | [C-613](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 12 mm bolts | 6 | [C-601](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 16 mm bolts | 22 | [C-602](007.1-Parts-Catalog.md#6-fasteners) |
-| M2 × 20 mm bolts | 23 | [C-603](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 × 20 mm bolts | 24 | [C-603](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 20 mm countersunk bolts | 4 | [C-622](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 4 mm set screws, flat point | 4 | [C-623](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 4 mm set screws, cup point | 3 | [C-627](007.1-Parts-Catalog.md#6-fasteners) |
@@ -446,7 +448,8 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | M3 × 10 mm bolts | 17 | [C-609](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 12 mm socket head screws | 34 | [C-610](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 16 mm bolts | 9 | [C-620](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 × 20 mm bolts | 9 | [C-611](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 16 mm hex head screws, fully threaded | 2 | [C-636](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 20 mm bolts | 5 | [C-611](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 30 mm bolts | 2 | [C-625](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 40 mm bolts | 4 | [C-631](007.1-Parts-Catalog.md#6-fasteners) |
 | M6 × 18 mm bolts | 8 | [C-616](007.1-Parts-Catalog.md#6-fasteners) |
@@ -467,7 +470,7 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | Dynamixel XL-320 servo | 2 | [C-102](007.1-Parts-Catalog.md#c-102--dynamixel-xl-320-smart-servo) |
 | Optical Board | 5 | [C-703](007.1-Parts-Catalog.md#7-electronics-and-wiring) |
 | 6-pin connector | 10 | [C-708](007.1-Parts-Catalog.md#7-electronics-and-wiring) |
-| 3D printed parts | 125 pieces / 83 distinct | [007.2](007.2-Printed-Parts.md#totals) |
+| 3D printed parts | 125 pieces / 82 distinct | [007.2](007.2-Printed-Parts.md#totals) |
 
 ## Sourcing notes
 

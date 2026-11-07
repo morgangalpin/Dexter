@@ -24,7 +24,8 @@
 //   5. The lug columns A-D: each plate is a 2D layer, extruded and unioned with the web between, and
 //      each column's stepped hole is one revolved cutter, cut after (the lug sandwich).
 //   6. N1, the collar: the outline grown 4.0 on the +Y half, flaring out at 45°.
-//   7. Cuts: the bore (one revolved cutter), the slots, the socket, the tie holes and their nut traps.
+//   7. Cuts: the bore (one revolved cutter), the slots, the socket, the tie holes and their nut traps
+//      (in revised, the collars' flange screw holes and nut pockets at both sockets: tie_cuts).
 //
 // Measured from the reference with scadmesh slice/arcs/profile/solid/planes. The feature IDs are those
 // of 200-001_ArmBody.view.json:
@@ -40,7 +41,8 @@
 //     C1  box envelope                cones about Z: r <= z + 43.533, r <= 99.033 - z
 //     G1  box fillets                 R5.000, the box walls onto T1
 //     Q1  L2 tube socket              29.000 x 29.000, centre z 27.75, floor y ±37.516
-//     M1  tie holes                   Ø2.000 along Y, x ±17.250, z 11.121 / 44.379  through
+//     M1  tie holes                   Ø2.000 along Y, x ±17.250, z 11.121 / 44.379  through (previous;
+//                                     revised: the collars' flange screws, below)
 //     N2  nut traps                   hex 4.100 AF, corners on ±Z, on M1, the bore
 //                                     out to y ±35.533
 //     W1  windows                     between X1 and the ±X pillars                  14.5 .. 41
@@ -131,13 +133,14 @@
 //          the K1 slots on the Stator Balancers (4.0 x 10.0 round the 3.9 x 9.9 shank, as the reference has them:
 //          a tapped-in press, though both are printed)
 //   slip   D's Ø5 holes on the Idler Plug (Ø5.2), the
-//          M1 tie holes (Ø2.3) and N2 nut traps (4.3 AF) on an M2 rod and nut
+//          M1 flange screw holes (Ø2.3) and N2 nut pockets (4.3 AF) on an M2 screw and nut
 //   kept   the Ø9 holes, which are 0.5 per side to the Belt Directors' shanks, past the slip clearance
 // Deferred: the flap's holes (H1, H2), whose fasteners the model does not yet place.
 
 include <BOSL2/std.scad>
 include <../print_fit.scad>
 include <arm_body_outline.scad>
+use <tube_collar.scad>
 
 /* [Configuration] */
 // Parameter set: revised (the default) or previous (reference)
@@ -681,12 +684,34 @@ module collar_top() translate([0, 0, COLLAR[1]]) linear_extrude(COLLAR[2] - COLL
 // --- Cuts --------------------------------------------------------------------------------------
 // The fits, in `revised`: the 6810s' seats below L1 and from L2's top up (B1; the Pivot Stator Holder's
 // body is drawn at the slip clearance to the upper one), the K1 slots on the Stator Balancers' 3.9 x 9.9
-// shanks at the press clearance (a tapped-in press: the reference's 4.0 x 10.0 already is that), Q1 on the 1" CF tube (C-504) at the press clearance, and the tie
-// holes and nut traps at the slip clearance to an M2 rod and nut (4.0 AF).
+// shanks at the press clearance (a tapped-in press: the reference's 4.0 x 10.0 already is that), Q1 on the 1" CF tube (C-504) at the press clearance, and the
+// collars' flange screw holes (M1) and nut pockets (N2) at the slip clearance to the M2 screw and nut.
 BEARING_6810_D = 65.000;
 BALANCER      = [3.900, 9.900];             // #200-003's shank, radial depth by width
-M2_NUT_AF     = 4.000;
 function seat_r(cfg)  = fit_bore(BEARING_6810_D, press(cfg)) / 2;
+// The collars' flange screws (revised): tube_collar.scad's holes in each socket's collar frame, here in
+// the part's frame ([x, z]); M1 and N2 start FLANGE_BORE off J2, inside the bore at every height they
+// cross, and N2 ends at the nut's bearing face.
+FLANGE_SCREW = tube_collar_flange_screw();
+FLANGE_BORE  = 25.000;
+function socket_z() = (SOCKET[1] + SOCKET[2]) / 2;
+function flange_screw_axes(s) = [for (c = tube_collar_flange_holes()) [-s * c.x, socket_z() + c.y]];
+function flange_hole_d(cfg) = fit_bore(fastener_d(FLANGE_SCREW), slip(cfg));
+function flange_nut_r(cfg) = fit_bore(fastener_nut_af(FLANGE_SCREW), slip(cfg)) / sqrt(3);
+function flange_nut_y() = BOX[1] - tube_collar_flange_nut();
+// The walls they leave (revised): M1 at the face to the box's cones, and to Q1 above or below it; N2's
+// flats to K1, its end to Q1's floor, and its corners clear of L1 below and inside the bore's chamfer
+// under L2 above.
+let(cfg = "revised", r = flange_hole_d(cfg) / 2, n = flange_nut_r(cfg), af = n * sqrt(3)) {
+    assert(SOCKET[3] - flange_nut_y() >= 1, "an N2 pocket's end leaves under 1 to the socket's floor");
+    for (h = flange_screw_axes(1)) let(c = norm([abs(h.x) + r, BOX[1]])) {
+        assert(BOX_CONE[1] - c - (h.y + r) >= 1, str("M1 at ", h, " leaves under 1 to the box's top cone"));
+        assert(h.y - r - (c - BOX_CONE[0]) >= 1, str("M1 at ", h, " leaves under 1 to the box's bottom cone"));
+        assert(abs(h.y - socket_z()) - r - (SOCKET[2] - socket_z() + press(cfg)) >= 1, str("M1 at ", h, " leaves under 1 to the socket"));
+        assert(abs(h.x) - af / 2 - (ARM_BODY_SLOT[2] + slot_grow(cfg)) >= 1, str("N2 at ", h, " leaves under 1 to K1"));
+        assert(h.y - n >= L1[1] + 1 && h.y + n <= L2[1], str("N2 at ", h, " runs into L1 or L2"));
+    }
+}
 // K1 is drawn 4.0 x 10.0 round a 3.9 x 9.9 shank, which is the press clearance already: grown only if that is ever less.
 function slot_grow(cfg) = let(g = max(0, (fit_bore(BALANCER[0], press(cfg)) - ARM_BODY_SLOT[1] + ARM_BODY_SLOT[0]) / 2,
                                  (fit_bore(BALANCER[1], press(cfg)) - 2 * ARM_BODY_SLOT[2]) / 2)) round(g * 1e6) / 1e6;
@@ -707,12 +732,22 @@ module socket_cut(cfg)
     for (s = [-1, 1]) translate([-SOCKET[0] - g, s > 0 ? SOCKET[3] : -BOX[1] - 1, SOCKET[1] - g])
         cube([2 * (SOCKET[0] + g), BOX[1] - SOCKET[3] + 1, SOCKET[2] - SOCKET[1] + 2 * g]);
 
+// `previous`: the reference's M1 tie rods through both boxes and their N2 traps. `revised`: the collars'
+// flange screws (tube_collar.scad owns the pattern, specs/004.1 rows 9 and 11), M1 at each socket from the
+// face through to the bore, and on each an N2 pocket from the bore out to the nut's bearing face, its
+// corners on ±Z, the M2 nut pushed out along it from the bore.
 module tie_cuts(cfg)
-    for (x = [-TIE[0], TIE[0]], z = TIE[1]) {
+    if (cfg == "previous") for (x = [-TIE[0], TIE[0]], z = TIE[1]) {
         translate([x, 0, z]) rotate([90, 0, 0]) cylinder(d = fit_bore(TIE[2], slip(cfg)), h = 2 * BOX[1] + 4, center = true, $fn = 48);
         for (s = [-1, 1]) translate([x, 0, z]) rotate([s * -90, 0, 0]) rotate([0, 0, 30 + 90 * (1 - s)])
-            cylinder(d = (cfg == "previous" ? NUT[0] : fit_bore(M2_NUT_AF, slip(cfg))) / cos(30), h = NUT[1], $fn = 6);
+            cylinder(d = NUT[0] / cos(30), h = NUT[1], $fn = 6);
     }
+    else for (s = [-1, 1], h = flange_screw_axes(s)) {
+        flange_along(s, h, FLANGE_BORE, BOX[1] + 1) circle(d = flange_hole_d(cfg), $fn = 48);
+        flange_along(s, h, FLANGE_BORE, flange_nut_y()) rotate(30) circle(r = flange_nut_r(cfg), $fn = 6);
+    }
+// A 2D section extruded along socket s's outward axis (s * +Y) at h = [x, z], from y0 to y1 off J2.
+module flange_along(s, h, y0, y1) translate([h.x, s * y0, h.y]) rotate([-s * 90, 0, 0]) linear_extrude(y1 - y0) children();
 
 // --- Part --------------------------------------------------------------------------------------
 // Below the C1 bottom cone, inside the boxes' slab: the ±Y ears stop on the cone as the boxes do.

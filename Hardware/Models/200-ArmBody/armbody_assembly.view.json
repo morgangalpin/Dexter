@@ -12,7 +12,7 @@
       {"id": "spacer_tube", "name": "External Gear Mount spacer, on the -Y socket's floor", "pn": "#520-006", "color": "#202020"},
       {"id": "l2_collar", "name": "L2 Tube Collar", "pn": "#200-007", "color": "#e3b060"},
       {"id": "spacer_collar", "name": "Spacer Tube Collar", "pn": "#200-008", "color": "#e3b060"},
-      {"id": "collar_fasteners", "name": "Collar screws: 8 × M2 × 20 into the N2 nuts, 4 × M3 × 10 with nuts across the slits", "color": "#6f7782"}]},
+      {"id": "collar_fasteners", "name": "Collar screws: 6 × M2 × 20 into the N2 nuts, 4 × M3 × 10 with nuts across the slits", "color": "#6f7782"}]},
     {"name": "Turns on J2", "role": "the Pivot's side of the joint", "parts": [
       {"id": "j2_cap", "name": "Pivot Motor End Cap", "pn": "#312-001", "color": "#e0a458"},
       {"id": "motor", "name": "J2 motor", "pn": "C-101", "color": "#50565c"},

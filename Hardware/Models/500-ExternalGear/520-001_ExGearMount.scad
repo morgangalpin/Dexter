@@ -121,13 +121,15 @@
 //
 // REVISED ONLY, besides the fits (specs/004.1 rows 12 and 12a):
 //
-//   - THE COLLAR'S JOINT. The spacer's collar (#520-007) is bolted flush on
-//     the column's back face by four M3 bolts into nuts in the column. Each
-//     nut sits in a side-slot trap DRAW_NUT in from the face, its slot
-//     opening into K1 inside the tube's width, so the nut goes in through K1
-//     before the tube and the tube closes the slot. This file owns where
-//     they go; 520-007_ExGearTubeCollar.scad owns the screws and asserts
-//     that they fit these holes.
+//   - THE COLLAR'S JOINT. The spacer's collar here is a Spacer Tube Collar
+//     (#200-008), turned to face the Arm Body's, its clamp ears on top: its
+//     +Y is this part's +z, its +X the -y, its +Z the -x. Its flange is
+//     bolted flush on the column's back face by tube_collar.scad's three M2
+//     screws, which own the pattern and the nuts' depth; here each hole runs
+//     FLANGE_DEPTH in from the face, and its nut sits in a side-slot trap
+//     whose slot opens into K1 inside the tube's flat, so the nut goes in
+//     through K1 before the tube and the tube closes the slot. The flange's
+//     outline lies inside the back face (asserted).
 //   - THE BOSSES' TOPS grow to BOSS_TOP_REV, so the lower 6810's inner race
 //     rests on them; in the reference they stop short of its bore.
 //   - TWO SEAMS CLOSED, so the mesh is a solid a renderer takes (render.rs
@@ -202,10 +204,7 @@ HOLDER_W = 8.000;             // the Nut Holder's width
 
 // Revised only (see the header).
 TUBE_Z      = (CHANNEL[1] + CHANNEL[2]) / 2;   // K1's and the tube's axis, 41.255
-DRAW        = [11.000, 20.000];   // the draw bolts at y +-DRAW[0], z TUBE_Z +-DRAW[1]
-DRAW_SIZE   = "M3";
-DRAW_NUT    = 9.000;          // each nut's face toward its bolt's head, from the back face
-DRAW_DEPTH  = 18.000;         // the bolts' holes, from the back face
+FLANGE_DEPTH = 18.000;        // the collar's flange screws' holes, from the back face
 BOSS_TOP_REV = 4.600;         // the bosses' top radius: reaches r 26.52 about the axis
 BLEND_INSET = 0.050;          // the plate blend's pieces, inside the bore
 
@@ -239,17 +238,12 @@ function mount_screw_axes() = MOTOR_SCREWS;
 function mount_cbore_floor() = FLOOR_Z[1];
 // The lower 6810 stands on the bosses' tops: their reach about the axis.
 function mount_boss_reach(cfg = "revised") = norm(MOTOR_SCREWS[0]) + (cfg == "previous" ? BOSS[1] : BOSS_TOP_REV);
-// For the collar (#520-007) and the assembly: the back face's x, the tube's
-// axis z, the back face's extent (its half-width, foot and top), the draw
-// bolts' axes as [y, z], the nuts' faces from the back face, and the holes'
-// depth.
+// For the assembly: the back face's x, the tube's axis z, and the collar's
+// flange screws' axes as [y, z] (tube_collar.scad's holes, the collar turned
+// as the header says).
 function mount_back_x() = BACK_X;
 function mount_tube_z() = TUBE_Z;
-function mount_back_face() = [COL_W, COL_BOT, COL_SLANT[0].y];
-function mount_draw_axes() = [for (s = [-1, 1], t = [-1, 1]) [s * DRAW[0], TUBE_Z + t * DRAW[1]]];
-function mount_draw_size() = DRAW_SIZE;
-function mount_draw_nut() = DRAW_NUT;
-function mount_draw_depth() = DRAW_DEPTH;
+function mount_flange_axes() = [for (h = tube_collar_flange_holes()) [-h.x, TUBE_Z + h.y]];
 // For the assembly: the motors' axes (G1), P2's underside (the motors'
 // faces), G2's axes and counterbore floor (the heads' washers' seat), the box
 // between P2's top and P3's underside, and K1's near edge of the bore, along
@@ -511,27 +505,42 @@ module front_s_cutter() {
     }
 }
 
-// Revised only: the collar's draw bolts' holes and nut traps, and the slots
-// toward K1; all along +x from the back face.
+// Revised only: the collar's flange screws' holes and nut traps, and the
+// slots toward K1; all along +x from the back face.
 module from_back(y, z) translate([BACK_X, y, z]) rotate([0, -90, 0]) children();
-module collar_cuts() let(h = k1_half()) {
-    for (a = mount_draw_axes()) {
-        from_back(a[0], a[1]) bolt_hole(DRAW_SIZE, DRAW_DEPTH);
+module collar_cuts() let(h = k1_half(), s = tube_collar_flange_screw()) {
+    for (a = mount_flange_axes()) {
+        from_back(a[0], a[1]) bolt_hole(s, FLANGE_DEPTH);
         // the trap's slot runs along its +X, here toward K1
-        from_back(a[0], a[1]) translate([0, 0, -DRAW_NUT]) mirror([a[1] > TUBE_Z ? 1 : 0, 0, 0])
-            nut_trap(DRAW_SIZE, side_slot = abs(a[1] - TUBE_Z) - h + JOINT_EPS);
+        from_back(a[0], a[1]) translate([0, 0, -tube_collar_flange_nut()]) mirror([a[1] > TUBE_Z ? 1 : 0, 0, 0])
+            nut_trap(s, side_slot = abs(a[1] - TUBE_Z) - h + JOINT_EPS);
     }
 }
 
-// The collar's walls: the lower nuts' over the underside, the upper nuts'
-// under the slant, the slots inside the tube's width, and the hole's end
-// short of the Nut Holder slots.
-function draw_nut_r() = joint_hex_r(nut_trap_af(DRAW_SIZE));
+// The collar's walls: the flange's outline inside the back face; each hole
+// clear of K1, the slant and the underside at the face; each nut over the
+// underside and under the slant; each slot inside the tube's flat, which
+// closes it; the column's side beside each trap; and the holes' ends short
+// of the Nut Holder slots.
+function flange_nut_r() = joint_hex_r(nut_trap_af(tube_collar_flange_screw()));
 function slant_z(x) = COL_SLANT[0].y + (x - BACK_X) * (COL_SLANT[1].y - COL_SLANT[0].y) / (COL_SLANT[1].x - BACK_X);
-assert(TUBE_Z - DRAW[1] - draw_nut_r() - COL_BOT >= JOINT_MIN_WALL, "a lower draw nut leaves under 1 over the underside");
-assert(slant_z(BACK_X + DRAW_NUT) - TUBE_Z - DRAW[1] - draw_nut_r() >= JOINT_MIN_WALL, "an upper draw nut leaves under 1 under the slant");
-assert(DRAW[0] + nut_trap_af(DRAW_SIZE) / 2 < tube_collar_tube()[0] / 2, "a draw nut's slot opens past the tube's side, which no longer closes it");
-assert(BACK_X + DRAW_DEPTH < NUT_SLOT[0] - JOINT_MIN_WALL, "a draw bolt's hole reaches the Nut Holder slots");
+let(s = tube_collar_flange_screw(), r = fastener_clear_d(s) / 2, n = flange_nut_r(), af = nut_trap_af(s),
+    w = tube_collar_flange_half_w(), t = tube_collar_tube(), nut = tube_collar_flange_nut()) {
+    assert(w <= COL_W && TUBE_Z - tube_collar_flange_half_h(0) >= COL_BOT && TUBE_Z + tube_collar_flange_half_h(0) <= COL_SLANT[0].y,
+           "the collar's flange runs off the column's back face");
+    for (a = mount_flange_axes()) let(up = a[1] > TUBE_Z, dz = abs(a[1] - TUBE_Z)) {
+        assert(dz - r - k1_half() >= JOINT_MIN_WALL, str("the flange screw hole at ", a, " leaves under 1 to K1"));
+        assert(up ? COL_SLANT[0].y - a[1] - r >= JOINT_MIN_WALL : a[1] - r - COL_BOT >= JOINT_MIN_WALL,
+               str("the flange screw hole at ", a, " leaves under 1 to the column's edge"));
+        assert(up ? slant_z(BACK_X + nut) - a[1] - n >= JOINT_MIN_WALL : a[1] - n - COL_BOT >= JOINT_MIN_WALL,
+               str("the flange nut at ", a, " leaves under 1 to the column's edge"));
+        assert(abs(a[0]) + af / 2 <= t[0] / 2 - t[1], str("the flange nut's slot at ", a, " opens past the tube's flat, which no longer closes it"));
+        assert(COL_W - abs(a[0]) - af / 2 >= JOINT_MIN_WALL, str("the flange nut at ", a, " leaves under 1 to the column's side"));
+    }
+    assert(BACK_X + FLANGE_DEPTH < NUT_SLOT[0] - JOINT_MIN_WALL, "a flange screw's hole reaches the Nut Holder slots");
+    // the screw's tip short of its hole's end by the running clearance, for the screw's length tolerance and the hole's printed end
+    assert(FLANGE_DEPTH >= tube_collar_flange_screw_l() - tube_collar_flange_t() + FIT_RUN, "a flange screw bottoms in its hole");
+}
 // The motors' walls: P1's round each pocket (its back wall, its side wall)
 // and, in P3, the boss round the front outer G2 hole.
 assert(pocket_x() - BACK_X >= JOINT_MIN_WALL, "P1's back wall behind a motor's pocket is under 1");

@@ -826,15 +826,16 @@ CR-3A20, Diff Body B in Body A, the Split Gear's halves and the Roll Driver in t
 - one place of the Ex Gear Mount on its spacer tensions J3's two C-303 belts and J4/J5's two C-302 belts
   (#12, [008.9](008-Assembly.md#0089-belts) step 5), J3's first. Confirm on the first build that one
   setting serves both; if not, the angle and rotate motors' holes need slots;
-- the Ex Gear Tube Collar's grip (#12): its clamp's friction alone holds the Mount against the four
-  belts' pull. `520-007_ExGearTubeCollar.scad` echoes the hold it is drawn for; the belts' pretension is
-  not specified, so the pull it must carry is open. The working tension difference alone, which the pull
-  is never below, already exceeds that hold at J3's motor stall on the External Gear's 100T bands
-  ([003](003-Kinematics.md) gives the stall torque). Bench-check the grip under the tensioned belts; if
-  it slips, pin the tube through both collars;
-- `SpanGauge_ExGear` sets nothing now that the belts' tension places the Ex Gear Tube Collar on the spacer
-  (#12), and is kept as a check gauge because `#520-007`'s length reads its `span()`. That span needs an
-  owner that stays, such as `tube_collar.scad` or a robot-level constants file;
+- the spacer's jacks (#12): two M3 jack screws between the two Spacer Tube Collars carry the four belts'
+  pull in compression, and no clamp's grip carries it. The belts' pretension is not specified, so the
+  pull is taken at the top of the joint catalogue's B6 estimate; `200-008_SpacerTubeCollar.scad` asserts
+  each jack's bearing under that share against a conservative allowable for a printed face. J3's output
+  torque also loads the Mount with a moment, which the tube, clamped in both collars and pressed in K1,
+  is expected to carry; if the jacks took it all at J3's motor stall ([003](003-Kinematics.md) gives the
+  stall torque), one jack's bearing would exceed that allowable, as the part echoes. Bench-check the
+  lugs under the tensioned belts and at a J3 stall; if a lug's face marks, wash the jacks' heads and the
+  jam nuts with M3 washers. The 5.5 mm spanner's jaw thickness that sets the collars' gap is an
+  assumption the part's header states; check it on the tool used;
 - a bench check of the Roll Driver's solid drive bosses (register #32) at the roll XL-320's stall torque
   and under a crash load;
 - a bench check that each silicone grip tube (#35, #36) neither slides nor rolls off at full grip, and a
