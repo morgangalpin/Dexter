@@ -292,17 +292,16 @@ Mounts the two plain **J4/J5 (angle + rotate) steppers** that drive the differen
 | #520-004 | Nut Holder B | 3D print | 1 | |
 | #520-005 | M3 × 46 mm all-thread | Fabricate | 2 | |
 | #520-006 | 1" × 68 mm CF square tube | Fabricate | 1 | The spacer; its joints are [004.1](004.1-Joints.md#links-l2-and-l3) rows 11 and 12 |
-| #520-007 | Ex Gear Tube Collar | 3D print | 1 | Butts the Spacer Tube Collar; its flange carries the Mount's jacks and draw bolts ([004.1](004.1-Joints.md#links-l2-and-l3) row 12) |
+| #520-007 | Ex Gear Tube Collar | 3D print | 1 | Grips the spacer; its flange is bolted flush on the Mount's column by the draw bolts ([004.1](004.1-Joints.md#links-l2-and-l3) row 12) |
 | #620-006 | 6810 bearing | Off the shelf | 1 | The Ex Gear Mount Top's seat ([008.8](008-Assembly.md#0088-external-gear) step 13) |
 | #642-003 | M3 × 12 mm socket head screws | Off the shelf | 4 | |
 | — | M3 × 10 mm bolts | Off the shelf | 2 | Across the Tube Collar's slit ([C-609](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M3 × 20 mm bolts | Off the shelf | 4 | The Tube Collar's draw bolts ([C-611](007.1-Parts-Catalog.md#6-fasteners)) |
-| — | M3 × 12 mm hex head screws, fully threaded | Off the shelf | 2 | The Tube Collar's jack screws ([C-630](007.1-Parts-Catalog.md#6-fasteners)) |
-| #660-002 | M3 nuts | Off the shelf | 12 | **Was 4.** 4, and 4 draw-bolt, 2 jack and 2 clamp nuts for the Tube Collar |
+| #660-002 | M3 nuts | Off the shelf | 10 | **Was 4.** 4, and 4 draw-bolt and 2 clamp nuts for the Tube Collar |
 | #670-003 | #6 washers | Off the shelf | 2 | |
 | #610-001 | NEMA-17 stepper (angle + rotate) | Off the shelf | 2 | Plain steppers, no strain-wave drive |
 | #642-004 | M3 × 8 mm bolts | Off the shelf | 8 | |
-| #670-002 | M3 washers | Off the shelf | 10 | **Was 8.** 8, and 2 in the Mount's jack seats |
+| #670-002 | M3 washers | Off the shelf | 8 | |
 | #6A0-001 | 16T × 5 mm GT2 pulley (motor) | Off the shelf | 2 | Motor pulley, retained. It drives the 108T External pulleys at 6.75:1 ([004 § Wrist](004-Mechanical-Architecture.md#wrist-and-differential-j4j5)) |
 
 ## 007.10 Wire Harness
@@ -425,12 +424,12 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | Part | Total | Catalog |
 |---|---|---|
 | M2 nuts | 65 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 nuts | 101 | [C-612](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 nuts | 99 | [C-612](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 thin nuts | 9 | [C-624](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 heat-set inserts | 2 | [C-635](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 washers | 15 | [C-605](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 8 mm bolts | 3 | [C-634](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 washers | 17 | [C-613](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 washers | 15 | [C-613](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 12 mm bolts | 6 | [C-601](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 16 mm bolts | 22 | [C-602](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 20 mm bolts | 23 | [C-603](007.1-Parts-Catalog.md#6-fasteners) |
@@ -450,7 +449,6 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | M3 × 20 mm bolts | 9 | [C-611](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 30 mm bolts | 2 | [C-625](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 40 mm bolts | 4 | [C-631](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 × 12 mm hex head screws, fully threaded | 2 | [C-630](007.1-Parts-Catalog.md#6-fasteners) |
 | M6 × 18 mm bolts | 8 | [C-616](007.1-Parts-Catalog.md#6-fasteners) |
 | M6 bolt + 2 washers + nut sets | 4 | [C-615](007.1-Parts-Catalog.md#6-fasteners) |
 | #6 washers | 13 | [C-614](007.1-Parts-Catalog.md#6-fasteners) |
