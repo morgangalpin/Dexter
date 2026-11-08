@@ -121,7 +121,7 @@ shared stem.
 | #720-004 | Diff Shaft Pulley | 1 | `720-004_DiffShaftPulley.scad` | rendered, `revised` only |
 | #720-007 | Diff Rod Collar | 2 | `720-007_DiffRodCollar.scad` | rendered, `revised` only; clamps the CF rod at each end |
 | #720-008 | Diff Shaft Cap | 1 | `720-008_DiffShaftCap.scad` | rendered, `revised` only; holds Body B on the Diff Gear Shaft |
-| #730-001 | Diff Body A | 1 | `730-001_DiffBodyA.scad` | rendered; `dist`- and `outline`-gated |
+| #730-001 | Diff Body A | 1 | `730-001_DiffBodyA.scad` | rendered; `dist`- and `outline`-gated; `revised` seats J4's lower T-1s and traps #824's M2 nuts |
 | #730-002 | Diff Body B | 1 | `730-002_DiffBodyB.scad` | rendered; `compare`-gated (not yet a faithful recreation) |
 | #730-003 | L3 Lap Collar | 1 | `730-003_L3LapCollar.scad` | `revised` only; clamps the L3 tube on Body A's spigot |
 
@@ -143,7 +143,7 @@ shared stem.
 | #821 | Photointerrupter shroud — base | 1 | `821_PhotointerrupterShroudBase_A.scad` | ⚠️ |
 | #822 | Photointerrupter shroud — pivot | 1 | `822_PhotointerrupterShroudPivot_A.scad` | ⚠️; press fits on the T-1 packages in `revised` |
 | #823 | Photointerrupter shroud — end arm | 1 | `823_PhotointerrupterShroudEndArm.scad` | measured against its mesh as repaired in place ([README § Known defects](README.md#known-defects)) |
-| #824 | Photointerrupter shroud — angle | 1 | `824_PhotointerrupterShroudAngle.scad` | press fits on the T-1 packages in `revised` |
+| #824 | Photointerrupter shroud — angle | 1 | `824_PhotointerrupterShroudAngle.scad` | press fits on the T-1 packages in `revised`, held by two M2 × 10 screws into Body A in place of the nails |
 | #825 | Photointerrupter shroud — rotate | 1 | `825_PhotointerrupterShroudRotate_A.scad` | ⚠️; slip fit of the clip on Diff Body B and press fits on the T-1 packages in `revised` |
 
 ## 900-ToolInterface — Tool interface

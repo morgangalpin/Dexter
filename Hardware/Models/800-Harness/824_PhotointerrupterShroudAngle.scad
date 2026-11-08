@@ -78,9 +78,14 @@
 //     29.4925), which turns under it. Body A seats this frame 0.010 off the
 //     rim's axis (AXIS against angle_shroud_at() in 730-001), so R_IN1 is
 //     the rim, the running clearance and that offset, rounded up.
+//   - L4 .. L6's inner radius R_IN2 stands FIT_RUN off Body B's r 24.000
+//     collar (730-002's COLLAR), which turns inside it, with the same offset.
 //
 // WALLS. S1's hole leaves 1.5 to P1's peg and 2.7 to the rim channel; the
-// boss is 2.35 round it. Asserted below.
+// boss is 2.35 round it. Asserted below. The skin between B1's body run and
+// R_IN2 is 0.43 in "revised" (0.56 in the reference): B1 must stay on the
+// slot track's radius and R_IN2 on the collar's running clearance, so it is
+// recorded rather than asserted (specs/009, DC-sensors-3).
 
 include <../joints.scad>     // the fastener library; it includes print_fit.scad
 include <photo_shroud.scad>
@@ -96,7 +101,7 @@ $fn = 96;
 LAP     = 0.005;
 AXIS    = [12.050, 0];                // the rim's axis, parallel to z
 R_IN1   = config == "previous" ? 29.950 : 30.010;   // L1, L3; see FITS
-R_IN2   = 24.440;                     // L4 .. L6
+R_IN2   = config == "previous" ? 24.440 : 24.520;   // L4 .. L6; see FITS
 R_OUT   = 31.650;                     // L3, L4, L5 base
 R_CONE  = 32.640;                     // L2 base
 R_TOP   = 29.900;                     // L6
@@ -129,6 +134,7 @@ BOSS_R    = 3.500;
 BOSS_TOP  = 3.000;                    // the screw head's seat, over the foot's underside
 BOLT_GRIP = BOLT_L - nut_trap_depth(BOLT_SIZE);   // the boss and Body A to the nut: the tip lands on the trap's floor
 RIM_R     = 29.4925;                  // #730-002's RIM_OD, which turns in L1 .. L3
+COLLAR_R  = 24.000;                  // #730-002's COLLAR, which turns inside L4 .. L6
 
 // What Body A (#730-001) and the assembly read: the pegs' axis, the beam
 // bores' axes, and the screws, each in this frame, whose z = 0 sits on Body
@@ -147,6 +153,7 @@ assert(config == "previous" || norm(BOLT_AT - AXIS) - S1_CLEAR_R - R_IN1 >= JOIN
        "S1's hole is too close to the rim channel");
 assert(config == "previous" || BOSS_R - S1_CLEAR_R >= JOINT_MIN_WALL, "S1's boss is too thin");
 assert(config == "previous" || R_IN1 - 0.010 - RIM_R >= FIT_RUN, "L1 rubs Body B's rim");
+assert(config == "previous" || R_IN2 - 0.010 - COLLAR_R >= FIT_RUN, "L4 rubs Body B's collar");
 assert(config == "previous" || norm(BOLT_AT - AXIS) - fastener_head_d(BOLT_SIZE) / 2 >= R_OUT,
        "S1's head lands on L4");
 
