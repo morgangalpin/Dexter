@@ -170,40 +170,79 @@ BRAD_D      = 1.8;          // #680-001 1" #19 finishing nail (locking dowel)
 BRAD_Z      = 12.750;
 BRAD_Z_TOP  = config == "previous" ? 12.250 : BRAD_Z;
 
-// SPLIT LOCK ("revised", 004.1 row 22). No brads: the halves are clocked and
-// locked by four radial M3 x 5 flat-point set screws on the brads' four
-// quadrants. Each runs in from the Top's Ø35 cage band, through a thin M3 nut
-// trapped on the Top's Ø28 bore face, and its point drops into a hole in the
-// Bottom's Ø27 wall. The thrust preload already holds the halves together
-// along the axis (Diff Keeper -> thrust stack -> Top -> parting cone ->
-// Bottom -> column 6703), so the screws carry only the tooth torque that
-// crosses the joint, about 5 N m: 93 N each, some 21 MPa on the hole's wall.
-// The screws sit higher than the brads did: the Bottom's hole is Ø3.3 against
-// the brad's Ø1.5, and its wall to the Ø27 wall's foot at z 11.000, below
-// which the flank falls away, has to stay a wall's width.
+// SPLIT LOCK AND BACKLASH WEDGE ("revised", 004.1 row 22). No brads: the
+// halves are clocked, locked and turned apart by four radial M3 x 5 cone-point
+// set screws on the brads' four quadrants. Each runs in from the Top's Ø35 cage
+// band, through a thin M3 nut trapped on the Top's Ø28 bore face, and its 90
+// deg point bears in a 90 deg conical seat in the Bottom's Ø27 wall. Each seat's
+// axis stands SPLIT_LOCK_E off its screw's, all four the same way (+theta
+// about the split's +z), so the cone meets the seat's near flank along one
+// generatrix. Driving a screw in moves its seat toward the screw's axis, a
+// millimetre for a millimetre: the Bottom turns -theta and the Top +theta
+// (seen from the tool side, the Bottom counter-clockwise), 0.50 per turn at
+// the seat, until the halves' teeth close on both side gears' flanks. Both
+// side gears mesh the split gear across both halves, so one spread takes up
+// both meshes' backlash. The cones stop the halves closing again; the teeth
+// stop them spreading further. At SPLIT_LOCK_E the cones are concentric, a
+// hard stop at 1.55 deg, 0.48 of backlash at the mesh's pitch radius.
+//
+// The drawn halves are in phase, as printed: the screws are drawn at first
+// contact, the point's apex SPLIT_LOCK_E outside the seat's.
+//
+// Load: driving one way, only the Bottom's flanks carry, and the whole torque
+// crosses the four cones in their closing direction (up to about 12 N m at
+// input stall, 240 N a cone). The cones' bedded bearing, about 1.4 mm2 each,
+// keeps under 40 MPa only up to about 3 N m: above that the seats bed in and
+// the screws are re-snugged (DC-22, the wedge bench check). The thrust preload
+// holds the halves together along the axis (Diff Keeper -> thrust stack -> Top
+// -> parting cone -> Bottom -> column 6703).
+//
+// The seats sit where the brads' holes were raised to: the seat's Ø3.3 mouth
+// keeps a wall's width to the Ø27 wall's foot at z 11.000, below which the
+// flank falls away.
 SPLIT_LOCK_SIZE  = "M3";
 SPLIT_LOCK_ANG   = [0, 90, 180, 270];
-SPLIT_LOCK_Z     = 11.000 + JOINT_MIN_WALL + fit_bore(3, SLIP) / 2;   // 13.65
-SPLIT_LOCK_SCREW = 5;          // M3 x 5 set screw, ISO 4026 flat point
+SPLIT_LOCK_SEAT_D = fastener_clear_d(SPLIT_LOCK_SIZE);   // the seat's mouth on the Ø27 wall, Ø3.3
+SPLIT_LOCK_Z     = 11.000 + JOINT_MIN_WALL + SPLIT_LOCK_SEAT_D / 2;   // 13.65
+SPLIT_LOCK_SCREW = 5;          // M3 x 5 set screw, ISO 4027 cone point (nylon patch, else Loctite 222)
+SPLIT_LOCK_E     = 0.35;       // each seat's axis off its screw's, +theta
 SPLIT_LOCK_BORE  = 14.000;     // the Top's Ø28 bore face, where the nut's trap opens
 SPLIT_LOCK_CAGE  = 17.500;     // the Top's Ø35 cage band, where the screw enters
-SPLIT_LOCK_TIP_R = 12.000;     // the screw's point, at the floor of the Bottom's hole
-SPLIT_LOCK_HOLE_R = SPLIT_LOCK_TIP_R - SLIP;   // the hole's floor, a slip clearance under the point
+SPLIT_LOCK_FACE_R = 13.500;    // the Bottom's Ø27 wall, where the seat opens
+SPLIT_LOCK_APEX_R = SPLIT_LOCK_FACE_R - cone_wedge_seat_depth(SPLIT_LOCK_SEAT_D);   // the seat's apex, r 11.85
+// The point's face at first contact: the 90 deg cone's apex SPLIT_LOCK_E outside the seat's, less
+// the point's own flat.
+SPLIT_LOCK_TIP_R = SPLIT_LOCK_APEX_R + SPLIT_LOCK_E + fastener_set_point_d(SPLIT_LOCK_SIZE, "cone") / 2;
 SPLIT_LOCK_NUT_R = SPLIT_LOCK_BORE + nut_trap_depth(SPLIT_LOCK_SIZE, true);   // the trap's outer face
 assert(config == "previous" || SPLIT_LOCK_CAGE - SPLIT_LOCK_NUT_R >= JOINT_MIN_WALL,
        str("the split lock's nut leaves ", SPLIT_LOCK_CAGE - SPLIT_LOCK_NUT_R, " to the cage band"));
-assert(config == "previous"
-       || abs(SPLIT_LOCK_TIP_R + SPLIT_LOCK_SCREW - (SPLIT_LOCK_CAGE - 0.5)) < 1e-6,
-       "the split lock's screw does not stop 0.5 inside the cage band");
-// The screw's drive end, 0.5 inside the band; and the nut, thrust outward onto its trap's face.
+// The screw's drive end, inside the band from first contact to the full spread.
 function split_lock_screw_end() = SPLIT_LOCK_TIP_R + SPLIT_LOCK_SCREW;
+assert(config == "previous" || split_lock_screw_end() < SPLIT_LOCK_CAGE,
+       str("the split lock's screw stands ", split_lock_screw_end() - SPLIT_LOCK_CAGE, " out of the cage band"));
 module at_split_locks() for (a = SPLIT_LOCK_ANG) zrot(a) up(SPLIT_LOCK_Z) children();
+// The Bottom's seats (710-002), in its frame: joints.scad's seat frame is the screw's line on +X, so
+// each opens on the Ø27 wall; cone_wedge_seat asserts that the point lands in its seat.
+module split_lock_seats() at_split_locks() translate([SPLIT_LOCK_FACE_R, 0, 0])
+    cone_wedge_seat(SPLIT_LOCK_SIZE, SPLIT_LOCK_SEAT_D, SPLIT_LOCK_E);
 module split_lock_hardware() at_split_locks() {
     // the nut in its trap's own frame (710-001), so its rib notches meet the ribs, seated on the outer face
     translate([SPLIT_LOCK_BORE, 0, 0]) rotate([0, -90, 0]) rotate(30) down(SPLIT_LOCK_NUT_R - SPLIT_LOCK_BORE)
         nut(SPLIT_LOCK_SIZE, ribbed = true, thin = true);
-    translate([split_lock_screw_end(), 0, 0]) rotate([0, 90, 0]) set_screw(SPLIT_LOCK_SIZE, SPLIT_LOCK_SCREW);
+    translate([split_lock_screw_end(), 0, 0]) rotate([0, 90, 0]) set_screw(SPLIT_LOCK_SIZE, SPLIT_LOCK_SCREW, point = "cone");
 }
+
+// CODE DISK ("revised", 004.1 row 24). #710-004 is placed plate-first against
+// the Split Gear Top's collar, its hub toward the tool, and the three strake
+// pinch screws (710-001) run on through tap pilots in its three tabs, which
+// clock it and hold it along the axis. The disk's plate stays where it was
+// (split z 4..5); the collar's face, which was the hub's end at z 7, comes
+// down by the 2.0 the hub stood proud of the plate. The strakes' angles and
+// the pinch's height are therefore the disk's too, so both live here.
+CODE_DISK_FACE = config == "previous" ? 7.000 : 5.000;   // the Top's collar face, split z
+TOP_BODY_D     = 37.000;   // the Top's body below the collar, which the disk's bore rides on
+STRAKE_ANG     = [90, 210, 330];   // the Top's strake slots, and the disk's tabs
+PINCH_Z        = 3.000;    // the strake pinch's screw axis, split z (710-001's STRAKE PINCH)
 
 // ---------------------------------------------------------------------------
 // Gear teeth (measured from the reference STLs — see 004 amendment)
