@@ -220,7 +220,7 @@ BEVEL_MOD     = BEVEL_OD / (BEVEL_TEETH + 2*cos(45));
 //
 // The Diff Gear Shaft's band is 40T in both configs. In "previous" it is the
 // shaft's own pulley; in "revised" it is the spline that drives #720-004, the
-// 80T ring keyed over it and held there by a set screw, because an 80T ring cannot be turned on the shaft
+// 80T ring keyed over it and held there by a set screw (SHAFT LOCK, below), because an 80T ring cannot be turned on the shaft
 // itself: the shaft enters Body A through the 6705's Ø25 bore, and the ring
 // has to be in the chamber before it does (specs/008 § 008.6).
 //
@@ -232,7 +232,8 @@ BEVEL_MOD     = BEVEL_OD / (BEVEL_TEETH + 2*cos(45));
 BAND_TEETH    = 40;         // Diff Gear Shaft band, both configs
 BAND_TIP_D    = 24.97;      // its tooth tip diameter (measured)
 BAND_Z        = [34.04, 42.04];   // its span on the shaft, in 720-001's frame;
-                                  //   #720-004 is authored on the same span
+                                  //   #720-004 sits on it, SLIP along
+                                  //   (SHAFT LOCK, below)
 PULLEY_TEETH  = config == "previous" ? 40 : 80;   // Diff End Pulley, #720-004
 PULLEY_TIP_D  = PULLEY_TEETH == BAND_TEETH ? BAND_TIP_D
                                            : gt2_tip_d(PULLEY_TEETH);
@@ -243,8 +244,64 @@ PULLEY_ROOT_D = gt2_root_d(PULLEY_TIP_D);
 assert(abs(BAND_TIP_D - gt2_tip_d(BAND_TEETH)) < 0.05,
        "measured pulley tip diameter disagrees with the 40T GT2 standard");
 
-// The Diff Gear Shaft's band section.
+// The Diff Gear Shaft's band section, as measured.
 module band_teeth_2d() { gt2_teeth_2d(BAND_TEETH, BAND_TIP_D); }
+
+// SHAFT LOCK ("revised", 004.1 row 25). #720-004 is held along the band by
+// one M2 x 10 cone-point set screw (ISO 4027). The screw runs in radially
+// at SHAFT_LOCK_ANG, a band tooth's crest that lies under one of the ring's
+// 80T grooves. It passes through an opening in those teeth and an M2 nut
+// trapped in the ring, and its point seats in a dimple in the band: a
+// counterbore at the screw's clearance through the tooth to the root, then
+// a 90 deg cone in the solid below. The cone carries the ring's axial load
+// as a shape, not by friction. The band's spline carries the torque, up to
+// 6.2 N m at stall; the screw carries none.
+//
+// The dimple stands SLIP off mid-band, toward Body A's lower plate. The
+// cone alone then sets where the ring sits: the ring's span, SHAFT_RING_Z,
+// stands SLIP off the journal face its internal teeth would otherwise butt.
+//
+// THE MASTER TOOTH. The ring fits the band at 40 angles and only one puts
+// its screw over the dimple. In "revised" the band tooth at BAND_MASTER_ANG
+// is therefore left off, down to the root circle. #720-004's bore is the
+// band's section grown by the slip clearance, so it fills that place itself,
+// and the ring goes on at the one angle. The master stands opposite the
+// screw, on the same plane, so the ring also fits either end up. "previous"
+// keeps the measured 40T, which is the shaft's own pulley there.
+SHAFT_LOCK_SIZE  = "M2";
+SHAFT_LOCK_SCREW = 10;                       // M2 x 10 cone point, ISO 4027
+SHAFT_LOCK_ANG   = 180 / BAND_TEETH;         // 4.5: a band tooth's crest
+SHAFT_LOCK_Z     = (BAND_Z[0] + BAND_Z[1]) / 2 + SLIP;
+SHAFT_RING_Z     = BAND_Z + [SLIP, SLIP];    // #720-004's span, in 720-001's frame
+BAND_MASTER_ANG  = SHAFT_LOCK_ANG + 180;
+BAND_ROOT_R      = gt2_root_d(BAND_TIP_D) / 2;
+// The dimple (joints.scad's set_screw_dimple()): its counterbore runs from
+// the band's tip circle to the root, and its 90 deg cone runs to a point in
+// the solid below the root.
+SHAFT_LOCK_CLEAR_DEPTH = BAND_TIP_D / 2 - BAND_ROOT_R;
+SHAFT_LOCK_CONE        = fastener_clear_d(SHAFT_LOCK_SIZE) / 2;
+function shaft_lock_dimple_floor_r() =
+    BAND_TIP_D / 2 - set_screw_dimple_depth(SHAFT_LOCK_CLEAR_DEPTH, SHAFT_LOCK_CONE);
+// Where the seated screw's point lies: its 90 deg cone meets the dimple's
+// cone where the two diameters agree.
+function shaft_lock_tip_r() = BAND_ROOT_R
+    - (fastener_clear_d(SHAFT_LOCK_SIZE) - fastener_set_point_d(SHAFT_LOCK_SIZE, "cone")) / 2;
+
+module band_spline_2d() {
+    if (config == "previous") band_teeth_2d();
+    else difference() {
+        band_teeth_2d();
+        // The master: the sector between the two groove centres either side
+        // of the tooth, outside the root circle. Its edges run through the
+        // grooves' centres, so the cut meets each groove's bottom tangentially.
+        difference() {
+            polygon([[0, 0],
+                     for (a = [BAND_MASTER_ANG - 180 / BAND_TEETH : 1 : BAND_MASTER_ANG + 180 / BAND_TEETH])
+                         2 * BAND_TIP_D * [cos(a), sin(a)]]);
+            circle(r = BAND_ROOT_R);
+        }
+    }
+}
 
 // The input pulleys' tooth section, 720-003 and 720-004.
 module pulley_teeth_2d() { gt2_teeth_2d(PULLEY_TEETH, PULLEY_TIP_D); }
