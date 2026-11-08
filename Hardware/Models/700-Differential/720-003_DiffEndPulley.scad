@@ -1,6 +1,6 @@
 // #720-003 Diff End Pulley — parametric source (DC-2).
 // GT2 input pulley on the CF rod, 6 mm from the tip (008.6): 40T and epoxied
-// in "previous", 80T (DC-12) and keyed to the rod's sawn slots in "revised"
+// in "previous", 80T (DC-12) and pinned to the rod by set screws in "revised"
 // (see THE ROD JOINT below).
 //
 // "revised" keeps every measured axial station and the whole hub, and moves
