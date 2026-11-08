@@ -10,9 +10,7 @@
       {"id": "824", "name": "Photointerrupter Shroud (Angle), J4's reader on Body A", "pn": "#824", "color": "#4d525c"},
       {"id": "angle_shroud_screws", "name": "Shroud hold-down screws, 2 × M2 × 10 with nuts", "color": "#6f7782"},
       {"id": "l3_tube_end", "name": "L3 tube, its end, on the spigot under the Lap Collar", "pn": "#420-003", "color": "#202020"},
-      {"id": "730-002", "name": "Diff Body B", "pn": "#730-002", "color": "#b8bdc7"},
-      {"id": "brg_split_tube", "name": "Split Gear's two MR128, on Body B's Ø8 tube", "color": "#8c99a8"},
-      {"id": "thrust_stack", "name": "Needle thrust stack, on Body B's Ø8 tube", "color": "#7d8794"}]},
+      {"id": "730-002", "name": "Diff Body B", "pn": "#730-002", "color": "#b8bdc7"}]},
     {"name": "Input A", "role": "the CF rod and its bevel", "parts": [
       {"id": "720-002", "name": "Diff Gear Axle", "pn": "#720-002", "color": "#e07b39"},
       {"id": "720-003", "name": "Diff End Pulley", "pn": "#720-003", "color": "#d4ad6b"},
@@ -35,8 +33,10 @@
       {"id": "strakes", "name": "CF strakes, three", "pn": "#710-005", "color": "#29292e"},
       {"id": "brg_column", "name": "J5 bearing, 6703 on Body B's column", "color": "#8c99a8"},
       {"id": "brg_split", "name": "6703 between the Split Gear's halves", "color": "#8c99a8"},
-      {"id": "split_lock_screws", "name": "Split lock, 4 × M3 × 5 set screws, thin nuts", "color": "#6f7782"},
-      {"id": "strake_pinch_screws", "name": "Strake pinches, 3 × M2 × 3 set screws, nuts", "color": "#6f7782"},
+      {"id": "brg_split_tube", "name": "Split Gear's two MR128, on Body B's Ø8 tube", "color": "#8c99a8"},
+      {"id": "thrust_stack", "name": "Needle thrust stack, on Body B's Ø8 tube", "color": "#7d8794"},
+      {"id": "split_lock_screws", "name": "Split lock, 4 × M3 × 5 cone-point set screws, thin nuts", "color": "#6f7782"},
+      {"id": "strake_pinch_screws", "name": "Strake pinches, 3 × M2 × 4 set screws, nuts, through the code disk's tabs", "color": "#6f7782"},
       {"id": "keeper_screw", "name": "Keeper collar screw, M2 × 8 with nut", "color": "#6f7782"}]}
   ],
   "presets": [
