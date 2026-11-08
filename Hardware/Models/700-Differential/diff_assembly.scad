@@ -407,8 +407,10 @@ module part(id) {
             down(PULLEY_REF_Z0) import("out/asm/720-003.stl", convexity = 10);
         else if (id == "720-004")
             up(SHAFT_RING_Z[0]) import("out/asm/720-004.stl", convexity = 10);
-        else if (id == "824")    // 800-Harness's cache: render.rs 800-Harness --meshes
-            import("../800-Harness/out/asm/824.stl", convexity = 10);
+        // #824 is built from source either way: its only mesh cache is
+        // 800-Harness's, which render.rs 700-Differential never rebuilds, so
+        // importing it here showed whatever shroud last rendered there.
+        else if (id == "824") shroud_angle();
         else
             import(str("out/asm/", id, ".stl"), convexity = 10);
     }
