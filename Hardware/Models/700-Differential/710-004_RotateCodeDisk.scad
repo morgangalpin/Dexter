@@ -65,8 +65,10 @@ include <diff_params.scad>
 // (0.25 a side read up to 0.6 deg once a turn at the beam), and the hub's
 // outside, r 20.0, is what the J5 reader's arc (r 20.5 on #825) clears by RUN.
 //
-// Its plate stays in the plane it had (split z 4..5): the collar's face came
-// down to it (diff_params.scad, CODE DISK).
+// Its plate stands 1.5 toward the gear from the plane it had, on the collar's
+// face (diff_params.scad, CODE DISK), so the tabs run on to TAB_H = 5.5 to
+// keep the pinch screw's pilot inside them; they end where they did, at
+// split z 1.0.
 
 /* [Hidden] */
 SLOTS        = 100;     // J5 encoder slot count
@@ -75,10 +77,11 @@ DISK_H       = 1.0;     // disk thickness
 HUB_OD       = config == "previous" ? 40.2 : 40.0;   // hub outside diameter
 HUB_H        = 3.0;     // hub height (from the disk base)
 BORE_D       = config == "previous" ? 37.5 : fit_bore(TOP_BODY_D, SLIP);   // over the Top's Ø37 body
-TAB_H        = 4.0;     // "revised": the tabs carry the hub this far from the disk base
-TAB_W        = 6.0;     // their width, across the pilot
+TAB_W        = 6.0;     // the tabs' width, across the pilot
 PIN_Z        = CODE_DISK_FACE - PINCH_Z;   // the pilots' axis: the pinch screws', from the disk base
 PIN_D        = fastener_tap_d("M2");       // the strake pinch's M2 cuts its thread here
+TAB_END      = 1.2;     // the tab's wall past its pilot
+TAB_H        = PIN_Z + PIN_D / 2 + TAB_END;   // "revised": the tabs carry the hub this far from the disk base
 assert(config == "previous" || TAB_H - PIN_Z - PIN_D / 2 >= JOINT_MIN_WALL,
        str("a tab leaves ", TAB_H - PIN_Z - PIN_D / 2, " past its pilot"));
 assert(config == "previous" || TAB_W / 2 - PIN_D / 2 >= JOINT_MIN_WALL, "a tab is too narrow for its pilot");
