@@ -287,21 +287,26 @@ wrist, which does not match `AxisCal` ([DC-12](009-Design-Completion.md#wrist-pu
    before step 8 — step 8 turns one half against the other on it.
 6. Insert one 6703 and one MR128 into opposite sides of the Split Gear Bottom; press.
 7. Push a thin M3 nut (DIN 439) into each of the Split Gear Top's four traps on its Ø28 bore face, past
-   the trap's crush ribs. From outside, thread an M3 × 5 mm set screw (ISO 4026) into each nut with a
-   1.5 mm hex key until its point is flush with the bore.
+   the trap's crush ribs. From outside, thread an M3 × 5 mm cone-point set screw (ISO 4027, nylon patch;
+   or plain, with Loctite 222 on its thread) into each nut with a 1.5 mm hex key until its point is flush
+   with the bore.
 8. Press the Split Gear Top onto the Split Gear Bottom, the Bottom's Ø17 stub into the Top's 6703. Turn one
-   half against the other until the four screws line up with the four holes in the Bottom's Ø27 wall, then
-   drive each screw in until its point bears on its hole's floor, and snug it. The screws clock the halves;
-   the thrust preload (step 21) holds them together. To part the halves, back the screws out 2 mm.
+   half against the other until the four screws line up with the four conical seats in the Bottom's Ø27
+   wall, then drive each screw in only until its point touches its seat. Each seat stands 0.35 mm off its
+   screw, so driving further turns the halves apart; that is step 22, once the gear is meshed. The thrust
+   preload (step 21) holds the halves together. To part the halves, back the screws out 2 mm.
 9. *Removed (CR-3A21).* No brads and no glue: step 8's set screws lock the halves.
 10. *Removed (CR-3A21),* with step 9.
 11. Drop an M2 nut on edge down each of the Split Gear **Top**'s three empty strake slots and push it
-    outward into the trap on the slot's outer face, past its crush ribs. From outside the Top's Ø37 body,
-    thread an M2 × 3 mm set screw (ISO 4026) into each nut with a 0.9 mm hex key until its point clears
-    the slot. Push a 25 mm CF strake into each slot to the slot's end, then turn its screw in until the
-    strake cannot be pulled out. No glue. The three slots are cut from that part's base at 90°, 210° and
-    330° and run up to z 8.000. The Split Gear Bottom carries no slot
-    ([DC-11(e)](009-Design-Completion.md#procurement-data)).
+    outward into the trap on the slot's outer face, past its crush ribs. Push a 25 mm CF strake into each
+    slot to the slot's end. Slide the Rotate Code Disk (`#710-004`) onto the Top's Ø37 body from the base,
+    plate first, until the plate stops on the Top's collar, its three tabs over the three screw holes beside
+    the slots. With a 0.9 mm hex key drive an M2 × 4 mm set screw (ISO 4026) through each tab's pilot,
+    cutting its thread there, and on through the Top into the nut, until the strake cannot be pulled out.
+    The three screws pinch the strakes and clock and hold the disk. No glue. The three slots are cut from
+    that part's base at 90°, 210° and 330° and run up to z 8.000. The Split Gear Bottom carries no slot
+    ([DC-11(e)](009-Design-Completion.md#procurement-data)). To take the disk off, unscrew the three
+    screws right out through the tabs.
 12. Press the Diff Gear Shaft into Diff Body B. Through Body B's open −X end, screw the Diff Shaft Cap
     (`#720-008`), land first, onto the thread at the shaft's front end, and snug it on the front 6703's
     inner race with the tips of a pair of needle-nose pliers in its two notches. The cap holds Body B on
@@ -343,6 +348,14 @@ wrist, which does not match `AxisCal` ([DC-12](009-Design-Completion.md#wrist-pu
     bearing on the Split Gear Top's base face. Expect about 0.9 mm of tube still proud of the keeper. The
     elbow has no Diff Keeper: the stainless tube ends in the External Outer Pulley, which clamps it
     ([008.7](#0087-end-arm-hub) step 20).
+22. Set the Split Gear's backlash, before the gear cover goes on. Hold both inputs and rock the Split Gear
+    to feel its backlash; turn it a full revolution and find where the backlash is least. There, turn J5
+    until each of step 8's four screws faces you in turn (above, or to either side; not toward Body A)
+    and drive it ⅛ turn with a 1.5 mm hex key, going round the four, until the backlash just disappears.
+    Each turn of one screw closes about 0.7 mm of backlash at the teeth; the seats stop the spread at
+    0.48 mm. Turn the gear a full revolution: it must not bind anywhere. Do not preload the teeth. After a
+    run-in at working load, check again and re-snug if the backlash has come back
+    ([DC-22](009-Design-Completion.md#fastened-joints)).
 
 ## 008.7 End Arm Hub
 Parts: [007.7](007-Bill-of-Materials.md#0077-end-arm-hub). Nothing is bonded: the Axis Intersection halves

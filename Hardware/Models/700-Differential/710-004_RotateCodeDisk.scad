@@ -1,7 +1,8 @@
 // #710-004 Rotate Code Disk — parametric source (DC-2).
 // Optical encoder disk for J5 ("Rotate", DiffA2): 100 slots read by the
-// Rotate photointerrupter shroud (#825). The hub bore fits over the Split
-// Gear body (Ø37.5 over Ø37). The Ø43-50 annulus is recessed 0.2 mm on the
+// Rotate photointerrupter shroud (#825; in "revised" the gear cover's J5
+// reader, which replaces it). The hub bore fits over the Split Gear body
+// (Ø37.5 over Ø37; Ø37.3 in "revised"). The Ø43-50 annulus is recessed 0.2 mm on the
 // underside so the slot web is thin where the beam crosses it.
 //
 // The slots are milled from the top face down to the recess floor, not
@@ -49,15 +50,42 @@
 
 include <diff_params.scad>
 
+// MOUNTING ("revised", 004.1 row 24). As measured, nothing held this disk: its
+// bore cleared the Split Gear Top's Ø37 body by 0.25 a side, it could turn
+// freely, and it was free 5 mm toward the tool. In "revised" it is placed the
+// other way up (diff_assembly.scad turns it 180 deg about y), its z = 0 face
+// on the Top's collar and its hub toward the tool, over the Top's three strake
+// pinch screws. Three tabs carry the hub on over those screws, each with an M2
+// tap pilot, and each pinch screw is driven through its tab's pilot on its way
+// in, cutting its own thread there: the three clock the disk with no play and
+// hold it along the axis. The disk is unloaded, so a tap pilot may hold it
+// (joint-design, rung 8). The tabs stand at STRAKE_ANG in this frame, and
+// the turn about y maps that set onto itself (a -> 180 - a), so they land on
+// the strakes. The bore is a slip over the Top's body, which centres the disk
+// (0.25 a side read up to 0.6 deg once a turn at the beam), and the hub's
+// outside, r 20.0, is what the J5 reader's arc (r 20.5 on #825) clears by RUN.
+//
+// Its plate stays in the plane it had (split z 4..5): the collar's face came
+// down to it (diff_params.scad, CODE DISK).
+
 /* [Hidden] */
 SLOTS        = 100;     // J5 encoder slot count
 DISK_OD      = 52.5;    // disk outside diameter
 DISK_H       = 1.0;     // disk thickness
-HUB_OD       = 40.2;    // hub outside diameter
+HUB_OD       = config == "previous" ? 40.2 : 40.0;   // hub outside diameter
 HUB_H        = 3.0;     // hub height (from the disk base)
-BORE_D       = 37.5;    // center bore (over the Split Gear body). It already
-                        //   clears 710-001's Ø37 by 0.25 a side, more than
-                        //   SLIP, so it takes no print-fit clearance
+BORE_D       = config == "previous" ? 37.5 : fit_bore(TOP_BODY_D, SLIP);   // over the Top's Ø37 body
+TAB_H        = 4.0;     // "revised": the tabs carry the hub this far from the disk base
+TAB_W        = 6.0;     // their width, across the pilot
+PIN_Z        = CODE_DISK_FACE - PINCH_Z;   // the pilots' axis: the pinch screws', from the disk base
+PIN_D        = fastener_tap_d("M2");       // the strake pinch's M2 cuts its thread here
+assert(config == "previous" || TAB_H - PIN_Z - PIN_D / 2 >= JOINT_MIN_WALL,
+       str("a tab leaves ", TAB_H - PIN_Z - PIN_D / 2, " past its pilot"));
+assert(config == "previous" || TAB_W / 2 - PIN_D / 2 >= JOINT_MIN_WALL, "a tab is too narrow for its pilot");
+assert(config == "previous" || PIN_Z - PIN_D / 2 > DISK_H, "the pilot runs into the plate");
+// The hub's bore and outside radii, for diff_assembly.scad, which asserts each pinch screw's end
+// stands inside its tab.
+function code_disk_hub_r() = [BORE_D / 2, HUB_OD / 2];
 RECESS       = [43.0, 50.0, 0.2];   // underside recess annulus [ID, OD, depth]
 SLOT_SPAN    = [42.0, 51.0];        // slot radial span [inner Ø, outer Ø]
 SLOT_W       = 0.7;     // slot width (beam opening)
@@ -65,6 +93,15 @@ SLOT_W       = 0.7;     // slot width (beam opening)
 // The slots stand on the recess floor, so they share its depth rather than
 // carrying a second copy of that number.
 SLOT_FLOOR   = RECESS[2];
+
+// The three tabs, the hub's own ring carried on to TAB_H over each pinch screw
+// (the bore is cut through them with the hub's), and their M2 tap pilots.
+module tabs() for (a = STRAKE_ANG) zrot(a) intersection() {
+    up(HUB_H - epsilon) cyl(d=HUB_OD, h=TAB_H - HUB_H + epsilon, anchor=BOTTOM);
+    translate([0, -TAB_W / 2, 0]) cube([HUB_OD, TAB_W, TAB_H + 1]);
+}
+module pilots() for (a = STRAKE_ANG) zrot(a) up(PIN_Z) translate([BORE_D / 2 - 1, 0, 0]) yrot(90)
+    cyl(d=PIN_D, h=HUB_OD / 2 - BORE_D / 2 + 2, anchor=BOTTOM, $fn=32);
 
 module rotate_code_disk() {
     slot_len = (SLOT_SPAN[1] - SLOT_SPAN[0]) / 2;
@@ -77,8 +114,10 @@ module rotate_code_disk() {
         union() {
             cyl(d=DISK_OD, h=DISK_H, anchor=BOTTOM);
             cyl(d=HUB_OD, h=HUB_H, anchor=BOTTOM);
+            if (config != "previous") tabs();
         }
-        down(epsilon) cyl(d=BORE_D, h=HUB_H + 2*epsilon, anchor=BOTTOM);
+        down(epsilon) cyl(d=BORE_D, h=TAB_H + 2*epsilon, anchor=BOTTOM);
+        if (config != "previous") pilots();
         down(epsilon)
             tube(id=RECESS[0], od=RECESS[1], h=RECESS[2] + epsilon,
                  anchor=BOTTOM);
