@@ -123,6 +123,20 @@ assert(config == "previous" || (CAP_END < Z0 && CAP_FACE > Z0),
 assert(cap_thread_wall() >= JOINT_MIN_WALL,
        str("the cap's thread leaves ", cap_thread_wall(), " round the MR128 seat"));
 
+// THE LOCK'S DIMPLE ("revised"; diff_params.scad, SHAFT LOCK). #720-004's
+// cone-point screw seats here, on a band tooth's crest at SHAFT_LOCK_ANG:
+// a counterbore through the tooth to the root, then a 90 deg cone in the
+// solid below it. The band's tooth opposite is left off (band_spline_2d()),
+// so the ring meets the dimple at one angle only.
+module lock_dimple() zrot(SHAFT_LOCK_ANG) up(SHAFT_LOCK_Z) right(BAND_TIP_D / 2)
+    set_screw_dimple(SHAFT_LOCK_SIZE, SHAFT_LOCK_CLEAR_DEPTH, SHAFT_LOCK_CONE);
+LOCK_DIMPLE_EDGE = fastener_clear_d(SHAFT_LOCK_SIZE) / 2;
+assert(config == "previous" || shaft_lock_dimple_floor_r() - BORE_D / 2 >= JOINT_MIN_WALL,
+       str("the lock's dimple leaves ", shaft_lock_dimple_floor_r() - BORE_D / 2, " to the bore"));
+assert(config == "previous"
+       || min(SHAFT_LOCK_Z - LOCK_DIMPLE_EDGE - BAND_Z[0], BAND_Z[1] - SHAFT_LOCK_Z - LOCK_DIMPLE_EDGE) >= JOINT_MIN_WALL,
+       "the lock's dimple reaches an end of the band");
+
 // Where the shared crown's apex sits on this shaft's own axis. Measured
 // directly on this part's mesh: the top-land (face) cone fitted from
 // eight consecutive one-degree-apart sections (y 14.5..18.5, scadmesh
@@ -388,7 +402,7 @@ module diff_gear_shaft() {
                 cyl(d=D6705_D, h=D25_TOP - D27_TOP + epsilon, anchor=BOTTOM);
             up(D25_TOP - epsilon)
                 linear_extrude(PULLEY_TOP - D25_TOP + 2*epsilon)
-                    band_teeth_2d();
+                    band_spline_2d();
             up(PULLEY_TOP) cyl(d=COLLAR_D, h=D25B_TOP - PULLEY_TOP, anchor=BOTTOM);
             up(D25B_TOP - epsilon)
                 cyl(d=D19_D, h=D19B_TOP - D25B_TOP + epsilon, anchor=BOTTOM);
@@ -399,6 +413,7 @@ module diff_gear_shaft() {
         up(END_Z - epsilon) cyl(d=SEAT_D, h=front_seat_floor() - END_Z + epsilon, anchor=BOTTOM);
         up(Z1 - SEAT_REAR) cyl(d=SEAT_D, h=SEAT_REAR + epsilon, anchor=BOTTOM);
         if (wall_holes) wall_hole_cuts();
+        if (config != "previous") lock_dimple();
     }
 }
 

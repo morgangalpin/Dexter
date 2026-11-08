@@ -227,16 +227,16 @@
 
     {"kind": "counts", "id": "counts-revised",
      "after": ["render-revised-720-003", "render-revised-720-004", "render-revised-720-001"],
-     "note": "The DC-12 tooth counts on the revised renders: 40T to 80T at the wrist. The shaft's band stays 40T as the spline #720-004 is keyed on. The elbow's 108T External pulleys are counted in 400-EndArm/render.json.",
+     "note": "The DC-12 tooth counts on the revised renders: 40T to 80T at the wrist. The shaft's band is the 40T spline #720-004 is keyed on, less its master tooth (diff_params.scad, SHAFT LOCK), so it and the ring's bore count 39. The ring is sliced at z 2.5, clear of the lock screw's opening at mid-ring. The elbow's 108T External pulleys are counted in 400-EndArm/render.json.",
      "items": [
        {"label": "720-003 80T GT2 (revised)", "stl": "out/revised/720-003.stl",
         "args": ["--band", "24.3,25.3", "--slice-at", "23.5", "--center", "0,0"], "key": "radius_peaks", "expect": 80},
        {"label": "720-004 80T GT2 (revised)", "stl": "out/revised/720-004.stl",
-        "args": ["--band", "24.3,25.3", "--slice-at", "4.0", "--center", "0,0"], "key": "radius_peaks", "expect": 80},
-       {"label": "720-004 40T spline bore (revised)", "stl": "out/revised/720-004.stl",
-        "args": ["--band", "11.5,12.8", "--slice-at", "4.0", "--center", "0,0"], "key": "radius_peaks", "expect": 40},
-       {"label": "720-001 40T band (revised)", "stl": "out/revised/720-001.stl",
-        "args": ["--axis", "y", "--band", "11.5,12.7", "--slice-at", "36.0", "--center", "0,0"], "key": "radius_peaks", "expect": 40}
+        "args": ["--band", "24.3,25.3", "--slice-at", "2.5", "--center", "0,0"], "key": "radius_peaks", "expect": 80},
+       {"label": "720-004 spline bore, 39 + the master (revised)", "stl": "out/revised/720-004.stl",
+        "args": ["--band", "11.5,12.8", "--slice-at", "2.5", "--center", "0,0"], "key": "radius_peaks", "expect": 39},
+       {"label": "720-001 band, 39 + the master (revised)", "stl": "out/revised/720-001.stl",
+        "args": ["--axis", "y", "--band", "11.5,12.7", "--slice-at", "36.0", "--center", "0,0"], "key": "radius_peaks", "expect": 39}
      ]},
 
     {"kind": "extents", "id": "extent-730-001-previous", "part": "730-001", "config": "previous", "after": ["dist-730-001"],
