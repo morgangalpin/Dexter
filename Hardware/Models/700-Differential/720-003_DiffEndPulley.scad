@@ -119,30 +119,56 @@ function rim_shift(p) =
 
 PROFILE = [for (p = BODY_PROFILE) rim_shift(p)];
 
-// THE ROD JOINT ("revised", 004.1 row 26). No epoxy. The rod's torque goes
-// into ROD_KEY_N printed lugs (diff_params.scad's rod_key_lugs()) riding in
-// slots sawn in the rod's end, LUG_L up from the bottom face. The hub grows
-// HUB_H up from the top face, a Ø10.4 body chamfered to a tip on the rear
-// MR128's inner ring alone, as the Diff Gear Axle's boss is on the front one:
-// the rod is then held between the two MR128s' inner rings by the two
-// #720-007 collars, this one's under the bottom face. HUB_H is the span from
-// this top face to the rear MR128's face as diff_assembly.scad places both,
-// and that file asserts it.
+// THE ROD JOINT ("revised", 004.1 row 26; diff_params.scad, ROD PINS). No
+// epoxy. The hub grows HUB_H up from the top face, a Ø10.4 body chamfered to a
+// tip on the rear MR128's inner ring alone, as the Diff Gear Axle's boss is on
+// the front one. The rod's pinned axle holds the front MR128, and the #720-007
+// collar under this part's bottom face pulls the hub onto the rear one. HUB_H
+// is the span from this top face to the rear MR128's face as diff_assembly.scad
+// places both, and that file asserts it.
+//
+// The rod's torque goes into three rod pins at ROD_PIN_PULLEY_Z, their traps
+// open to the bottom face, which in "revised" is filled flat out to the
+// shoulder's edge (FLAT_R) for the collar to seat on. The collar's two V-dogs
+// seat in V-notches cut there (diff_params.scad, ROD_DOG_*). The glue lobes and
+// the Ø4 web slots go, and three WINDOWs, one outboard of each pin, run right
+// through the web: an L-key's short arm lies radial in one, its tip in the
+// screw's socket, and its long arm comes out through the bottom face. The
+// window's outer end stands WINDOW_RIM_WALL inside the belt's root, the wall
+// the belt's pressure bends across the window's width.
 HUB_H       = config == "previous" ? 0 : 5.6879;
 HUB_BODY_R  = 5.200;
 HUB_TIP_R   = inner_shoulder_d(BRG_MR128) / 2;
-LUG_Z0      = 0.600;    // clear of the boss's R0.5 roundover at the bottom face
-LUG_L       = 14.000;
 Z_TOP       = Z1 + HUB_H;   // the hub's tip in "revised"; Z1 in "previous"
+ROD_R       = fit_bore(CF_ROD_D, PRESS) / 2;
+SHOULDER    = BODY_PROFILE[14];   // the boss shoulder's edge, where the web fillet starts
+FLAT_R      = SHOULDER.x;
+assert(SHOULDER == [9.134, 18.500], "the profile's shoulder point has moved");
+WINDOW_W    = 7.0;
+WINDOW_R0   = 8.6;
+WINDOW_RIM_WALL = 1.9;
+WINDOW_R1   = PULLEY_ROOT_D / 2 - WINDOW_RIM_WALL;
+PIN_Z       = Z0 + ROD_PIN_PULLEY_Z;
+// The walls round each pin: its nut's backing wall beside the screw's slot,
+// out to the window's round end; and the trap's closed end under the top face.
+function pin_backing_wall() = let(c = WINDOW_R0 + WINDOW_W / 2, y = fastener_clear_d(ROD_PIN_SIZE) / 2)
+    c - sqrt(pow(WINDOW_W / 2, 2) - y * y) - ROD_R - screw_nut_slot_nut_x(ROD_PIN_SIZE);
+function pin_top_wall() = Z1 - PIN_Z - screw_nut_slot_top(ROD_PIN_SIZE);
+if (config != "previous") {
+    assert(pin_backing_wall() >= JOINT_MIN_WALL, str("the rod pin's nut is backed by ", pin_backing_wall()));
+    assert(pin_top_wall() >= JOINT_MIN_WALL, str("the rod pin's trap leaves ", pin_top_wall(), " under the top face"));
+    assert(WINDOW_R0 < ROD_R + screw_nut_slot_end(ROD_PIN_SIZE, ROD_PIN_L), "the pulley's window does not open onto the screw's slot");
+    for (a = ROD_DOG_ANG, b = ROD_PIN_PULLEY_ANG) assert(abs(((a - b) % 360 + 540) % 360 - 180) >= 45,
+        str("the collar's notch at ", a, " deg runs into the pin at ", b));
+}
+echo(pulley_pin_walls = [JOINT_MIN_WALL, pin_backing_wall(), pin_top_wall(), WINDOW_RIM_WALL]);
 HUB_PROFILE = [
-    [fit_bore(CF_ROD_D, PRESS) / 2, Z1 - epsilon],
+    [ROD_R, Z1 - epsilon],
     [HUB_BODY_R, Z1 - epsilon],
     [HUB_BODY_R, Z_TOP - (HUB_BODY_R - HUB_TIP_R)],
     [HUB_TIP_R, Z_TOP],
-    [fit_bore(CF_ROD_D, PRESS) / 2, Z_TOP],
+    [ROD_R, Z_TOP],
 ];
-assert(config == "previous" || LUG_Z0 + LUG_L < Z_TOP - Z0, "the lugs run out of the bore");
-function end_pulley_lugs() = [LUG_Z0, LUG_Z0 + LUG_L];   // from the bottom face
 
 // The part's extent in the reference frame, for the assembly.
 function end_pulley_box_ref() =
@@ -666,6 +692,7 @@ BORE_LOBED = [
 module pulley_body() {
     rotate_extrude() polygon(PROFILE);
     if (HUB_H > 0) rotate_extrude() polygon(HUB_PROFILE);
+    if (config != "previous") up(Z0) cyl(r = FLAT_R, h = SHOULDER.y - Z0 + JOINT_LAP, anchor = BOTTOM);
 }
 
 // The GT2 band. At the measured 40T: one measured pitch sector, closed through
@@ -682,21 +709,38 @@ module tooth_band() {
 }
 
 // Everything cut away, in the same reference coordinates as the body: the Ø8
-// rod bore over the full height, the three glue lobes (the measured lobed
-// section clipped by its 45-degree entry cone), and the three web slots,
-// which run right through. In "previous" the rod is epoxied in; in "revised"
-// its bore takes the PRESS clearance (diff_params.scad), the profile's own Ø8
-// wall then lies inside the cut, and the bore runs on up through the hub.
+// rod bore over the full height, then in "previous" the three glue lobes (the
+// measured lobed section clipped by its 45-degree entry cone) and the three
+// web slots, which run right through; in "revised" the pins' traps, the
+// windows and the collar's notches. In "previous" the rod is epoxied in; in
+// "revised" its bore takes the PRESS clearance (diff_params.scad), the
+// profile's own Ø8 wall then lies inside the cut, and the bore runs on up
+// through the hub.
 module pulley_cuts() {
     h = Z1 - Z0 + 2*epsilon;
-    up(Z0 - epsilon) cyl(d = fit_bore(CF_ROD_D, PRESS), h = Z_TOP - Z0 + 2*epsilon, anchor = BOTTOM);
-    intersection() {
-        up(Z0 - epsilon) linear_extrude(h) polygon(BORE_LOBED);
-        up(LOBE_APEX_Z) cyl(r1 = 0, r2 = Z1 + epsilon - LOBE_APEX_Z,
-                            h = Z1 + epsilon - LOBE_APEX_Z, anchor = BOTTOM);
+    up(Z0 - epsilon) cyl(r = ROD_R, h = Z_TOP - Z0 + 2*epsilon, anchor = BOTTOM);
+    if (config == "previous") {
+        intersection() {
+            up(Z0 - epsilon) linear_extrude(h) polygon(BORE_LOBED);
+            up(LOBE_APEX_Z) cyl(r1 = 0, r2 = Z1 + epsilon - LOBE_APEX_Z,
+                                h = Z1 + epsilon - LOBE_APEX_Z, anchor = BOTTOM);
+        }
+        zrot_copies(n = 3) up(Z0 - epsilon) linear_extrude(h) polygon(WEB_SLOT);
+    } else {
+        for (a = ROD_PIN_PULLEY_ANG) zrot(a) {
+            up(PIN_Z) rod_pin_trap(ROD_R, ROD_PIN_PULLEY_Z, [0, 0, -1]);
+            up(Z0 - epsilon) linear_extrude(h) pulley_window_2d();
+        }
+        for (a = ROD_DOG_ANG) zrot(a) up(Z0) rod_dog_vee(ROD_R - 0.5, FLAT_R + 0.5, ROD_DOG_H);
     }
-    zrot_copies(n = 3) up(Z0 - epsilon) linear_extrude(h) polygon(WEB_SLOT);
 }
+module pulley_window_2d() hull() for (r = [WINDOW_R0, WINDOW_R1] + [1, -1] * WINDOW_W / 2)
+    translate([r, 0]) circle(d = WINDOW_W);
+
+// The pins, tightened, in the part's based frame (diff_end_pulley()'s); and
+// their holes in the rod, elongated along it.
+module end_pulley_pin_hardware() for (a = ROD_PIN_PULLEY_ANG) zrot(a) up(ROD_PIN_PULLEY_Z) rod_pin_hardware(ROD_R);
+module end_pulley_rod_holes() for (a = ROD_PIN_PULLEY_ANG) zrot(a) up(ROD_PIN_PULLEY_Z) rod_pin_hole(ROD_PIN_SLACK);
 
 // The part in the reference mesh's coordinates.
 module diff_end_pulley_ref() {
@@ -704,7 +748,6 @@ module diff_end_pulley_ref() {
         union() { pulley_body(); tooth_band(); }
         pulley_cuts();
     }
-    if (config != "previous") rod_key_lugs(Z0 + LUG_Z0, Z0 + LUG_Z0 + LUG_L);
 }
 
 // The part based at the origin, which is what the assembly places.
