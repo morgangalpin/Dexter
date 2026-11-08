@@ -1832,7 +1832,7 @@ anything version 3 does not independently specify
   are cone points in offset seats: tightening them turns the halves apart to take up the bevel backlash,
   set once the gear is meshed ([008.6](specs/008-Assembly.md#0086-differential) step 22). The Rotate Code
   Disk, which nothing held, is flipped, and the three strake-pinch screws, now M2 × 4, pass through its
-  tabs to clock and hold it; the Top's collar moves 2 mm toward the base. `#720-004` is held by an M2
+  tabs to clock and hold it; the Top's collar face moves 0.5 mm toward the base, and the disk's plate stands 1.5 mm toward the gear from the plane it had, making room for the gear cover's J5 reader. `#720-004` is held by an M2
   cone-point set screw seated in a dimple in the band, put in through an opening in its teeth, which the
   flat-point screw could not pass; a master tooth on the band clocks it. The CF rod's sawn slots and the
   parts' lugs are gone: the End Pulley (3) and the Diff Gear Axle (4) are pinned to the rod by M3
