@@ -85,7 +85,7 @@
 // boss is 2.35 round it. Asserted below. The skin between B1's body run and
 // R_IN2 is 0.43 in "revised" (0.56 in the reference): B1 must stay on the
 // slot track's radius and R_IN2 on the collar's running clearance, so it is
-// recorded rather than asserted (specs/009, DC-sensors-3).
+// recorded rather than asserted (specs/009, DC-22).
 
 include <../joints.scad>     // the fastener library; it includes print_fit.scad
 include <photo_shroud.scad>

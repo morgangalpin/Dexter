@@ -7,7 +7,7 @@
 // photointerrupter packages (C-704 / C-705), each under one of #824's beam
 // bores across Body B's slotted rim; the Ø4.598 D-hole takes the package's
 // flange, its flat keying the flange's, and the Ø3.194 its body. An earlier
-// reading took them for M3 screw holes (DC-B5-4, closed in CR-3A21).
+// reading took them for M3 screw holes (specs/009 DC-22, closed in CR-3A21).
 //
 // This file is a recreation of 730-001_DiffBodyA.stl, not an authored
 // redesign: it is gated on `scadmesh dist` +/-0.15 mm in both directions,

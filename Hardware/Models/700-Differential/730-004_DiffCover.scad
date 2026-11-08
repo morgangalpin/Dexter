@@ -127,7 +127,7 @@ CAP_Z = TOP_COLLAR_R + RUN;
 // The beams' angles about J5 from +Y toward +Z, as #825 B's HD mesh has them
 // (Reference/meshes/800-Harness/825_PhotointerrupterShroudRotate_B.stl).
 READER_ANG = [-8.150, 7.560];
-// The Tool Interface's lobes (assumed, DC-split-3: not modelled) turn with J5
+// The Tool Interface's lobes (assumed, specs/009 DC-22: not modelled) turn with J5
 // out to TI_LOBE_R. The +X packages' legs leave their base straight toward the
 // tool and must clear that sweep by RUN, so the beams stand out at READER_R.
 TI_LOBE_R  = 23.650;
