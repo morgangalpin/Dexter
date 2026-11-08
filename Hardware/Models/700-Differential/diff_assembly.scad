@@ -377,7 +377,7 @@ module in_axle() {
 // file's own top-level call and three of those carry a placement: 720-001 is
 // exported in the reference's Y-up orientation, 720-003 in the reference's
 // z, PULLEY_REF_Z0 above its module's base, and 720-004 based at z = 0 for
-// printing, BAND_Z[0] below its module's frame. Undoing each here is what lets
+// printing, SHAFT_RING_Z[0] below its module's frame. Undoing each here is what lets
 // every placement above be written once and mean the same thing either way.
 // ---------------------------------------------------------------------------
 module part(id) {
@@ -387,7 +387,7 @@ module part(id) {
         else if (id == "720-003")
             down(PULLEY_REF_Z0) import("out/asm/720-003.stl", convexity = 10);
         else if (id == "720-004")
-            up(BAND_Z[0]) import("out/asm/720-004.stl", convexity = 10);
+            up(SHAFT_RING_Z[0]) import("out/asm/720-004.stl", convexity = 10);
         else
             import(str("out/asm/", id, ".stl"), convexity = 10);
     }
