@@ -4,12 +4,20 @@
 // (Diff Body B)'s rim (specs/004 § Differential interface), so there is no
 // disk part: the rim runs in the channel under this shroud's body. Two
 // pegs stand below the shroud and locate it in #730-001 (Diff Body A)'s two
-// pin holes, PIN_POS; their holes take #19 nails.
+// pin holes, PIN_POS; in "previous" their holes take #19 nails.
+//
+// This shroud holds J4's upper two T-1 packages; Body A holds the lower two,
+// in seats under B1 that it places by angle_shroud_beams() below.
 //
 //   config = "previous" — faithful recreation of the reference mesh
 //                         (../Reference/meshes/800-Harness/).
 //   config = "revised"  — the T-1 package seats opened by FIT_PRESS and the
-//                         pegs narrowed by FIT_SLIP; see FITS.
+//                         pegs narrowed by FIT_SLIP; see FITS. The nails go:
+//                         two M2 x 10 socket-head screws (S1) hold the
+//                         shroud down, each through a boss on the foot into
+//                         an M2 nut in a side-slot trap in Body A's arm
+//                         (CR-3A21; specs/004.1). L1 and L3's inner radius
+//                         opens to the running clearance off Body B's rim.
 //
 // FRAME. The reference's own. The rim's axis is parallel to z, through
 // (x 12.05, y 0); r below is the radius about it. The shroud is a band that
@@ -34,6 +42,9 @@
 //     P1  pegs                 at (-20.581, +-4.0): 45 deg chamfer Ø3.0
 //                              to Ø4.0, then Ø4.0                            -2.5 .. 0
 //     N1  nail holes           Ø1.0 through each peg and the foot            -2.5 .. 1.1
+//                              ("previous" only)
+//     S1  screw bosses         "revised" only: r 3.5 at (-20.76, +-8.5),
+//                              the M2 clearance hole through each          0 .. 3.0
 //     B1  beam bores           at (-12.986, +-8.711) on r 26.5, along z; the
 //                              frame's x points in at the rim's axis (the
 //                              flat's normal is radial, at +-19.2 deg to x):
@@ -56,12 +67,27 @@
 //     Ø4.0 round of the counterbore is clearance round the flange
 //     (photo_shroud.scad) and keeps its size. The aperture (slit, cone start
 //     Ø2.7) is optics, not a fit.
-//   - N1 Ø1.0 takes a #19 nail (Ø1.07): an intended drive fit, kept.
+//   - N1 Ø1.0 takes a #19 nail (Ø1.07): an intended drive fit ("previous").
 //   - P1 locates in #730-001's Ø3.99 pin holes (PIN in
 //     ../700-Differential/730-001_DiffBodyA.scad), printed against printed:
 //     FIT_SLIP in "revised", Ø3.69, its 45 deg lead-in kept 0.5 deep.
+//   - S1's hole is joints.scad's M2 clearance (FIT_SLIP). Body A's nut trap
+//     closes the joint; its grip is the boss (BOSS_TOP) and Body A from its
+//     top face down to the nut (730-001's SHROUD_NUT_TOP).
+//   - L1 and L3's inner radius R_IN1 stands FIT_RUN off Body B's rim (r
+//     29.4925), which turns under it. Body A seats this frame 0.010 off the
+//     rim's axis (AXIS against angle_shroud_at() in 730-001), so R_IN1 is
+//     the rim, the running clearance and that offset, rounded up.
+//   - L4 .. L6's inner radius R_IN2 stands FIT_RUN off Body B's r 24.000
+//     collar (730-002's COLLAR), which turns inside it, with the same offset.
+//
+// WALLS. S1's hole leaves 1.5 to P1's peg and 2.7 to the rim channel; the
+// boss is 2.35 round it. Asserted below. The skin between B1's body run and
+// R_IN2 is 0.43 in "revised" (0.56 in the reference): B1 must stay on the
+// slot track's radius and R_IN2 on the collar's running clearance, so it is
+// recorded rather than asserted (specs/009, DC-sensors-3).
 
-include <../print_fit.scad>
+include <../joints.scad>     // the fastener library; it includes print_fit.scad
 include <photo_shroud.scad>
 
 /* [Configuration] */
@@ -74,8 +100,8 @@ layer = "part"; // [part, l1, l2, l3, l4, l5, l6]
 $fn = 96;
 LAP     = 0.005;
 AXIS    = [12.050, 0];                // the rim's axis, parallel to z
-R_IN1   = 29.950;                     // L1, L3
-R_IN2   = 24.440;                     // L4 .. L6
+R_IN1   = config == "previous" ? 29.950 : 30.010;   // L1, L3; see FITS
+R_IN2   = config == "previous" ? 24.440 : 24.520;   // L4 .. L6; see FITS
 R_OUT   = 31.650;                     // L3, L4, L5 base
 R_CONE  = 32.640;                     // L2 base
 R_TOP   = 29.900;                     // L6
@@ -98,6 +124,38 @@ BEAM    = [[2.4, 3.053, "slit", 2.7, 0.5],
            [3.371, 3.5, "cone", 2.94, fit_bore(T1_BODY_D, BEAM_SEATS)],
            [3.5, 6.0, "round", fit_bore(T1_BODY_D, BEAM_SEATS)],
            [6.0, 7.6, "flat", 4.0, 1.5 + BEAM_SEATS]];
+
+// S1, "revised": the hold-down screws, M2 x 10 socket heads, each through a
+// boss on the foot into Body A, which traps the nut.
+BOLT_SIZE = "M2";
+BOLT_L    = 10;
+BOLT_AT   = [-20.760, 8.500];         // in this frame, mirrored to -y
+BOSS_R    = 3.500;
+BOSS_TOP  = 3.000;                    // the screw head's seat, over the foot's underside
+BOLT_GRIP = BOLT_L - nut_trap_depth(BOLT_SIZE);   // the boss and Body A to the nut: the tip lands on the trap's floor
+RIM_R     = 29.4925;                  // #730-002's RIM_OD, which turns in L1 .. L3
+COLLAR_R  = 24.000;                  // #730-002's COLLAR, which turns inside L4 .. L6
+
+// What Body A (#730-001) and the assembly read: the pegs' axis, the beam
+// bores' axes, and the screws, each in this frame, whose z = 0 sits on Body
+// A's top face.
+function angle_shroud_peg_at()   = PEG_AT;
+function angle_shroud_beams()    = [for (s = [-1, 1]) [BORE_AT[0], s * BORE_AT.y]];
+function angle_shroud_bolts()    = [for (s = [-1, 1]) [BOLT_AT[0], s * BOLT_AT.y]];
+function angle_shroud_bolt()     = [BOLT_SIZE, BOLT_L, BOSS_TOP, BOLT_GRIP];
+
+// Walls S1 leaves, and the rim's running clearance (with Body A's 0.010 seat
+// offset off AXIS).
+S1_CLEAR_R = fastener_clear_d(BOLT_SIZE) / 2;
+assert(config == "previous" || norm(BOLT_AT - [PEG_AT[0], PEG_AT.y]) - S1_CLEAR_R - PEG_D / 2 >= JOINT_MIN_WALL,
+       "S1's hole is too close to P1's peg");
+assert(config == "previous" || norm(BOLT_AT - AXIS) - S1_CLEAR_R - R_IN1 >= JOINT_MIN_WALL,
+       "S1's hole is too close to the rim channel");
+assert(config == "previous" || BOSS_R - S1_CLEAR_R >= JOINT_MIN_WALL, "S1's boss is too thin");
+assert(config == "previous" || R_IN1 - 0.010 - RIM_R >= FIT_RUN, "L1 rubs Body B's rim");
+assert(config == "previous" || R_IN2 - 0.010 - COLLAR_R >= FIT_RUN, "L4 rubs Body B's collar");
+assert(config == "previous" || norm(BOLT_AT - AXIS) - fastener_head_d(BOLT_SIZE) / 2 >= R_OUT,
+       "S1's head lands on L4");
 
 module rim_circle(r) translate(AXIS) circle(r = r, $fn = 720);
 
@@ -163,11 +221,25 @@ module beams() for (s = [-1, 1]) {
 module nails() for (s = [-1, 1])
     stepped_hole([PEG_AT[0], s * PEG_AT.y], [[PEG_Z[0] - 0.1, 1.1, NAIL_D]], $fn = 48);
 
+// S1: a boss on the foot over each screw, and the screw's clearance hole
+// through it and on below the foot, into Body A's hole.
+module bosses() for (b = angle_shroud_bolts()) translate([b[0], b[1], 0])
+    cylinder(h = BOSS_TOP, r = BOSS_R);
+module bolt_holes() for (b = angle_shroud_bolts()) translate([b[0], b[1], BOSS_TOP])
+    bolt_hole(BOLT_SIZE, BOSS_TOP + 1, $fn = 48);
+
 module shroud_angle() difference() {
-    union() { layers(); pegs(); }
+    union() { layers(); pegs(); if (config != "previous") bosses(); }
     beams();
-    nails();
+    if (config == "previous") nails(); else bolt_holes();
 }
+
+// The hold-down screws and their nuts as they sit, for the assembly's clash
+// check: each head on its boss, each nut on its trap's top face in Body A,
+// turned as 730-001 turns the trap (its side slot outboard).
+module angle_shroud_hardware() for (b = angle_shroud_bolts())
+    translate([b[0], b[1], BOSS_TOP]) rotate([0, 0, b[1] > 0 ? 90 : -90])
+        bolted_joint_hardware(BOLT_SIZE, BOLT_GRIP, BOLT_L, ribbed = false, $fn = 24);
 
 if (layer == "l1") foot_section_2d(100);
 else if (layer == "l2") foot_section_2d(R_CONE);

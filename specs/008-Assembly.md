@@ -277,7 +277,13 @@ a physical build until the DC-9 checklist passes. `config="previous"` nets the p
 wrist, which does not match `AxisCal` ([DC-12](009-Design-Completion.md#wrist-pulley-rework)). The former `710-002` scale defect is resolved
 ([DC-11(f)](009-Design-Completion.md#procurement-data)).
 
-1. Insert one 6705 and one 6703 bearing into Diff Body A; press to seat.
+1. Insert one 6705 and one 6703 bearing into Diff Body A; press to seat. Then fit J4's lower two T-1
+   packages, an emitter (C-704) and a detector (C-705), in Body A's two seats beside the arm, lens up:
+   bend each package's legs out at a right angle just under its flange, toward the arm's side face,
+   set it in through the pulley chamber's +X window, and push it up into its seat until the flange
+   bottoms, its flat against the seat's flat and its legs lying in the groove that runs out under the
+   plate's edge. They go in before step 13 puts the pulley in the chamber, which then covers them; to
+   change one, take Body B out first.
 2. Insert one 6703 into the End Arm Hub; press to seat.
 3. Insert 2× 6703 into Diff Body B (one each side); press to seat.
 4. Insert 2× MR128 into the Diff Gear Shaft (one each end); press each to its seat's floor. The front seat
@@ -387,6 +393,12 @@ wrist, which does not match `AxisCal` ([DC-12](009-Design-Completion.md#wrist-pu
     0.48 mm. Turn the gear a full revolution: it must not bind anywhere. Do not preload the teeth. After a
     run-in at working load, check again and re-snug if the backlash has come back
     ([DC-22](009-Design-Completion.md#fastened-joints)).
+23. Fit J4's angle shroud (`#824`). Push an M2 nut into each of the two side slots in Diff Body A's arm
+    face, one each side, past the slot's crush ribs, until it seats. Press J4's upper two T-1 packages
+    into the shroud's bores, lens down, their flats on the bores' flats. Set the shroud over Body B's
+    rim, its two pegs in Body A's pin holes, and drive an M2 × 10 mm socket-head screw down through each
+    of its two bosses into its nut with a 1.5 mm hex key, from above, to snug. No nails. To take the
+    shroud off, back both screws out; the nuts stay in their slots.
 
 ## 008.7 End Arm Hub
 Parts: [007.7](007-Bill-of-Materials.md#0077-end-arm-hub). Nothing is bonded: the Axis Intersection halves

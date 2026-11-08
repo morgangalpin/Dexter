@@ -235,10 +235,23 @@
        {"label": "bore over the Top's Ø37 body, in a tab", "at": [0.0, 18.5, 3.5], "toward": [0.0, -1.0, 0.0], "fit": "slip"}
      ]},
     {"kind": "probes", "id": "probes-730-001-wide", "part": "730-001 (revised)", "stl": "out/revised/730-001.stl", "after": ["render-revised-730-001"],
-     "note": "The M3 screw's D-shaped clearance holes, Ø4.598 with a flat 1.8 off the axis on the outboard side, are wider than the slip fit, which 007.2 lets them keep: at the +Y screw (x -30, y 8.7), open at the slip clearance off the screw (r 1.5) toward the flat, and material just past the flat. The Ø3.194 hole above it is what the header calls tapped, and the Ø3.99 pins have no named mate, so neither is probed (see the part's header).",
+     "note": "The +Y T-1 seat, on #824's beam axis (-25.026, 8.711): the flange's D-hole, Ø4.598 with its flat 1.8 off the axis on the outboard side, is clearance round the flange and keeps its measured size; open at r 1.64 toward the flat and material just past the flat, in the upper plate (z 17.5). Then the CR-3A21 features: the pass that opens the seat's footprint to the side below the ceiling, the legs' groove in the ceiling with the plate over it, and #824's M2 hold-down joint at (-32.8, 8.5): the nut's trap and its side slot open, the trap's floor solid over the belt band, and the pin hole's floor solid over the trap.",
      "items": [
-       {"label": "screw clearance: open at the slip clearance", "at": [-30.0, 10.35, 10.0], "solid": false},
-       {"label": "screw clearance: flat within 0.35", "at": [-30.0, 10.55, 10.0], "solid": true}
+       {"label": "T-1 flange hole: open toward the flat", "at": [-25.026, 10.35, 17.5], "solid": false},
+       {"label": "T-1 flange hole: flat within 0.04", "at": [-25.026, 10.55, 17.5], "solid": true},
+       {"label": "T-1 pass open to the side, below the ceiling", "at": [-26.0, 10.8, 13.0], "solid": false},
+       {"label": "T-1 legs' groove open", "at": [-25.026, 13.0, 16.5], "solid": false},
+       {"label": "plate over the legs' groove", "at": [-25.026, 13.0, 17.5], "solid": true},
+       {"label": "#824 nut trap open", "at": [-32.8, 8.5, 15.9], "solid": false},
+       {"label": "#824 nut trap's side slot open", "at": [-32.8, 12.0, 15.9], "solid": false},
+       {"label": "#824 nut trap's floor solid", "at": [-32.8, 8.5, 14.5], "solid": true},
+       {"label": "pin hole's floor solid over the trap", "at": [-32.621, 4.0, 18.0], "solid": true}
+     ]},
+    {"kind": "fits", "id": "fits-730-001-t1", "part": "730-001 (revised)", "stl": "out/revised/730-001.stl", "after": ["render-revised-730-001"],
+     "note": "The +Y T-1 seat's body hole on the package's Ø3.0 body (press), and #824's M2 hold-down screw in its clearance hole (slip).",
+     "probes": [
+       {"label": "T-1 body", "at": [-23.526, 8.711, 20.0], "toward": [-1.0, 0.0, 0.0], "fit": "press"},
+       {"label": "#824's M2 screw", "at": [-31.8, 8.5, 19.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"}
      ]},
     {"kind": "fits", "id": "fits-730-001", "part": "730-001 (revised)", "stl": "out/revised/730-001.stl", "after": ["render-revised-730-001"],
      "probes": [
