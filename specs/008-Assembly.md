@@ -36,12 +36,14 @@ flowchart TD
 ```
 
 ## General tools and consumables
-- Threadlocker (e.g. Loctite 243). No adhesive is used ([004.1 § Joint policy](004.1-Joints.md#joint-policy))
+- Threadlocker, medium and low strength ([C-804 and C-811](007.1-Parts-Catalog.md#8-consumables-and-tooling)).
+  No adhesive is used ([004.1 § Joint policy](004.1-Joints.md#joint-policy))
 - Rubber mallet; a short aluminum strake as a bearing drift; bearing/arbor press (for strain-wave flex-spline
   pressing)
 - Wave-generator depth-setting tool (a shop-made depth gauge; confirm form during 008.3)
 - Cordless drill with small chuck (reaming; improvised reamer from cut pin stock), and a 3.2 mm jobber
-  drill for the L3 tube's two holes ([008.1](#0081-tube-spans) step 6)
+  drill for the L3 tube's two holes ([008.1](#0081-tube-spans) step 6), and a 2.1 mm jobber drill for the
+  differential's CF rod ([008.6](#0086-differential) step 16)
 - Soldering iron, solder, heat-shrink, wire strippers
 - Phillips and small flathead screwdrivers (the flathead spins M2 nuts too small for a wrench)
 - **Grounded anti-static wrist strap** whenever handling the FPGA board (present from 008.10 onward)

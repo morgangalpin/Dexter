@@ -123,7 +123,7 @@ PULLEY_FROM_TIP = 6.000;           // the End Pulley's bottom face from the rod'
 // both ways (its boss is on the front MR128). The pulley's are elongated
 // ROD_PIN_SLACK each way along the rod, and the one #720-007 collar, under the
 // pulley, takes up the stack between the two MR128s. The pins' strength
-// against the stall torque is DC-diff-rod-2's (009).
+// against the stall torque is a DC-22 bench check (009 § Fastened joints).
 ROD_PIN_SIZE   = "M3";
 ROD_PIN_L      = 4;            // M3 x 4, dog 1.0 long
 ROD_PIN_HOLE_D = fit_bore(fastener_set_point_d(ROD_PIN_SIZE, "dog"), PRESS);   // drilled through the wall

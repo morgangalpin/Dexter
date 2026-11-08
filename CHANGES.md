@@ -1705,6 +1705,19 @@ anything version 3 does not independently specify
   [`Hardware/Models/README.md`](Hardware/Models/README.md); the parts `#710-001`, `#710-002`, `#710-003`,
   `#720-001` to `#720-004`, `#720-007` Diff Rod Collar (new), `#720-008` Diff Shaft Cap (new),
   `#730-002` and `diff_params.scad`, and the differential and robot assemblies;
+  the differential on review: [004.1](specs/004.1-Joints.md#differential-j4-j5) rows 22 and 24–27,
+  [007 § 007.6](specs/007-Bill-of-Materials.md#0076-differential) and
+  [§ Aggregate](specs/007-Bill-of-Materials.md#aggregate-hardware-quantities-whole-robot),
+  [007.1 §5](specs/007.1-Parts-Catalog.md#5-structural-composites-and-metal-stock),
+  [§6](specs/007.1-Parts-Catalog.md#6-fasteners) and [§8](specs/007.1-Parts-Catalog.md#8-consumables-and-tooling),
+  [007.2](specs/007.2-Printed-Parts.md), [008 § General tools](specs/008-Assembly.md#general-tools-and-consumables),
+  [008.6](specs/008-Assembly.md#0086-differential) steps 7–8, 11, 13, 16, 18–19 and 22,
+  [009 § Fastened joints](specs/009-Design-Completion.md#fastened-joints),
+  [`Hardware/Models/PART-INDEX.md`](Hardware/Models/PART-INDEX.md) and
+  [`Hardware/Models/README.md`](Hardware/Models/README.md); `joints.scad` (cone and dog points,
+  `set_screw_dimple`, `cone_wedge_seat`, `screw_nut_slot`), the parts `#710-001`, `#710-002`, `#710-004`,
+  `#720-001` to `#720-004`, `#720-007`, `diff_params.scad` and `RodDrillJig` (new), and the differential
+  and robot assemblies;
   close-out: [001](specs/001-Overview.md), [002](specs/002-Requirements.md) REQ-STR-1,
   [004 § Structural philosophy](specs/004-Mechanical-Architecture.md#structural-philosophy) and
   [§ Materials and construction methods](specs/004-Mechanical-Architecture.md#materials-and-construction-methods),
@@ -1810,10 +1823,23 @@ anything version 3 does not independently specify
 
   **B5, the differential** (register #22–#28a): nothing is bonded. The Split Gear's halves are clocked by
   four M3 set screws through trapped thin nuts (no nails, cyanoacrylate or zip ties); the strakes are
-  pinched by M2 set screws; `#720-004` is held by an M2 set screw; the rod's ends are keyed in sawn slots
-  and clamped by two new `#720-007` collars, which hold the rod between the MR128s (rod 101.5 mm); the Diff
-  Keeper `#710-003` is a printed slit collar; the new `#720-008` Diff Shaft Cap holds Body B on the Diff
-  Gear Shaft.
+  pinched by M2 set screws; `#720-004` is held by an M2 set screw; the rod's ends were keyed in sawn slots
+  and clamped by two new `#720-007` collars, which held the rod between the MR128s (rod 101.5 mm), until
+  review pinned them (below); the Diff Keeper `#710-003` is a printed slit collar; the new `#720-008` Diff
+  Shaft Cap holds Body B on the Diff Gear Shaft.
+
+  **The differential on review** (register #22 and #24–#27; user, 2026-11-07): the Split Gear's set screws
+  are cone points in offset seats: tightening them turns the halves apart to take up the bevel backlash,
+  set once the gear is meshed ([008.6](specs/008-Assembly.md#0086-differential) step 22). The Rotate Code
+  Disk, which nothing held, is flipped, and the three strake-pinch screws, now M2 × 4, pass through its
+  tabs to clock and hold it; the Top's collar moves 2 mm toward the base. `#720-004` is held by an M2
+  cone-point set screw seated in a dimple in the band, put in through an opening in its teeth, which the
+  flat-point screw could not pass; a master tooth on the band clocks it. The CF rod's sawn slots and the
+  parts' lugs are gone: the End Pulley (3) and the Diff Gear Axle (4) are pinned to the rod by M3
+  dog-point set screws in drilled holes, each screw riding in with its nut from the part's face; one rod
+  collar under the pulley, keyed to it, replaces the two; the rod is 98.5 mm, drilled in a new Rod Drill
+  Jig. A low-strength threadlocker (C-811) is catalogued for the small set screws, and the M2 × 3 set
+  screw (C-632) is withdrawn into C-623.
 
   **Close-out:** with nothing left bonded, the epoxy, cyanoacrylate and hot glue (C-801 to C-803) are
   withdrawn, and the Epoxy Holder and Plunger are retired to `Reference/superseded/` beside the span rigs.

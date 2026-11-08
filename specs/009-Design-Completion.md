@@ -855,19 +855,38 @@ CR-3A20, Diff Body B in Body A, the Split Gear's halves and the Roll Driver in t
   [C-506](007.1-Parts-Catalog.md#c-506--carbon-fibre-round-tube-8-mm-od--6-mm-id) and `diff_params.scad`
   name the CF rod's bore as the path. The rod's bore is kept open either way (#26, #27);
 - the CF rod's pulley-end tip stands at robot z 69.9, 4.87 mm above `ENV_L3_SKIN`'s top (65.001): the
-  rod's axle end grew 5.5 mm for its collar (#27), and its pulley end did not;
+  rod grew only at its axle end, which runs 2.5 mm past the axle for its pins (#27);
 - [007.6](007-Bill-of-Materials.md#0076-differential) lists three `#642-005` M3 × 6 set screws that no
   step places;
 - what Diff Body A's two M3 screws at x −30, y ±8.7 fasten (#28a). They thread bare tap pilots, which
   become M3 heat-set inserts once their mate is known;
 - the Split Gear Top's four cage windows and recessed band, which nothing uses now that the nails and zip
   ties are gone (#22, #23);
-- the Rotate Code Disk `#710-004`, which no [008.6](008-Assembly.md#0086-differential) step places and
-  nothing holds toward the Split Gear Top's base (5 mm free);
+- a bench check of the Split Gear's backlash wedge (#22): measure the backlash before and after setting it
+  ([008.6](008-Assembly.md#0086-differential) step 22) and after a run-in at working load, and re-snug the
+  screws if their seats have bedded in. Driven one way, only the Split Gear Bottom's teeth, about 35 % of
+  the face, and the four cones carry the torque, and the seats are expected to bed in above about 3 N·m
+  across the joint;
+- the chosen supplier's M3 × 5 cone point
+  ([C-637](007.1-Parts-Catalog.md#6-fasteners)): ISO 4027 lets short lengths take a 120° point, and the
+  split lock's seats are 90°. Confirm the point on the supplier's drawing;
+- the Tool Interface Body `#900-001`'s axial place on the strakes, which no assembly models. It is taken as
+  butted on the Split Gear Top's base, which bounds the Rotate Code Disk's tabs (#24) and what reads the
+  disk on that side;
 - a bench check of the Diff Shaft Cap `#720-008`'s thread (#28a), about 1.5 turns at P1.5 over 2.27 mm,
   under the cap's snug torque and a pull on Body B;
-- a bench check that a 2 mm slot sawn through the CF rod's 1 mm wall holds its width, and that the Diff
-  End Pulley's and the Diff Gear Axle's lugs, at about 21 MPa in shear, survive a stall (#26, #27);
+- the CF rod's own torsion strength (#26, #27). At the wrist's stall torque
+  ([004 § Wrist](004-Mechanical-Architecture.md#wrist-and-differential-j4j5)) the plain
+  [C-506](007.1-Parts-Catalog.md#c-506--carbon-fibre-round-tube-8-mm-od--6-mm-id) tube carries about
+  90 MPa in shear at its outer surface, against the 50–80 MPa typical of a pultruded tube, a figure its
+  vendor does not give. Bench-test it in torsion, or fall back to
+  [C-507](007.1-Parts-Catalog.md#c-507--stainless-steel-tube-8-mm-od--6-mm-id), the same 8 × 6 section,
+  which takes the same pins and whose stock covers both cuts;
+- a bench test of one drilled C-506 end, pinned by an M3 dog point, to failure before the differential is
+  printed (#26, #27). The pins' rating rests on an assumed 150 MPa bearing strength across the rod's
+  fibres, which puts the End Pulley's three pins at about 2.8 N·m and the Diff Gear Axle's four at about
+  3.7 N·m, both short of the stall torque; past that the holes crush and leave backlash. The collar's
+  clamp adds to the pulley's pins;
 - a bench check that the Diff Keeper's clamp does not crush Diff Body B's 0.95 mm tube wall before it
   holds the thrust stack's 150–180 N (#28).
 
