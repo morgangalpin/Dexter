@@ -5,7 +5,8 @@
 //     heads, set screws' points), nuts (regular and thin) and washers, and the heat-set inserts' pilots,
 //     each read through an accessor;
 //   - the cutters a part subtracts: bolt_hole, csk_hole and csk_seat, nut_trap, insert_hole, tap_pilot,
-//     bolted_joint, arc_slot, clip_groove, thread_lock_screw, drift_notch;
+//     bolted_joint, arc_slot, clip_groove, thread_lock_screw, screw_nut_slot, drift_notch, and a set
+//     screw's seats, set_screw_dimple and cone_wedge_seat;
 //   - the positives a part unions, each with its cutter: insert_boss, clamp_ears, the clamp sleeves
 //     (square_tube_clamp, tube_lap_collar, shaft_clamp_hub, flanged_tube_clamp), strake_pinch,
 //     strake_retainer and strake_band;
@@ -55,14 +56,16 @@ JOINT_FLUTE        = 0.600;   // a union nut's finger flutes, deep
 // --- Fastener table ----------------------------------------------------------------------------------
 // One row per size: name, nominal d, pitch, socket head [d, h], button head [d, h], hex nut [AF, m],
 // flat washer [id, od, h], heat-set insert [pilot d, length, od], countersunk head [d, h], thin nut m,
-// set screw points [flat point d, cup point d]. Sources:
+// set screw points [flat point d, cup point d, cone point's tip d, dog point [d, length]]. Sources:
 //   - socket head ISO 4762 (DIN 912), button head ISO 7380-1, hex nut ISO 4032 (DIN 934), washer
 //     ISO 7089 (DIN 125-A), each at its nominal (the largest the standard allows for a head);
 //   - countersunk head ISO 7046-1 (cross recess) or ISO 14581 (hexalobular), 90 deg: the head's actual
 //     diameter (not the theoretical sharp-edged one) and its height, so a cylindrical rim
 //     fastener_csk_rim() high stands above the cone;
 //   - thin nut DIN 439 / ISO 4035, the hex nut's width across flats;
-//   - set screw points at their largest: flat ISO 4026 (DIN 913), cup ISO 4029 (DIN 916);
+//   - set screw points at their largest: flat ISO 4026 (DIN 913), cup ISO 4029 (DIN 916), cone ISO 4027
+//     (DIN 914, the 90 deg cone; the standard's shortest lengths take 120 deg, which is not drawn), and
+//     dog ISO 4028 (DIN 915), the short dog at its largest diameter and length;
 //   - M2.6, which is not an ISO size (the XL-320's horn screw, C-102): JIS B 1176 head and JIS B 1181
 //     style 1 nut; its button head and washer are taken as M2.5's. To be measured on the bought screw;
 //   - the inserts: short brass heat-set inserts as the common vendor lines (CNC Kitchen, Ruthex) size
@@ -70,10 +73,10 @@ JOINT_FLUTE        = 0.600;   // a union nut's finger flutes, deep
 //     are assumptions until the catalogue's insert line (007.1 § 6) is chosen; its datasheet replaces
 //     them. No insert, countersunk head, thin nut or set screw is listed for M2.6.
 JOINT_FASTENERS = [
-    ["M2",   2.0, 0.40, [3.8, 2.0], [3.5, 1.30], [4.0, 1.6], [2.2, 5.0, 0.3], [3.2, 3.0, 3.5], [3.8, 1.20], 1.2, [1.0, 1.0]],
-    ["M2.5", 2.5, 0.45, [4.5, 2.5], [4.7, 1.50], [5.0, 2.0], [2.7, 6.0, 0.5], [3.6, 4.0, 4.0], [4.7, 1.50], 1.6, [1.5, 1.2]],
+    ["M2",   2.0, 0.40, [3.8, 2.0], [3.5, 1.30], [4.0, 1.6], [2.2, 5.0, 0.3], [3.2, 3.0, 3.5], [3.8, 1.20], 1.2, [1.0, 1.0, 0.20, [1.0, 0.75]]],
+    ["M2.5", 2.5, 0.45, [4.5, 2.5], [4.7, 1.50], [5.0, 2.0], [2.7, 6.0, 0.5], [3.6, 4.0, 4.0], [4.7, 1.50], 1.6, [1.5, 1.2, 0.25, [1.5, 0.88]]],
     ["M2.6", 2.6, 0.45, [4.5, 2.6], [4.7, 1.50], [5.0, 2.0], [2.8, 6.0, 0.5], undef,           undef,        undef, undef],
-    ["M3",   3.0, 0.50, [5.5, 3.0], [5.7, 1.65], [5.5, 2.4], [3.2, 7.0, 0.5], [4.0, 4.0, 5.0], [5.5, 1.65], 1.8, [2.0, 1.4]],
+    ["M3",   3.0, 0.50, [5.5, 3.0], [5.7, 1.65], [5.5, 2.4], [3.2, 7.0, 0.5], [4.0, 4.0, 5.0], [5.5, 1.65], 1.8, [2.0, 1.4, 0.30, [2.0, 1.00]]],
 ];
 
 function fastener(size) = let(r = [for (f = JOINT_FASTENERS) if (f[0] == size) f])
@@ -98,11 +101,14 @@ function fastener_nut_af(size) = fastener(size)[5][0];
 function fastener_nut_h(size, thin = false) = thin ? fastener_thin_nut_h(size) : fastener(size)[5][1];
 function fastener_thin_nut_h(size) = let(m = fastener(size)[9])
     assert(!is_undef(m), str("no thin nut is catalogued for ", size)) m;
-// A set screw's point diameter: point "flat" or "cup".
-function fastener_set_point_d(size, point = "flat") = let(p = fastener(size)[10])
-    assert(!is_undef(p), str("no set screw is catalogued for ", size))
-    assert(point == "flat" || point == "cup", str("unknown set screw point ", point))
-    point == "flat" ? p[0] : p[1];
+// A set screw's point diameter: point "flat", "cup", "cone" (the tip's) or "dog" (the dog's); and a dog
+// point's length, from its shoulder to its end.
+function fastener_set_points(size) = let(p = fastener(size)[10])
+    assert(!is_undef(p), str("no set screw is catalogued for ", size)) p;
+function fastener_set_point_d(size, point = "flat") = let(p = fastener_set_points(size))
+    assert(point == "flat" || point == "cup" || point == "cone" || point == "dog", str("unknown set screw point ", point))
+    point == "flat" ? p[0] : point == "cup" ? p[1] : point == "cone" ? p[2] : p[3][0];
+function fastener_set_dog_z(size) = fastener_set_points(size)[3][1];
 function fastener_washer_id(size) = fastener(size)[6][0];
 function fastener_washer_od(size) = fastener(size)[6][1];
 function fastener_washer_h(size) = fastener(size)[6][2];
@@ -241,6 +247,64 @@ module thread_lock_screw(size, r_in, r_out, slot, dir = [0, 0, 1]) let(n = nut_t
     assert(r_out - r_in >= n + 2 * JOINT_MIN_WALL, str("the lock screw's nut leaves ", (r_out - r_in - n) / 2, " of wall"));
     translate([r_out, 0, 0]) rotate([0, 90, 0]) bolt_hole(size, r_out - r_in + 1, head = "none");
     translate([x + n / 2, 0, 0]) rotate([0, 90, 0]) rotate(180) nut_trap(size, n, slot + JOINT_EPS);
+}
+
+// A set screw threaded into its nut on the bench, the pair then slid together into a stepped side slot,
+// for a screw that cannot be fed in through the part (it must pass a gap narrower than its thread). The
+// screw runs along +X at z = 0, as thread_lock_screw()'s does, and is driven along -X onto the part
+// inside; its thrust pushes the nut outward onto the nut slot's outer face. FRAME: x = 0 is the inner
+// face (the bore the screw bears into, at the screw's line); the caller translates it there. It cuts:
+//   - the screw's clearance hole through the inner wall, JOINT_MIN_WALL thick (x 0 .. JOINT_MIN_WALL),
+//     run 1 back past x = 0 so that it opens through a curved bore; the hole is not slotted;
+//   - the nut's slot outside it, nut_trap_depth() along X, its side slot and crush ribs as nut_trap()'s;
+//   - the screw's slot outboard of the nut, at the screw's clearance, to screw_nut_slot_end(): room for
+//     an l-long screw backed out until its point is flush with the nut's inner face.
+// Both slots run slot_len (the screw's axis to the face) along dir (default +Z) to the face the pair
+// slides in from; dir is as thread_lock_screw()'s. screw_nut_slot_nut_x() is the nut slot's outer face
+// (where the nut bears), and screw_nut_slot_top() how far the trap's closed end lies beyond the screw's
+// axis, opposite the slot, for the part's wall checks.
+function screw_nut_slot_nut_x(size) = JOINT_MIN_WALL + nut_trap_depth(size);
+function screw_nut_slot_end(size, l) = JOINT_MIN_WALL + l + FIT_SLIP;
+function screw_nut_slot_top(size) = joint_hex_r(nut_trap_af(size));
+module joint_slot_2d(d, slot) {
+    circle(d = d);
+    translate([0, -d / 2]) square([slot, d]);
+}
+module screw_nut_slot(size, l, slot_len, dir = [0, 0, 1]) let(n = screw_nut_slot_nut_x(size), d = fastener_clear_d(size))
+    rotate([thread_lock_turn(dir), 0, 0]) {
+    assert(l > fastener_nut_h(size), str("an ", size, " x ", l, " set screw does not reach through its nut"));
+    assert(slot_len >= screw_nut_slot_top(size), str("the nut stands out of the face ", slot_len, " from the screw"));
+    rotate([0, 90, 0]) joint_prism(-1, JOINT_MIN_WALL + JOINT_LAP) circle(d = d);
+    translate([n, 0, 0]) rotate([0, 90, 0]) rotate(180) nut_trap(size, nut_trap_depth(size), slot_len + JOINT_EPS);
+    rotate([0, 90, 0]) rotate(180) joint_prism(n - JOINT_LAP, screw_nut_slot_end(size, l)) joint_slot_2d(d, slot_len + JOINT_EPS);
+}
+
+// A set screw's seats, cut into the part the screw's point bears on. Each takes thread_lock_screw()'s
+// screw line, the screw on +X at z = 0 driven along -X, with the part's axis on Z (so +Y is +theta
+// there). FRAME: x = 0 is the face the seat opens on, at the screw's line, the seat cut into -X; the
+// caller translates it there.
+//
+// set_screw_dimple: a dimple for a cone point (ISO 4027), which then sets the part's place along Y and
+// Z as well as holding it: a counterbore at the screw's clearance, clear_depth deep (0 for none), then a
+// 90 deg cone `cone` deep below its floor, to a point when cone is the clearance's radius and to a flat
+// floor when it is less. set_screw_dimple_depth() is its whole depth.
+function set_screw_dimple_depth(clear_depth, cone) = clear_depth + cone;
+module joint_seat_cone(r, depth, top) rotate([0, 90, 0]) rotate_extrude()
+    polygon(concat([[0, JOINT_EPS], [r + JOINT_EPS * (top == 0 ? 1 : 0), JOINT_EPS], [r, -top]], depth < r ? [[r - depth, -top - depth]] : [], [[0, -top - depth]]));
+module set_screw_dimple(size, clear_depth, cone) let(r = fastener_clear_d(size) / 2) {
+    assert(clear_depth >= 0, str("a dimple's counterbore cannot be ", clear_depth, " deep"));
+    assert(cone > 0 && cone <= r, str("a 90 deg cone ", cone, " deep does not fit the Ø", 2 * r, " counterbore"));
+    joint_seat_cone(r, cone, clear_depth);
+}
+// cone_wedge_seat: a 90 deg conical seat for a cone point (ISO 4027), mouth d at x = 0 and its apex
+// cone_wedge_seat_depth() (d / 2) deep, its axis offset e along +Y (tangentially, +theta for e > 0) from
+// the screw's. Driven in, the screw's cone meets the seat along a generatrix and moves the part along -Y
+// until the two axes meet, by up to e: a wedge, which stops hard there. The screw's tip must land in the
+// seat (|e| + its tip's radius < d / 2).
+function cone_wedge_seat_depth(d) = d / 2;
+module cone_wedge_seat(size, d, e) {
+    assert(abs(e) + fastener_set_point_d(size, "cone") / 2 < d / 2, str("an ", size, " cone point offset ", e, " misses a Ø", d, " seat"));
+    translate([0, e, 0]) joint_seat_cone(d / 2, cone_wedge_seat_depth(d), 0);
 }
 
 // Drift notches: n slots w wide in a bearing seat's shoulder, from inside the shoulder's bore (bore_d)
@@ -653,11 +717,21 @@ module joint_csk_screw(size, l, d) let(c = fastener_csk(size), rim = fastener_cs
     joint_prism(-l, -c[1] + JOINT_LAP) circle(d = d);
 }
 // A set screw (grub), l long overall, its drive end at z = 0 and its point at z = -l: point "flat"
-// (ISO 4026, DIN 913) or "cup" (ISO 4029, DIN 916), drawn as its envelope, the thread at its nominal d
-// chamfered 45 deg down to the point's diameter; the cup's recess and the socket lie inside it.
-module set_screw(size, l, point = "flat") let(r = fastener_d(size) / 2, p = fastener_set_point_d(size, point) / 2, c = r - p) {
-    assert(l > c, str("an ", size, " x ", l, " set screw is all point"));
-    rotate_extrude() polygon([[0, 0], [r, 0], [r, -l + c], [p, -l], [0, -l]]);
+// (ISO 4026, DIN 913), "cup" (ISO 4029, DIN 916), "cone" (ISO 4027, DIN 914) or "dog" (ISO 4028,
+// DIN 915), drawn as its envelope. The thread is at its nominal d; a flat, cup or cone point is the
+// thread chamfered 45 deg down to the point's diameter (so the cone is 90 deg, to its tip's), and a dog
+// is a cylinder at its diameter, fastener_set_dog_z() long, below a square shoulder. The cup's recess
+// and the socket lie inside the envelope.
+module set_screw(size, l, point = "flat") let(r = fastener_d(size) / 2, p = fastener_set_point_d(size, point) / 2) {
+    if (point == "dog") joint_dog_screw(size, l, r, p);
+    else let(c = r - p) {
+        assert(l > c, str("an ", size, " x ", l, " set screw is all point"));
+        rotate_extrude() polygon([[0, 0], [r, 0], [r, -l + c], [p, -l], [0, -l]]);
+    }
+}
+module joint_dog_screw(size, l, r, p) let(z = fastener_set_dog_z(size)) {
+    assert(l > z, str("an ", size, " x ", l, " dog-point set screw is all dog"));
+    rotate_extrude() polygon([[0, 0], [r, 0], [r, -l + z], [p, -l + z], [p, -l], [0, -l]]);
 }
 module nut(size, ribbed = false, thin = false) joint_prism(0, fastener_nut_h(size, thin)) difference() {
     joint_hex_2d(fastener_nut_af(size));

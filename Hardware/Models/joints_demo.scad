@@ -22,6 +22,10 @@
 //              400  flanged_tube_clamp 12 x 12 R1 x 16, wall 2, gap 1, 2 M3; flange 30 x 30 x 3 with 4 M2
 //              440  strake_pinch C-502 (face 10) with a pad 4 wide, its slot through, and its pad in place
 //              480  strake_band on a 20 square body turned to r 14, 2.337 strakes, r 19 x 10, M3 x 5
+//              520  screw_nut_slot M3 x 4 at z 5, slot up (+Z) 5: ring r 4.05 .. 12 x 10, the screw on +X
+//              550  set_screw_dimple M2, counterbore 0.5, cone 1.15, in the +X face (x 555) at z 5:
+//                   block 10 x 10 x 10
+//              580  cone_wedge_seat M3, Ø3.3, e 0.35, in the +X face (x 585) at z 5: block 10 x 10 x 10
 //   show = "threads"   the threads, each pair in one frame:
 //            x   0  thread_fit Ø16 x 2 x 8, male in its female ring (Ø24)
 //               40  thread_union Ø20 x 2 x 8, M3 lock: male and female
@@ -29,8 +33,9 @@
 //              120  thread_fit Ø12 x 1.5 x 6 left-hand, male alone
 //   show = "hardware"  the hardware solids: screw, nut (ribbed), washer, insert, and
 //                      bolted_joint_hardware in station 0's frame; a countersunk screw, set screws
-//                      (cup and flat), a thin nut, and the hardware of stations 400 and 480 in their
-//                      frames
+//                      (cup and flat, and at x 315 an M3 x 5 cone and at x 320 an M2 x 4 dog), a
+//                      thin nut, and the hardware of stations 400, 480 and 520 (an M3 x 4 dog point,
+//                      driven home to the bore, in its nut) in their frames
 //   clash = [a, b]     two names from demo_part(): their intersection, for a clash check
 //
 // FRAME. Each station's block stands on z = 0, centred on (x, 0).
@@ -128,9 +133,28 @@ module demo_pinch_w() translate([440, 0, 6]) {
 DEMO_BAND = [10, 2.337, 14, 19];                 // half, strake_t, corner_r, outer_r
 module demo_band() translate([480, 0, 5]) strake_band(DEMO_BAND[0], DEMO_BAND[1], DEMO_BAND[2], DEMO_BAND[3], 10, l = 5);
 module demo_band_hw() translate([480, 0, 5]) strake_band_hardware(DEMO_BAND[0], DEMO_BAND[1], DEMO_BAND[3], l = 5);
+DEMO_SLOT = [4.05, 12, 4, 5];                    // bore r, outer r, screw l, slot_len
+module demo_slot() translate([520, 0, 0]) difference() {
+    cylinder(r = DEMO_SLOT[1], h = 10);
+    translate([0, 0, -JOINT_EPS]) cylinder(r = DEMO_SLOT[0], h = 10 + 2 * JOINT_EPS);
+    translate([DEMO_SLOT[0], 0, 5]) screw_nut_slot("M3", DEMO_SLOT[2], DEMO_SLOT[3]);
+}
+module demo_slot_hw() translate([520 + DEMO_SLOT[0], 0, 5]) {
+    translate([DEMO_SLOT[2], 0, 0]) rotate([0, 90, 0]) set_screw("M3", DEMO_SLOT[2], "dog");
+    translate([screw_nut_slot_nut_x("M3"), 0, 0]) rotate([0, -90, 0]) nut("M3");
+}
+module demo_dimple() translate([550, 0, 0]) difference() {
+    translate([-5, -5, 0]) cube(10);
+    translate([5, 0, 5]) set_screw_dimple("M2", 0.5, 1.15);
+}
+module demo_wedge() translate([580, 0, 0]) difference() {
+    translate([-5, -5, 0]) cube(10);
+    translate([5, 0, 5]) cone_wedge_seat("M3", 3.3, 0.35);
+}
 module demo_cutters() {
     demo_bolted(); demo_insert(); demo_tap(); demo_arc(); demo_clamps(); demo_strakes(); demo_groove(); demo_teardrop();
     demo_csk(); demo_thin(); demo_lock(); demo_drift(); demo_flanged(); demo_pinch_w(); demo_band();
+    demo_slot(); demo_dimple(); demo_wedge();
 }
 
 module demo_threads() {
@@ -155,9 +179,12 @@ module demo_hardware() {
     demo_csk_screw();
     translate([300, 0, 0]) set_screw("M3", 4, "cup");
     translate([305, 0, 0]) set_screw("M2", 4);
+    translate([315, 0, 0]) set_screw("M3", 5, "cone");
+    translate([320, 0, 0]) set_screw("M2", 4, "dog");
     demo_thin_nut();
     demo_flanged_hw();
     demo_band_hw();
+    demo_slot_hw();
 }
 module demo_csk_screw() translate([290, 0, 8]) screw("M3", 8, "csk");
 module demo_thin_nut() translate([310, 0, 6 - demo_thin_depth()]) nut("M3", ribbed = true, thin = true);
@@ -177,6 +204,8 @@ module demo_part(name) {
     if (name == "flanged_hw") demo_flanged_hw();
     if (name == "band") demo_band();
     if (name == "band_hw") demo_band_hw();
+    if (name == "slot") demo_slot();
+    if (name == "slot_hw") demo_slot_hw();
 }
 
 if (clash != []) intersection() { demo_part(clash[0]); demo_part(clash[1]); }
