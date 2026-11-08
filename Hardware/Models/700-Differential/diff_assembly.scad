@@ -88,8 +88,9 @@
 // FASTENERS ("revised", the fastened-joints job). Each joint's screws, nuts
 // and inserts are drawn in their sub-component's group, so the clash check
 // covers them: the split lock's and the strake pinches' in the Output group,
-// #720-004's lock screw in Input B, the rod collars' in Input A, and the Diff
-// Keeper collar's in the Output group with the keeper.
+// #720-004's lock screw in Input B, the rod collars' in Input A, the Diff
+// Keeper collar's in the Output group with the keeper, and the angle shroud's
+// (#824) hold-down screws in the Body group with Body A, which holds it.
 //
 // FOUR STACK-UPS THE PLACEMENT EXPOSES. "previous" states each one rather than
 // absorbing it, because those parts are measured recreations and moving one to
@@ -117,7 +118,14 @@
 // in (revised). A bearing there is three parts, <name>_inner, _outer and
 // _shield (BEARINGS, below), which `part` draws one at a time and PARTS does
 // not list; their rings end where diff_params.scad's race model says. The
-// manifest's exceptions each state why a feature is accepted as drawn.
+// manifest's exceptions each state why a feature is accepted as drawn. The
+// manifest holds no pose (its format has no field for one), so J4's are run as
+// overrides, each pose its own mesh directory: J4_ANG at 0, +-45, +-90 and
+// +-108.3, the joint's travel, e.g.
+//   ./assembly-clash.rs 700-Differential/diff_assembly.clash.json --set J4_ANG=-108.3
+// J4 turns everything but Body A and what is fixed to it (the Lap Collar, the
+// angle shroud #824, their screws and the tube's end), so these poses are the
+// ones that move the carrier past the static parts.
 //
 // Kinematic conformance (specs/003 § Link lengths, 004). In a bevel
 // differential the J4 and J5 axes *intersect* — at the differential centre C —
@@ -202,6 +210,7 @@ use <730-002_DiffBodyB.scad>
 use <730-003_L3LapCollar.scad>
 use <720-007_DiffRodCollar.scad>
 use <720-008_DiffShaftCap.scad>
+use <../800-Harness/824_PhotointerrupterShroudAngle.scad>
 
 /* [Assembly] */
 // Where the printed parts' geometry comes from — see COST OF A LOOK above.
@@ -323,6 +332,10 @@ function diff_arm_axis() = [0, 0, ARM_Z];
 module in_l3_collar()
     multmatrix([[0, 0, 1, diff_body_a_box()[0].x], [-1, 0, 0, 0], [0, -1, 0, ARM_Z], [0, 0, 0, 1]]) children();
 
+// The angle shroud's (#824) frame: its z = 0 on Body A's top face, its pegs in
+// Body A's pins (730-001's angle_shroud_at()).
+module in_angle_shroud() translate(angle_shroud_at()) children();
+
 // The L3 tube's end on the spigot, its end under the collar's inner end: a
 // stand-in stub, drawn as the other assemblies draw their tube ends, for the
 // view and the clash check (part = "l3_tube_end"). ../robot_assembly.scad
@@ -388,6 +401,8 @@ module part(id) {
             down(PULLEY_REF_Z0) import("out/asm/720-003.stl", convexity = 10);
         else if (id == "720-004")
             up(BAND_Z[0]) import("out/asm/720-004.stl", convexity = 10);
+        else if (id == "824")    // 800-Harness's cache: render.rs 800-Harness --meshes
+            import("../800-Harness/out/asm/824.stl", convexity = 10);
         else
             import(str("out/asm/", id, ".stl"), convexity = 10);
     }
@@ -404,6 +419,7 @@ module part(id) {
     else if (id == "730-003") l3_lap_collar();
     else if (id == "720-007") diff_rod_collar();
     else if (id == "720-008") diff_shaft_cap();
+    else if (id == "824") shroud_angle();
     else assert(false, str("no such part: ", id));
 }
 
@@ -428,7 +444,9 @@ PARTS = concat(
     ["cf_rod", "brg_body_a", "brg_tunnel", "brg_column", "brg_shaft", "brg_split",
      "brg_split_tube", "thrust_stack", "strakes", "l3_collar_screws"],
     config == "previous" ? [] : ["split_lock_screws", "strake_pinch_screws", "keeper_screw",
-                                 "shaft_pulley_screw", "rod_collar_screws"]);
+                                 "shaft_pulley_screw", "rod_collar_screws"],
+    // J4's angle shroud on Body A, and in "revised" its hold-down screws.
+    ["824"], config == "previous" ? [] : ["angle_shroud_screws"]);
 
 // The assembly is a module rather than a run of top-level calls so that a
 // parent composition can place it: ../robot_assembly.scad reaches it with
@@ -448,6 +466,9 @@ module diff_assembly(l3_tube = false) {
 module draw(p) {
     if (p == "730-001" || p == "730-003") color(BODY_C) placed(p);
     else if (p == "l3_collar_screws") { if (show_hardware) color(STEEL_C) in_l3_collar() l3_collar_hardware(); }
+    // J4's angle shroud, on Body A's top face with its pegs in the pins.
+    else if (p == "824") color(ENC_C) in_angle_shroud() part(p);
+    else if (p == "angle_shroud_screws") { if (show_hardware) color(STEEL_C) in_angle_shroud() angle_shroud_hardware(); }
     else j4() {
         carried(p);
         if (show_hardware) { rod_and_stacks(p); bearings(p); }

@@ -2,8 +2,12 @@
 // The static wrist frame: it carries the J4 pivot bearings — the 6705 in
 // the Ø32 top seat and a 6703 in the Ø23 bottom seat (008.6 step 1) — on
 // which the Diff Gear Shaft's Ø25 section and Ø17 rear journal turn. The
-// GT2 belts pass through the arm's central slot from the arm (-X) side;
-// the two M3 screws at (-25, +/-8.7) retain the assembly.
+// GT2 belts pass through the arm's central slot from the arm (-X) side.
+// The two stepped holes at (-25, +/-8.7) are the seats of J4's lower two T-1
+// photointerrupter packages (C-704 / C-705), each under one of #824's beam
+// bores across Body B's slotted rim; the Ø4.598 D-hole takes the package's
+// flange, its flat keying the flange's, and the Ø3.194 its body. An earlier
+// reading took them for M3 screw holes (DC-B5-4, closed in CR-3A21).
 //
 // This file is a recreation of 730-001_DiffBodyA.stl, not an authored
 // redesign: it is gated on `scadmesh dist` +/-0.15 mm in both directions,
@@ -28,8 +32,8 @@
 //     belt_slot_2d().
 //   - Three features are not the simple round holes they look like from the
 //     top, and each is modelled as measured rather than as drawn: the end-stop
-//     pockets are annular sectors with flat ends (pocket_2d), the screw
-//     clearance holes are D-shaped (d_hole_2d), and the belt slot flares
+//     pockets are annular sectors with flat ends (pocket_2d), the T-1
+//     seats' flange holes are D-shaped (d_hole_2d), and the belt slot flares
 //     (belt_slot_2d).
 //
 // House style is followed except for edge breaks: no chamfer or roundover is
@@ -37,8 +41,8 @@
 //
 // "revised" (DC-12) opens the pulley chamber for the 80T #720-004 ring and
 // changes nothing else a mating part sees: the bearing ladder, the arm, the
-// slot, the pins and the pocket track are the measured ones. Three features
-// move to make room:
+// slot, the pins, the T-1 seats' axes and the pocket track are the measured
+// ones. Two features move to make room:
 //   - The chamber wall, the Ø28 relief, becomes RELIEF_R, and the arm's
 //     concave end follows it.
 //   - The +X rib, which stands inside an 80T ring's radius, is replaced by two
@@ -47,11 +51,21 @@
 //     is hulled out to the posts; the upper one carries a pad over each post
 //     instead, because a hull there would floor the end-stop pockets, which
 //     are cut through the top plate and must stay through.
-//   - The two M3 screws move out along the arm, from x = -25 — inside the
-//     ring's flange radius and across the belts' path into the slot — to
-//     SCREW_X, where the arm web still holds them with the measured wall.
+// and two are added (CR-3A21):
+//   - The T-1 seats stay on #824's beam axes, where J4's slots are (DC-12 once
+//     moved them out to x -30, off the track, taking them for screws). The
+//     reference's D-hole ran up from the base through the belts' band; here
+//     it is a counterbore in the upper plate's underside, the package pushed
+//     up into it from the chamber before the pulley goes in (specs/008.6).
+//     T1_PASS opens its footprint through the arm's side wall below the
+//     ceiling, so the flange rises into it vertically, and a groove in the
+//     ceiling (T1_LEAD) leads the package's legs out past the plate's edge.
+//   - #824's two M2 hold-down screws (824's S1) end in nuts in side-slot
+//     traps in the arm, entered from its side faces.
 
 include <diff_params.scad>
+include <../800-Harness/photo_shroud.scad>   // T1_BODY_D, the packages' body
+use <../800-Harness/824_PhotointerrupterShroudAngle.scad>
 
 /* [Layer] */
 // What to draw: the part, or one layer's 2D section for the outline gates in render.json
@@ -115,18 +129,34 @@ SLOT         = [3.0, 8.0, 14.0, -12.0];    // [half-width y, z_lo, z_hi, x_inner
 MOUTH_Y      = 6.350;             // mouth half-width; the flare runs at 45 deg
 MOUTH_Z      = [3.348, 18.652];   // mouth z limits (11 -/+ 7.652)
 
-SCREW_X      = -30.0;             // "revised" screw station on the arm
-SCREW_POS    = config == "previous" ? [[-25.026, 8.692], [-25.027, -8.713]]
-                                    : [[SCREW_X, 8.7], [SCREW_X, -8.7]];
-SCREW_CLEAR  = [4.598, 18.008];   // Ø, up to this z
-SCREW_FLAT   = 1.800;             // clearance holes are D-shaped: flat this far
-                                  // from the axis, on the outboard side
-SCREW_TAP    = 3.194;             // Ø above SCREW_CLEAR[1], round and coaxial
 PIN_POS      = [[-32.621, 4.0], [-32.621, -4.0]];
 PIN          = [3.99, 18.652];    // Ø, floor z — 3.348 deep, not the 2.6 once
                                   // authored, and not the round 3.0 it looks like.
                                   // They take #824's locating pegs, which draw the
                                   // slip clearance, so the holes keep their size
+
+// Where #824 sits: its frame's z = 0 on the top face, its pegs in PIN_POS.
+function angle_shroud_at() = [PIN_POS[0][0] - angle_shroud_peg_at()[0], 0, H];
+
+// J4's lower T-1 seats. "previous" is the reference's measured pair;
+// "revised" puts them on #824's beam axes (the same to 0.02).
+T1_POS       = config == "previous" ? [[-25.026, 8.692], [-25.027, -8.713]]
+             : [for (b = angle_shroud_beams()) [b[0] + angle_shroud_at().x, b[1]]];
+T1_FLANGE    = [4.598, 18.008];   // the flange's D-hole: Ø, up to this z
+T1_FLAT      = 1.800;             // its flat, this far from the axis, outboard
+T1_BODY      = config == "previous" ? 3.194 : fit_bore(T1_BODY_D, PRESS);
+                                  // Ø above T1_FLANGE[1], round and coaxial
+T1_PASS      = [10.0, PLATE_HI[0]];   // "revised": z span opened to the side
+T1_LEAD      = [3.6, 1.0];            // "revised": the legs' groove, wide x deep
+
+// #824's hold-down screws: each one's nut in a side-slot trap, its top face
+// SHROUD_NUT_TOP, the slot running out through the arm's side face.
+SHROUD_BOLTS   = [for (b = angle_shroud_bolts()) [b[0] + angle_shroud_at().x, b[1]]];
+SHROUD_BOLT    = angle_shroud_bolt();          // [size, length, boss top, grip]
+// The screw's tip lands on the trap's floor, so the nut is fully engaged.
+SHROUD_GRIP    = SHROUD_BOLT[3];                // boss + Body A to the nut
+SHROUD_NUT_TOP = H + SHROUD_BOLT[2] - SHROUD_GRIP;
+SHROUD_SLOT    = 5.0;                          // nut centre to past the side face
 
 // Code-disk end-stop pockets. Not round holes: each is an annular sector
 // closed by two flat end faces, described in pocket_2d().
@@ -134,15 +164,31 @@ POCKET       = [20.0, 27.0, 2.5, 2.0, 20.0];  // [r_in, r_out, chord, fillet, fl
 POCKET_ANG   = [30, -30, 90, -90];
 
 echo(str("Diff Body A width=", BODY_A_LEN, " mm  arm tip x=", ARM_TIP));
-for (p = SCREW_POS)
-    assert(norm(p) - SCREW_CLEAR[0] / 2 - RELIEF_R >= 1.0,
-           "a retaining screw breaks into the pulley chamber");
+// The T-1 seats on #824's beams, and the walls the hold-down joint leaves.
+NUT_AF2 = nut_trap_af(SHROUD_BOLT[0]) / 2;               // the trap's half-width along x
+NUT_HR  = joint_hex_r(nut_trap_af(SHROUD_BOLT[0]));      // and its reach along y
+assert(config == "previous" || T1_FLANGE[1] - (T1_PASS[1] + T1_LEAD[1]) >= JOINT_MIN_WALL,
+       "the T-1 legs' groove reaches the flange's seat");
+for (b = SHROUD_BOLTS) {
+    assert(config == "previous" || PIN[1] - SHROUD_NUT_TOP >= JOINT_MIN_WALL,
+           "the shroud's nut trap breaks into a pin hole's floor");
+    assert(config == "previous"
+           || norm([b.x + NUT_AF2, abs(b.y) - NUT_HR]) - RELIEF_R >= JOINT_MIN_WALL,
+           "the shroud's nut trap breaks into the pulley chamber");
+    assert(config == "previous" || b.x - NUT_AF2 - ARM_STEP_X >= JOINT_MIN_WALL,
+           "the shroud's nut slot leaves a fin at the spigot's step");
+    assert(config == "previous" || SHROUD_NUT_TOP - nut_trap_depth(SHROUD_BOLT[0]) - SLOT[2] >= 0,
+           "the shroud's nut trap reaches the belt band");
+    assert(config == "previous"
+           || norm(b - PIN_POS[b.y > 0 ? 0 : 1]) - fastener_clear_d(SHROUD_BOLT[0]) / 2 - PIN[0] / 2 >= JOINT_MIN_WALL,
+           "the shroud's screw hole is too close to a pin hole");
+}
 
 // The part's extent, for the assembly.
 function body_a_box() =
     let (w = config == "previous" ? TOP_D / 2 : max(TOP_D / 2, POST[2]))
     [[ARM_TIP, -w, 0], [TOP_D / 2, w, H]];
-assert(ARM_TIP < min(PIN_POS[0][0], SCREW_POS[0][0]) - 2,
+assert(ARM_TIP < min(PIN_POS[0][0], T1_POS[0][0]) - 2,
        "Body A arm is too short to carry its screw and pin features");
 
 // ---------------------------------------------------------------------------
@@ -320,15 +366,33 @@ module diff_body_a() {
         translate([ARM_TIP - epsilon, 0, ARM_FAR_Z]) yrot(90)
             linear_extrude(ARM_STEP_X - ARM_TIP + epsilon) belt_slot_2d();
 
-        // Retaining screws: a D-shaped clearance hole below, its flat facing
-        // outboard, and a round tapped hole above it on the same axis.
-        for (p = SCREW_POS) {
-            translate([p[0], p[1], -epsilon]) zrot(p[1] > 0 ? 0 : 180)
-                linear_extrude(SCREW_CLEAR[1] + epsilon)
-                    d_hole_2d(SCREW_CLEAR[0], SCREW_FLAT);
-            translate([p[0], p[1], SCREW_CLEAR[1]])
-                cyl(d = SCREW_TAP, h = H - SCREW_CLEAR[1] + epsilon, anchor = BOTTOM);
+        // The T-1 seats: the flange's D-hole, its flat facing outboard, and
+        // the body's round hole above it on the same axis. "previous" runs the
+        // D-hole up from the base, as measured; see "revised" in the header.
+        for (p = T1_POS) {
+            translate([p[0], p[1], 0]) zrot(p[1] > 0 ? 0 : 180) {
+                z0 = config == "previous" ? -epsilon : T1_PASS[0];
+                translate([0, 0, z0]) linear_extrude(T1_FLANGE[1] - z0)
+                    d_hole_2d(T1_FLANGE[0], T1_FLAT);
+                if (config != "previous") {
+                    translate([0, 0, T1_PASS[0]]) linear_extrude(T1_PASS[1] - T1_PASS[0])
+                        hull() {
+                            d_hole_2d(T1_FLANGE[0], T1_FLAT);
+                            translate([0, 6]) d_hole_2d(T1_FLANGE[0], T1_FLAT);
+                        }
+                    translate([-T1_LEAD[0] / 2, 0, T1_PASS[1] - epsilon])
+                        cube([T1_LEAD[0], 10, T1_LEAD[1] + epsilon]);
+                }
+            }
+            translate([p[0], p[1], T1_FLANGE[1]])
+                cyl(d = T1_BODY, h = H - T1_FLANGE[1] + epsilon, anchor = BOTTOM);
         }
+
+        // #824's hold-down screws, from the boss's top: the clearance hole,
+        // and the nut's trap, its side slot out through the arm's side face.
+        if (config != "previous") for (b = SHROUD_BOLTS)
+            translate([b.x, b.y, H + SHROUD_BOLT[2]]) zrot(b.y > 0 ? 90 : -90)
+                bolted_joint(SHROUD_BOLT[0], SHROUD_GRIP, side_slot = SHROUD_SLOT, $fn = 32);
 
         for (p = PIN_POS)
             translate([p[0], p[1], PIN[1]])

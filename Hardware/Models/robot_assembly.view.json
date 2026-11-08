@@ -50,6 +50,8 @@
       {"id": "730-001", "name": "Diff Body A", "pn": "#730-001", "color": "#9aa3ad"},
       {"id": "730-003", "name": "L3 Lap Collar, on the spigot", "pn": "#730-003", "color": "#9aa3ad"},
       {"id": "l3_collar_screws", "name": "Collar screws, 2 × M3 × 10 with nuts", "color": "#6f7782"},
+      {"id": "824", "name": "Photointerrupter Shroud (Angle), J4's reader on Body A", "pn": "#824", "color": "#4d525c"},
+      {"id": "angle_shroud_screws", "name": "Shroud hold-down screws, 2 × M2 × 10 with nuts", "color": "#6f7782"},
       {"id": "730-002", "name": "Diff Body B", "pn": "#730-002", "color": "#b8bdc7"},
       {"id": "brg_split_tube", "name": "Split Gear's two MR128, on Body B's Ø8 tube", "color": "#8c99a8"},
       {"id": "thrust_stack", "name": "Needle thrust stack, on Body B's Ø8 tube", "color": "#7d8794"}]},

@@ -22,6 +22,8 @@
     {"id": "730-003",               "kind": "printed",  "side": "fixed"},
     {"id": "l3_collar_screws",      "kind": "fastener", "side": "fixed"},
     {"id": "l3_tube_end",           "kind": "bought",   "side": "fixed"},
+    {"id": "824",                   "kind": "printed",  "side": "fixed"},
+    {"id": "angle_shroud_screws",   "kind": "fastener", "side": "fixed"},
     {"id": "brg_a_6703_inner",      "kind": "bought", "side": "in_b",    "bearing": "brg_a_6703", "race": "inner"},
     {"id": "brg_a_6703_outer",      "kind": "bought", "side": "fixed",   "bearing": "brg_a_6703", "race": "outer"},
     {"id": "brg_a_6703_shield",     "kind": "bought", "side": "fixed",   "bearing": "brg_a_6703", "race": "shield"},
