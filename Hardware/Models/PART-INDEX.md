@@ -119,7 +119,7 @@ shared stem.
 | #720-002 | Diff Gear Axle | 1 | `720-002_DiffGearAxle.scad` | rendered; `compare`-gated (reference sheet) |
 | #720-003 | Diff End Pulley | 1 | `720-003_DiffEndPulley.scad` | rendered; `dist`- and `outline`-gated |
 | #720-004 | Diff Shaft Pulley | 1 | `720-004_DiffShaftPulley.scad` | rendered, `revised` only |
-| #720-007 | Diff Rod Collar | 2 | `720-007_DiffRodCollar.scad` | rendered, `revised` only; clamps the CF rod at each end |
+| #720-007 | Diff Rod Collar | 1 | `720-007_DiffRodCollar.scad` | rendered, `revised` only; clamps the CF rod under the End Pulley, keyed to it |
 | #720-008 | Diff Shaft Cap | 1 | `720-008_DiffShaftCap.scad` | rendered, `revised` only; holds Body B on the Diff Gear Shaft |
 | #730-001 | Diff Body A | 1 | `730-001_DiffBodyA.scad` | rendered; `dist`- and `outline`-gated; `revised` seats J4's lower T-1s and traps #824's M2 nuts |
 | #730-002 | Diff Body B | 1 | `730-002_DiffBodyB.scad` | rendered; `compare`-gated (not yet a faithful recreation) |
@@ -262,7 +262,8 @@ nothing in the robot is bonded; their meshes are in `Reference/superseded/` and 
 history. `950-Tooling/` holds the three span gauges that
 replace the rigs, `SpanGauge_L2`, `SpanGauge_ExGear` and `SpanGauge_L3`, with `span_gauge.scad`. They are
 listed with the span each one sets in
-[007.2's tooling section](../../specs/007.2-Printed-Parts.md#tooling--span-gauges).
+[007.2's tooling section](../../specs/007.2-Printed-Parts.md#tooling--span-gauges). `950-Tooling/RodDrillJig`
+drills the differential's CF rod for its pins ([007.2](../../specs/007.2-Printed-Parts.md#tooling--rod-drill-jig)).
 
 ## Print-fit coupon
 

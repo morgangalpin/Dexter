@@ -1,36 +1,34 @@
-// #720-007 Diff Rod Collar — parametric source. Two per wrist.
-// A slit clamp collar on the CF rod (#720-006, C-506). One bears on the Diff
-// Gear Axle's flat back, the other on the Diff End Pulley's bottom face; the
-// axle's boss and the pulley's hub bear on the inner rings of the Diff Gear
-// Shaft's two MR128s, so the two collars hold the rod between those rings and
-// take the axle's bevel thrust (004.1 rows 26, 27). The rod's torque is not
-// theirs: the sawn slots and the parts' lugs carry it.
+// #720-007 Diff Rod Collar — parametric source. One per wrist.
+// A slit clamp collar on the CF rod (#720-006, C-506), under the Diff End
+// Pulley's bottom face. The Diff Gear Axle is pinned to the rod's far end with
+// its boss on the front MR128, so the collar, pushed home and clamped, pulls
+// the pulley's hub onto the rear MR128 and holds the rod between the two
+// MR128s' inner rings, taking up the stack along the pulley's elongated pin
+// holes (004.1 row 26; diff_params.scad, ROD PINS). Its two V-dogs seat in the
+// pulley's V-notches, so its clamp also carries torque into the pulley with
+// no backlash beside the pins (diff_params.scad, THE COLLAR'S DOGS).
 //
 //   config = "revised"  — the only configuration: no reference mesh exists for
 //                         this part, and in "previous" the rod is epoxied.
 //
-// FRAME: the rod on +Z, z = 0 the face that bears on the gear or the pulley,
-// z = COLLAR_L outward; the slit on the +Y side of x = 0, and one M2 screw
-// across it along -X, its socket head on the +X ear's face and its thread in
-// a heat-set insert in the -X ear.
+// FRAME: the rod on +Z, z = 0 the face that bears on the pulley, z = COLLAR_L
+// outward; the dogs below z = 0; the slit on the +Y side of x = 0, and one M2
+// screw across it along -X, its socket head on the +X ear's face and its
+// thread in a heat-set insert in the -X ear.
 //
-// SIZE. Behind the axle the collar has 6.37 to the cover's envelope
-// (diff_assembly.scad, ENV_DIFF_COVER in ../robot_assembly.scad), and it must
-// stand the running clearance off it, so it is at most 5.87 long. An M2 nut's
-// trap needs 6.97 of length for its walls; the M2 insert's pilot needs 5.2, so
-// the -X ear takes an insert. ROD_COLLAR_L (diff_params.scad) is this length:
-// the rod runs that far past the axle's back, through the collar, to its own
-// end flush with the collar's outer face.
+// SIZE. An M2 nut's trap needs 6.97 of length for its walls; the M2 insert's
+// pilot needs 5.2, so the -X ear takes an insert, and COLLAR_L is that pilot
+// and its walls with a little over.
 //
-// PRINT. On its z = 0 face; the screw's hole and the insert's pilot print as
-// short horizontal bridges.
+// PRINT. On its outer face (z = COLLAR_L), the dogs up; the screw's hole and
+// the insert's pilot print as short horizontal bridges.
 
 include <diff_params.scad>
 
 assert(config == "revised", "#720-007 exists only in the revised configuration");
 
 /* [Hidden] */
-COLLAR_L     = ROD_COLLAR_L;
+COLLAR_L     = 5.5;
 COLLAR_BORE  = fit_bore(CF_ROD_D, PRESS);   // slides on by hand; the screw closes the slit
 COLLAR_WALL  = 2.0;
 COLLAR_GAP   = 1.0;
@@ -59,10 +57,19 @@ assert(COLLAR_SCREW_L > EAR_HEAD + COLLAR_GAP + 1
        && COLLAR_SCREW_L <= EAR_HEAD + COLLAR_GAP + EAR_INSERT,
        "the rod collar's screw does not end in its insert");
 
+// The dogs, on the face's ring between the bore and the round, each at its
+// collar angle (ROD_COLLAR_CLOCK less its pulley angle), clear of the slit.
+function collar_dog_angles() = [for (a = ROD_DOG_ANG) ROD_COLLAR_CLOCK - a];
+for (a = collar_dog_angles()) assert(abs(((a - 90) % 360 + 540) % 360 - 180) >= 60,
+                                     str("the rod collar's dog at ", a, " deg lies by its slit"));
+module collar_dogs() for (a = collar_dog_angles())
+    zrot(a) mirror([0, 0, 1]) rod_dog_vee(COLLAR_BORE / 2 + 0.1, collar_r() - 0.1, ROD_DOG_H, ROD_DOG_TIP);
+
 module diff_rod_collar() let(xe = COLLAR_GAP / 2) difference() {
     union() {
         cyl(r = collar_r(), h = COLLAR_L, anchor = BOTTOM);
         translate([-xe - EAR_INSERT, 0, 0]) cube([2 * xe + EAR_INSERT + EAR_HEAD, collar_ear_top(), COLLAR_L]);
+        collar_dogs();
     }
     down(epsilon) cyl(d = COLLAR_BORE, h = COLLAR_L + 2 * epsilon, anchor = BOTTOM);
     translate([-xe, 0, -epsilon]) cube([COLLAR_GAP, collar_ear_top() + 1, COLLAR_L + 2 * epsilon]);
