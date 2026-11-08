@@ -68,7 +68,7 @@
       {"id": "720-008", "name": "Diff Shaft Cap", "pn": "#720-008", "color": "#a87a35"},
       {"id": "brg_body_a", "name": "J4 pivot in Body A, 6703 and 6705", "color": "#8c99a8"},
       {"id": "brg_tunnel", "name": "Body B's tunnel, two 6703", "color": "#8c99a8"},
-      {"id": "shaft_pulley_screw", "name": "Shaft pulley lock, M2 × 10 set screw, nut", "color": "#6f7782"}]},
+      {"id": "shaft_pulley_screw", "name": "Shaft pulley lock, M2 × 10 cone-point set screw, nut", "color": "#6f7782"}]},
     {"name": "Differential, output", "role": "the split bevel, turns on J5", "parts": [
       {"id": "710-001", "name": "Split Gear Top", "pn": "#710-001", "color": "#d9b77a"},
       {"id": "710-002", "name": "Split Gear Bottom", "pn": "#710-002", "color": "#c4a265"},
