@@ -568,8 +568,8 @@ Reference/superseded/FingerCap_published-920-003.stl,Reference,34284,binary/684,
 930-ClawGripper/930-012_Claw4Pinion.view.json,930-ClawGripper,1176,,e4d25e00f4ab8cfdcf61479c2edb0317ac4dd3581c10601991bccd7c12585266
 render-check/src/reuse.rs,(all),13002,,f6947ff76fb6fd450ceaefa93cef7cf89debc968cf74f2b783769364974b0475
 950-Tooling/joint_coupon.scad,950-Tooling,7000,,c8addfc6f04fc5de8285c9fd8392b8976dd6d115ba5bfc9ce4e653445ce49777
-joints.scad,(all),48317,,6611a14389489a6718d2ac5aeaaf171295a7eeb7f5cb29fad5d9ccb31d9d6570
-joints_demo.scad,(all),9316,,d5c3d3d4964dd64e3db02af792984d910943f2b51858c2ef0bef4791d3cb0e89
+joints.scad,(all),54182,,df968cc5b72abeee572716a23637d40ac83c6dde02521866a269497a5ed9e1aa
+joints_demo.scad,(all),10979,,6a59515c745d8dab6f2e18a848189bb5d906c58ac69bcf69b803caeb782b90f6
 robot_assembly.view.json,(all),10701,,bb7fca67b4cbefbc771eb96a6984bd584e15a9b445949fcddd8b8ddc90dbbefe
 200-ArmBody/200-007_L2TubeCollar.scad,200-ArmBody,691,,6665558a61ffbfdea70778479031951d6c0ce96791cd8a18c1e22f730bcf3c5f
 200-ArmBody/200-008_SpacerTubeCollar.scad,200-ArmBody,10310,,fb84cd7b8f5c456e95f49a4b063dee621ce195bf8490ca3a0fef02067ae51125
