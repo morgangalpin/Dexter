@@ -277,7 +277,13 @@ SEAT_SG_6703 = (4.000 + stub_top() - BRG_6703[2]) / 2;
 BRAD_TIP_R   = 12.000;   // 710-002's drilled floor (its BRAD_FLOOR)
 BRAD_HEAD_R  = 17.500;   // 710-001's Ø35 cage tube, where the brad is cut off
 
-CODE_DISK_Z  =  4.000;   // 710-004's hub ends on 710-001's Ø37.98 stop collar
+// 710-004 on 710-001's collar, whose face is CODE_DISK_FACE (diff_params.scad).
+// In "previous" the hub's end bears there, the plate 3.0 below; in "revised"
+// the plate does, the disk turned over about y so the hub and its tabs run
+// toward the base over the strake pinch screws (710-004's MOUNTING).
+module code_disk_frame()
+    if (config == "previous") up(CODE_DISK_FACE - 3.000) children();
+    else up(CODE_DISK_FACE) yrot(180) children();
 SPLIT_BASE_Z = -1.000;   // 710-001's base face; the Diff Keeper butts on it
 PULLEY_REF_Z0 = 17.500;  // 720-003's Z0, undone when its mesh is imported
 
@@ -479,7 +485,7 @@ module carried(p) {
     if (p == "710-002") color(GEAR_C) in_split() part(p);
 
     // J5 encoder disk, over the Split Gear body and against its stop collar.
-    if (p == "710-004") color(ENC_C) in_split() up(CODE_DISK_Z) part(p);
+    if (p == "710-004") color(ENC_C) in_split() code_disk_frame() part(p);
 
     // The keeper on the Ø8 tube: epoxied in "previous", a clamped slit collar
     // in "revised". It does NOT butt the Split Gear's base: the needle thrust
@@ -540,7 +546,7 @@ module rod_and_stacks(p) {
 // (diff_assembly.clash.json), which `part` draws and PARTS does not list.
 // A set holds the bearings of one view group (diff_assembly.view.json): the
 // group of the shaft or axle its inner race sits on, except where the user
-// placed a bearing by name (brg_column, in Output).
+// placed a bearing by name: brg_column, brg_split_tube and thrust_stack, in Output.
 BEARINGS = [
     ["brg_a_6703",     "brg_body_a",     BRG_6703],    // on the shaft
     ["brg_a_6705",     "brg_body_a",     BRG_6705],    // on the shaft
@@ -651,8 +657,16 @@ echo(config == "previous"
      ? str("Split Gear brads: NOT drawn - 710-001 drills z=", BRAD_Z_TOP,
            " and 710-002 z=", BRAD_Z, ", ", BRAD_Z - BRAD_Z_TOP,
            " mm apart on a ", BRAD_D, " mm brad")
-     : str("Split Gear split lock: four M3 set screws at z=", SPLIT_LOCK_Z,
-           ", point r ", SPLIT_LOCK_TIP_R, ", drive end r ", split_lock_screw_end()));
+     : str("Split Gear split lock: four M3 cone-point set screws at z=", SPLIT_LOCK_Z,
+           ", seats offset ", SPLIT_LOCK_E, ", point r ", SPLIT_LOCK_TIP_R, " at first contact, drive end r ",
+           split_lock_screw_end()));
+// In "revised" each strake pinch screw's end stands inside its code disk tab (710-004's MOUNTING):
+// a wall's width into the tab's pilot, and under the tab's outside by its running clearance.
+CODE_DISK_HUB_R = code_disk_hub_r();
+assert(config == "previous"
+       || (pinch_screw_end_r() - CODE_DISK_HUB_R[0] >= 0.5 && CODE_DISK_HUB_R[1] - pinch_screw_end_r() >= 0.5),
+       str("the strake pinch screw's end at r ", pinch_screw_end_r(), " is not inside the code disk's tab, r ",
+           CODE_DISK_HUB_R));
 echo(str("bevel set: apexes on C from shaft ", BEVEL_APEX_SHAFT,
          ", split ", BEVEL_APEX_SPLIT, ", axle ", BEVEL_APEX_AXLE,
          "; teeth ", -BEVEL_INNER_TIP.y, " .. ", -BEVEL_HEEL_ROOT.y,

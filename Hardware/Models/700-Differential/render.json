@@ -228,11 +228,11 @@
      "probes": [
        {"label": "spline bore on the band's tip land", "at": [-0.9796, 12.4465, 4.0], "toward": [0.07846, -0.99692, 0.0], "fit": "slip"}
      ]},
-    {"kind": "probes", "id": "probes-710-004-wide", "part": "710-004 (revised)", "stl": "out/revised/710-004.stl", "after": ["render-revised-710-004"],
-     "note": "The bore over 710-001's Ø37 body is drawn Ø37.5, wider than the slip fit, which 007.2 lets it keep: open at the slip clearance off the mate's surface (r 18.5) and material 0.3 off it.",
-     "items": [
-       {"label": "bore: open at the slip clearance", "at": [18.65, 0.0, 2.0], "solid": false},
-       {"label": "bore: wall within 0.3", "at": [18.8, 0.0, 2.0], "solid": true}
+    {"kind": "fits", "id": "fits-710-004", "part": "710-004 (revised)", "stl": "out/revised/710-004.stl", "after": ["render-revised-710-004"],
+     "note": "The bore over 710-001's Ø37 body (r 18.5) is a slip, Ø37.3, which centres the disk. Probed in the hub at 0 deg, between the tabs, and through a tab at 90 deg.",
+     "probes": [
+       {"label": "bore over the Top's Ø37 body, in the hub", "at": [18.5, 0.0, 2.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
+       {"label": "bore over the Top's Ø37 body, in a tab", "at": [0.0, 18.5, 3.5], "toward": [0.0, -1.0, 0.0], "fit": "slip"}
      ]},
     {"kind": "probes", "id": "probes-730-001-wide", "part": "730-001 (revised)", "stl": "out/revised/730-001.stl", "after": ["render-revised-730-001"],
      "note": "The M3 screw's D-shaped clearance holes, Ø4.598 with a flat 1.8 off the axis on the outboard side, are wider than the slip fit, which 007.2 lets them keep: at the +Y screw (x -30, y 8.7), open at the slip clearance off the screw (r 1.5) toward the flat, and material just past the flat. The Ø3.194 hole above it is what the header calls tapped, and the Ø3.99 pins have no named mate, so neither is probed (see the part's header).",

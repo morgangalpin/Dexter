@@ -63,6 +63,8 @@
 // part, everything inside is 710-002, and the teeth run across it uninterrupted.
 // That is why the two halves have to be clocked on assembly by driving brads
 // through the four radial holes (008.6 steps 8-9) -- they are one set of teeth.
+// In "revised" four cone-point set screws in offset seats clock them and turn
+// them apart against the side gears' backlash (diff_params.scad, SPLIT LOCK).
 //
 // Agreement, candidate→reference: see specs/009-Design-Completion.md § DC-2.
 
@@ -121,11 +123,12 @@ BODY_PROFILE = [
     [18.490,  9.000],   // chamfer out to the code-disk stop collar
     [18.500,  9.000],
     [18.500,  8.000],
-    [18.990,  8.000],   // Ø37.98 collar
-    [18.990,  7.000],
-    [18.500,  7.000],
-    [18.500, -1.000],   // Ø37 body, down to the base
+    [18.990,  8.000],   // Ø37.98 collar, its face at CODE_DISK_FACE: z 7 as measured,
+    [18.990, CODE_DISK_FACE],   //   z 5 in "revised", where the flipped code disk's plate bears
+    [TOP_BODY_D / 2, CODE_DISK_FACE],
+    [TOP_BODY_D / 2, -1.000],   // Ø37 body, down to the base
 ];
+assert(TOP_BODY_D / 2 == 18.500, "TOP_BODY_D is the Ø37 body as measured");
 
 // The blank the teeth stand on. Only its Ø28 core is this part's own: the
 // other three sides are the gear's heel, root and parting cones, so they are
@@ -183,7 +186,7 @@ STRAKE    = config == "previous" ? SLOT_REF
           : [for (i = [0, 1]) max(SLOT_REF[i], fit_bore(STRIP[i], PRESS))];
 STRAKE_RC = 14.250;             // the slot's centre radius
 STRAKE_R  = [STRAKE_RC - STRAKE[1] / 2, STRAKE_RC + STRAKE[1] / 2];   // inner and outer faces
-STRAKE_ANG = [90, 210, 330];
+// The slots' angles, STRAKE_ANG, are diff_params.scad's: the code disk's tabs sit on them too.
 STRAKE_TOP = 8.000;
 
 // Where the slots are, for diff_assembly.scad, which seats a strake in each
@@ -196,18 +199,19 @@ function strake_top() = STRAKE_TOP;
 // Body (#900-001), so they carry J5's torque and the tool's pull, and nothing
 // may bond them. Each is held by joints.scad's strake_pinch(): an M2 nut,
 // dropped down the empty slot on edge and pushed outward into its trap on the
-// slot's outer face, and an M2 x 3 set screw driven radially in from the Ø37
-// body, which presses the strake onto the slot's inner face. The pinch has no
+// slot's outer face, and an M2 x 4 set screw driven radially in from outside,
+// which presses the strake onto the slot's inner face. The pinch has no
 // pad: the 4.25 from the strake's centre to the body's face holds the nut and
 // its 1 mm wall with 0.13 to spare, less than a pad's printable thickness.
-// It sits at z 3.0, not lower: the trap's lead-in reaches PINCH_Z - 2.94, and
-// that must stay a wall's width above the base face. The screw's hole opens
-// on the body below the code disk's hub (z 4.0), which slides over the face
-// above it, so the key reaches the screw with the disk on.
+// It sits at z 3.0 (PINCH_Z, diff_params.scad), not lower: the trap's lead-in
+// reaches PINCH_Z - 2.94, and that must stay a wall's width above the base
+// face. The screw stands out of the Ø37 body on purpose: it is driven first
+// through a tap pilot in one of the code disk's three tabs (710-004), which
+// lie over the body there, so the same three screws clock and hold the disk
+// (004.1 row 24). The assembly asserts that each one's end stays inside its tab.
 PINCH_SIZE  = "M2";
-PINCH_Z     = 3.000;
-PINCH_FACE  = BODY_PROFILE[len(BODY_PROFILE) - 1].x - STRAKE_RC;   // the Ø37 body, from the slot's centre
-PINCH_SCREW = 3;   // M2 x 3 set screw, ISO 4026 flat point
+PINCH_FACE  = TOP_BODY_D / 2 - STRAKE_RC;   // the Ø37 body, from the slot's centre
+PINCH_SCREW = 4;   // M2 x 4 set screw, ISO 4026 flat point
 PINCH_SECTION = [STRIP[0], STRIP[1]];
 PINCH_PAD   = [nut_trap_af(PINCH_SIZE) + 0.6, 0];   // the nut's way out of the slot; no pad
 
@@ -215,8 +219,10 @@ function pinch_lead_in_floor() =
     PINCH_Z - joint_hex_r(nut_trap_af(PINCH_SIZE) + 2 * JOINT_LEAD_IN) - Z_BASE;
 assert(config == "previous" || pinch_lead_in_floor() >= JOINT_MIN_WALL,
        str("the strake pinch's nut trap leaves ", pinch_lead_in_floor(), " over the base face"));
-assert(config == "previous" || PINCH_FACE - PINCH_SECTION[1] / 2 >= PINCH_SCREW,
-       "the pinch's set screw stands out of the body");
+assert(config == "previous" || PINCH_SECTION[1] / 2 + PINCH_SCREW > PINCH_FACE,
+       "the pinch's set screw does not reach out of the body into the code disk's tab");
+// The screw's drive end, from the Split Gear's axis, as drawn (the strake centred in its slot).
+function pinch_screw_end_r() = STRAKE_RC + PINCH_SECTION[1] / 2 + PINCH_SCREW;
 
 // One pinch, in the slot frame strake_pinch() works in: the strake's centre on
 // the origin, its thickness along +X (outward), its width along Y.
@@ -272,7 +278,8 @@ module cage_cuts() {
 // nut's trap opens on the Ø28 bore face, its flats along Z, and the screw's
 // clearance runs out through the cage band. The nuts go in from the bore
 // before the Bottom does, each held there by its screw run in from outside
-// until the point is flush with the bore.
+// until the point is flush with the bore. The Top is the same for the wedge's
+// cone points as it was for flat points: only the Bottom's seats are offset.
 module split_lock_cuts() at_split_locks() {
     translate([SPLIT_LOCK_BORE, 0, 0]) rotate([0, -90, 0]) rotate(30)
         nut_trap(SPLIT_LOCK_SIZE, nut_trap_depth(SPLIT_LOCK_SIZE, true));
