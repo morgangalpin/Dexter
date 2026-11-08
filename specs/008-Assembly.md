@@ -307,12 +307,19 @@ wrist, which does not match `AxisCal` ([DC-12](009-Design-Completion.md#wrist-pu
     inner race with the tips of a pair of needle-nose pliers in its two notches. The cap holds Body B on
     the shaft, which Body B hangs from. To take the shaft out, unscrew the cap first.
 13. Push an M2 nut into the side-slot trap in one end face of the Diff Shaft Pulley (`#720-004`), past
-    the slot's crush ribs, until it seats. Set the pulley in Diff Body A's pulley chamber through the +X
-    window, centred on the 6705. Press Diff Body B into Diff Body A (tight, fully seated), turning the Diff
-    Gear Shaft until its 40T band enters the pulley's bore. Through the window, set the pulley flush with
-    both ends of the band, then drive an M2 × 10 mm set screw (ISO 4026) through the nut from the tooth
-    gap over it with a 0.9 mm hex key until it bears on a band tooth. No epoxy. The screw goes in before
-    the belt does ([008.9](#0089-belts)).
+    the slot's crush ribs, until it seats. Set the pulley, either end up, in Diff Body A's pulley chamber
+    through the +X window, centred on the 6705. Press Diff Body B into Diff Body A (tight, fully seated),
+    turning the Diff Gear Shaft or the pulley until the shaft's band enters the pulley's bore. The band has
+    one tooth left off and the bore one tooth filled, so they meet at one angle only, the one that puts the
+    pulley's lock screw over the band's dimple. Turn the shaft until the opening in the pulley's teeth faces
+    the window. Put a small drop of low-strength threadlocker (Loctite 222) on the thread of an M2 × 10 mm
+    cone-point set screw (ISO 4027), keeping it off the print. Feed the screw through the opening on a
+    0.9 mm hex key, thread it through the nut, and drive it until its point seats in the dimple, which draws
+    the pulley to its place on the band. Snug it; do not force it, because the cone, not the screw's
+    tension, holds the pulley. The belt may go on before or after ([008.9](#0089-belts)): with it fitted,
+    turn the input until the opening faces the window. To take the pulley off, back the screw out 2.5 mm
+    (or all the way, through the opening), then separate Diff Body B from Diff Body A; the pulley lifts out
+    through the window.
 14. Feed all 6 tool wires through Diff Body B: Red/White/Blue through the top entrance and out one side of the
     shaft; Black/Green/Yellow through the bottom and out the other side (only 3 fit per channel). Confirm the
     wires slide freely before continuing.
