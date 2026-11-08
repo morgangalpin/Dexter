@@ -54,10 +54,12 @@
     {"name": "Differential, input A", "role": "the CF rod and its bevel", "parts": [
       {"id": "720-002", "name": "Diff Gear Axle", "pn": "#720-002", "color": "#e07b39"},
       {"id": "720-003", "name": "Diff End Pulley", "pn": "#720-003", "color": "#d4ad6b"},
-      {"id": "cf_rod", "name": "CF rod, keyed both ends", "pn": "C-506", "color": "#29292e"},
+      {"id": "cf_rod", "name": "CF rod, pinned both ends", "pn": "C-506", "color": "#29292e"},
       {"id": "brg_shaft", "name": "Rod bearings, two MR128 in the shaft's end seats", "color": "#8c99a8"},
-      {"id": "720-007", "name": "Diff Rod Collars, two", "pn": "#720-007", "color": "#9aa3ad"},
-      {"id": "rod_collar_screws", "name": "Rod collar screws, 2 × M2 × 8 into inserts", "color": "#6f7782"}]},
+      {"id": "720-007", "name": "Diff Rod Collar, under the pulley", "pn": "#720-007", "color": "#9aa3ad"},
+      {"id": "rod_collar_screws", "name": "Rod collar screw, M2 × 8 into an insert", "color": "#6f7782"},
+      {"id": "pulley_pin_screws", "name": "End Pulley's rod pins, 3 × M3 × 4 dog point with nuts", "color": "#6f7782"},
+      {"id": "axle_pin_screws", "name": "Diff Gear Axle's rod pins, 4 × M3 × 4 dog point with nuts", "color": "#6f7782"}]},
     {"name": "Differential, input B", "role": "the hollow shaft and its bevel", "parts": [
       {"id": "720-001", "name": "Diff Gear Shaft", "pn": "#720-001", "color": "#c99a4e"},
       {"id": "720-004", "name": "Diff Shaft Pulley", "pn": "#720-004", "color": "#b8873f"},

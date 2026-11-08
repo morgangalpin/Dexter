@@ -5,7 +5,8 @@
     {"id": "830-002", "scad": "830-002_SolderJigLEDRig.scad"},
     {"id": "gauge-l2", "scad": "SpanGauge_L2.scad", "configs": ["revised"]},
     {"id": "gauge-exgear", "scad": "SpanGauge_ExGear.scad", "configs": ["revised"]},
-    {"id": "gauge-l3", "scad": "SpanGauge_L3.scad", "configs": ["revised"]}
+    {"id": "gauge-l3", "scad": "SpanGauge_L3.scad", "configs": ["revised"]},
+    {"id": "rod-drill-jig", "scad": "RodDrillJig.scad", "configs": ["revised"]}
   ],
   "checks": [
     {"kind": "render", "id": "render-gauge-l2", "config": "revised",
@@ -44,6 +45,30 @@
        {"label": "past the arc, inner edge", "at": [248.85, 14.6, 0.0], "solid": false},
        {"label": "arc, outer edge", "at": [250.6, 17.55, 0.0], "solid": true},
        {"label": "past the arc, outer edge", "at": [250.9, 17.55, 0.0], "solid": false}
+     ]},
+    {"kind": "render", "id": "render-rod-drill-jig", "config": "revised",
+     "scad": "RodDrillJig.scad", "out": "out/revised/rod-drill-jig.stl",
+     "note": "The CF rod's pin-hole drill jig and its 1.0 shim: two blind bores at the press clearance, the axle station's 4 guides 7.0 from its floor (top), the pulley station's 3 guides 11.5 from its floor (bottom), 10.5 on the shim. The file asserts its walls."},
+    {"kind": "extents", "id": "extent-rod-drill-jig", "part": "rod-drill-jig", "config": "revised", "after": ["render-rod-drill-jig"],
+     "scad": "RodDrillJig.scad", "name": "rod_drill_jig_box", "stl": "out/revised/rod-drill-jig.stl", "out": "out/revised/rod-drill-jig-extent.csg"},
+    {"kind": "fits", "id": "fits-rod-drill-jig", "part": "rod-drill-jig (revised)", "stl": "out/revised/rod-drill-jig.stl", "after": ["render-rod-drill-jig"],
+     "note": "The bores on the rod's 8.0 outside at the press clearance, as the parts' bores are; the guides on the Ø2.1 drill at the press clearance.",
+     "probes": [
+       {"label": "pulley station's bore, 45 deg off its guides", "at": [-2.8284, 2.8284, 10.0], "toward": [0.7071, -0.7071, 0.0], "fit": "press"},
+       {"label": "axle station's bore, 45 deg off its guides", "at": [2.8284, 2.8284, 22.0], "toward": [-0.7071, -0.7071, 0.0], "fit": "press"}
+     ]},
+    {"kind": "probes", "id": "probes-rod-drill-jig", "part": "rod-drill-jig (revised)", "stl": "out/revised/rod-drill-jig.stl", "after": ["render-rod-drill-jig"],
+     "items": [
+       {"label": "axle guide at 0 deg through the wall (z 25.5)", "at": [10.0, 0.0, 25.5], "solid": false},
+       {"label": "axle guide at 90 deg", "at": [0.0, 10.0, 25.5], "solid": false},
+       {"label": "pulley guide at 0 deg through the wall (z 4.0)", "at": [10.0, 0.0, 4.0], "solid": false},
+       {"label": "pulley guide at 120 deg", "at": [-5.0, 8.6603, 4.0], "solid": false},
+       {"label": "no pulley guide at 90 deg", "at": [0.0, 10.0, 4.0], "solid": true},
+       {"label": "wall between the stations' guides", "at": [10.0, 0.0, 15.0], "solid": true},
+       {"label": "the floor beside the vent", "at": [3.5, 0.0, 17.0], "solid": true},
+       {"label": "the vent through the floor", "at": [0.0, 0.0, 17.0], "solid": false},
+       {"label": "the shim's ring", "at": [23.1, 0.0, 0.5], "solid": true},
+       {"label": "the shim's vent", "at": [19.9, 0.0, 0.5], "solid": false}
      ]},
     {"kind": "outline", "id": "outline-830-001-front", "part": "830-001", "config": "previous",
      "scad": "830-001_SolderJig6PinHolder.scad", "out": "out/2d/830-001-front.svg", "layer": "front",

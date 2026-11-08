@@ -12,10 +12,12 @@
     {"name": "Input A", "role": "the CF rod and its bevel", "parts": [
       {"id": "720-002", "name": "Diff Gear Axle", "pn": "#720-002", "color": "#e07b39"},
       {"id": "720-003", "name": "Diff End Pulley", "pn": "#720-003", "color": "#d4ad6b"},
-      {"id": "cf_rod", "name": "CF rod, keyed both ends", "pn": "C-506", "color": "#29292e"},
+      {"id": "cf_rod", "name": "CF rod, pinned both ends", "pn": "C-506", "color": "#29292e"},
       {"id": "brg_shaft", "name": "Rod bearings, two MR128 in the shaft's end seats", "color": "#8c99a8"},
-      {"id": "720-007", "name": "Diff Rod Collars, two", "pn": "#720-007", "color": "#9aa3ad"},
-      {"id": "rod_collar_screws", "name": "Rod collar screws, 2 × M2 × 8 into inserts", "color": "#6f7782"}]},
+      {"id": "720-007", "name": "Diff Rod Collar, under the pulley", "pn": "#720-007", "color": "#9aa3ad"},
+      {"id": "rod_collar_screws", "name": "Rod collar screw, M2 × 8 into an insert", "color": "#6f7782"},
+      {"id": "pulley_pin_screws", "name": "End Pulley's rod pins, 3 × M3 × 4 dog point with nuts", "color": "#6f7782"},
+      {"id": "axle_pin_screws", "name": "Diff Gear Axle's rod pins, 4 × M3 × 4 dog point with nuts", "color": "#6f7782"}]},
     {"name": "Input B", "role": "the hollow shaft and its bevel", "parts": [
       {"id": "720-001", "name": "Diff Gear Shaft", "pn": "#720-001", "color": "#c99a4e"},
       {"id": "720-004", "name": "Diff Shaft Pulley", "pn": "#720-004", "color": "#b8873f"},
@@ -43,7 +45,7 @@
   ],
   "notes": [
     {"heading": "The Diff Gear Axle's boss", "emphasis": true,
-     "text": "The boss is the Ø{axle_boss_d} collar, 2 mm tall, that hangs below the axle's hub around the CF rod. It is the spacer that stops the axle on the Diff Gear Shaft's front MR128: its tip face lands on the bearing's inner race, and a chamfer takes its edge clear of the shield. That holds the hub off the shaft's end, which turns with the other input. The rod bore is Ø{axle_rod_bore}, so the boss has {axle_boss_wall} mm of wall around it, and {axle_boss_face_wall} mm across its tip face, against {axle_boss_wall_measured} mm on the reference part. The boss runs from z {axle_boss_z_low} to {axle_boss_z_high}. In \"revised\" the CF rod is keyed to lugs in the bore and held by a collar on the axle's flat back.",
+     "text": "The boss is the Ø{axle_boss_d} collar, 2 mm tall, that hangs below the axle's hub around the CF rod. It is the spacer that stops the axle on the Diff Gear Shaft's front MR128: its tip face lands on the bearing's inner race, and a chamfer takes its edge clear of the shield. That holds the hub off the shaft's end, which turns with the other input. The rod bore is Ø{axle_rod_bore}, so the boss has {axle_boss_wall} mm of wall around it, and {axle_boss_face_wall} mm across its tip face, against {axle_boss_wall_measured} mm on the reference part. The boss runs from z {axle_boss_z_low} to {axle_boss_z_high}. In \"revised\" the CF rod is pinned in the bore by four M3 dog-point set screws, entering between the teeth.",
      "focus": {"label": "Show the boss in section", "preset": "Axle boss", "hide": ["730-002", "brg_tunnel", "brg_column"]}},
     {"heading": "Checked",
      "text": "assembly-clash.rs checks every pair of this assembly against diff_assembly.clash.json, from the out/asm/ cache that render.rs --meshes builds. It draws each bearing as its two rings and its shield, one part each, so the check can hold that nothing touches both rings; this page draws each bearing whole."},
