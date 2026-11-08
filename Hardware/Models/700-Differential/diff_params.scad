@@ -274,11 +274,12 @@ module split_lock_hardware() at_split_locks() {
 // CODE DISK ("revised", 004.1 row 24). #710-004 is placed plate-first against
 // the Split Gear Top's collar, its hub toward the tool, and the three strake
 // pinch screws (710-001) run on through tap pilots in its three tabs, which
-// clock it and hold it along the axis. The disk's plate stays where it was
-// (split z 4..5); the collar's face, which was the hub's end at z 7, comes
-// down by the 2.0 the hub stood proud of the plate. The strakes' angles and
+// clock it and hold it along the axis. The plate stands at split z 5.5..6.5
+// (A x 33.077..34.077), 1.5 toward the gear from the plane it had (z 4..5),
+// to make room toward the tool for the clamshell cover's J5 reader (user, R1).
+// The collar's face, the hub's end at z 7 as measured, comes down to 6.5. The strakes' angles and
 // the pinch's height are therefore the disk's too, so both live here.
-CODE_DISK_FACE = config == "previous" ? 7.000 : 5.000;   // the Top's collar face, split z
+CODE_DISK_FACE = config == "previous" ? 7.000 : 6.500;   // the Top's collar face, split z
 TOP_BODY_D     = 37.000;   // the Top's body below the collar, which the disk's bore rides on
 STRAKE_ANG     = [90, 210, 330];   // the Top's strake slots, and the disk's tabs
 PINCH_Z        = 3.000;    // the strake pinch's screw axis, split z (710-001's STRAKE PINCH)

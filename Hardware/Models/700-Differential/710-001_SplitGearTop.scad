@@ -124,7 +124,7 @@ BODY_PROFILE = [
     [18.500,  9.000],
     [18.500,  8.000],
     [18.990,  8.000],   // Ø37.98 collar, its face at CODE_DISK_FACE: z 7 as measured,
-    [18.990, CODE_DISK_FACE],   //   z 5 in "revised", where the flipped code disk's plate bears
+    [18.990, CODE_DISK_FACE],   //   z 6.5 in "revised", where the flipped code disk's plate bears
     [TOP_BODY_D / 2, CODE_DISK_FACE],
     [TOP_BODY_D / 2, -1.000],   // Ø37 body, down to the base
 ];
