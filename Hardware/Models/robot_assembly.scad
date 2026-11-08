@@ -306,7 +306,10 @@ L3_LAP      = l3_spigot_lap();          // what C-505 laps the hub's plug by (42
 // Cover envelopes, as world extents measured on the CAD bodies. These are not
 // printed parts and no model of them is in this repository; they are drawn as
 // boxes because where the covers are is what says where the mechanism they
-// enclose has to be. Each entry is [min, max].
+// enclose has to be. ENV_DIFF_COVER and ENV_DIFF_CAP are the HD set's cover
+// and cap; the repository's cover is #730-004 Diff Cover (CR-3A21), which
+// diff_assembly.scad draws; the boxes stay as the HD envelope the skin is
+// measured against. Each entry is [min, max].
 // ---------------------------------------------------------------------------
 ENV_DIFF_COVER = [[-38.998, 838.795, -32.500], [38.992, 912.295, 18.000]];
 ENV_DIFF_CAP   = [[-35.000, 912.295, -32.250], [33.477, 921.795, 28.643]];
@@ -593,8 +596,8 @@ UNPLACED = [
    "the drives at J1, J2 and J3, but for the Base Stator Holder, which is in the base stack; no mating feature measured yet"],
   ["500-ExternalGear, 6 parts",
    "the spacer #520-006 places it: drive axis parallel to J2, 155.917 behind it (B1's span), z +13.505 from the Arm Body's socket centre, turned by the square tube; a second Spacer Tube Collar (#200-008), its ears up, is bolted flush on the Mount and clamped on the tube, and its two jack screws bear on the Arm Body's #200-008's lugs, the collars' ends 8.0 apart at the nominal span. The S1 slots hold the J3 motor's own strakes; they are not a mate with the Main Pivot"],
-  ["800-Harness, 14 part numbers (17 files)",
-   "harness parts placed by 008.10 against parts not yet in this file: plugs in the Main Pivot's H1; PCB brackets on the L2 1\" tube 37.5 mm above the Arm Body joint; fan bracket on the Motor Control PCB; shrouds on each joint's code disk (#825's clip on Diff Body B's Ø31 shell); wire entry's mate open (DC-14)"],
+  ["800-Harness, 13 part numbers (15 files)",
+   "harness parts placed by 008.10 against parts not yet in this file: plugs in the Main Pivot's H1; PCB brackets on the L2 1\" tube 37.5 mm above the Arm Body joint; fan bracket on the Motor Control PCB; shrouds on each joint's code disk (J5's in the Diff Cover #730-004); wire entry's mate open (DC-14)"],
   ["900-ToolInterface, 920-ParallelGripper, 930-ClawGripper, 950-Tooling",
    "tool interface, grippers and build fixtures"],
 ];

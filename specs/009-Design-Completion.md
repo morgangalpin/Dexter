@@ -350,7 +350,7 @@ threshold: the measurement is the value.
 
 **Differential first-build checklist (moved here from [DC-2](#differential-detail-design)):** J4 and J5
 move without binding through their full travel, the 6-conductor bundle passes the bore and survives
-J5's travel, and both code disks read cleanly through their shrouds — J5's off `#710-004` and J4's off
+J5's travel, and both code disks read cleanly through their readers — J5's off `#710-004` and J4's off
 the track on Diff Body B's rim ([DC-11(e)](#the-j4-code-disk-is-missing)). Print-fit parameters (press
 interference, bevel backlash) tune in
 [`diff_params.scad`](../Hardware/Models/700-Differential/diff_params.scad) if a check fails. Procedure:
@@ -858,8 +858,6 @@ CR-3A20, Diff Body B in Body A, the Split Gear's halves and the Roll Driver in t
   rod grew only at its axle end, which runs 2.5 mm past the axle for its pins (#27);
 - [007.6](007-Bill-of-Materials.md#0076-differential) lists three `#642-005` M3 × 6 set screws that no
   step places;
-- what Diff Body A's two M3 screws at x −30, y ±8.7 fasten (#28a). They thread bare tap pilots, which
-  become M3 heat-set inserts once their mate is known;
 - the Split Gear Top's four cage windows and recessed band, which nothing uses now that the nails and zip
   ties are gone (#22, #23);
 - a bench check of the Split Gear's backlash wedge (#22): measure the backlash before and after setting it
@@ -888,7 +886,36 @@ CR-3A20, Diff Body B in Body A, the Split Gear's halves and the Roll Driver in t
   3.7 N·m, both short of the stall torque; past that the holes crush and leave backlash. The collar's
   clamp adds to the pulley's pins;
 - a bench check that the Diff Keeper's clamp does not crush Diff Body B's 0.95 mm tube wall before it
-  holds the thrust stack's 150–180 N (#28).
+  holds the thrust stack's 150–180 N (#28);
+- the angle shroud `#824`'s skin between its beam bores' body run and its inner wall, 0.43 mm as drawn
+  (0.56 as measured), under the [policy](004.1-Joints.md#joint-policy)'s minimum wall (#28b). The bores
+  stay on J4's code track and the inner wall a [running](007.2-Printed-Parts.md#print-fits) gap off Diff
+  Body B's r 24 collar, so the skin cannot grow. Accept it, or print-test it;
+- J5's reader in the Diff Cover `#730-004` (#28c) stands at r 24.5, not on the slot track's centre at
+  r 23.25, so that the emitters' legs, which leave the cover's +X end face straight, clear the Tool
+  Interface's lobes (r 23.65, turning with J5, at the place assumed above) by a running gap; they reach
+  r 24.28 at the least. The detectors' aperture, 0.4 mm deep and 0.5 mm wide, therefore runs r 23.6–25.0
+  only, in the slots' through-window (r 21.5–25.0). Bench-check that the count at r 24.5 is clean over a
+  full J5 turn (100 slots, 0.7 mm wide). If the Tool Interface is placed and its lobes leave room, the
+  beams can move to r 23.25;
+- J5's detectors go into the Diff Cover from its inside, so their legs are cut short and their leads
+  soldered on before they are fitted ([008.6](008-Assembly.md#0086-differential) step 24.2), and the
+  soldered joints lie in a 1.5 mm slot. Bench-check that two sleeved joints at 2.54 mm pitch fit the slot
+  and that the package still seats;
+- the route of J5's emitter leads. They run straight out of the Diff Cover's end face before they bend
+  (008.6 step 24.5), into the space between the cover and the Tool Interface; from there to the harness,
+  turning with J4, no model draws them.
+
+**Closed** on the differential's sensors (CR-3A21):
+- Diff Body A's two Ø3.2 holes, read before as M3 tap pilots, are the seats of J4's lower two T-1
+  photointerrupters (#28b);
+- [DC-12](#wrist-pulley-rework) had moved those seats to r 31.24, off J4's code track
+  ([r 24.5–28.8](#the-j4-code-disk-is-missing)); they are restored at r 26.49, on the angle shroud `#824`'s
+  beam axes;
+- J5's reader. The rotate shroud `#825`'s beam gap sat 2.53 mm off the code disk's plane, and the disk's +X
+  side left 4.0 mm before the Tool Interface, short of a T-1 emitter. `#825` is withdrawn, and the reader
+  is in the Diff Cover `#730-004`'s half B (#28c), its gap centred on the disk's plate, which moved 1.5 mm
+  toward the gear to leave the emitter 5.5 mm.
 
 **Definition of done:** every register row names a fastened joint, or records why it stays as it is;
 each joint is drawn in its group assembly and passes that assembly's clash check; [008](008-Assembly.md)

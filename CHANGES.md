@@ -1718,6 +1718,18 @@ anything version 3 does not independently specify
   `set_screw_dimple`, `cone_wedge_seat`, `screw_nut_slot`), the parts `#710-001`, `#710-002`, `#710-004`,
   `#720-001` to `#720-004`, `#720-007`, `diff_params.scad` and `RodDrillJig` (new), and the differential
   and robot assemblies;
+  the differential's sensors: [004 § Differential interface](specs/004-Mechanical-Architecture.md#differential-interface),
+  [004.1](specs/004.1-Joints.md#differential-j4-j5) rows 28a–28c,
+  [007 § 007.6](specs/007-Bill-of-Materials.md#0076-differential), [§ 007.10](specs/007-Bill-of-Materials.md#00710-wire-harness) and
+  [§ Aggregate](specs/007-Bill-of-Materials.md#aggregate-hardware-quantities-whole-robot),
+  [007.1 §6](specs/007.1-Parts-Catalog.md#6-fasteners), [007.2](specs/007.2-Printed-Parts.md),
+  [008.6](specs/008-Assembly.md#0086-differential) steps 23–24,
+  [009 § Fastened joints](specs/009-Design-Completion.md#fastened-joints),
+  [009.1 § Test 1.3](specs/009.1-Performance-Characterization-Protocol.md#test-13-code-disks),
+  [`Hardware/Models/PART-INDEX.md`](Hardware/Models/PART-INDEX.md) and
+  [`Hardware/Models/README.md`](Hardware/Models/README.md); the parts `#730-001`, `#730-002`, `#710-004`,
+  `#730-004` Diff Cover (new), `#824` and `#825` (withdrawn), `diff_params.scad`, and the differential and
+  robot assemblies;
   close-out: [001](specs/001-Overview.md), [002](specs/002-Requirements.md) REQ-STR-1,
   [004 § Structural philosophy](specs/004-Mechanical-Architecture.md#structural-philosophy) and
   [§ Materials and construction methods](specs/004-Mechanical-Architecture.md#materials-and-construction-methods),
@@ -1839,7 +1851,12 @@ anything version 3 does not independently specify
   dog-point set screws in drilled holes, each screw riding in with its nut from the part's face; one rod
   collar under the pulley, keyed to it, replaces the two; the rod is 98.5 mm, drilled in a new Rod Drill
   Jig. A low-strength threadlocker (C-811) is catalogued for the small set screws, and the M2 × 3 set
-  screw (C-632) is withdrawn into C-623.
+  screw (C-632) is withdrawn into C-623. Differential sensors (register #28b and #28c): J4's lower T-1
+  seats are restored on the code track in Body A, and the angle shroud `#824` is bolted to Body A by two
+  M2 screws into side-slot nuts, with no nails. The rotate shroud `#825` is withdrawn: a new two-piece
+  Diff Cover `#730-004` closes over the differential's gears on Body B's barrel with three M2 × 10 screws
+  (the user's G1) and carries J5's four T-1s in half B, on the code disk's plate as R1 moved it. The
+  M2 × 10 socket-head screw is catalogued as C-639.
 
   **Close-out:** with nothing left bonded, the epoxy, cyanoacrylate and hot glue (C-801 to C-803) are
   withdrawn, and the Epoxy Holder and Plunger are retired to `Reference/superseded/` beside the span rigs.

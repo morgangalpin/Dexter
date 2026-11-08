@@ -184,6 +184,7 @@ parts list realizes the previous version's differential, built as a working subs
 | #730-001 | Diff Body A | 3D print | 1 | Its spigot takes the L3 tube's far end ([004.1](004.1-Joints.md#links-l2-and-l3) row 21) |
 | #730-002 | Diff Body B | 3D print | 1 | |
 | #730-003 | L3 Lap Collar | 3D print | 1 | Clamps the L3 tube on Body A's spigot ([008.1](008-Assembly.md#0081-tube-spans)) |
+| #730-004 | Diff Cover | 3D print | 1 | **New.** Two halves, both printed; half B carries J5's reader, which replaces `#825` ([004.1](004.1-Joints.md#differential-j4-j5) row 28c) |
 | #620-002 | MR128 bearing | Off the shelf | 4 | **Was 2.** Four Ø12 seats: both ends of `#720-001`, and one in each Split Gear half ([DC-11(e)](009-Design-Completion.md#procurement-data)) |
 | #620-003 | 6703 bearing | Off the shelf | 6 | **Was 5.** Five Ø23 seats in this subassembly's own parts, and a sixth that [008.6](008-Assembly.md#0086-differential) step 2 presses into `#420-001` ([DC-11(e)](009-Design-Completion.md#procurement-data)) |
 | #620-004 | 6705 bearing | Off the shelf | 1 | |
@@ -196,7 +197,8 @@ parts list realizes the previous version's differential, built as a working subs
 | — | M2 × 4 mm set screws (grub, flat point) | Off the shelf | 3 | The Split Gear Top's strake pinches, through the Rotate Code Disk's tabs ([C-623](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M2 × 10 mm set screw (grub, cone point) | Off the shelf | 1 | The Diff Shaft Pulley's band lock ([C-633](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M2 × 8 mm socket head screws | Off the shelf | 2 | The Diff Rod Collar and the Diff Keeper ([C-634](007.1-Parts-Catalog.md#6-fasteners)) |
-| #660-001 | M2 nuts | Off the shelf | 5 | 3 strake pinches, 1 band lock, 1 Diff Keeper |
+| — | M2 × 10 mm socket head screws | Off the shelf | 5 | 2 hold the angle shroud `#824` on Diff Body A; 3 close the Diff Cover's halves ([C-639](007.1-Parts-Catalog.md#6-fasteners)) |
+| #660-001 | M2 nuts | Off the shelf | **10** | **Was 5.** 3 strake pinches, 1 band lock, 1 Diff Keeper, 2 in Diff Body A's side slots for `#824`, 3 in the Diff Cover's half B |
 | — | M2 heat-set insert | Off the shelf | 1 | In the Diff Rod Collar ([C-635](007.1-Parts-Catalog.md#6-fasteners)) |
 
 `#720-005`, five 60 × 4.4 × 1.5 mm CF strakes, is **withdrawn**: no part in this subassembly carries a slot
@@ -340,7 +342,7 @@ previous version's Motor Control PCB ([DC-7](009-Design-Completion.md#motor-cont
 | #652-007 | Square pins | Off the shelf | 6 | |
 | #680-001 | 1" #19 finishing nail | Off the shelf | 7 | Opto-board alignment dowels |
 | #810-001/002 | 6-pin strain relief top / bottom | 3D print | as needed | |
-| #821–825 | Photointerrupter shrouds (base/pivot/end/angle/rotate) | 3D print | per joint | |
+| #821–824 | Photointerrupter shrouds (base/pivot/end/angle); #825 withdrawn, J5's reader is in #730-004 | 3D print | per joint | |
 | #830-001/002 | Solder jigs (6-pin holder, LED rig) | 3D print | 2 / 1 | |
 | #840-001 | Power inlet wires | Off the shelf | 244 cm | Red + black, **18 AWG** — gauge per [C-714](007.1-Parts-Catalog.md#7-electronics-and-wiring) |
 | #840-002 | **Power inlet connector** | Off the shelf | 1 | KYCON `KPJX-PM-4S` snap-and-lock 4-pin panel receptacle ([C-715](007.1-Parts-Catalog.md#7-electronics-and-wiring)); mates the supply plug specified in [005 § Power](005-Electronics-and-Control.md#power) |
@@ -431,12 +433,13 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 
 | Part | Total | Catalog |
 |---|---|---|
-| M2 nuts | 66 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 nuts | 71 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 nuts | 106 | [C-612](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 thin nuts | 9 | [C-624](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 heat-set inserts | 1 | [C-635](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 washers | 15 | [C-605](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 8 mm bolts | 2 | [C-634](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 × 10 mm bolts | 5 | [C-639](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 washers | 15 | [C-613](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 12 mm bolts | 6 | [C-601](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 16 mm bolts | 22 | [C-602](007.1-Parts-Catalog.md#6-fasteners) |
