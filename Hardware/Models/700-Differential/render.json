@@ -188,11 +188,40 @@
      ]},
     {"kind": "fits", "id": "fits-720-002", "part": "720-002 (revised)", "stl": "out/revised/720-002.stl", "after": ["render-revised-720-002"],
      "probes": [
-       {"label": "CF rod bore", "at": [4.0, 0.0, 7.0], "toward": [-1.0, 0.0, 0.0], "fit": "press"}
+       {"label": "CF rod bore", "at": [4.0, 0.0, 7.0], "toward": [-1.0, 0.0, 0.0], "fit": "press"},
+       {"label": "rod pin at 9 deg: the nut's flat in its slot", "at": [6.6527, -1.7306, 4.5], "toward": [-0.15643, 0.98769, 0.0], "fit": "slip"}
+     ]},
+    {"kind": "probes", "id": "probes-720-002-pins", "part": "720-002 (revised)", "stl": "out/revised/720-002.stl", "after": ["render-revised-720-002"],
+     "note": "The rod pins (diff_params.scad, ROD PINS) at z 4.5 on 9 deg + 90 deg k, mid-gap between the teeth: the nut's trap open to the flat back, the screw's slot outboard of it, and the Ø1.85 key hole on out through the root for a straight 1.5 hex key. Probed on the 9 deg pin.",
+     "items": [
+       {"label": "the nut's trap open down to the flat back (r 6.3, z 1.0)", "at": [6.2224, 0.9855, 1.0], "solid": false},
+       {"label": "the trap's closed end above the nut (z 8.3)", "at": [6.2224, 0.9855, 8.3], "solid": true},
+       {"label": "the screw's slot outboard of the nut (r 8.5)", "at": [8.3954, 1.3297, 4.5], "solid": false},
+       {"label": "the key hole at r 12", "at": [11.8523, 1.8772, 4.5], "solid": false},
+       {"label": "the key hole at r 16, just under the root", "at": [15.8030, 2.5029, 4.5], "solid": false},
+       {"label": "the hub beside the key hole (r 12, 1.2 off its axis)", "at": [11.6646, 3.0624, 4.5], "solid": true},
+       {"label": "the hub under the key hole's mouth (r 15, z 3.3)", "at": [14.8154, 2.3465, 3.3], "solid": true},
+       {"label": "no key hole under the tooth at 0 deg", "at": [12.0, 0.0, 4.5], "solid": true}
      ]},
     {"kind": "fits", "id": "fits-720-003", "part": "720-003 (revised)", "stl": "out/revised/720-003.stl", "after": ["render-revised-720-003"],
      "probes": [
-       {"label": "CF rod bore, between the glue lobes", "at": [4.0, 0.0, 22.0], "toward": [-1.0, 0.0, 0.0], "fit": "press"}
+       {"label": "CF rod bore, between the pins", "at": [4.0, 0.0, 22.0], "toward": [-1.0, 0.0, 0.0], "fit": "press"},
+       {"label": "rod pin at 60 deg: the nut's flat in its slot", "at": [5.5315, 4.0809, 22.5], "toward": [-0.86603, 0.5, 0.0], "fit": "slip"}
+     ]},
+    {"kind": "probes", "id": "probes-720-003-pins", "part": "720-003 (revised)", "stl": "out/revised/720-003.stl", "after": ["render-revised-720-003"],
+     "note": "The rod pins (diff_params.scad, ROD PINS) at z 22.5 (part-local 5.0) on 60, 180 and 300 deg, their traps open to the bottom face, each with a window through the web outboard of it for an L-key's short arm; the bottom face filled flat to r 9.134 for the collar, its V-notches at 0 and 120 deg. Probed on the 60 deg pin.",
+     "items": [
+       {"label": "the nut's trap open down to the bottom face (r 6.3, z 17.7)", "at": [3.15, 5.4560, 17.7], "solid": false},
+       {"label": "the trap's closed end above the nut (z 26.5)", "at": [3.15, 5.4560, 26.5], "solid": true},
+       {"label": "the inner wall beside the screw's hole (r 4.55, 2.0 off its axis)", "at": [0.5429, 4.9404, 22.5], "solid": true},
+       {"label": "the screw's slot outboard of the nut (r 8.0)", "at": [4.0, 6.9282, 22.5], "solid": false},
+       {"label": "the nut's backing wall beside the screw's slot (r 8.1, 2.3 off)", "at": [2.0581, 8.1648, 22.5], "solid": true},
+       {"label": "the window at r 15", "at": [7.5, 12.9904, 22.5], "solid": false},
+       {"label": "the window at r 21.5, by the bottom face, where the key's elbow lies", "at": [10.75, 18.6195, 18.0], "solid": false},
+       {"label": "the belt band's wall past the window (r 23.5)", "at": [11.75, 20.3516, 22.5], "solid": true},
+       {"label": "the collar's notch at 0 deg, 0.3 up", "at": [7.0, 0.0, 17.8], "solid": false},
+       {"label": "solid over the notch, 0.9 up", "at": [7.0, 0.0, 18.4], "solid": true},
+       {"label": "the bottom face filled flat at 90 deg (r 7, 0.1 up)", "at": [0.0, 7.0, 17.6], "solid": true}
      ]},
     {"kind": "fits", "id": "fits-720-004", "part": "720-004 (revised)", "stl": "out/revised/720-004.stl", "after": ["render-revised-720-004"],
      "note": "The spline bore over the shaft's 40T band (slip, a printed mate), mid-band on a tooth land: the grooves lie on 0 deg + k * 9 deg, so 94.5 deg is mid-land at the tip radius 12.485, a quarter turn off the lock screw's hole at 4.5 deg.",
