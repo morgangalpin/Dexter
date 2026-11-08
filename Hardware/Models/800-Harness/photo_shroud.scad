@@ -1,4 +1,5 @@
-// Photointerrupter shroud features shared by #821 .. #825. No part and no
+// Photointerrupter shroud features shared by #821 .. #824 and the Diff
+// Cover's J5 reader (#730-004), which replaces #825. No part and no
 // top-level geometry: it only defines modules.
 //
 // Each shroud straddles its joint's code disk. An emitter (C-704) and a

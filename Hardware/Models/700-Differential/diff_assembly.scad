@@ -90,8 +90,8 @@
 // covers them: the split lock's and the strake pinches' in the Output group,
 // #720-004's lock screw in Input B, the rod collar's and the rod pins' in
 // Input A, the Diff Keeper collar's in the Output group with the keeper, and
-// the angle shroud's (#824) hold-down screws in the Body group with Body A,
-// which holds it.
+// the angle shroud's (#824) hold-down screws and the Diff Cover's (#730-004) three
+// in the Body group, with Body A and Body B, which hold them.
 //
 // FOUR STACK-UPS THE PLACEMENT EXPOSES. "previous" states each one rather than
 // absorbing it, because those parts are measured recreations and moving one to
@@ -211,6 +211,7 @@ use <730-002_DiffBodyB.scad>
 use <730-003_L3LapCollar.scad>
 use <720-007_DiffRodCollar.scad>
 use <720-008_DiffShaftCap.scad>
+use <730-004_DiffCover.scad>
 use <../800-Harness/824_PhotointerrupterShroudAngle.scad>
 
 /* [Assembly] */
@@ -293,7 +294,7 @@ BRAD_HEAD_R  = 17.500;   // 710-001's Ø35 cage tube, where the brad is cut off
 module code_disk_frame()
     if (config == "previous") up(CODE_DISK_FACE - 3.000) children();
     else up(CODE_DISK_FACE) yrot(180) children();
-SPLIT_BASE_Z = -1.000;   // 710-001's base face; the Diff Keeper butts on it
+// SPLIT_BASE_Z, 710-001's base face, is in diff_params.scad (CODE DISK).
 PULLEY_REF_Z0 = 17.500;  // 720-003's Z0, undone when its mesh is imported
 
 // The rod runs from the Diff Gear Axle's outer face down through the shaft:
@@ -341,6 +342,10 @@ module in_l3_collar()
 // The angle shroud's (#824) frame: its z = 0 on Body A's top face, its pegs in
 // Body A's pins (730-001's angle_shroud_at()).
 module in_angle_shroud() translate(angle_shroud_at()) children();
+
+// The Diff Cover's (#730-004) frame: C, its axes this frame's at J4 = 0. It turns
+// with Body B, which it clamps.
+module in_cover() translate(C) children();
 
 // The L3 tube's end on the spigot, its end under the collar's inner end: a
 // stand-in stub, drawn as the other assemblies draw their tube ends, for the
@@ -426,6 +431,8 @@ module part(id) {
     else if (id == "720-007") diff_rod_collar();
     else if (id == "720-008") diff_shaft_cap();
     else if (id == "824") shroud_angle();
+    else if (id == "730-004-A") diff_cover_half();
+    else if (id == "730-004-B") let($half = "B") diff_cover_half();
     else assert(false, str("no such part: ", id));
 }
 
@@ -453,7 +460,9 @@ PARTS = concat(
                                  "shaft_pulley_screw", "rod_collar_screws", "pulley_pin_screws",
                                  "axle_pin_screws"],
     // J4's angle shroud on Body A, and in "revised" its hold-down screws.
-    ["824"], config == "previous" ? [] : ["angle_shroud_screws"]);
+    ["824"], config == "previous" ? [] : ["angle_shroud_screws"],
+    // The Diff Cover's two halves on Body B, and their screws ("revised").
+    config == "previous" ? [] : ["730-004-A", "730-004-B", "diff_cover_screws"]);
 
 // The assembly is a module rather than a run of top-level calls so that a
 // parent composition can place it: ../robot_assembly.scad reaches it with
@@ -493,6 +502,8 @@ module carried(p) {
     if (p == "720-004" && config == "revised") color(GEAR_C) placed(p);
     // In "revised" the shaft cap, on the thread at the shaft's front end.
     if (p == "720-008") color(GEAR_C) in_shaft() up(shaft_cap_z()[0]) part(p);
+    // In "revised" the Diff Cover, clamped on Body B's barrel.
+    if (p == "730-004-A" || p == "730-004-B") color(BODY_C) in_cover() part(p);
 
     // Input A: the CF rod, its bevel at the top and its pulley at the bottom.
     if (p == "720-002") color(GEAR_C) in_axle() part(p);
@@ -552,6 +563,7 @@ module rod_and_stacks(p) {
     if (p == "rod_collar_screws") color(STEEL_C) rod_collar() diff_rod_collar_hardware();
     if (p == "pulley_pin_screws") color(STEEL_C) in_end_pulley() end_pulley_pin_hardware();
     if (p == "axle_pin_screws") color(STEEL_C) in_axle() axle_pin_hardware();
+    if (p == "diff_cover_screws") color(STEEL_C) in_cover() diff_cover_hardware();
 
     // The three #710-005 strakes in the Split Gear Top's slots, each against
     // its slot's end (008.6 step 11) and moving with that half: bonded in

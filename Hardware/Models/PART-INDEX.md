@@ -124,6 +124,7 @@ shared stem.
 | #730-001 | Diff Body A | 1 | `730-001_DiffBodyA.scad` | rendered; `dist`- and `outline`-gated; `revised` seats J4's lower T-1s and traps #824's M2 nuts |
 | #730-002 | Diff Body B | 1 | `730-002_DiffBodyB.scad` | rendered; `compare`-gated (not yet a faithful recreation) |
 | #730-003 | L3 Lap Collar | 1 | `730-003_L3LapCollar.scad` | `revised` only; clamps the L3 tube on Body A's spigot |
+| #730-004 | Diff Cover | 1 | `730-004_DiffCover.scad` | `revised` only; two halves on Body B's barrel at slip, closed by 3 × M2 × 10; half B (`730-004_DiffCover_B.scad`) carries J5's T-1 reader at press fits |
 
 ## 800-Harness — Wire harness
 
@@ -144,7 +145,7 @@ shared stem.
 | #822 | Photointerrupter shroud — pivot | 1 | `822_PhotointerrupterShroudPivot_A.scad` | ⚠️; press fits on the T-1 packages in `revised` |
 | #823 | Photointerrupter shroud — end arm | 1 | `823_PhotointerrupterShroudEndArm.scad` | measured against its mesh as repaired in place ([README § Known defects](README.md#known-defects)) |
 | #824 | Photointerrupter shroud — angle | 1 | `824_PhotointerrupterShroudAngle.scad` | press fits on the T-1 packages in `revised`, held by two M2 × 10 screws into Body A in place of the nails |
-| #825 | Photointerrupter shroud — rotate | 1 | `825_PhotointerrupterShroudRotate_A.scad` | ⚠️; slip fit of the clip on Diff Body B and press fits on the T-1 packages in `revised` |
+| #825 | Photointerrupter shroud — rotate | 0 | — | withdrawn (CR-3A21); J5's reader is in #730-004's half B |
 
 ## 900-ToolInterface — Tool interface
 
@@ -212,12 +213,12 @@ One file satisfies two BOM lines. It is stored once, under the lower number:
 
 ## Parts shipped as an A/B pair
 
-[007.2](../../specs/007.2-Printed-Parts.md) counts one photointerrupter shroud per joint, but three of them
-ship as two halves. **Both halves must be printed.** They are stored as `_A` and `_B`:
+[007.2](../../specs/007.2-Printed-Parts.md) counts one photointerrupter shroud per joint, but two of them,
+and the Diff Cover, ship as two halves. **Both halves must be printed.** They are stored as `_A` and `_B`:
 
 - `800-Harness/821_PhotointerrupterShroudBase_A.scad` + `_B.scad` (body and the plate it stands on)
 - `800-Harness/822_PhotointerrupterShroudPivot_A.scad` + `_B.scad` (the halves either side of the code disk)
-- `800-Harness/825_PhotointerrupterShroudRotate_A.scad` + `_B.scad` (the clip with its tab, and the cap over the tab)
+- `700-Differential/730-004_DiffCover.scad` + `_B.scad` (the screw-head half, and the nut half with J5's reader)
 
 ## Flagged rows
 

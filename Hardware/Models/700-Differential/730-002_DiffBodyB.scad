@@ -259,6 +259,14 @@ COLLAR = [
     [ 0.000,  RIM_X[1]],
 ];
 
+// What the gear cover (#730-004) clamps, keys to and keeps clear of, in this part's frame (x along
+// the J4 axis): the barrel's radius and where its cylinder ends toward -X; the collar's profile from
+// its r 18 face out to the rim's far face (COLLAR's points, the face first); the flats' half width
+// and the z of the face they rise to (CLIP_Z); and the angle of the planes through the axis that cut
+// the collar back on the column's side.
+function body_b_cover_faces() = let(b = BARREL_FRONT[len(BARREL_FRONT) - 1])
+    [b[0], b[1] + FRONT_SHIFT, [for (i = [1 : len(COLLAR) - 2]) COLLAR[i]], FLAT_Y, CLIP_Z, CONE_ANG];
+
 // Everything cut away on the axis: both 6703 seats, the two Ø17.5 shaft
 // lands, the Ø22 bevel relief between them, and the conical inner wall. The
 // profile doubles back at x 32.7..34.0 — that is a real annular groove

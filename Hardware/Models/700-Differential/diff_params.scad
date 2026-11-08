@@ -283,6 +283,7 @@ CODE_DISK_FACE = config == "previous" ? 7.000 : 6.500;   // the Top's collar fac
 TOP_BODY_D     = 37.000;   // the Top's body below the collar, which the disk's bore rides on
 STRAKE_ANG     = [90, 210, 330];   // the Top's strake slots, and the disk's tabs
 PINCH_Z        = 3.000;    // the strake pinch's screw axis, split z (710-001's STRAKE PINCH)
+SPLIT_BASE_Z   = -1.000;   // the Top's base face, split z: the Diff Keeper's stack and the Tool Interface stand on it
 
 // ---------------------------------------------------------------------------
 // Gear teeth (measured from the reference STLs — see 004 amendment)

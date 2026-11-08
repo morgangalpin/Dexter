@@ -1,7 +1,7 @@
 // #710-004 Rotate Code Disk — parametric source (DC-2).
 // Optical encoder disk for J5 ("Rotate", DiffA2): 100 slots read by the
-// Rotate photointerrupter shroud (#825; in "revised" the gear cover's J5
-// reader, which replaces it). The hub bore fits over the Split Gear body
+// Rotate photointerrupter shroud (#825; in "revised" the J5 reader in the
+// Diff Cover #730-004, which replaces it). The hub bore fits over the Split Gear body
 // (Ø37.5 over Ø37; Ø37.3 in "revised"). The Ø43-50 annulus is recessed 0.2 mm on the
 // underside so the slot web is thin where the beam crosses it.
 //
@@ -63,7 +63,7 @@ include <diff_params.scad>
 // the turn about y maps that set onto itself (a -> 180 - a), so they land on
 // the strakes. The bore is a slip over the Top's body, which centres the disk
 // (0.25 a side read up to 0.6 deg once a turn at the beam), and the hub's
-// outside, r 20.0, is what the J5 reader's arc (r 20.5 on #825) clears by RUN.
+// outside, r 20.0, is what the Diff Cover's J5 reader (#730-004) clears by RUN.
 //
 // Its plate stands 1.5 toward the gear from the plane it had, on the collar's
 // face (diff_params.scad, CODE DISK), so the tabs run on to TAB_H = 5.5 to
@@ -89,6 +89,9 @@ assert(config == "previous" || PIN_Z - PIN_D / 2 > DISK_H, "the pilot runs into 
 // The hub's bore and outside radii, for diff_assembly.scad, which asserts each pinch screw's end
 // stands inside its tab.
 function code_disk_hub_r() = [BORE_D / 2, HUB_OD / 2];
+// The plate, for the gear cover's J5 reader (#730-004): its outside radius, its thickness, and the
+// radii between which the slots open right through (the recess annulus).
+function code_disk_plate() = [DISK_OD / 2, DISK_H, RECESS[0] / 2, RECESS[1] / 2];
 RECESS       = [43.0, 50.0, 0.2];   // underside recess annulus [ID, OD, depth]
 SLOT_SPAN    = [42.0, 51.0];        // slot radial span [inner Ø, outer Ø]
 SLOT_W       = 0.7;     // slot width (beam opening)
