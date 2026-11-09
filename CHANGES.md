@@ -1740,7 +1740,23 @@ anything version 3 does not independently specify
   [009 § Fastened joints](specs/009-Design-Completion.md#fastened-joints),
   [`Hardware/Models/PART-INDEX.md`](Hardware/Models/PART-INDEX.md) and
   [`Hardware/Models/README.md`](Hardware/Models/README.md); `GlueRig_EpoxyHolder` and
-  `GlueRig_EpoxyPlunger` (retired), and the robot assembly.
+  `GlueRig_EpoxyPlunger` (retired), and the robot assembly;
+  round 3: [004.1 § Joint policy](specs/004.1-Joints.md#joint-policy), rows 21
+  ([§ Links L2 and L3](specs/004.1-Joints.md#links-l2-and-l3)), 26–27 and 28c
+  ([§ Differential](specs/004.1-Joints.md#differential-j4-j5)),
+  [007 § 007.6](specs/007-Bill-of-Materials.md#0076-differential) and
+  [§ Aggregate](specs/007-Bill-of-Materials.md#aggregate-hardware-quantities-whole-robot),
+  [007.1 §5](specs/007.1-Parts-Catalog.md#5-structural-composites-and-metal-stock) and
+  [§6](specs/007.1-Parts-Catalog.md#6-fasteners), [007.2](specs/007.2-Printed-Parts.md),
+  [008.1](specs/008-Assembly.md#0081-tube-spans) steps 8–10,
+  [008.6](specs/008-Assembly.md#0086-differential) steps 16, 18–19 and 24,
+  [009 § Wrist pulley rework](specs/009-Design-Completion.md#wrist-pulley-rework) and
+  [§ Fastened joints](specs/009-Design-Completion.md#fastened-joints),
+  [009.2](specs/009.2-Test-Build-Manifest.md),
+  [`Hardware/Models/PART-INDEX.md`](Hardware/Models/PART-INDEX.md) and
+  [`Hardware/Models/README.md`](Hardware/Models/README.md); the parts `#720-003`, `#720-007` (withdrawn),
+  `#730-001`, `#730-002`, `#730-003` (withdrawn), `#730-004`, `diff_params.scad`, `RodDrillJig` and
+  `SpanGauge_L3`, and the differential and robot assemblies.
 - **Was:** 36 interfaces held by adhesive: 28 epoxy bonds (CF tubes in sockets, strakes in slots, motors
   in their end caps, end caps on the Main Pivot, the elbow halves, nuts in traps, pulleys on rods), 5
   cyanoacrylate and 3 hot glue. Tube lengths were set in glue rigs, and replacing a motor, bearing or link
@@ -1782,7 +1798,7 @@ anything version 3 does not independently specify
   holes into nut pockets new in the Arm Body's box faces (`config="previous"` keeps the old tie holes and
   traps, which no document had given a mate). The L3 tube bottoms on the End Arm Hub's counterbore floor, bolted there (below), and
   its far end slides on Diff Body A's spigot, now at slip, under
-  the L3 Lap Collar `#730-003`. Both links are cut short of stop to stop by the allowance
+  the L3 Lap Collar `#730-003` (withdrawn in round 3, below). Both links are cut short of stop to stop by the allowance
   [C-504](specs/007.1-Parts-Catalog.md#c-504--braided-carbon-fibre-square-tube-1) and
   [C-505](specs/007.1-Parts-Catalog.md#c-505--braided-carbon-fibre-square-tube-075) state, and the PCB
   Brackets open to the tube's true section and pinch it with a set screw. Three span gauges replace the six
@@ -1849,13 +1865,13 @@ anything version 3 does not independently specify
   flat-point screw could not pass; a master tooth on the band clocks it. The CF rod's sawn slots and the
   parts' lugs are gone: the End Pulley (3) and the Diff Gear Axle (4) are pinned to the rod by M3
   dog-point set screws in drilled holes, each screw riding in with its nut from the part's face; one rod
-  collar under the pulley, keyed to it, replaces the two; the rod is 98.5 mm, drilled in a new Rod Drill
+  collar under the pulley, keyed to it, replaced the two until round 3 withdrew it (below); the rod is 98.5 mm, drilled in a new Rod Drill
   Jig. A low-strength threadlocker (C-811) is catalogued for the small set screws, and the M2 × 3 set
   screw (C-632) is withdrawn into C-623. Differential sensors (register #28b and #28c): J4's lower T-1
   seats are restored on the code track in Body A, and the angle shroud `#824` is bolted to Body A by two
   M2 screws into side-slot nuts, with no nails. The rotate shroud `#825` is withdrawn: a new two-piece
   Diff Cover `#730-004` closes over the differential's gears on Body B's barrel with three M2 × 10 screws
-  (the user's G1) and carries J5's four T-1s in half B, on the code disk's plate as R1 moved it. The
+  (the user's G1; reshaped and screwed to Body B in round 3, below) and carries J5's four T-1s in half B, on the code disk's plate as R1 moved it. The
   M2 × 10 socket-head screw is catalogued as C-639.
 
   **Close-out:** with nothing left bonded, the epoxy, cyanoacrylate and hot glue (C-801 to C-803) are
@@ -1864,6 +1880,28 @@ anything version 3 does not independently specify
   join. `robot_assembly.scad` draws the End Arm parts and hardware B4 added, and every part file's
   `config` now [defaults to `revised`](specs/007.2-Printed-Parts.md#printed-parts), so the fastened design
   is what opens and what the robot assembly draws.
+
+  **Round 3** (user review, 2026-11-09; register #21, #26–#27 and #28c): the user rejected changes that
+  altered the differential's layout to make room for fasteners, and three joints are redone. The Diff End
+  Pulley `#720-003` returns to `version-3`'s outline and station, without the hub growth, the flat-filled
+  bottom face and the V-notches. The Diff Rod Collar `#720-007` and its heat-set insert (C-635) are
+  withdrawn, and the number is not reused: the pins' holes in the rod are round at both ends, so the pins
+  fix each part on the rod along it as well as in torque, and the Rod Drill Jig drills each hole once.
+  The Diff Gear Axle's boss is again the rod's only stop along its axis; its float the other
+  way is open ([DC-22](specs/009-Design-Completion.md#fastened-joints)). The L3 Lap Collar `#730-003` is
+  withdrawn, and its number is not reused: its ears stood in the way of the belt over the L3 tube. The
+  tube is bolted through Diff Body A's spigot instead, as at the End Arm Hub, by two M2 × 25 socket-head
+  screws (C-640, new) on washers, with washers and nuts under the tube. It is drilled 2.2 in place through
+  the spigot's holes once `SpanGauge_L3`, unchanged, has set the span
+  ([008.1](specs/008-Assembly.md#0081-tube-spans) steps 8–10). The belt slot's mouth leaves no room beside
+  it for an M3, and the joint policy now lets a sliding end be bolted through. The Diff Cover `#730-004` is
+  reshaped as a glove over the Diff Gear Axle, the Split Gear and the code disk (the user's sketches): it
+  ends halfway down Diff Body B's barrel, and its hood is open underneath to the collar's cut edge. The
+  clamp across its split is removed: each half is held by two radial M2 × 8 screws into M2 nuts slid into
+  new side slots in Diff Body B's barrel wall (`#730-002`, `revised`), so the three M2 × 10 screws and half
+  B's three nuts leave the bill. J5's reader is unchanged.
+  [DC-12](specs/009-Design-Completion.md#wrist-pulley-rework) is reopened (user, 2026-11-09): the stage-2
+  tooth counts, and the parts that realize them, are in question again.
 - **Driver:** serviceability: a robot that is maintained has to come apart.
 - **Status:** `[TBD]` until every register row is fastened
   ([DC-22](specs/009-Design-Completion.md#fastened-joints)).
