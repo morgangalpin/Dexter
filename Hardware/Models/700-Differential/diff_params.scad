@@ -411,56 +411,80 @@ SHAFT_CAP_THREAD = [fit_pin(BRG_6703[0], PRESS) - 2 * SLIP, 1.5];   // [major d,
 SHAFT_CAP_OD = fit_bore(BRG_6703[1], PRESS) - 2 * RUN;
 
 // DIFF COVER SCREWS ("revised", 004.1 row 28c). Each half of the Diff Cover
-// (#730-004) is held to Diff Body B by two radial M2 x 8 SHCS, driven in from
-// outside the cover, into M2 nuts slid tangentially into slots in Body B's
-// barrel wall (joints.scad's thread_lock_screw(): the nut at mid-wall, its slot
-// open to the barrel's outside). FRAME: the cover's (730-004, diff_assembly's
-// in_cover()): +Z up J4, +X along J5, angles about J4 from +X toward +Y. Half B
-// takes the two below 180 deg, half A the two above. Each slot runs toward the
-// screw's far side from the column, where a nut can be pushed in square to the
-// barrel with the cover off (toward lower angles in B the Split Gear's toe is in
-// the way). The two in a half are spaced so that the first's slot passes the
-// second's trap by a wall, and the second's slot opens clear of Body B's Ø8
-// wire hole at 180 deg. The screws stand under the front 6703's seat: a trap's
-// top may come no nearer that seat's floor than the trap stands off its bore.
+// (#730-004) is held to Diff Body B by two radial M2 countersunk screws, driven
+// in from outside the cover through the skin of its stem, into M2 nuts in Body
+// B's barrel wall. FRAME: the cover's (730-004, diff_assembly's in_cover()): +Z
+// up J4, +X along J5, angles about J4 from +X toward +Y. Half B takes the two
+// below 180 deg, half A the two above.
+//
+// The nuts stand at the height of Body B's bevel relief, the Ø22 groove inside
+// the barrel that the tool wires run round (008.6 step 14), level with the
+// column and the Ø8 wire hole (user, 2026-11-09). Each half's two nuts go in
+// through one window in the relief's wall, at COVER_NUT_ENTRY, before the Diff
+// Gear Shaft does: a nut is set in the window, its axis radial and its flats
+// up and down, pushed out into the wall, and slid round to its seat, one each
+// way, past a pair of crush ribs. At the seat the wall's skin stands behind the
+// whole nut, so the screw cannot push it back into the bore, and the screw's
+// hole is blind: it runs from the barrel's outside to the nut and no further.
+// The window's half-widths and a gap stand between it and each seat.
+//
+// The heads sit flush in the cover's skin. The screw's point stops inside the
+// nut, so it never bears on the skin behind it.
+COVER_WALL       = 1.6;    // the Diff Cover's skin (#730-004), its stem's here
 COVER_SCREW_SIZE = "M2";
-COVER_SCREW_L    = 8;
-COVER_SCREW_ANG  = [72, 125, 235, 288];
-COVER_SCREW_Z    = 3.2;
-// The barrel wall the nuts stand in: the front 6703's seat to the barrel's outside.
-COVER_NUT_WALL   = [fit_bore(BRG_6703[1], PRESS) / 2, 15.500];
-COVER_NUT_SLOT   = 10.5;   // from the screw's axis, out past the barrel's skin
-COVER_SCREW_PAST = 1.0;    // the screw's point past the nut's inner face
-function cover_screw_dir(a) = a < 180 ? [0, 1, 0] : [0, -1, 0];
-// Where the nut bears (its trap's outer face), and the head's seat in the cover.
-function cover_nut_r() = (COVER_NUT_WALL[0] + COVER_NUT_WALL[1]) / 2 + nut_trap_depth(COVER_SCREW_SIZE) / 2;
-function cover_screw_head_r() = cover_nut_r() - fastener_nut_h(COVER_SCREW_SIZE) - COVER_SCREW_PAST + COVER_SCREW_L;
-// How far each trap reaches either way of its screw along J4.
-function cover_nut_half_h() = nut_trap_af(COVER_SCREW_SIZE) / 2;
-// In each half the first screw's slot runs past the second's trap. In the first's
-// frame the second's trap, its outer corner on the side away from its slot, must
-// stand JOINT_MIN_WALL inside the first's slot.
-function cover_trap_in() = cover_nut_r() - nut_trap_depth(COVER_SCREW_SIZE);
-function cover_trap_reach(d) = cover_nut_r() * cos(d) + joint_hex_r(nut_trap_af(COVER_SCREW_SIZE)) * sin(d);
-assert(cover_trap_reach(COVER_SCREW_ANG[1] - COVER_SCREW_ANG[0]) <= cover_trap_in() - JOINT_MIN_WALL
-       && cover_trap_reach(COVER_SCREW_ANG[3] - COVER_SCREW_ANG[2]) <= cover_trap_in() - JOINT_MIN_WALL,
-       "a cover nut's trap is too near the other screw's slot");
-module at_cover_screws(angles = COVER_SCREW_ANG) for (a = angles)
-    rotate(a) translate([0, 0, COVER_SCREW_Z]) rotate([thread_lock_turn(cover_screw_dir(a)), 0, 0]) children();
-// Body B's cuts, in the cover's frame: the trap and its slot, and the clearance
-// hole run on through the inner wall into the bore, so that no skin under 1 mm
-// is left between the screw's point and the shaft's land.
-module cover_nut_slots(bore_r) for (a = COVER_SCREW_ANG)
+COVER_SCREW_HEAD = "csk";
+COVER_SCREW_L    = 5;
+COVER_SCREW_Z    = 0;
+// The barrel wall the nuts stand in: the bevel relief's bore to the barrel's outside.
+COVER_NUT_WALL   = [11.000, 15.500];
+// The nut's pocket, radially: the skin's inside, then the nut and its slip.
+COVER_NUT_R      = [COVER_NUT_WALL[0] + JOINT_MIN_WALL, COVER_NUT_WALL[0] + JOINT_MIN_WALL + nut_trap_depth(COVER_SCREW_SIZE)];
+COVER_NUT_ENTRY  = [113, 247];
+// The pocket's width round the barrel (the nut's corners, at slip) and height along J4 (its
+// flats), and the angle each nut slides from the window to its seat.
+function cover_nut_wide() = 2 * joint_hex_r(nut_trap_af(COVER_SCREW_SIZE));
+function cover_nut_high() = nut_trap_af(COVER_SCREW_SIZE);
+function cover_nut_slide() = (cover_nut_wide() + 0.5) / COVER_NUT_R[0] * 180 / PI;
+COVER_SCREW_ANG  = [for (e = COVER_NUT_ENTRY, s = [-1, 1]) e + s * cover_nut_slide()];
+// Where the head's top is (the stem's skin, SLIP off the barrel) and where the screw's point is.
+function cover_screw_face_r() = COVER_NUT_WALL[1] + SLIP + COVER_WALL;
+function cover_screw_tip_r() = cover_screw_face_r() - COVER_SCREW_L;
+assert(cover_screw_tip_r() >= COVER_NUT_R[0] + SLIP, "a cover screw's point reaches the skin behind its nut");
+assert(COVER_NUT_R[1] - cover_screw_tip_r() >= 0.8 * fastener_nut_h(COVER_SCREW_SIZE),
+       "a cover screw engages too little of its nut");
+assert(COVER_NUT_WALL[1] - COVER_NUT_R[1] - (sqrt(COVER_NUT_R[1] ^ 2 + cover_nut_wide() ^ 2 / 4) - COVER_NUT_R[1]) >= JOINT_MIN_WALL,
+       "a cover nut's pocket leaves too thin a wall to the barrel's outside");
+module at_cover_screws() for (a = COVER_SCREW_ANG) rotate(a) translate([0, 0, COVER_SCREW_Z]) children();
+// Which way round the barrel each screw's window is: +1 toward higher angles.
+function cover_window_side(a) = [for (e = COVER_NUT_ENTRY) if (abs(a - e) < 90) e > a ? 1 : -1][0];
+// The pocket at a seat along +X, as a box: the nut's corners round the barrel, its flats along J4.
+module cover_nut_box(r0, r1) translate([r0, -cover_nut_wide() / 2, -cover_nut_high() / 2])
+    cube([r1 - r0, cover_nut_wide(), cover_nut_high()]);
+// Body B's cuts, in the cover's frame, per screw: its blind hole from the barrel's outside to
+// the pocket; the pocket, swept from the window to the seat, less the crush ribs on its flats
+// just past the seated nut's corner toward the window (joints.scad's side-slot ribs); and the
+// window, through the skin from the relief's bore.
+module cover_nut_cuts_at(a) let(w = cover_window_side(a), af = nut_trap_af(COVER_SCREW_SIZE),
+                                r = JOINT_RIB_R, o = af / 2 + r - joint_rib_reach())
     rotate(a) translate([0, 0, COVER_SCREW_Z]) {
-        thread_lock_screw(COVER_SCREW_SIZE, COVER_NUT_WALL[0], COVER_NUT_WALL[1], COVER_NUT_SLOT, cover_screw_dir(a), $fn = 24);
-        translate([bore_r - 0.5, 0, 0]) rotate([0, 90, 0])
-            cylinder(d = fastener_clear_d(COVER_SCREW_SIZE), h = COVER_NUT_WALL[0] - bore_r + 1, $fn = 24);
+        translate([COVER_NUT_WALL[1] + 1, 0, 0]) rotate([0, -90, 0])
+            cylinder(d = fastener_clear_d(COVER_SCREW_SIZE), h = COVER_NUT_WALL[1] + 1 - COVER_NUT_R[1] + JOINT_LAP, $fn = 24);
+        difference() {
+            hull() {
+                cover_nut_box(COVER_NUT_R[0], COVER_NUT_R[1]);
+                rotate(w * cover_nut_slide()) cover_nut_box(COVER_NUT_R[0], COVER_NUT_R[1]);
+            }
+            for (s = [-1, 1]) translate([COVER_NUT_R[0] - 1, w * (cover_nut_wide() / 2 + r), s * o])
+                rotate([0, 90, 0]) cylinder(r = r, h = COVER_NUT_R[1] - COVER_NUT_R[0] + 2, $fn = 24);
+        }
+        rotate(w * cover_nut_slide()) cover_nut_box(COVER_NUT_WALL[0] - 0.5, COVER_NUT_R[0] + JOINT_LAP);
     }
-// The screws and nuts, tightened, in the cover's frame. The nuts are drawn
-// without ribs, as a side-slot trap holds them past its ribs.
+module cover_nut_slots() for (a = COVER_SCREW_ANG) cover_nut_cuts_at(a);
+// The screws and nuts, tightened, in the cover's frame: each head's top flush with the skin,
+// each nut drawn up onto its pocket's outer face, its flats along J4.
 module cover_screw_hardware() at_cover_screws() {
-    translate([cover_screw_head_r(), 0, 0]) rotate([0, 90, 0]) screw(COVER_SCREW_SIZE, COVER_SCREW_L, $fn = 24);
-    translate([cover_nut_r(), 0, 0]) rotate([0, -90, 0]) nut(COVER_SCREW_SIZE);
+    translate([cover_screw_face_r(), 0, 0]) rotate([0, 90, 0]) screw(COVER_SCREW_SIZE, COVER_SCREW_L, COVER_SCREW_HEAD, $fn = 24);
+    translate([COVER_NUT_R[1], 0, 0]) rotate([0, -90, 0]) rotate(90) nut(COVER_SCREW_SIZE);
 }
 
 // ---------------------------------------------------------------------------

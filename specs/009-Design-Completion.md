@@ -908,9 +908,15 @@ CR-3A20, Diff Body B in Body A, the Split Gear's halves and the Roll Driver in t
   (0.56 as measured), under the [policy](004.1-Joints.md#joint-policy)'s minimum wall (#28b). The bores
   stay on J4's code track and the inner wall a [running](007.2-Printed-Parts.md#print-fits) gap off Diff
   Body B's r 24 collar, so the skin cannot grow. Accept it, or print-test it;
-- the Diff Cover's four M2 nuts (#28c) slide into side slots in Diff Body B's barrel wall under the front
-  6703's seat, each trap 1.1 mm from the seat's bore and 1.1 mm from the barrel's skin. Print-test that
-  the walls survive the nut's push past the crush ribs;
+- the Diff Cover's four M2 nuts (#28c) go into Diff Body B's barrel wall through two windows in the bevel
+  relief and slide round to their seats past crush ribs. The skin between each pocket and the relief is
+  1.0 mm, and the seats at 139° and 221° stand 1.24 mm off the wire bore's round into the relief.
+  Print-test that the skin survives the nut's slide past the ribs, and that a nut can be set in a window
+  with tweezers through the open bore;
+- the Diff Cover's seam (#28c) is a tongue and groove only along the top and down the +X end. Elsewhere
+  (over the rod's end, round the plate's rim, down the back and along the lower edges) the skin lies at
+  the running or slip clearance to what it covers, which leaves no room for the rib, and the halves meet
+  in a butt joint at slip. Print the halves and check how they line up there;
 - J5's reader in the Diff Cover `#730-004` (#28c) stands at r 24.5, not on the slot track's centre at
   r 23.25, so that the emitters' legs, which leave the cover's +X end face straight, clear the Tool
   Interface's lobes (r 23.65, turning with J5, at the place assumed above) by a running gap; they reach

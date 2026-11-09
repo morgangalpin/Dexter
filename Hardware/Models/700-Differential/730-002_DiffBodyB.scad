@@ -1001,18 +1001,29 @@ module diff_body_b() {
 }
 
 // The Diff Cover's four M2 nuts ("revised", diff_params.scad's DIFF COVER
-// SCREWS), each slid into a slot in the barrel's wall under the front 6703's
-// seat. The trap stands JOINT_MIN_WALL or more off the seat's bore and the
-// bevel relief, and no higher than the seat's floor.
-COVER_FRAME_SEAT_FLOOR = COL_XY[0] - (13.800 + FRONT_DROP);   // the seat's floor, along the cover's +Z
+// SCREWS), each in a pocket in the barrel's wall behind the bevel relief,
+// reached through a window in the relief's wall. The pockets stand inside the
+// relief's height along J4, with the shaft's lands above and below, and clear
+// of the wire bore's blend into the relief, toward the column and toward the
+// -X wire hole alike: each pocket's inner corner nearest the column's axis
+// stands JOINT_MIN_WALL off the blend, taken in the plane through that axis as
+// a round of BLEND_R between the relief's bore and the wire bore.
+COVER_FRAME_GROOVE = [COL_XY[0] - GROOVE_X[1], COL_XY[0] - GROOVE_X[0]];   // the relief, along the cover's +Z
+// How far a point r from the J4 axis and d from the column's stands off the relief, the wire
+// bore and the round between them.
+function blend_clear(r, d) = d >= WIRE_R + BLEND_R ? r - GROOVE_R
+    : r >= GROOVE_R + BLEND_R ? d - WIRE_R
+    : BLEND_R - norm([r - GROOVE_R - BLEND_R, d - WIRE_R - BLEND_R]);
 assert(config == "previous" || COVER_NUT_WALL[1] == BARREL_FRONT[len(BARREL_FRONT) - 1][0],
        "the cover screws' wall is not the barrel's");
-assert(config == "previous" || COVER_NUT_WALL[0] == 11.500 + PRESS, "the cover screws' wall is not the front seat's");
-assert(config == "previous" || cover_trap_in() - COVER_NUT_WALL[0] >= JOINT_MIN_WALL
-       && cover_trap_in() - GROOVE_R >= JOINT_MIN_WALL, "a cover nut's trap is too near the bore");
-assert(config == "previous" || COVER_FRAME_SEAT_FLOOR - COVER_SCREW_Z - cover_nut_half_h() >= 0,
-       "a cover nut's trap reaches above the front seat's floor");
-module cover_nut_cuts() translate([COL_XY[0], J4_YZ[0], J4_YZ[1]]) yrot(-90) cover_nut_slots(LAND_R);
+assert(config == "previous" || COVER_NUT_WALL[0] == GROOVE_R, "the cover screws' wall is not the bevel relief's");
+assert(config == "previous" || (COVER_FRAME_GROOVE[0] < COVER_SCREW_Z && COVER_SCREW_Z < COVER_FRAME_GROOVE[1]),
+       "the cover's nuts do not stand at the bevel relief");
+assert(config == "previous" || min([for (a = COVER_SCREW_ANG, s = [-1, 1])
+           let(c = a + s * atan2(cover_nut_wide() / 2, COVER_NUT_R[0]), r = norm([COVER_NUT_R[0], cover_nut_wide() / 2]))
+           blend_clear(r, r * abs(sin(c)))]) >= JOINT_MIN_WALL,
+       "a cover nut's pocket runs into the wire bore's blend");
+module cover_nut_cuts() translate([COL_XY[0], J4_YZ[0], J4_YZ[1]]) yrot(-90) cover_nut_slots();
 
 if (keepout_check)
     intersection() { diff_body_b(); toe_keepout(RUN - KEEPOUT_TOL); }

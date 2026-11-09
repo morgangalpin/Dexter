@@ -124,7 +124,7 @@ shared stem.
 | #730-001 | Diff Body A | 1 | `730-001_DiffBodyA.scad` | rendered; `dist`- and `outline`-gated; `revised` seats J4's lower T-1s, traps #824's M2 nuts and takes the L3 tube's two through-bolts |
 | #730-002 | Diff Body B | 1 | `730-002_DiffBodyB.scad` | rendered; `compare`-gated (not yet a faithful recreation) |
 | #730-003 | L3 Lap Collar | 0 | — | withdrawn (CR-3A21), number not reused; the L3 tube is bolted through #730-001's spigot |
-| #730-004 | Diff Cover | 1 | `730-004_DiffCover.scad` | `revised` only; two halves, each screwed to Body B's barrel by 2 × M2 × 8 into nuts in the barrel's wall; half B (`730-004_DiffCover_B.scad`) carries J5's T-1 reader at press fits |
+| #730-004 | Diff Cover | 1 | `730-004_DiffCover.scad` | `revised` only; two halves joined by a tongue and groove, each screwed to Body B's barrel by 2 × M2 × 5 countersunk screws into nuts in the barrel's wall; half B (`730-004_DiffCover_B.scad`) carries J5's T-1 reader at press fits |
 
 ## 800-Harness — Wire harness
 

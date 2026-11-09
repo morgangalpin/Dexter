@@ -429,8 +429,8 @@ module part(id) {
     else if (id == "730-002") diff_body_b();
     else if (id == "720-008") diff_shaft_cap();
     else if (id == "824") shroud_angle();
-    else if (id == "730-004-A") diff_cover_half();
-    else if (id == "730-004-B") let($half = "B") diff_cover_half();
+    else if (id == "730-004-A") diff_cover_part();
+    else if (id == "730-004-B") let($half = "B") diff_cover_part();
     else assert(false, str("no such part: ", id));
 }
 

@@ -1756,7 +1756,14 @@ anything version 3 does not independently specify
   [`Hardware/Models/PART-INDEX.md`](Hardware/Models/PART-INDEX.md) and
   [`Hardware/Models/README.md`](Hardware/Models/README.md); the parts `#720-003`, `#720-007` (withdrawn),
   `#730-001`, `#730-002`, `#730-003` (withdrawn), `#730-004`, `diff_params.scad`, `RodDrillJig` and
-  `SpanGauge_L3`, and the differential and robot assemblies.
+  `SpanGauge_L3`, and the differential and robot assemblies;
+  round 4: [004.1](specs/004.1-Joints.md#differential-j4-j5) row 28c,
+  [007 § 007.6](specs/007-Bill-of-Materials.md#0076-differential) and
+  [§ Aggregate](specs/007-Bill-of-Materials.md#aggregate-hardware-quantities-whole-robot),
+  [007.1 §6](specs/007.1-Parts-Catalog.md#6-fasteners), [007.2](specs/007.2-Printed-Parts.md),
+  [008.6](specs/008-Assembly.md#0086-differential) steps 12 and 24,
+  [009 § Fastened joints](specs/009-Design-Completion.md#fastened-joints); the parts `#730-002`,
+  `#730-004` and `diff_params.scad`, and the differential assembly.
 - **Was:** 36 interfaces held by adhesive: 28 epoxy bonds (CF tubes in sockets, strakes in slots, motors
   in their end caps, end caps on the Main Pivot, the elbow halves, nuts in traps, pulleys on rods), 5
   cyanoacrylate and 3 hot glue. Tube lengths were set in glue rigs, and replacing a motor, bearing or link
@@ -1902,6 +1909,19 @@ anything version 3 does not independently specify
   B's three nuts leave the bill. J5's reader is unchanged.
   [DC-12](specs/009-Design-Completion.md#wrist-pulley-rework) is reopened (user, 2026-11-09): the stage-2
   tooth counts, and the parts that realize them, are in question again.
+
+  **Round 4** (user review, 2026-11-09; register #28c): the Diff Cover `#730-004` is remodelled as one
+  smooth shell. Its back is round in plan over the Diff Gear Axle. Its front is a cylinder about J5 that
+  holds the code disk, with no flat and no cut for the disk. Its top is level from the +X end back over
+  the axle. Between the two, each profile blends from the one to the other, the cap's rim running down
+  to the cylinder's side. Its stem now comes down Diff Body B's barrel to the shoulder, and its lower
+  edges come down onto the collar and its cone, so the gears no longer show from −X. The halves close
+  on each other, half A's tongue in half B's groove along the top and the +X end, and the bosses are
+  gone. Each half is held by two M2 × 5 countersunk screws (C-641, new), flush in the stem's skin,
+  into nuts that go in through windows in Body B's bevel relief and slide round to seats in the barrel's
+  wall (`#730-002`, `revised`); they replace four of the M2 × 8 (C-634). No cap is fitted over Body B's
+  Ø8 wire hole: the cover leaves a hole over it, and HD's `HDI-940-002` cap was the J5 reader's housing,
+  which half B already replaces.
 - **Driver:** serviceability: a robot that is maintained has to come apart.
 - **Status:** `[TBD]` until every register row is fastened
   ([DC-22](specs/009-Design-Completion.md#fastened-joints)).

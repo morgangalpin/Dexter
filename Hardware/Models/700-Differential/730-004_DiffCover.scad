@@ -3,11 +3,12 @@
 //
 // A two-piece shell over the differential's moving gears, screwed to Diff Body B
 // (#730-002), so it turns with J4. Half B carries J5's reader: the four T-1
-// packages of the Rotate code disk (#710-004), which #825 held before it was
+// packages of the Rotate Code Disk (#710-004), which #825 held before it was
 // withdrawn. It replaces #825 and the HD design's cover and cap, which this
-// repository never modelled (user's G1, review 2026-11-07). Its shape follows the
-// user's sketches of 2026-11-09: a glove over the Diff Gear Axle and the Split
-// Gear with its code disk, ending at mid-height on Body B's barrel.
+// repository never modelled (user's G1, review 2026-11-07). Its form follows the
+// user's review of 2026-11-09: one smooth glove, level along its top from the
+// +X end until it slopes down over the Diff Gear Axle, round about J5 at the
+// front, and seated on Body B's shoulder at the back.
 //
 //   config = "revised"  — the only configuration: "previous" had no cover.
 //
@@ -22,54 +23,86 @@
 // code_disk_plate() (710-004) and CODE_DISK_FACE; the Tool Interface's face,
 // through SPLIT_BASE_Z.
 //
-//   D1  dome        about J4: the Diff Gear Axle's crown and back, and the rod's end
-//                   (ROD_END_L past the back), each RUN off the inside, as a 2D offset
-//                   of the axle's outline (AXLE_2D) revolved; its underside follows the
-//                   crown's face cone down to Body B's barrel, and its foot is a band at
-//                   SLIP round the barrel down to Z_BAND, mid-height on the barrel
-//   H1  hood        from the dome to the code disk: in plan the dome's circle and the
-//                   disk's width joined by tangents (PLAN), in elevation a straight top
-//                   from the dome's roof to the disk's rim (SIDE), and rounded about J5
-//                   at the disk's radius. It encloses the Split Gear and the plate, RUN
-//                   off each, and is open underneath: its sides end over the Body B
-//                   collar's cut edge (X_STEP .. X_FOOT) and then at the collar's foot
-//                   (Z_FOOT), so the Split Gear's mesh with the shaft's crown, below,
-//                   stays outside it
-//   E1  end wall    the hood's +X end, RUN short of the Tool Interface's face, its bore
-//                   RUN off the disk's hub
+// THE FORM. One surface, drawn as the profile it cuts in a plane square to J5,
+// swept along J5 (form()):
+//   MUSHROOM  the profile over the Diff Gear Axle: a cap COVER_WALL outside the
+//             axle's outline, RUN off its crown, its heel cone and the rod's end
+//             (ROD_END_L past the axle's flat back), with its top level over the
+//             rod; under the cap a stem round Body B's barrel at SLIP. For x <= 0
+//             it is revolved about J4, so the back of the cover is round in plan.
+//   CIRCLE    the profile about J5 at the front, R_OUT, through the cap's level
+//             top, so the code disk's plate runs inside it with room and the top
+//             stays level from the +X end back over the axle (no flat, no button).
+//   MORPH     from x = 0 to X_MORPH each profile is a blend of the two, point to
+//             point, weighted by a smoothstep in x, so the surface leaves the
+//             revolved back and meets the cylinder tangent to both. MUSHROOM is
+//             sampled along rays from POLAR_O; its rim, the widest point, is paired
+//             with the circle's widest, level with J5 (circle_phi()), so the rim
+//             runs down to the cylinder's side and the cover does not waist in
+//             plan. From X_MORPH to the end wall it is the cylinder.
+// The cavity is the same construction COVER_WALL in, so the skin is one thickness
+// everywhere. It is taken CAVITY_LAP further in, so that its faces stand off the cuts
+// below that land on them and the cuts finish the bore and the running clearances.
+// Then everything that is not the cover's to fill is cut out of it:
+//   - Body B, revolved whole about J4 at SLIP (its barrel, the r 18 shoulder, the
+//     collar's cone and the rim): the stem stops on the shoulder, which it bears
+//     on, and the skin's lower edges come down onto the collar and its cone all
+//     round, so no gap is left between the cover and Body B to see the gears
+//     through; and the chimney between its flats;
+//   - everything that turns inside it, at RUN: the axle and the rod (J4's other
+//     input), the Split Gear, the plate and the hub (J5), and the shaft's crown
+//     (J4's input B) under the Split Gear, where the cover stays open;
+//   - below Z_FOOT, nothing: the cover must clear Diff Body A, the angle shroud
+//     (#824) and the L3 tube's end at every J4 angle. Z_FOOT stands just over the
+//     cone's foot, so the skin ends on the cone and not on its corner.
+//
+//   E1  end wall    the cylinder's +X end, RUN short of the Tool Interface's face,
+//                   its bore RUN off the disk's hub
 //   R1  reader      half B, about +Y: a fork over the plate's rim, the plate running in
 //                   a gap RUN wide each side; two T-1 bores each side (READER). The +X
 //                   emitters go in from the end face, the -X detectors from the half's
 //                   inside, and the detectors' leads leave through a slot in the shell
-//   P1  wire port   a notch in the band's foot at -X, over Body B's wire hole, so the
-//                   leads can turn up out of it
-//   S1, S2          per half, two radial M2 x 8 SHCS into M2 nuts slid into Body B's
-//                   barrel (diff_params.scad, DIFF COVER SCREWS), each through a boss
-//                   from the barrel out to the cover's skin, the head sunk in it
+//   W1  wire hole   at -X, round, over Body B's Ø8 wire hole and its size at SLIP; the
+//                   seam runs through it
+//   S1, S2          per half, two radial M2 countersunk screws through the stem into
+//                   M2 nuts in Body B's barrel (diff_params.scad, DIFF COVER SCREWS),
+//                   the heads flush in the skin
+//   T1  seam        half A's tongue in half B's groove along the seam's top and down
+//                   the end wall, in a rib TG_RIB thick inside the skin; see SEAM
 //
 // No screw crosses the split and nothing clamps: each half is held by its own two
-// screws, which draw its bosses onto the barrel (user, 2026-11-09).
+// screws, which draw its stem onto the barrel (user, 2026-11-09), and the tongue
+// holds the two halves' tops and front ends in line.
+//
+// SEAM. The halves meet at SPLIT_GAP, and along the top and the end wall half A's
+// tongue runs in half B's groove. A tongue and its groove's two walls take
+// TG_RIB, more than the skin, so there the skin carries a rib inside it, the
+// rib's width either side of the split. The rib has room only where the cover
+// stands clear of what turns inside it, so the tongue runs from the axle's flat
+// back (TG_X0) to the end wall and down the end wall to the hub's bore, except
+// over the rod's end and the plate's rim (TG_SKIP). Elsewhere, over the cap's
+// slope and down the stem, where the skin lies RUN off the axle and SLIP off the
+// barrel, the halves meet face to face, held by the screws.
 //
 // FITS (../print_fit.scad, through diff_params.scad):
-//   - The band's bore and the bosses' ends stand SLIP off the barrel; the
-//     halves stand SPLIT_GAP apart and never meet.
-//   - Everything that turns inside it stands RUN off: the axle and the rod
-//     (J4's other input), the Split Gear, the plate and the hub (J5), and the
-//     shaft's crown (J4's input B) where the hood passes it.
+//   - The stem's bore stands SLIP off the barrel, its foot on Body B's shoulder,
+//     and the skin's lower edges SLIP off the collar.
+//   - Everything that turns inside it stands RUN off.
+//   - The tongue stands SLIP inside its groove at both walls and its tip.
 //   - R1's bores take the T-1 bodies at the press class; the flange's
 //     counterbore keeps its size and its flat keys the package (photo_shroud.scad).
 //
-// WALLS. COVER_WALL everywhere it is a skin; asserts below hold the bosses'
-// counterbores at JOINT_MIN_WALL or more. Body B's side of each screw (the nut's
-// trap in its barrel wall) is asserted by joints.scad's thread_lock_screw().
+// WALLS. COVER_WALL everywhere it is a skin; the tongue's groove has
+// JOINT_MIN_WALL each side (asserted below). Body B's side of each screw (the
+// nut's pocket in its barrel wall) is asserted in diff_params.scad.
 //
 // PRINT. Each half stands on its end wall's outer face (x = END_X), the dome up.
-// The hood's skins, its J5 roof and the dome's flat back then rise as walls, and
-// the T-1 bores and the emitters' seats are vertical and round. What overhangs:
-// the reader's -X prong over the plate's gap, 5.25 mm in from the shell; the
-// band's crown at -X; and the dome's underside. Each takes tree supports inside
-// the half, the prong's pulled out through the gap's open ends. The screw bosses'
-// holes and counterbores run horizontal and bridge as drilled.
+// The cylinder's skin, the tongue and the groove then rise as walls, and the T-1
+// bores and the emitters' seats are vertical and round. What overhangs: the
+// reader's -X prong over the plate's gap, 5.25 mm in from the shell; the cap's
+// underside; and the back's crown. Each takes tree supports inside the half, the
+// prong's pulled out through the gap's open ends. The screws' countersinks and the
+// wire hole run horizontal and bridge as drilled.
 
 include <diff_bevel.scad>   // diff_params.scad, the fits and joints.scad with it
 include <../800-Harness/photo_shroud.scad>
@@ -84,8 +117,7 @@ assert(config == "revised", "#730-004 exists only in the revised configuration")
 // and captured nut: the halves are an A/B pair drawn from one file).
 function half() = is_undef($half) ? "A" : $half;
 
-COVER_WALL = 1.6;
-SPLIT_GAP  = 0.5;          // between the halves, which never touch
+SPLIT_GAP  = SLIP;         // between the halves' faces
 // Facets on every surface turned about J4 or J5: each stands within 0.005 of its circle, so a
 // clearance drawn at RUN or SLIP comes out at it.
 REV_FN     = 180;
@@ -98,37 +130,34 @@ function bz(bx) = BODY_B_COL_XY[0] - bx;
 BAR_R   = BB[0];                                   // the barrel
 BAR_TOP = bz(BB[1]);                               // where its cylinder ends, toward the axle
 COLLAR  = [for (p = BB[2]) [p[0], bz(p[1])]];      // r 18 face, its foot, the cone's foot, r 24's foot, the rim
-SEAT_Z  = COLLAR[0][1];                            // the r 18 face
+SEAT_Z  = COLLAR[0][1];                            // the r 18 face: the shoulder the stem stands on
 SKIRT_Z = COLLAR[2][1];                            // the cone's foot
 FLOOR_Z = COLLAR[5][1];                            // the rim's face on Diff Body A's side
 FLAT_Y  = BB[3];
 FLAT_X  = BB[4] - BODY_B_J4_YZ[1];                 // the face the flats rise to, along J5
-CUT_ANG = 90 - BB[5];                              // the collar is cut away within this of +X
 // The column's 45 deg toe cone, rho = TOE_C - x about J5 (730-002's TOE CLEARANCE).
 TOE_C   = BEVEL_INNER[0] - RUN * sqrt(2);
 BORE_R  = BAR_R + SLIP;
 
-// --- D1, the dome: the Diff Gear Axle's outline and the rod's end --------------
+// --- The Diff Gear Axle and the rod's end ----------------------------------------
 // (r, z) about J4: the crown's toe and ring on its face cone, the heel cone up to
 // the axle's flat back, and the rod standing ROD_END_L past it.
 CROWN_R   = BEVEL_HEEL_TIP.x;                      // the ring, sharp: the envelope's outside
+RING_Z    = -BEVEL_HEEL_TIP.y;
 TIP_K     = -BEVEL_TIP[1];                         // a crown's face cone: r = TIP_K x d from C
 TOE_D     = -BEVEL_INNER_TIP.y;                    // a crown's toe, d from C
 AX_BACK   = BEVEL_APEX_AXLE;                       // the axle's flat back
 AX_HEEL_R = bevel_r(BEVEL_HEEL, -AX_BACK);         // where its heel cone meets the back
 ROD_TOP   = BEVEL_APEX_AXLE + ROD_END_L;
-AXLE_2D = [[0, TOE_D], [BEVEL_INNER_TIP.x, TOE_D], [CROWN_R, -BEVEL_HEEL_TIP.y],
+AXLE_2D = [[0, TOE_D], [BEVEL_INNER_TIP.x, TOE_D], [CROWN_R, RING_Z],
            [AX_HEEL_R, AX_BACK], [CF_ROD_D / 2, AX_BACK], [CF_ROD_D / 2, ROD_TOP], [0, ROD_TOP]];
-// The dome's underside, RUN under the axle's face cone, as z at radius r: below it,
-// out to the band's bore, the cavity takes in the axle's toe and Body B's top.
+// The heel cone's radius at height z, run on up past the back.
+function heel_r(z) = CROWN_R + (z - RING_Z) * (AX_HEEL_R - CROWN_R) / (AX_BACK - RING_Z);
+// The cap's underside, RUN under the axle's face cone, as z at radius r; it meets the stem's
+// bore at FACE_Z.
 function face_z(r) = r / TIP_K - RUN * sqrt(1 + 1 / (TIP_K * TIP_K));
 FACE_Z  = face_z(BORE_R);
 assert(FACE_Z > BAR_TOP, "the axle's face cone comes down to the barrel's end");
-DOME_R  = CROWN_R + RUN + COVER_WALL;              // the dome's outside, at the ring
-Z_ROOF  = AX_BACK + RUN + COVER_WALL;              // its roof's outside, over the back
-// The band's foot: halfway down the barrel, as the user's side sketch has it. The screws stand
-// lower (under the front 6703's seat, diff_params.scad), so their bosses hang below it as lugs.
-Z_BAND  = 4.5;
 
 // --- The plate, the hub and the Tool Interface ---------------------------------
 PLATE   = code_disk_plate();                       // r, thickness, open between r .. r
@@ -137,10 +166,71 @@ PLATE_X1 = PLATE_X + PLATE[1];                     // its face toward the tool
 HUB_R   = code_disk_hub_r()[1];
 TI_X    = BEVEL_APEX_SPLIT - SPLIT_BASE_Z;         // the Tool Interface's face
 END_X   = TI_X - RUN;
-SNOUT_IN = PLATE[0] + RUN;
-SNOUT_R  = SNOUT_IN + COVER_WALL;
-WALL_X0  = END_X - COVER_WALL;
 TOP_COLLAR_R = 18.990;                             // 710-001's collar, between the heel and the plate
+
+// --- The roof: one height over the rod and round the plate ------------------------
+// The cavity's top stands RUN over the rod's end and the plate's rim alike, whichever
+// is higher, and the cylinder about J5 takes the same radius: that is what keeps the
+// top level from the end wall back over the axle.
+Z_TOP_IN = max(ROD_TOP, PLATE[0]) + RUN;
+R_OUT    = Z_TOP_IN + COVER_WALL;                  // the cylinder, and the top's height
+Z_FOOT   = SKIRT_Z + 0.5;                          // nothing of the cover below this
+CAVITY_LAP = 0.05;                                 // the cavity's faces stand this far off the cuts
+
+// --- THE FORM ------------------------------------------------------------------
+POLAR_O = [0, 8];          // (y, z): the rays each profile is taken along leave from here
+N_PHI   = 192;             // rays, a multiple of 4 so that -90 and 90 deg are among them
+X_MORPH = 20;              // the blend's length along J5, from x = 0
+N_MORPH = 20;              // its stations
+FILLET  = 3;               // the outside's round where the cap's underside meets the stem
+Z_LOW   = -40;             // the stem's profile runs down past everything; Body B's cut stops it
+PHIS    = [for (j = [0 : N_PHI - 1]) -90 + 360 * j / N_PHI];
+// The axle's envelope, both sides of J4: the toe, the ring, and the heel cone run up to the
+// rod's top, where it is level.
+AXLE_ENV = [[-BEVEL_INNER_TIP.x, TOE_D], [BEVEL_INNER_TIP.x, TOE_D], [CROWN_R, RING_Z],
+            [heel_r(ROD_TOP), ROD_TOP], [-heel_r(ROD_TOP), ROD_TOP], [-CROWN_R, RING_Z]];
+// MUSHROOM's inside, its outside, and its outside's offset d in.
+MUSH_IN  = union([offset(AXLE_ENV, r = RUN, closed = true, $fn = 48)],
+                 [[[-BORE_R, Z_LOW], [BORE_R, Z_LOW], [BORE_R, FACE_Z + 0.5], [-BORE_R, FACE_Z + 0.5]]])[0];
+MUSH_OUT = offset(offset(offset(MUSH_IN, r = COVER_WALL, closed = true, $fn = 48),
+                         r = FILLET, closed = true, $fn = 48), r = -FILLET, closed = true, $fn = 48);
+function mush(d) = d == 0 ? MUSH_OUT : offset(MUSH_OUT, r = -d, closed = true, $fn = 48);
+assert(Z_TOP_IN + COVER_WALL - max([for (p = MUSH_OUT) p.y]) < 0.01, "the cap's top is not the cylinder's");
+
+// The profiles along rays from POLAR_O: where the ray at phi leaves a closed path, and a circle
+// about J5.
+function ray_t(u, a, b) = let(e = b - a, den = u.x * e.y - u.y * e.x, w = a - POLAR_O)
+    abs(den) < 1e-12 ? -1
+    : let(t = (w.x * e.y - w.y * e.x) / den, s = (w.x * u.y - w.y * u.x) / den) s >= 0 && s <= 1 && t > 0 ? t : -1;
+function polar_r(path, phi) = let(u = [cos(phi), sin(phi)], n = len(path))
+    max([for (i = [0 : n - 1]) ray_t(u, path[i], path[(i + 1) % n])]);
+function circle_r(r, phi) = let(u = [cos(phi), sin(phi)], b = POLAR_O * u) -b + sqrt(b * b - POLAR_O * POLAR_O + r * r);
+function smooth(t) = t * t * (3 - 2 * t);
+function at_phi(rho, j) = [rho * cos(PHIS[j]), POLAR_O.y + rho * sin(PHIS[j])];
+
+// Which point of the circle each of MUSHROOM's points blends to. The cap's rim, its widest,
+// goes to the circle's widest, level with J5, and the arcs either side of it are spread
+// over the circle's, top to top and foot to foot; the -Y side mirrors the +Y. Blended
+// so, no profile along the way is narrower than either end's, and the cover does not
+// waist in plan between the round back and the cylinder.
+RIM_PHI = PHIS[max_index([for (j = [0 : N_PHI / 2]) at_phi(polar_r(MUSH_OUT, PHIS[j]), j).x])];
+EQ_PHI  = atan2(-POLAR_O.y, R_OUT);
+function circle_phi(phi) = phi > 90 ? 180 - circle_phi(180 - phi)
+    : lookup(phi, [[-90, -90], [RIM_PHI, EQ_PHI], [90, 90]]);
+function circle_at(r, j) = let(a = circle_phi(PHIS[j])) POLAR_O + circle_r(r, a) * [cos(a), sin(a)];
+
+// The form d in from the outside: the back revolved, the blend and the cylinder as one swept
+// surface, its end d short of END_X.
+module form(d) let(m = mush(d), pm = [for (j = [0 : N_PHI - 1]) at_phi(polar_r(m, PHIS[j]), j)],
+                   pc = [for (j = [0 : N_PHI - 1]) circle_at(R_OUT - d, j)]) {
+    rows = concat(
+        [for (i = [0 : N_MORPH]) let(s = smooth(i / N_MORPH), x = i == 0 ? -JOINT_EPS : X_MORPH * i / N_MORPH)
+            [for (j = [0 : N_PHI - 1]) let(p = (1 - s) * pm[j] + s * pc[j]) [x, p.x, p.y]]],
+        [[for (p = pc) [END_X - d, p.x, p.y]]]);
+    vnf_polyhedron(vnf_vertex_array(rows, col_wrap = true, caps = true, reverse = true));
+    rotate(90) rotate_extrude(angle = 180, $fn = REV_FN)
+        polygon([for (j = [0 : N_PHI / 2]) [max(pm[j].x, 0), pm[j].y]]);
+}
 
 // --- R1, J5's reader (half B) -------------------------------------------------
 // The beams' angles about J5 from +Y toward +Z, as #825 B's HD mesh has them
@@ -160,8 +250,9 @@ READER_IN  = READER_R - T1_SEAT / 2 - 1.45;
 READER_SPAN = 20;                                  // the block, +- this about +Y
 assert(sqrt(READER_R * READER_R + T1_LEAD[0] * T1_LEAD[0] / 4) - T1_LEAD[1] / 2 >= TI_LOBE_R + RUN,
        "the +X packages' legs run into the Tool Interface's sweep");
-assert(READER_R + T1_SEAT / 2 <= SNOUT_IN, "a T-1 bore breaks out of the reader");
+assert(READER_R + T1_SEAT / 2 <= Z_TOP_IN, "a T-1 bore breaks out of the reader");
 assert(READER_IN >= HUB_R + RUN, "the reader's inner face is inside the hub's running clearance");
+assert(END_X - COVER_WALL >= PLATE_X1 + RUN, "the end wall stands in the plate's running clearance");
 assert(PLATE_X1 + RUN + T1_STACK[0] + T1_STACK[1] <= END_X,
        str("the +X packages need ", T1_STACK[0] + T1_STACK[1], " and have ", END_X - PLATE_X1 - RUN));
 assert(READER_R - 0.9 >= PLATE[2] && READER_R < PLATE[3], "the beams miss the window the slots open through");
@@ -171,39 +262,30 @@ LEAD_X  = [BASE_X - LEAD_RUN - 1.5, BASE_X - LEAD_RUN];         // where their l
 // The block ends at the lead slot, open toward -X: each -X package goes in from
 // the half's inside along its beam, and its leads leave through the slot.
 READER_X0 = LEAD_X[0];
+assert(READER_X0 >= X_MORPH, "the reader stands in the blend, not the cylinder");
 
-// --- H1, the hood ---------------------------------------------------------------
-// PLAN (x, y): the dome's circle and the disk's full width from the gap's -X face
-// to the end, joined by their tangents. The tangents leave the circle at X_S, where
-// the hood takes over from the dome; for x < X_S the cover is the dome alone.
-PLAN_X0 = GAP_X[0] - COVER_WALL;
-PLAN_P  = [PLAN_X0, SNOUT_R];
-X_S     = DOME_R * cos(atan2(PLAN_P.y, PLAN_P.x) + acos(DOME_R / norm(PLAN_P)));
-// SIDE (x, z): the top straight from the dome's roof at X_S to the disk's rim over
-// the end wall; underneath, the band's foot out to the Body B collar's cut edge as
-// it shows from the side (CUT_ANG off +X, from the r 18 band's foot to the cone's
-// foot), and the cone's foot from there to the end. Below that line nothing stands.
-X_STEP  = COLLAR[1][0] * cos(CUT_ANG);
-X_FOOT  = COLLAR[2][0] * cos(CUT_ANG);
-Z_FOOT  = SKIRT_Z;
-SIDE_2D = [[X_S, Z_ROOF], [END_X, SNOUT_R], [END_X, Z_FOOT], [X_FOOT, Z_FOOT],
-           [X_STEP, COLLAR[1][1]], [X_STEP, Z_BAND], [X_S, Z_BAND]];
-// The same top and end, run down past everything: the cavity, open underneath.
-SIDE_TOP_2D = [[X_S, Z_ROOF], [END_X, SNOUT_R], [END_X, -100], [X_S, -100]];
+// --- W1, the wire hole ------------------------------------------------------------
+WIRE_HOLE_D = 2 * 4.000 + 2 * SLIP;                // Body B's Ø8 wire hole (730-002's WIRE_R)
 
 // --- S1, S2: the cover screws (diff_params.scad, DIFF COVER SCREWS) -------------
-// Each boss runs from the barrel out to the cover's skin (or BOSS_OUT where the skin
-// is the band), the head sunk in a counterbore at cover_screw_head_r().
-BOSS_R   = 3.1;
-BOSS_OUT = 22.0;
-CB_D     = fastener_cbore_d(COVER_SCREW_SIZE);
-assert(BOSS_R - CB_D / 2 >= JOINT_MIN_WALL, "a cover screw's counterbore leaves too thin a boss");
-assert(COVER_SCREW_Z + BOSS_R >= Z_BAND + COVER_WALL, "a cover screw's lug is not tied into the band");
-assert(cover_screw_head_r() + fastener_head_h(COVER_SCREW_SIZE) <= BOSS_OUT, "a cover screw's head stands out of its boss");
+// Each head sits flush in the stem's skin, its countersink cut into it.
+STEM_R = BORE_R + COVER_WALL;
+CSK_FIT = SLIP * sqrt(2);                          // radial, so the seat's 45 deg cone stands SLIP off the head's
+assert(cover_screw_face_r() == STEM_R, "the cover screws' heads are not seated on the stem's skin");
+assert(csk_seat_depth(COVER_SCREW_SIZE, CSK_FIT) < COVER_WALL, "a cover screw's countersink runs through the skin");
 function half_screws() = [for (a = COVER_SCREW_ANG) if ((a < 180) == (half() == "B")) a];
 
-PORT = [4.75, 5.5];                                // half width, top
-assert(PORT[1] >= 4 + JOINT_MIN_WALL, "the wire port is lower than Body B's Ø8 wire hole");
+// --- T1, the seam ------------------------------------------------------------------
+TG_RIB    = 3.4;           // the skin's thickness under the tongue
+TG_W      = 1.0;           // the tongue's thickness, across the skin
+TG_L      = 1.5;           // how far it stands out of half A's face
+TG_RIB_HW = 3.0;           // the rib, either side of the split
+TG_X0     = -heel_r(ROD_TOP);                      // where the axle's flat back ends, toward -X
+// Where the tongue does not run, along J5: over the rod's end, and the plate's rim.
+TG_SKIP   = [[-(CF_ROD_D / 2 + RUN + 1.5), CF_ROD_D / 2 + RUN + 1.5], [PLATE_X - RUN - 1, PLATE_X1 + RUN + 1]];
+assert((TG_RIB - TG_W) / 2 - SLIP >= JOINT_MIN_WALL, "the tongue's groove leaves its walls too thin");
+assert(TG_RIB_HW >= SPLIT_GAP / 2 + TG_L + SLIP + JOINT_MIN_WALL, "the groove runs out of the rib");
+assert(R_OUT - TG_RIB >= AX_BACK + RUN, "the seam's rib stands in the axle's running clearance");
 
 // --- Shapes ------------------------------------------------------------------
 module about_j5(r, x0, x1) translate([x0, 0, 0]) rotate([0, 90, 0]) cylinder(r = r, h = x1 - x0, $fn = REV_FN);
@@ -212,84 +294,58 @@ module j5_sector(r0, r1, a0, a1, x0, x1) translate([x0, 0, 0]) rotate([0, 90, 0]
     linear_extrude(x1 - x0) polygon(concat(
         [for (a = [a0 : (a1 - a0) / 16 : a1]) r1 * [cos(a), sin(a)]],
         [for (a = [a1 : (a0 - a1) / 16 : a0]) r0 * [cos(a), sin(a)]]));
-module extrude_y(h = 200) rotate([90, 0, 0]) linear_extrude(h, center = true, convexity = 4) children();
-module extrude_z(h = 200) linear_extrude(h, center = true, convexity = 4) children();
+// It stops inside the shell's skin, so it shares no face with it.
+module reader_block() j5_sector(READER_IN, R_OUT - COVER_WALL / 2, -READER_SPAN, READER_SPAN, READER_X0, END_X - COVER_WALL / 2);
 
-// D1 in (r, z): the cavity, and the outside a skin's width beyond it.
-module dome_in_2d() union() {
-    offset(r = RUN, $fn = 32) polygon(AXLE_2D);
-    translate([0, -60]) square([BORE_R, FACE_Z + 60]);
-}
-module dome_out() rotate_extrude($fn = REV_FN) intersection() {
-    offset(r = COVER_WALL, $fn = 32) dome_in_2d();
-    translate([0, Z_BAND]) square([100, 100]);
-}
-module dome_in() rotate_extrude($fn = REV_FN) intersection() {
-    dome_in_2d();
-    translate([0, -100]) square([100, 200]);
-}
-// H1: the outside, and the cavity a skin's width inside its top, sides and end.
-module plan_2d() hull() {
-    circle(r = DOME_R, $fn = 96);
-    translate([PLAN_X0, -SNOUT_R]) square([END_X - PLAN_X0, 2 * SNOUT_R]);
-}
-module hood_out() intersection() {
-    extrude_y() polygon(SIDE_2D);
-    extrude_z() plan_2d();
-    about_j5(SNOUT_R, X_S, END_X);
-}
-module hood_in() intersection() {
-    extrude_y() offset(delta = -COVER_WALL) polygon(SIDE_TOP_2D);
-    extrude_z() offset(delta = -COVER_WALL) plan_2d();
-    about_j5(SNOUT_IN, X_S + COVER_WALL, WALL_X0);
-}
-module reader_block() j5_sector(READER_IN, SNOUT_R, -READER_SPAN, READER_SPAN, READER_X0, END_X);
-
-// The bosses, each trimmed to the cover's outside or BOSS_OUT, whichever is further.
-module at_half_screws() for (a = half_screws()) rotate(a) translate([0, 0, COVER_SCREW_Z]) children();
-module bosses() intersection() {
-    at_half_screws() translate([BAR_R - 1, 0, 0]) rotate([0, 90, 0]) cylinder(r = BOSS_R, h = 30, $fn = 32);
-    union() { hood_out(); translate([0, 0, -2 * BOSS_R]) hood_out(); cylinder(r = BOSS_OUT, h = 100, center = true, $fn = 96); }
-}
-module boss_cuts() at_half_screws() {
-    translate([BAR_R - 1, 0, 0]) rotate([0, 90, 0]) cylinder(d = fastener_clear_d(COVER_SCREW_SIZE), h = 30, $fn = 24);
-    translate([cover_screw_head_r(), 0, 0]) rotate([0, 90, 0]) cylinder(d = CB_D, h = 30, $fn = 32);
-}
-
-// What the cover keeps clear of. Body B, grown by SLIP: the collar below the r 18
-// face, revolved whole, the chimney between its flats, and the barrel.
+// What the cover keeps clear of. Body B, grown by SLIP and revolved whole about J4, as if
+// its collar were not cut back on the column's side (that side is the gears' to turn in):
+// the barrel, the shoulder the stem stands on, the collar, its cone and the rim, and
+// everything below; and the chimney between its flats. The barrel's runs on up to the
+// cap's underside, so the stem's bore stays SLIP off the barrel's top edge too.
 module body_b_keepout() {
-    rotate_extrude($fn = REV_FN) polygon([[0, SEAT_Z], [COLLAR[0][0] + SLIP, SEAT_Z],
+    rotate_extrude($fn = REV_FN) polygon([[0, FACE_Z], [BORE_R, FACE_Z], [BORE_R, SEAT_Z],
+        [COLLAR[0][0] + SLIP, SEAT_Z],
         [COLLAR[0][0] + SLIP, COLLAR[1][1] + SLIP * (sqrt(2) - 1)],
         [COLLAR[2][0] + SLIP, COLLAR[2][1] + SLIP * (sqrt(2) - 1)],
         [COLLAR[3][0] + SLIP, COLLAR[3][1] + SLIP], [COLLAR[4][0] + SLIP, COLLAR[3][1] + SLIP],
-        [COLLAR[4][0] + SLIP, FLOOR_Z - 1], [0, FLOOR_Z - 1]]);
+        [COLLAR[4][0] + SLIP, FLOOR_Z - 1], [60, FLOOR_Z - 1], [60, -100], [0, -100]]);
     intersection() {
         translate([-1, -(FLAT_Y + SLIP), SEAT_Z - 5]) cube([FLAT_X + SLIP + 1, 2 * (FLAT_Y + SLIP), 30]);
         translate([-1, 0, 0]) rotate([0, 90, 0]) cylinder(r1 = TOE_C + 1 + SLIP * sqrt(2), r2 = TOE_C - FLAT_X - SLIP + SLIP * sqrt(2), h = FLAT_X + 1 + SLIP, $fn = REV_FN);
     }
-    translate([0, 0, SEAT_Z - 1]) cylinder(r = BORE_R, h = BAR_TOP - SEAT_Z + 1, $fn = REV_FN);
 }
-// The parts that turn inside, grown by RUN: the Split Gear about J5 (its crown,
-// the Top's collar out to the plate, the plate, and the hub and the Top's base out
-// to the Tool Interface's face), and the shaft's crown about J4, below C.
-SPLIT_2D = [[0, TOE_D], [BEVEL_INNER_TIP.x, TOE_D], [CROWN_R, -BEVEL_HEEL_TIP.y],
+// The parts that turn inside, grown by RUN: the axle and the rod about J4; the Split Gear
+// about J5 (its crown, the Top's collar out to the plate, the plate, and the hub and the
+// Top's base out to the Tool Interface's face); and the shaft's crown about J4, below C.
+SPLIT_2D = [[0, TOE_D], [BEVEL_INNER_TIP.x, TOE_D], [CROWN_R, RING_Z],
             [TOP_COLLAR_R, bevel_z(BEVEL_HEEL, TOP_COLLAR_R) * -1], [TOP_COLLAR_R, PLATE_X],
             [PLATE[0], PLATE_X], [PLATE[0], PLATE_X1], [HUB_R, PLATE_X1], [HUB_R, TI_X], [0, TI_X]];
+module axle_keepout() rotate_extrude($fn = REV_FN) intersection() {
+    offset(r = RUN, $fn = 24) polygon(AXLE_2D);
+    translate([0, -100]) square([100, 200]);
+}
 module split_keepout() rotate([0, 90, 0]) rotate([0, 0, 90]) rotate_extrude($fn = REV_FN) intersection() {
     offset(r = RUN, $fn = 24) polygon(SPLIT_2D);
     translate([0, -100]) square([100, 200]);
 }
 module shaft_keepout() rotate_extrude($fn = REV_FN) offset(r = RUN, $fn = 24) polygon(crown_zone());
 
-module wire_port() translate([-DOME_R - 1, -PORT[0], Z_BAND - 1]) cube([DOME_R - BORE_R + 1.5, 2 * PORT[0], PORT[1] - Z_BAND + 1]);
+module wire_hole() translate([-60, 0, 0]) rotate([0, 90, 0]) cylinder(d = WIRE_HOLE_D, h = 60 - BORE_R + 1, $fn = 48);
+
+// The screws' countersunk seats, flush in the stem's skin.
+// Where the blend starts to swell past the stem, by the screws nearest +-Y, the head's
+// seat is spot faced out through the skin.
+module screw_cuts() for (a = half_screws()) rotate(a) translate([STEM_R, 0, COVER_SCREW_Z]) rotate([0, 90, 0]) {
+    csk_hole(COVER_SCREW_SIZE, COVER_WALL + 1, CSK_FIT, $fn = 32);
+    cylinder(r = csk_seat_r(COVER_SCREW_SIZE, CSK_FIT), h = COVER_WALL, $fn = 32);
+}
 
 // R1's cuts, made through the whole half: the gap the plate runs in, and per
 // beam the -X package (aperture, body, flange, legs), the +X package (body,
-// flange, open through the end wall), and the slot through the hood's shell
+// flange, open through the end wall), and the slot through the cylinder's shell
 // that the -X leads leave by.
 module reader_cuts() {
-    j5_sector(HUB_R, SNOUT_IN, -READER_SPAN - 1, READER_SPAN + 1, GAP_X[0], GAP_X[1]);
+    j5_sector(HUB_R, Z_TOP_IN, -READER_SPAN - 1, READER_SPAN + 1, GAP_X[0], GAP_X[1]);
     for (a = READER_ANG) {
         p = READER_R * [0, cos(a), sin(a)];
         rotate([a, 0, 0]) translate([GAP_X[0] - APERTURE[0] - JOINT_EPS, READER_R - 0.9, -APERTURE[1] / 2])
@@ -302,34 +358,73 @@ module reader_cuts() {
             beam_bore([[-JOINT_EPS, T1_STACK[0], "round", T1_SEAT],
                        [T1_STACK[0], END_X - GAP_X[1] + 1, "flat", T1_STACK[2], 1.5 + PRESS]], $fn = 48);
     }
-    j5_sector(READER_R - 2, SNOUT_R + 3, min(READER_ANG) - 6, max(READER_ANG) + 6, LEAD_X[0], LEAD_X[1]);
+    j5_sector(READER_R - 2, R_OUT + 3, min(READER_ANG) - 6, max(READER_ANG) + 6, LEAD_X[0], LEAD_X[1]);
+}
+
+// T1 in the plane y = 0, (x, z): the form's outside there (the back's half profile at
+// x <= 0, the level top and the end wall beyond), a band of it `d0` to `d1` in from the
+// outside, and where along the seam the tongue runs, `e` short at each end.
+module seam_out_2d() union() {
+    polygon([for (p = MUSH_OUT) if (p.x <= 0) p]);
+    translate([-JOINT_EPS, Z_FOOT]) square([END_X + JOINT_EPS, R_OUT - Z_FOOT]);
+}
+module seam_band_2d(d0, d1, e = 0) intersection() {
+    difference() {
+        offset(delta = -d0) seam_out_2d();
+        offset(delta = -d1) seam_out_2d();
+    }
+    difference() {
+        translate([TG_X0 + e, 0]) square([END_X - TG_X0 - e, 100]);
+        for (s = TG_SKIP) translate([s[0] - e, -1]) square([s[1] - s[0] + 2 * e, 101]);
+    }
+}
+module seam_extrude(y0, y1) translate([0, y1, 0]) rotate([90, 0, 0]) linear_extrude(y1 - y0, convexity = 4) children();
+module seam_rib() seam_extrude(-TG_RIB_HW, TG_RIB_HW) seam_band_2d(COVER_WALL - JOINT_LAP, TG_RIB);
+// The tongue stops SLIP short of the groove's ends.
+module tongue() seam_extrude(-SPLIT_GAP / 2 - 1, -SPLIT_GAP / 2 + TG_L)
+    seam_band_2d((TG_RIB - TG_W) / 2, (TG_RIB + TG_W) / 2, SLIP);
+module groove() seam_extrude(SPLIT_GAP / 2 - 1, -SPLIT_GAP / 2 + TG_L + SLIP)
+    seam_band_2d((TG_RIB - TG_W) / 2 - SLIP, (TG_RIB + TG_W) / 2 + SLIP);
+
+// Everything cut from the cover, both halves.
+module cover_cuts() {
+    body_b_keepout();
+    axle_keepout();
+    split_keepout();
+    shaft_keepout();
+    wire_hole();
+    screw_cuts();
+    if (half() == "B") reader_cuts();
 }
 
 module cover_whole() difference() {
     union() {
         difference() {
-            union() { dome_out(); hood_out(); }
-            dome_in();
-            hood_in();
+            intersection() {
+                form(0);
+                translate([-100, -100, Z_FOOT]) cube([200, 200, 100]);
+            }
+            form(COVER_WALL + CAVITY_LAP);
         }
-        bosses();
+        seam_rib();
         if (half() == "B") reader_block();
     }
-    if (half() == "B") reader_cuts();
-    body_b_keepout();
-    split_keepout();
-    shaft_keepout();
-    boss_cuts();
-    wire_port();
+    cover_cuts();
 }
 
-module diff_cover_half() intersection() {
-    cover_whole();
-    translate([-100, half() == "B" ? SPLIT_GAP / 2 : -100 - SPLIT_GAP / 2, -100]) cube([200, 100, 200]);
+module diff_cover_half() {
+    intersection() {
+        cover_whole();
+        translate([-100, half() == "B" ? SPLIT_GAP / 2 : -100 - SPLIT_GAP / 2, -100]) cube([200, 100, 200]);
+    }
+    if (half() == "A") difference() { tongue(); cover_cuts(); }
 }
+
+// Half B's groove is cut after the split: it is the one cut that differs by half.
+module diff_cover_part() if (half() == "B") difference() { diff_cover_half(); groove(); } else diff_cover_half();
 
 // The four screws and their nuts, tightened, in this frame.
 module diff_cover_hardware() cover_screw_hardware();
 
 
-diff_cover_half();
+diff_cover_part();

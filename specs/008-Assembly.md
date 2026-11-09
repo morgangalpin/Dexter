@@ -323,7 +323,14 @@ wrist, which does not match `AxisCal` ([DC-12](009-Design-Completion.md#wrist-pu
     that part's base at 90°, 210° and 330° and run up to z 8.000. The Split Gear Bottom carries no slot
     ([DC-11(e)](009-Design-Completion.md#procurement-data)). To take the disk off, unscrew the three
     screws right out through the tabs.
-12. Press the Diff Gear Shaft into Diff Body B. Through Body B's open −X end, screw the Diff Shaft Cap
+12. First fit the Diff Cover's four M2 nuts (step 24) in Diff Body B, while its bore is still open. Two
+    windows open in the wall of the bevel relief, the Ø22 groove inside the barrel level with the column,
+    113° round from the column either side. Each window serves the two nuts either side of it. With
+    tweezers, set a nut in a window, its axis radial and its flats along the bore, and push it out into
+    the wall until it stops. Then slide it round the barrel, away from the window, past the pocket's pair
+    of crush ribs, until it stops over its screw hole. Slide the second nut the other way. The barrel's
+    skin stands behind each seated nut.
+    Then press the Diff Gear Shaft into Diff Body B. Through Body B's open −X end, screw the Diff Shaft Cap
     (`#720-008`), land first, onto the thread at the shaft's front end, and snug it on the front 6703's
     inner race with the tips of a pair of needle-nose pliers in its two notches. The cap holds Body B on
     the shaft, which Body B hangs from. To take the shaft out, unscrew the cap first.
@@ -407,28 +414,26 @@ wrist, which does not match `AxisCal` ([DC-12](009-Design-Completion.md#wrist-pu
     shroud off, back both screws out; the nuts stay in their slots.
 24. Fit the Diff Cover (`#730-004`), after step 22 and before the Tool Interface
     ([008.11](#00811-tool-interface--gripper)). Each half is screwed to Diff Body B's barrel by two
-    radial screws into nuts in the barrel's wall, so the cover turns with J4. Its half B carries J5's
-    reader, which replaces the rotate shroud `#825`. Then:
-    1. Push an M2 nut into each of the four slots in Body B's barrel wall, below the Diff Gear Axle's
-       crown. Each slot opens on the barrel's side, on the side of its screw hole away from the column.
-       Push the nut in along the slot, its flats on the slot's faces, past the slot's crush ribs, until it
-       stops over its screw hole.
+    radial countersunk screws into the nuts fitted in step 12, so the cover turns with J4. Its half B
+    carries J5's reader, which replaces the rotate shroud `#825`. Then:
+    1. Check that the four nuts are in their seats: each shows at the bottom of its screw hole in the
+       barrel's side.
     2. Fit J5's two detectors (C-705). Cut each one's legs to 2.5 mm below its base and solder and sleeve
        a lead on each leg. From the half's inside, set the detector on its beam behind its bore, lens
        toward the code disk's gap, and push it along the beam, leads trailing, until its flange seats, its
        flat on the bore's flat. Bring its leads out through the slot in the shell behind the reader.
-    3. Set half B on from +Y, the Rotate Code Disk's rim into the reader's gap, its band round the top
-       of Body B's barrel and its two bosses on the barrel over their nuts. Set half A on from −Y the same
-       way. The halves do not touch each other.
-    4. Drive an M2 × 8 mm socket-head screw through each of the four bosses' counterbores into its nut
-       with a 1.5 mm hex key, to snug; each screw draws its boss onto the barrel. Turn J5 a full
-       revolution: the disk must run free in the gap.
+    3. Set half B on from +Y, the Rotate Code Disk's rim into the reader's gap, its stem round Body B's
+       barrel and down on the barrel's shoulder. Set half A on from −Y the same way, its tongue into half
+       B's groove along the top and down the +X end. The halves close on each other.
+    4. Drive an M2 × 5 mm countersunk screw (C-641) through each of the four countersinks in the stems
+       into its nut, to snug, its head flush with the skin. Turn J5 a full revolution: the disk must run
+       free in the gap.
     5. Fit J5's two emitters (C-704) into the bores in the cover's +X end face, lens first, until each
        flange seats, flat on flat. Keep the legs straight for 2 mm past the end face before bending them
        outward, clear of the Tool Interface.
 
-    To take the cover off, take the Tool Interface off, back the four screws out, and lift each half
-    away from the barrel; the nuts stay in Body B's slots.
+    To take the cover off, take the Tool Interface off, back the four screws out, and lift half A
+    away from the barrel along −Y, then half B along +Y; the nuts stay in Body B's pockets.
 
 ## 008.7 End Arm Hub
 Parts: [007.7](007-Bill-of-Materials.md#0077-end-arm-hub). Nothing is bonded: the Axis Intersection halves
