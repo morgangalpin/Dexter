@@ -119,15 +119,17 @@ PULLEY_FROM_TIP = 6.000;           // the End Pulley's bottom face from the rod'
 // A screw cannot be fed in through its part, so it is threaded into its nut
 // on the bench and the pair slides into joints.scad's screw_nut_slot(), open
 // to the part's face. The dog is no longer than the rod's 1 mm wall, so the
-// Ø6 conductor path stays open. The axle's holes are round and hold the rod
-// both ways (its boss is on the front MR128). The pulley's are elongated
-// ROD_PIN_SLACK each way along the rod, and the one #720-007 collar, under the
-// pulley, takes up the stack between the two MR128s. The pins' strength
-// against the stall torque is a DC-22 bench check (009 § Fastened joints).
+// Ø6 conductor path stays open. Both parts' holes are round, so the pins fix
+// each part on the rod along it as well as in torque: the axle at ROD_END_L
+// from its end, the pulley PULLEY_FROM_TIP from the other, the stations
+// 008.6 glued them at. The axle's boss on the front MR128 stops the rod
+// moving toward C. Nothing holds it from moving away, as nothing did in
+// "previous": the rod's end meets the Diff Cover's roof first, which stands
+// RUN over it (730-004). The pins' strength against the stall torque is a
+// DC-22 bench check (009 § Fastened joints).
 ROD_PIN_SIZE   = "M3";
 ROD_PIN_L      = 4;            // M3 x 4, dog 1.0 long
 ROD_PIN_HOLE_D = fit_bore(fastener_set_point_d(ROD_PIN_SIZE, "dog"), PRESS);   // drilled through the wall
-ROD_PIN_SLACK  = 0.5;          // the pulley's holes, each way along the rod
 assert(config == "previous" || fastener_set_dog_z(ROD_PIN_SIZE) <= (CF_ROD_D - CF_ROD_ID) / 2,
        "the rod pin's dog reaches into the rod's bore");
 // The pins' stations, each in its part's own frame: the height above the
@@ -153,27 +155,8 @@ module rod_pin_hardware(r_bore) {
     translate([rod_pin_drive_r(), 0, 0]) yrot(90) set_screw(ROD_PIN_SIZE, ROD_PIN_L, "dog");
     translate([r_bore + screw_nut_slot_nut_x(ROD_PIN_SIZE), 0, 0]) yrot(-90) nut(ROD_PIN_SIZE, ribbed = true);
 }
-// A pin's hole in the rod, along +X at z = 0, `slack` each way along the rod.
-module rod_pin_hole(slack = 0)
-    hull() for (z = [-slack, slack]) up(z) yrot(90) cyl(d = ROD_PIN_HOLE_D, h = CF_ROD_D, anchor = BOTTOM);
-// THE COLLAR'S DOGS ("revised", 004.1 row 26). Two 90 deg V-dogs on the
-// #720-007 collar's face seat in V-notches in the End Pulley's bottom face as
-// the collar is pushed home, so the collar's clamp reaches the pulley with no
-// backlash beside the pins. A dog's tip stands ROD_DOG_TIP short of its
-// notch's root, so the flanks bear as the faces meet. ROD_DOG_ANG is in the
-// pulley's frame, between its pins; the collar, face down on the pulley, is
-// turned ROD_COLLAR_CLOCK onto it (a collar angle a lies at the pulley's
-// ROD_COLLAR_CLOCK - a), which puts its ear between two pins.
-ROD_DOG_H        = 0.8;
-ROD_DOG_TIP      = 0.15;
-ROD_DOG_ANG      = [0, 120];
-ROD_COLLAR_CLOCK = 330;
-// A radial 90 deg V, its base on z = 0 (run JOINT_EPS below it) and its apex
-// h up on +Z, from r0 to r1 along +X; cut flat `tip` below the apex.
-module rod_dog_vee(r0, r1, h, tip = 0) let(e = JOINT_EPS)
-    translate([r0, 0, 0]) rotate([90, 0, 90]) linear_extrude(r1 - r0)
-        polygon(tip > 0 ? [[-h - e, -e], [h + e, -e], [tip, h - tip], [-tip, h - tip]]
-                        : [[-h - e, -e], [h + e, -e], [0, h]]);
+// A pin's round hole in the rod, along +X at z = 0.
+module rod_pin_hole() yrot(90) cyl(d = ROD_PIN_HOLE_D, h = CF_ROD_D, anchor = BOTTOM);
 STRAKE_25   = [25, 5.588, 2.337];   // #710-005, 3x: length, and C-502's
                                 //   .220 x .092 in strip section. The slots
                                 //   are in the Split Gear TOP (710-001 sizes

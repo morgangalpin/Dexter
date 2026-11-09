@@ -12,7 +12,6 @@
     {"id": "730-001", "scad": "730-001_DiffBodyA.scad"},
     {"id": "730-002", "scad": "730-002_DiffBodyB.scad"},
     {"id": "730-003", "scad": "730-003_L3LapCollar.scad", "configs": ["revised"]},
-    {"id": "720-007", "scad": "720-007_DiffRodCollar.scad", "configs": ["revised"]},
     {"id": "720-008", "scad": "720-008_DiffShaftCap.scad", "configs": ["revised"]},
     {"id": "730-004-A", "scad": "730-004_DiffCover.scad", "configs": ["revised"]},
     {"id": "730-004-B", "scad": "730-004_DiffCover_B.scad", "configs": ["revised"]}
@@ -139,16 +138,8 @@
     {"kind": "render", "id": "render-revised-730-002", "config": "revised", "scad": "730-002_DiffBodyB.scad", "out": "out/revised/730-002.stl"},
     {"kind": "render", "id": "render-revised-730-003", "config": "revised", "scad": "730-003_L3LapCollar.scad", "out": "out/revised/730-003.stl",
      "note": "The L3 Lap Collar, joints.scad's clamp_sleeve() on the C-505 tube; the library asserts its walls."},
-    {"kind": "render", "id": "render-revised-720-007", "config": "revised", "scad": "720-007_DiffRodCollar.scad", "out": "out/revised/720-007.stl",
-     "note": "The Diff Rod Collar, a slit collar on the CF rod with one M2 screw into a heat-set insert; the file asserts its walls."},
     {"kind": "render", "id": "render-revised-720-008", "config": "revised", "scad": "720-008_DiffShaftCap.scad", "out": "out/revised/720-008.stl",
      "note": "The Diff Shaft Cap, a printed nut on the thread at the Diff Gear Shaft's front end (joints.scad's thread_fit, drawn in the shaft's phase); 720-001 and this file assert the walls round the thread."},
-    {"kind": "fits", "id": "fits-720-007", "part": "720-007 (revised)", "stl": "out/revised/720-007.stl", "after": ["render-revised-720-007"],
-     "note": "The rod collar's bore on the CF rod's 8.0 outside at the press clearance, on the faces clear of the slit and its ears (+Y).",
-     "probes": [
-       {"label": "bore, -Y face", "at": [0.0, -4.0, 2.75], "toward": [0.0, 1.0, 0.0], "fit": "press"},
-       {"label": "bore, -X face", "at": [-4.0, 0.0, 2.75], "toward": [1.0, 0.0, 0.0], "fit": "press"}
-     ]},
     {"kind": "fits", "id": "fits-730-001-spigot", "part": "730-001 (revised)", "stl": "out/revised/730-001.stl", "after": ["render-revised-730-001"],
      "note": "Body A's spigot in the C-505 tube's 20.07 bore at the slip clearance: L3's adjusting end, where the tube slides to the gauged span before the L3 Lap Collar clamps it (specs/004.1 row 21). Probed on its top face and its +Y face mid-lap, outside the belt slot's mouth.",
      "probes": [
@@ -227,9 +218,11 @@
        {"label": "rod pin at 60 deg: the nut's flat in its slot", "at": [5.5315, 4.0809, 22.5], "toward": [-0.86603, 0.5, 0.0], "fit": "slip"}
      ]},
     {"kind": "probes", "id": "probes-720-003-pins", "part": "720-003 (revised)", "stl": "out/revised/720-003.stl", "after": ["render-revised-720-003"],
-     "note": "The rod pins (diff_params.scad, ROD PINS) at z 22.5 (part-local 5.0) on 60, 180 and 300 deg, their traps open to the bottom face, each with a window through the web outboard of it for an L-key's short arm; the bottom face filled flat to r 9.134 for the collar, its V-notches at 0 and 120 deg. Probed on the 60 deg pin.",
+     "note": "The rod pins (diff_params.scad, ROD PINS) at z 22.5 (part-local 5.0) on 60, 180 and 300 deg, their traps open to the bottom face, each with a window through the web outboard of it for an L-key's short arm; the outline, the Ø10 boss under the web included, is the measured one. Probed on the 60 deg pin.",
      "items": [
-       {"label": "the nut's trap open down to the bottom face (r 6.3, z 17.7)", "at": [3.15, 5.4560, 17.7], "solid": false},
+       {"label": "the nut's trap open down to the web's underside (r 6.3, z 18.7)", "at": [3.15, 5.4560, 18.7], "solid": false},
+       {"label": "the boss below the screw's hole (r 4.6, z 17.7): the screw rides in with its nut, outboard of it", "at": [2.3, 3.9837, 17.7], "solid": true},
+       {"label": "the boss between two traps (0 deg, r 4.5, z 17.7)", "at": [4.5, 0.0, 17.7], "solid": true},
        {"label": "the trap's closed end above the nut (z 26.5)", "at": [3.15, 5.4560, 26.5], "solid": true},
        {"label": "the inner wall beside the screw's hole (r 4.55, 2.0 off its axis)", "at": [0.5429, 4.9404, 22.5], "solid": true},
        {"label": "the screw's slot outboard of the nut (r 8.0)", "at": [4.0, 6.9282, 22.5], "solid": false},
@@ -237,9 +230,8 @@
        {"label": "the window at r 15", "at": [7.5, 12.9904, 22.5], "solid": false},
        {"label": "the window at r 21.5, by the bottom face, where the key's elbow lies", "at": [10.75, 18.6195, 18.0], "solid": false},
        {"label": "the belt band's wall past the window (r 23.5)", "at": [11.75, 20.3516, 22.5], "solid": true},
-       {"label": "the collar's notch at 0 deg, 0.3 up", "at": [7.0, 0.0, 17.8], "solid": false},
-       {"label": "solid over the notch, 0.9 up", "at": [7.0, 0.0, 18.4], "solid": true},
-       {"label": "the bottom face filled flat at 90 deg (r 7, 0.1 up)", "at": [0.0, 7.0, 17.6], "solid": true}
+       {"label": "the web's underside at 0 deg (r 7, z 18.6)", "at": [7.0, 0.0, 18.6], "solid": true},
+       {"label": "open under the web, outside the Ø10 boss, at 90 deg (r 7, z 18.4)", "at": [0.0, 7.0, 18.4], "solid": false}
      ]},
     {"kind": "fits", "id": "fits-720-004", "part": "720-004 (revised)", "stl": "out/revised/720-004.stl", "after": ["render-revised-720-004"],
      "note": "The spline bore over the shaft's 40T band (slip, a printed mate), mid-band on a tooth land: the grooves lie on 0 deg + k * 9 deg, so 94.5 deg is mid-land at the tip radius 12.485, a quarter turn off the lock screw's hole at 4.5 deg.",

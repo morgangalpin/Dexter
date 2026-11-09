@@ -88,8 +88,7 @@
 // FASTENERS ("revised", the fastened-joints job). Each joint's screws, nuts
 // and inserts are drawn in their sub-component's group, so the clash check
 // covers them: the split lock's and the strake pinches' in the Output group,
-// #720-004's lock screw in Input B, the rod collar's and the rod pins' in
-// Input A, the Diff Keeper collar's in the Output group with the keeper, and
+// #720-004's lock screw in Input B, the rod pins' in Input A, the Diff Keeper collar's in the Output group with the keeper, and
 // the angle shroud's (#824) hold-down screws and the Diff Cover's (#730-004) three
 // in the Body group, with Body A and Body B, which hold them.
 //
@@ -209,7 +208,6 @@ use <720-004_DiffShaftPulley.scad>
 use <730-001_DiffBodyA.scad>
 use <730-002_DiffBodyB.scad>
 use <730-003_L3LapCollar.scad>
-use <720-007_DiffRodCollar.scad>
 use <720-008_DiffShaftCap.scad>
 use <730-004_DiffCover.scad>
 use <../800-Harness/824_PhotointerrupterShroudAngle.scad>
@@ -428,7 +426,6 @@ module part(id) {
     else if (id == "730-001") diff_body_a();
     else if (id == "730-002") diff_body_b();
     else if (id == "730-003") l3_lap_collar();
-    else if (id == "720-007") diff_rod_collar();
     else if (id == "720-008") diff_shaft_cap();
     else if (id == "824") shroud_angle();
     else if (id == "730-004-A") diff_cover_half();
@@ -453,12 +450,11 @@ CARBON_C = [0.16, 0.16, 0.18];
 PARTS = concat(
     ["730-001", "730-002", "720-001", "720-004", "720-002", "720-003",
      "710-001", "710-002", "710-004", "710-003", "730-003"],
-    config == "previous" ? [] : ["720-007", "720-008"],
+    config == "previous" ? [] : ["720-008"],
     ["cf_rod", "brg_body_a", "brg_tunnel", "brg_column", "brg_shaft", "brg_split",
      "brg_split_tube", "thrust_stack", "strakes", "l3_collar_screws"],
     config == "previous" ? [] : ["split_lock_screws", "strake_pinch_screws", "keeper_screw",
-                                 "shaft_pulley_screw", "rod_collar_screws", "pulley_pin_screws",
-                                 "axle_pin_screws"],
+                                 "shaft_pulley_screw", "pulley_pin_screws", "axle_pin_screws"],
     // J4's angle shroud on Body A, and in "revised" its hold-down screws.
     ["824"], config == "previous" ? [] : ["angle_shroud_screws"],
     // The Diff Cover's two halves on Body B, and their screws ("revised").
@@ -508,8 +504,6 @@ module carried(p) {
     // Input A: the CF rod, its bevel at the top and its pulley at the bottom.
     if (p == "720-002") color(GEAR_C) in_axle() part(p);
     if (p == "720-003") color(GEAR_C) placed(p);
-    // The rod collar, under the pulley.
-    if (p == "720-007") color(BODY_C) rod_collar() part(p);
 
     // Output: the split bevel on the column, both halves in one frame, the
     // Top drawn DRAW_JOINT off the Bottom — see SPLIT JOINT below.
@@ -538,11 +532,9 @@ module carried(p) {
 // Neither part moves either way: they are bolted together, and 008.6 seats
 // them face to face.
 
-// The #720-007 collar's frame: its z = 0 face on the End Pulley's bottom face,
-// its +Z out along the rod away from the shaft, turned so its dogs sit in the
-// pulley's notches (diff_params.scad, THE COLLAR'S DOGS).
+// The End Pulley's frame: its based z = 0, the bottom face, PULLEY_FROM_TIP up
+// the rod from its tip.
 module in_end_pulley() up(ROD_BOT + PULLEY_FROM_TIP) children();
-module rod_collar() in_end_pulley() zrot(ROD_COLLAR_CLOCK) xrot(180) children();
 
 module rod_and_stacks(p) {
     // The rod, drilled for the pins at both ends (diff_params.scad, ROD PINS).
@@ -560,7 +552,6 @@ module rod_and_stacks(p) {
     if (p == "keeper_screw") color(STEEL_C) in_split()
         up(SPLIT_BASE_Z - thrust_stack_h()) xrot(180) keeper_collar_hardware();
     if (p == "shaft_pulley_screw") color(STEEL_C) in_shaft() shaft_pulley_hardware();
-    if (p == "rod_collar_screws") color(STEEL_C) rod_collar() diff_rod_collar_hardware();
     if (p == "pulley_pin_screws") color(STEEL_C) in_end_pulley() end_pulley_pin_hardware();
     if (p == "axle_pin_screws") color(STEEL_C) in_axle() axle_pin_hardware();
     if (p == "diff_cover_screws") color(STEEL_C) in_cover() diff_cover_hardware();
@@ -741,12 +732,6 @@ assert(config == "previous" || abs(MR128_FRONT_FACE - AXLE_BOSS_TIP) < 1e-6,
        "the axle's boss does not land on the front MR128");
 echo(str("front MR128 face z=", MR128_FRONT_FACE, ", axle boss tip z=", AXLE_BOSS_TIP));
 
-// And the End Pulley's hub is the spacer on the rear MR128's inner race, so
-// the rod is held between the two races by the axle's pins and the pulley's
-// collar (004.1 rows 26, 27).
-assert(config == "previous" || abs(diff_end_pulley_box()[1].z - SEAT_SHAFT_R) < 1e-6,
-       str("the End Pulley's hub tip (z ", diff_end_pulley_box()[1].z,
-           ") does not land on the rear MR128 (z ", SEAT_SHAFT_R, ")"));
 // The rod's far end stands the running clearance inside the differential's
 // cover: ../robot_assembly.scad's ENV_DIFF_COVER ends at z -32.500 in the
 // robot frame, which is A z 79.033 here.

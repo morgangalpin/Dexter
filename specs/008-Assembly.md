@@ -341,42 +341,38 @@ wrist, which does not match `AxisCal` ([DC-12](009-Design-Completion.md#wrist-pu
     ([007.2](007.2-Printed-Parts.md#tooling--rod-drill-jig)), with a Ø2.1 mm drill through each guide and
     the rod's near wall only. Push one end into the jig's four-guide bore until it bottoms and drill four
     holes: that is the axle's end. Push the other end into the three-guide bore until it bottoms and drill
-    three holes; then lay the jig's 1 mm shim on that bore's floor and drill the same three again, which
-    makes each a slot along the rod: that is the pulley's end. Deburr every hole, inside the rod's bore too,
-    where the tool wires run. Thread an M3 × 4 mm dog-point set screw (ISO 4028) into each of seven M3 nuts
-    with a 1.5 mm hex key until its dog is flush with the nut's face. Slide three of the pairs, dog toward
-    the bore, into the Diff End Pulley's (`#720-003`) traps from its bottom face, and the other four into
-    the Diff Gear Axle's (`#720-002`) traps from its flat back, past the traps' crush ribs. Heat-set an M2
-    insert into the Diff Rod Collar's (`#720-007`) insert ear. Slide the End Pulley onto the pulley's end,
-    its hub toward the rod's long side, until its bottom face is about 6 mm from the tip. Slide the collar
-    onto the tip, dogs toward the pulley, and thread its M2 × 8 mm socket-head screw into the insert, a turn
-    or two.
+    three holes: that is the pulley's end. Every hole is drilled once and is round. Deburr every hole,
+    inside the rod's bore too, where the tool wires run. Thread an M3 × 4 mm dog-point set screw (ISO 4028)
+    into each of seven M3 nuts with a 1.5 mm hex key until its dog is flush with the nut's face. Slide three
+    of the pairs, dog toward the bore, into the Diff End Pulley's (`#720-003`) traps from its bottom face,
+    and the other four into the Diff Gear Axle's (`#720-002`) traps from its flat back, past the traps'
+    crush ribs. Pin the End Pulley on the bench. Slide it onto the pulley's end, its bottom face toward the
+    tip, until that face is about 6 mm from the tip. Put a small drop of medium-strength threadlocker
+    (Loctite 243) on each of its three screws' threads through its window, keeping it off the print. Turn
+    one screw in through its window with a 1.5 mm L-key, the short arm in the screw and the long arm out
+    through the pulley's bottom face, about two turns, until its dog meets the rod. Turn and slide the
+    pulley on the rod until the dog drops into a hole, and snug the screw. Snug the other two the same way;
+    their holes now line up, and the pulley's bottom face stands 6 mm from the tip.
 17. Confirm the bearings are seated: the shaft's 6703s and MR128s on their shoulders and floors, and the
     cap snug.
-18. Feed the rod, its axle's end first, through the Diff Gear Shaft from Diff Body A's side until the
-    End Pulley's hub stops on the shaft's rear MR128.
+18. Feed the rod, its axle's end first and the End Pulley last, through the Diff Gear Shaft from Diff
+    Body A's side.
 19. Slide the Diff Gear Axle onto the rod's end in Diff Body B, turning it to mesh with the Split Gear,
-    until its boss stops on the shaft's front MR128; the rod's end stands 2.5 mm past the axle's flat
-    back. Nothing else goes in that bore ([DC-11(e)](009-Design-Completion.md#procurement-data)). Then:
-    1. Pin the axle. Down each screw's slot from the flat back, put a small drop of medium-strength
-       threadlocker (Loctite 243) on the screw's thread where it stands out of its nut, keeping it off the
-       print. Turn input A until one screw's opening between the teeth faces away from the Split Gear, put
-       a straight 1.5 mm hex key through the opening into the screw, and turn it in about two turns, until
-       its dog meets the rod. Turn the rod by its tip below the End Pulley until the dog drops into a hole,
-       and snug the screw. Snug the other three the same way; their holes now line up.
-    2. Pin the pulley. With its hub on the rear MR128, put a drop of Loctite 243 on each of its three
-       screws' threads through its window. Turn each screw in through its window with a 1.5 mm L-key, the
-       short arm in the screw and the long arm out through the pulley's bottom face, turning the pulley on
-       the rod until the dogs drop into the rod's slots, and snug them.
-    3. Turn the collar until its two dogs meet the notches in the pulley's bottom face, push it home, and
-       tighten its screw. That pulls the axle's boss onto the front MR128 and the pulley's hub onto the
-       rear one, which hold the rod between their inner races; the pins carry its torque and the collar's
-       clamp adds to it.
+    until its boss stops on the shaft's front MR128. Nothing else goes in that bore
+    ([DC-11(e)](009-Design-Completion.md#procurement-data)). Pin the axle. Down each screw's slot from the
+    flat back, put a small drop of Loctite 243 on the screw's thread where it stands out of its nut,
+    keeping it off the print. Turn input A until one screw's opening between the teeth faces away from the
+    Split Gear, put a straight 1.5 mm hex key through the opening into the screw, and turn it in about two
+    turns, until its dog meets the rod. Holding the axle's boss on the MR128, turn and slide the rod by the
+    End Pulley until the dog drops into a hole, and snug the screw. Snug the other three the same way;
+    their holes now line up, and the rod's end stands 2.5 mm past the axle's flat back. The pins carry the
+    rod's torque at both ends. The axle's boss on the front MR128 is the rod's only stop along its axis, as
+    it was when the parts were glued; the End Pulley hangs clear below the shaft's rear MR128.
 
     In service the pulley's screws are reached from robot-up with the L3 skin off; the belt may stay on.
     To take the axle off, back its four screws out 2.5 turns each (they stay in their traps) and slide it
-    off the rod's end, out of mesh. To take the pulley off, take its belt off, loosen the collar, back the
-    pulley's three screws out 2.5 turns each, and slide the collar and the pulley off the rod's tip.
+    off the rod's end, out of mesh. To take the pulley off, take its belt off, back its three screws out
+    2.5 turns each, and slide it off the rod's tip.
 20. Hand-turn the Split Gear to confirm free rotation.
 21. Slide one AS thrust race over the wires and Diff Body B's Ø8 tube, then the AXK0819, then the second
     race. Push an M2 nut into the Diff Keeper's (`#710-003`) hex trough, and put an M2 × 8 mm socket-head
