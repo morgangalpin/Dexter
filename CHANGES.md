@@ -1913,8 +1913,8 @@ anything version 3 does not independently specify
   **Round 4** (user review, 2026-11-09; register #28c): the Diff Cover `#730-004` is remodelled as one
   smooth shell. Its back is round in plan over the Diff Gear Axle. Its front is a cylinder about J5 that
   holds the code disk, with no flat and no cut for the disk. Its top is level from the +X end back over
-  the axle. Between the two, each profile blends from the one to the other, the cap's rim running down
-  to the cylinder's side. Its stem now comes down Diff Body B's barrel to the shoulder, and its lower
+  the axle. Between the two, each profile blends from the one to the other level by level, so the cap's
+  rim runs on level to the cylinder and the stem runs straight out to it. Its stem now comes down Diff Body B's barrel to the shoulder, and its lower
   edges come down onto the collar and its cone, so the gears no longer show from −X. The halves close
   on each other, half A's tongue in half B's groove along the top and the +X end, and the bosses are
   gone. Each half is held by two M2 × 5 countersunk screws (C-641, new), flush in the stem's skin,

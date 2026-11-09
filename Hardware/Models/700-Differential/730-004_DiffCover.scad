@@ -33,13 +33,12 @@
 //   CIRCLE    the profile about J5 at the front, R_OUT, through the cap's level
 //             top, so the code disk's plate runs inside it with room and the top
 //             stays level from the +X end back over the axle (no flat, no button).
-//   MORPH     from x = 0 to X_MORPH each profile is a blend of the two, point to
-//             point, weighted by a smoothstep in x, so the surface leaves the
-//             revolved back and meets the cylinder tangent to both. MUSHROOM is
-//             sampled along rays from POLAR_O; its rim, the widest point, is paired
-//             with the circle's widest, level with J5 (circle_phi()), so the rim
-//             runs down to the cylinder's side and the cover does not waist in
-//             plan. From X_MORPH to the end wall it is the cylinder.
+//   MORPH     from x = 0 to X_MORPH each profile is a blend of the two, level by
+//             level, weighted by a smoothstep in x, so the surface leaves the
+//             revolved back and meets the cylinder tangent to both. Each point keeps
+//             its height: the cap's rim runs on level to the cylinder, and the stem
+//             runs straight out along J5 to it, as the foot does (user, 2026-11-09).
+//             From X_MORPH to the end wall it is the cylinder.
 // The cavity is the same construction COVER_WALL in, so the skin is one thickness
 // everywhere. It is taken CAVITY_LAP further in, so that its faces stand off the cuts
 // below that land on them and the cuts finish the bore and the running clearances.
@@ -178,13 +177,12 @@ Z_FOOT   = SKIRT_Z + 0.5;                          // nothing of the cover below
 CAVITY_LAP = 0.05;                                 // the cavity's faces stand this far off the cuts
 
 // --- THE FORM ------------------------------------------------------------------
-POLAR_O = [0, 8];          // (y, z): the rays each profile is taken along leave from here
-N_PHI   = 192;             // rays, a multiple of 4 so that -90 and 90 deg are among them
+N_Z     = 96;              // the levels each profile is taken at, per side
 X_MORPH = 20;              // the blend's length along J5, from x = 0
 N_MORPH = 20;              // its stations
 FILLET  = 3;               // the outside's round where the cap's underside meets the stem
 Z_LOW   = -40;             // the stem's profile runs down past everything; Body B's cut stops it
-PHIS    = [for (j = [0 : N_PHI - 1]) -90 + 360 * j / N_PHI];
+Z_BOT   = Z_FOOT - 1;      // the profiles start under the foot, which cuts them
 // The axle's envelope, both sides of J4: the toe, the ring, and the heel cone run up to the
 // rod's top, where it is level.
 AXLE_ENV = [[-BEVEL_INNER_TIP.x, TOE_D], [BEVEL_INNER_TIP.x, TOE_D], [CROWN_R, RING_Z],
@@ -197,39 +195,43 @@ MUSH_OUT = offset(offset(offset(MUSH_IN, r = COVER_WALL, closed = true, $fn = 48
 function mush(d) = d == 0 ? MUSH_OUT : offset(MUSH_OUT, r = -d, closed = true, $fn = 48);
 assert(Z_TOP_IN + COVER_WALL - max([for (p = MUSH_OUT) p.y]) < 0.01, "the cap's top is not the cylinder's");
 
-// The profiles along rays from POLAR_O: where the ray at phi leaves a closed path, and a circle
-// about J5.
-function ray_t(u, a, b) = let(e = b - a, den = u.x * e.y - u.y * e.x, w = a - POLAR_O)
-    abs(den) < 1e-12 ? -1
-    : let(t = (w.x * e.y - w.y * e.x) / den, s = (w.x * u.y - w.y * u.x) / den) s >= 0 && s <= 1 && t > 0 ? t : -1;
-function polar_r(path, phi) = let(u = [cos(phi), sin(phi)], n = len(path))
-    max([for (i = [0 : n - 1]) ray_t(u, path[i], path[(i + 1) % n])]);
-function circle_r(r, phi) = let(u = [cos(phi), sin(phi)], b = POLAR_O * u) -b + sqrt(b * b - POLAR_O * POLAR_O + r * r);
+// Each profile is taken as its half width, level by level, and each point of the blend keeps
+// its level: the cap's rim, the stem and the foot each run straight out along J5 to the
+// cylinder, so seen from the side every line of the blend is level, as the top is.
+// The levels, d in: even in angle on the circle, so its top is drawn finely; the top
+// itself is one point on the split.
+function levels(d) = let(r = R_OUT - d, a0 = asin(Z_BOT / r)) [for (k = [0 : N_Z - 1]) r * sin(a0 + (90 - a0) * k / N_Z)];
+// A closed path's half width at height z: the farthest out it crosses that level.
+function half_w(path, z) = let(n = len(path)) max(concat([0], [for (i = [0 : n - 1])
+    let(a = path[i], b = path[(i + 1) % n]) if ((a.y - z) * (b.y - z) <= 0 && a.y != b.y)
+        a.x + (z - a.y) * (b.x - a.x) / (b.y - a.y)]));
+function circle_w(r, z) = sqrt(max(0, r * r - z * z));
 function smooth(t) = t * t * (3 - 2 * t);
-function at_phi(rho, j) = [rho * cos(PHIS[j]), POLAR_O.y + rho * sin(PHIS[j])];
-
-// Which point of the circle each of MUSHROOM's points blends to. The cap's rim, its widest,
-// goes to the circle's widest, level with J5, and the arcs either side of it are spread
-// over the circle's, top to top and foot to foot; the -Y side mirrors the +Y. Blended
-// so, no profile along the way is narrower than either end's, and the cover does not
-// waist in plan between the round back and the cylinder.
-RIM_PHI = PHIS[max_index([for (j = [0 : N_PHI / 2]) at_phi(polar_r(MUSH_OUT, PHIS[j]), j).x])];
-EQ_PHI  = atan2(-POLAR_O.y, R_OUT);
-function circle_phi(phi) = phi > 90 ? 180 - circle_phi(180 - phi)
-    : lookup(phi, [[-90, -90], [RIM_PHI, EQ_PHI], [90, 90]]);
-function circle_at(r, j) = let(a = circle_phi(PHIS[j])) POLAR_O + circle_r(r, a) * [cos(a), sin(a)];
+function smooth_dt(t) = 6 * t * (1 - t);
+// The blend's half width at blend fraction t, for the outside; and for the form d in, where
+// each level z also stands in by the outside's slope along J5 there, so that the skin keeps
+// its thickness square to the surface where the blend swells or narrows fastest. The cap's
+// rim narrows to the cylinder while the stem below it swells, so in plan the cover draws in
+// a little between the rim and the cylinder's side.
+function blend_w(wm, wc, t) = (1 - smooth(t)) * wm + smooth(t) * wc;
+function slope_in(z, t, d) = let(m = (circle_w(R_OUT, z) - half_w(MUSH_OUT, z)) * smooth_dt(t) / X_MORPH)
+    d * (sqrt(1 + m * m) - 1);
 
 // The form d in from the outside: the back revolved, the blend and the cylinder as one swept
-// surface, its end d short of END_X.
-module form(d) let(m = mush(d), pm = [for (j = [0 : N_PHI - 1]) at_phi(polar_r(m, PHIS[j]), j)],
-                   pc = [for (j = [0 : N_PHI - 1]) circle_at(R_OUT - d, j)]) {
+// surface, its end d short of END_X. Each profile is a loop: up the +Y side, over the top on
+// the split, and down the -Y side; its levels below the foot are cut away.
+function loop(w, zs, top) = concat([for (k = [0 : N_Z - 1]) [w[k], zs[k]]], [[0, top]],
+                                  [for (k = [N_Z - 1 : -1 : 0]) [-w[k], zs[k]]]);
+module form(d) let(r = R_OUT - d, zs = levels(d), m = mush(d),
+                   wm = [for (z = zs) half_w(m, z)], wc = [for (z = zs) circle_w(r, z)]) {
     rows = concat(
-        [for (i = [0 : N_MORPH]) let(s = smooth(i / N_MORPH), x = i == 0 ? -JOINT_EPS : X_MORPH * i / N_MORPH)
-            [for (j = [0 : N_PHI - 1]) let(p = (1 - s) * pm[j] + s * pc[j]) [x, p.x, p.y]]],
-        [[for (p = pc) [END_X - d, p.x, p.y]]]);
+        [for (i = [0 : N_MORPH]) let(t = i / N_MORPH, x = i == 0 ? -JOINT_EPS : X_MORPH * t,
+                                     w = [for (k = [0 : N_Z - 1]) max(0, blend_w(wm[k], wc[k], t) - slope_in(zs[k], t, d))])
+            [for (p = loop(w, zs, r)) [x, p.x, p.y]]],
+        [[for (p = loop(wc, zs, r)) [END_X - d, p.x, p.y]]]);
     vnf_polyhedron(vnf_vertex_array(rows, col_wrap = true, caps = true, reverse = true));
     rotate(90) rotate_extrude(angle = 180, $fn = REV_FN)
-        polygon([for (j = [0 : N_PHI / 2]) [max(pm[j].x, 0), pm[j].y]]);
+        polygon(concat([[0, zs[0]]], [for (k = [0 : N_Z - 1]) [wm[k], zs[k]]], [[0, r]]));
 }
 
 // --- R1, J5's reader (half B) -------------------------------------------------
