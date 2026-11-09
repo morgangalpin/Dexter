@@ -91,7 +91,7 @@
 // #720-004's lock screw in Input B, the rod pins' in Input A, the Diff Keeper
 // collar's in the Output group with the keeper, and
 // the angle shroud's (#824) hold-down screws, the L3 tube's two through-bolts
-// and the Diff Cover's (#730-004) three in the Body group, with Body A and
+// and the Diff Cover's (#730-004) four in the Body group, with Body A and
 // Body B, which hold them.
 //
 // FOUR STACK-UPS THE PLACEMENT EXPOSES. "previous" states each one rather than
@@ -337,7 +337,7 @@ function diff_arm_axis() = [0, 0, ARM_Z];
 module in_angle_shroud() translate(angle_shroud_at()) children();
 
 // The Diff Cover's (#730-004) frame: C, its axes this frame's at J4 = 0. It turns
-// with Body B, which it clamps.
+// with Body B, which it is screwed to.
 module in_cover() translate(C) children();
 
 // The L3 tube's end on the spigot, at 730-001's l3_tube_end_x(), drilled for
@@ -502,7 +502,7 @@ module carried(p) {
     if (p == "720-004" && config == "revised") color(GEAR_C) placed(p);
     // In "revised" the shaft cap, on the thread at the shaft's front end.
     if (p == "720-008") color(GEAR_C) in_shaft() up(shaft_cap_z()[0]) part(p);
-    // In "revised" the Diff Cover, clamped on Body B's barrel.
+    // In "revised" the Diff Cover, screwed to Body B's barrel.
     if (p == "730-004-A" || p == "730-004-B") color(BODY_C) in_cover() part(p);
 
     // Input A: the CF rod, its bevel at the top and its pulley at the bottom.

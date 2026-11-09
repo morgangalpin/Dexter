@@ -52,9 +52,9 @@
       {"id": "824", "name": "Photointerrupter Shroud (Angle), J4's reader on Body A", "pn": "#824", "color": "#4d525c"},
       {"id": "angle_shroud_screws", "name": "Shroud hold-down screws, 2 × M2 × 10 with nuts", "color": "#6f7782"},
       {"id": "730-002", "name": "Diff Body B", "pn": "#730-002", "color": "#b8bdc7"},
-      {"id": "730-004-A", "name": "Diff Cover, half A (heads)", "pn": "#730-004", "color": "#c9ced8"},
-      {"id": "730-004-B", "name": "Diff Cover, half B (nuts, J5 reader)", "pn": "#730-004", "color": "#c9ced8"},
-      {"id": "diff_cover_screws", "name": "Cover screws, 3 × M2 × 10 with nuts", "color": "#6f7782"}]},
+      {"id": "730-004-A", "name": "Diff Cover, half A", "pn": "#730-004", "color": "#c9ced8"},
+      {"id": "730-004-B", "name": "Diff Cover, half B (J5 reader)", "pn": "#730-004", "color": "#c9ced8"},
+      {"id": "diff_cover_screws", "name": "Cover screws, 4 × M2 × 8 into nuts in Body B", "color": "#6f7782"}]},
     {"name": "Differential, input A", "role": "the CF rod and its bevel", "parts": [
       {"id": "720-002", "name": "Diff Gear Axle", "pn": "#720-002", "color": "#e07b39"},
       {"id": "720-003", "name": "Diff End Pulley", "pn": "#720-003", "color": "#d4ad6b"},

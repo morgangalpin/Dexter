@@ -124,7 +124,7 @@ shared stem.
 | #730-001 | Diff Body A | 1 | `730-001_DiffBodyA.scad` | rendered; `dist`- and `outline`-gated; `revised` seats J4's lower T-1s, traps #824's M2 nuts and takes the L3 tube's two through-bolts |
 | #730-002 | Diff Body B | 1 | `730-002_DiffBodyB.scad` | rendered; `compare`-gated (not yet a faithful recreation) |
 | #730-003 | L3 Lap Collar | 0 | — | withdrawn (CR-3A21), number not reused; the L3 tube is bolted through #730-001's spigot |
-| #730-004 | Diff Cover | 1 | `730-004_DiffCover.scad` | `revised` only; two halves on Body B's barrel at slip, closed by 3 × M2 × 10; half B (`730-004_DiffCover_B.scad`) carries J5's T-1 reader at press fits |
+| #730-004 | Diff Cover | 1 | `730-004_DiffCover.scad` | `revised` only; two halves, each screwed to Body B's barrel by 2 × M2 × 8 into nuts in the barrel's wall; half B (`730-004_DiffCover_B.scad`) carries J5's T-1 reader at press fits |
 
 ## 800-Harness — Wire harness
 
@@ -218,7 +218,7 @@ and the Diff Cover, ship as two halves. **Both halves must be printed.** They ar
 
 - `800-Harness/821_PhotointerrupterShroudBase_A.scad` + `_B.scad` (body and the plate it stands on)
 - `800-Harness/822_PhotointerrupterShroudPivot_A.scad` + `_B.scad` (the halves either side of the code disk)
-- `700-Differential/730-004_DiffCover.scad` + `_B.scad` (the screw-head half, and the nut half with J5's reader)
+- `700-Differential/730-004_DiffCover.scad` + `_B.scad` (half A, and half B with J5's reader)
 
 ## Flagged rows
 

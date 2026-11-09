@@ -259,7 +259,7 @@ COLLAR = [
     [ 0.000,  RIM_X[1]],
 ];
 
-// What the gear cover (#730-004) clamps, keys to and keeps clear of, in this part's frame (x along
+// What the Diff Cover (#730-004) screws to and keeps clear of, in this part's frame (x along
 // the J4 axis): the barrel's radius and where its cylinder ends toward -X; the collar's profile from
 // its r 18 face out to the rim's far face (COLLAR's points, the face first); the flats' half width
 // and the z of the face they rise to (CLIP_Z); and the angle of the planes through the axis that cut
@@ -996,8 +996,23 @@ module diff_body_b() {
         // it has no nested difference ahead of them to multiply against.
         render() bore_groove_blend();
         render() rim_slots();
+        if (config != "previous") cover_nut_cuts();
     }
 }
+
+// The Diff Cover's four M2 nuts ("revised", diff_params.scad's DIFF COVER
+// SCREWS), each slid into a slot in the barrel's wall under the front 6703's
+// seat. The trap stands JOINT_MIN_WALL or more off the seat's bore and the
+// bevel relief, and no higher than the seat's floor.
+COVER_FRAME_SEAT_FLOOR = COL_XY[0] - (13.800 + FRONT_DROP);   // the seat's floor, along the cover's +Z
+assert(config == "previous" || COVER_NUT_WALL[1] == BARREL_FRONT[len(BARREL_FRONT) - 1][0],
+       "the cover screws' wall is not the barrel's");
+assert(config == "previous" || COVER_NUT_WALL[0] == 11.500 + PRESS, "the cover screws' wall is not the front seat's");
+assert(config == "previous" || cover_trap_in() - COVER_NUT_WALL[0] >= JOINT_MIN_WALL
+       && cover_trap_in() - GROOVE_R >= JOINT_MIN_WALL, "a cover nut's trap is too near the bore");
+assert(config == "previous" || COVER_FRAME_SEAT_FLOOR - COVER_SCREW_Z - cover_nut_half_h() >= 0,
+       "a cover nut's trap reaches above the front seat's floor");
+module cover_nut_cuts() translate([COL_XY[0], J4_YZ[0], J4_YZ[1]]) yrot(-90) cover_nut_slots(LAND_R);
 
 if (keepout_check)
     intersection() { diff_body_b(); toe_keepout(RUN - KEEPOUT_TOL); }
