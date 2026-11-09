@@ -108,8 +108,8 @@ PROFILE_MEASURED = [
 
 // The Ø8 bore holds the CF rod alone. In "previous" the rod is epoxied in with
 // its end flush with the bottom face. In "revised" the rod is bought, so the
-// bore takes the PRESS clearance (diff_params.scad), the rod runs ROD_END_L on
-// past the bottom face, and pins hold it (THE ROD JOINT, 008.6 step 19).
+// bore takes the PRESS clearance (diff_params.scad), the rod's end stands
+// ROD_END_L past the bottom face, and pins hold it (THE ROD JOINT, 008.6 step 19).
 ROD_R = fit_bore(CF_ROD_D, PRESS) / 2;
 
 // The boss is the spacer that stops the axle on the front MR128's inner race

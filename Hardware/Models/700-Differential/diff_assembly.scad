@@ -296,9 +296,9 @@ module code_disk_frame()
 // SPLIT_BASE_Z, 710-001's base face, is in diff_params.scad (CODE DISK).
 PULLEY_REF_Z0 = 17.500;  // 720-003's Z0, undone when its mesh is imported
 
-// The rod runs from the Diff Gear Axle's outer face down through the shaft:
-// in "previous" 008.6 epoxies it in flush with the axle's flat back; in
-// "revised" it runs ROD_END_L on past that back (diff_params.scad, ROD PINS).
+// The rod runs from the Diff Gear Axle's outer face down through the shaft,
+// its end flush with the axle's flat back: in "previous" 008.6 epoxies it there;
+// in "revised" pins hold it there (diff_params.scad, ROD PINS).
 // The End Pulley, PULLEY_FROM_TIP up from the rod's other end, then lands
 // below Body A's mating face, clear of the arm's belt slot, which is a result
 // to check against 008.6 rather than one to trust.

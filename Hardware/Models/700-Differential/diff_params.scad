@@ -109,9 +109,10 @@ L3_TUBE_ID  = 20.07;        // C-505 L3 tube's inside dimension, over Body A's
                             //   20 x 20 arm spigot
 CF_ROD_D    = 8;            // #720-006 CF rod OD
 CF_ROD_ID   = 6;            // #720-006 CF rod bore; the tool conductors' path
-// The rod's cut length. In "revised" it runs ROD_END_L on past the Diff Gear
-// Axle's back face, so that the axle's pin holes stand clear of its end.
-ROD_END_L   = config == "previous" ? 0 : 2.5;
+// The rod's cut length. Its end is flush with the Diff Gear Axle's back face, in
+// "revised" as in "previous": the Diff Cover's wire gallery is over it (730-004),
+// and the axle's pin holes stand ROD_PIN_AXLE_Z from its end (user, 2026-11-09).
+ROD_END_L   = 0;
 CF_ROD_LEN  = 96 + ROD_END_L;      // reference 96: set by 008.6, not by geometry
 PULLEY_FROM_TIP = 6.000;           // the End Pulley's bottom face from the rod's tip (008.6 step 16)
 // ROD PINS ("revised", 004.1 rows 26, 27). The End Pulley and the Diff Gear
@@ -125,8 +126,8 @@ PULLEY_FROM_TIP = 6.000;           // the End Pulley's bottom face from the rod'
 // from its end, the pulley PULLEY_FROM_TIP from the other, the stations
 // 008.6 glued them at. The axle's boss on the front MR128 stops the rod
 // moving toward C. Nothing holds it from moving away, as nothing did in
-// "previous": the rod's end meets the Diff Cover's roof first, which stands
-// RUN over it (730-004). The pins' strength against the stall torque is a
+// "previous": the axle's back face meets the floor of the Diff Cover's wire
+// gallery first, which stands RUN over it (730-004). The pins' strength against the stall torque is a
 // DC-22 bench check (009 § Fastened joints).
 ROD_PIN_SIZE   = "M3";
 ROD_PIN_L      = 4;            // M3 x 4, dog 1.0 long
@@ -411,7 +412,7 @@ SHAFT_CAP_THREAD = [fit_pin(BRG_6703[0], PRESS) - 2 * SLIP, 1.5];   // [major d,
 SHAFT_CAP_OD = fit_bore(BRG_6703[1], PRESS) - 2 * RUN;
 
 // DIFF COVER SCREWS ("revised", 004.1 row 28c). Each half of the Diff Cover
-// (#730-004) is held to Diff Body B by two radial M2 countersunk screws, driven
+// (#730-004) is held to Diff Body B by two radial M2 socket-head screws, driven
 // in from outside the cover through the skin of its stem, into M2 nuts in Body
 // B's barrel wall. FRAME: the cover's (730-004, diff_assembly's in_cover()): +Z
 // up J4, +X along J5, angles about J4 from +X toward +Y. Half B takes the two
@@ -428,11 +429,14 @@ SHAFT_CAP_OD = fit_bore(BRG_6703[1], PRESS) - 2 * RUN;
 // hole is blind: it runs from the barrel's outside to the nut and no further.
 // The window's half-widths and a gap stand between it and each seat.
 //
-// The heads sit flush in the cover's skin. The screw's point stops inside the
-// nut, so it never bears on the skin behind it.
+// Each head seats on the stem's skin, in a counterbore in a boss on the cover
+// that stands as high as the head, so the head's top is flush with the boss.
+// The socket head takes the 1.5 mm hex key the build's other M2 screws take
+// (user, 2026-11-09). The screw's point stops inside the nut, so it never
+// bears on the skin behind it.
 COVER_WALL       = 1.6;    // the Diff Cover's skin (#730-004), its stem's here
 COVER_SCREW_SIZE = "M2";
-COVER_SCREW_HEAD = "csk";
+COVER_SCREW_HEAD = "socket";
 COVER_SCREW_L    = 5;
 COVER_SCREW_Z    = 0;
 // The barrel wall the nuts stand in: the bevel relief's bore to the barrel's outside.
@@ -446,7 +450,7 @@ function cover_nut_wide() = 2 * joint_hex_r(nut_trap_af(COVER_SCREW_SIZE));
 function cover_nut_high() = nut_trap_af(COVER_SCREW_SIZE);
 function cover_nut_slide() = (cover_nut_wide() + 0.5) / COVER_NUT_R[0] * 180 / PI;
 COVER_SCREW_ANG  = [for (e = COVER_NUT_ENTRY, s = [-1, 1]) e + s * cover_nut_slide()];
-// Where the head's top is (the stem's skin, SLIP off the barrel) and where the screw's point is.
+// Where the head seats (the stem's skin, SLIP off the barrel) and where the screw's point is.
 function cover_screw_face_r() = COVER_NUT_WALL[1] + SLIP + COVER_WALL;
 function cover_screw_tip_r() = cover_screw_face_r() - COVER_SCREW_L;
 assert(cover_screw_tip_r() >= COVER_NUT_R[0] + SLIP, "a cover screw's point reaches the skin behind its nut");
@@ -480,8 +484,8 @@ module cover_nut_cuts_at(a) let(w = cover_window_side(a), af = nut_trap_af(COVER
         rotate(w * cover_nut_slide()) cover_nut_box(COVER_NUT_WALL[0] - 0.5, COVER_NUT_R[0] + JOINT_LAP);
     }
 module cover_nut_slots() for (a = COVER_SCREW_ANG) cover_nut_cuts_at(a);
-// The screws and nuts, tightened, in the cover's frame: each head's top flush with the skin,
-// each nut drawn up onto its pocket's outer face, its flats along J4.
+// The screws and nuts, tightened, in the cover's frame: each head seated on the skin, each
+// nut drawn up onto its pocket's outer face, its flats along J4.
 module cover_screw_hardware() at_cover_screws() {
     translate([cover_screw_face_r(), 0, 0]) rotate([0, 90, 0]) screw(COVER_SCREW_SIZE, COVER_SCREW_L, COVER_SCREW_HEAD, $fn = 24);
     translate([COVER_NUT_R[1], 0, 0]) rotate([0, -90, 0]) rotate(90) nut(COVER_SCREW_SIZE);

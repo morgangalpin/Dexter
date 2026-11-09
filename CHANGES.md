@@ -1763,7 +1763,14 @@ anything version 3 does not independently specify
   [007.1 §6](specs/007.1-Parts-Catalog.md#6-fasteners), [007.2](specs/007.2-Printed-Parts.md),
   [008.6](specs/008-Assembly.md#0086-differential) steps 12 and 24,
   [009 § Fastened joints](specs/009-Design-Completion.md#fastened-joints); the parts `#730-002`,
-  `#730-004` and `diff_params.scad`, and the differential assembly.
+  `#730-004` and `diff_params.scad`, and the differential assembly;
+  round 5: [004.1](specs/004.1-Joints.md#differential-j4-j5) row 28c,
+  [007 § 007.6](specs/007-Bill-of-Materials.md#0076-differential) and
+  [§ Aggregate](specs/007-Bill-of-Materials.md#aggregate-hardware-quantities-whole-robot),
+  [007.1 §5 and §6](specs/007.1-Parts-Catalog.md#6-fasteners), [007.2](specs/007.2-Printed-Parts.md),
+  [008.6](specs/008-Assembly.md#0086-differential) steps 16, 19 and 24,
+  [009 § Fastened joints](specs/009-Design-Completion.md#fastened-joints); the parts `#720-002`,
+  `#730-004`, `diff_params.scad` and `RodDrillJig`, and the differential assembly.
 - **Was:** 36 interfaces held by adhesive: 28 epoxy bonds (CF tubes in sockets, strakes in slots, motors
   in their end caps, end caps on the Main Pivot, the elbow halves, nuts in traps, pulleys on rods), 5
   cyanoacrylate and 3 hot glue. Tube lengths were set in glue rigs, and replacing a motor, bearing or link
@@ -1922,6 +1929,16 @@ anything version 3 does not independently specify
   wall (`#730-002`, `revised`); they replace four of the M2 × 8 (C-634). No cap is fitted over Body B's
   Ø8 wire hole: the cover leaves a hole over it, and HD's `HDI-940-002` cap was the J5 reader's housing,
   which half B already replaces.
+
+  **Round 5** (user review, 2026-11-09; register #28c): the wires are routed through the Diff Cover.
+  They come up the CF rod's bore into a gallery over the Diff Gear Axle's back, and run from it in
+  channels grooved into half B and closed by half A's face, so half A comes off without disturbing
+  them: the tool wires back through the cap and down a spine on the split to Diff Body B's Ø8 wire
+  hole; the detectors' leads forward along the top and round about J5 to the reader; and the emitters'
+  legs back along a conduit on half B's outside. The gallery's floor, all on half B, stops the rod,
+  which is cut back to 96 mm (C-506), its end flush with the axle's back, and the cover's top stands
+  2 mm higher. The cover screws become M2 × 5 socket heads (C-641), seated in bosses on the stems, so
+  they take the 1.5 mm hex key the differential's other screws take.
 - **Driver:** serviceability: a robot that is maintained has to come apart.
 - **Status:** `[TBD]` until every register row is fastened
   ([DC-22](specs/009-Design-Completion.md#fastened-joints)).

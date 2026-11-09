@@ -352,7 +352,7 @@ wrist, which does not match `AxisCal` ([DC-12](009-Design-Completion.md#wrist-pu
     shaft; Black/Green/Yellow through the bottom and out the other side (only 3 fit per channel). Confirm the
     wires slide freely before continuing.
 15. Feed the shaft wires through the assembled Split Gear and slide it down to meet Diff Body B.
-16. Drill the 98.5 mm CF rod for its pins in the Rod Drill Jig
+16. Drill the 96 mm CF rod for its pins in the Rod Drill Jig
     ([007.2](007.2-Printed-Parts.md#tooling--rod-drill-jig)), with a Ø2.1 mm drill through each guide and
     the rod's near wall only. Push one end into the jig's four-guide bore until it bottoms and drill four
     holes: that is the axle's end. Push the other end into the three-guide bore until it bottoms and drill
@@ -380,7 +380,7 @@ wrist, which does not match `AxisCal` ([DC-12](009-Design-Completion.md#wrist-pu
     Split Gear, put a straight 1.5 mm hex key through the opening into the screw, and turn it in about two
     turns, until its dog meets the rod. Holding the axle's boss on the MR128, turn and slide the rod by the
     End Pulley until the dog drops into a hole, and snug the screw. Snug the other three the same way;
-    their holes now line up, and the rod's end stands 2.5 mm past the axle's flat back. The pins carry the
+    their holes now line up, and the rod's end is flush with the axle's flat back. The pins carry the
     rod's torque at both ends. The axle's boss on the front MR128 is the rod's only stop along its axis, as
     it was when the parts were glued; the End Pulley hangs clear below the shaft's rear MR128.
 
@@ -414,26 +414,35 @@ wrist, which does not match `AxisCal` ([DC-12](009-Design-Completion.md#wrist-pu
     shroud off, back both screws out; the nuts stay in their slots.
 24. Fit the Diff Cover (`#730-004`), after step 22 and before the Tool Interface
     ([008.11](#00811-tool-interface--gripper)). Each half is screwed to Diff Body B's barrel by two
-    radial countersunk screws into the nuts fitted in step 12, so the cover turns with J4. Its half B
-    carries J5's reader, which replaces the rotate shroud `#825`. Then:
+    radial socket-head screws into the nuts fitted in step 12, so the cover turns with J4. Its half B
+    carries J5's reader, which replaces the rotate shroud `#825`, and every wire the cover routes
+    ([004.1](004.1-Joints.md#differential-j4-j5) row 28c). The wires come up the CF rod's bore into the
+    gallery over the axle's back. Then:
     1. Check that the four nuts are in their seats: each shows at the bottom of its screw hole in the
        barrel's side.
-    2. Fit J5's two detectors (C-705). Cut each one's legs to 2.5 mm below its base and solder and sleeve
-       a lead on each leg. From the half's inside, set the detector on its beam behind its bore, lens
-       toward the code disk's gap, and push it along the beam, leads trailing, until its flange seats, its
-       flat on the bore's flat. Bring its leads out through the slot in the shell behind the reader.
-    3. Set half B on from +Y, the Rotate Code Disk's rim into the reader's gap, its stem round Body B's
-       barrel and down on the barrel's shoulder. Set half A on from −Y the same way, its tongue into half
-       B's groove along the top and down the +X end. The halves close on each other.
-    4. Drive an M2 × 5 mm countersunk screw (C-641) through each of the four countersinks in the stems
-       into its nut, to snug, its head flush with the skin. Turn J5 a full revolution: the disk must run
-       free in the gap.
-    5. Fit J5's two emitters (C-704) into the bores in the cover's +X end face, lens first, until each
-       flange seats, flat on flat. Keep the legs straight for 2 mm past the end face before bending them
-       outward, clear of the Tool Interface.
+    2. Fit J5's two detectors (C-705) into half B. Cut each one's legs to 2.5 mm below its base and
+       solder and sleeve a lead on each leg. From the half's inside, set the detector on its beam behind
+       its bore, lens toward the code disk's gap, and push it along the beam, leads trailing, until its
+       flange seats, its flat on the bore's flat. Lay its leads up through the slot behind the reader,
+       round the channel about J5 and along the channel on the top to the gallery.
+    3. Fit J5's two emitters (C-704) into the bores in half B's +X end face, lens first, until each
+       flange seats, flat on flat. Bend the legs over, clear of the Tool Interface, solder and sleeve a
+       lead on each, and feed the leads back along the conduit on the half's outside and in to the slot,
+       then on with the detectors' leads to the gallery.
+    4. Set half B on from +Y, the Rotate Code Disk's rim into the reader's gap, its stem round Body B's
+       barrel and down on the barrel's shoulder, the gallery's floor sliding over the wires where they
+       leave the rod, through its slot. Feed the sensor leads' ends down the rod's bore beside the tool
+       wires. Lay the tool wires from the rod back along the channel through the cap and down the spine,
+       and in through Body B's Ø8 wire hole.
+    5. Set half A on from −Y the same way, its tongue into half B's groove along the top and down the +X
+       end. The halves close on each other and on the channels.
+    6. Drive an M2 × 5 mm socket-head screw (C-641) through each of the four bosses on the stems into
+       its nut with a 1.5 mm hex key, to snug. Turn J5 a full revolution: the disk must run free in the
+       gap.
 
     To take the cover off, take the Tool Interface off, back the four screws out, and lift half A
-    away from the barrel along −Y, then half B along +Y; the nuts stay in Body B's pockets.
+    away from the barrel along −Y: the wires stay in half B. To take half B off too, lift it along +Y;
+    the wires leave the gallery's floor through its slot. The nuts stay in Body B's pockets.
 
 ## 008.7 End Arm Hub
 Parts: [007.7](007-Bill-of-Materials.md#0077-end-arm-hub). Nothing is bonded: the Axis Intersection halves

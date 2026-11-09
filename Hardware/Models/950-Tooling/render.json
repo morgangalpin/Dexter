@@ -59,8 +59,8 @@
      ]},
     {"kind": "probes", "id": "probes-rod-drill-jig", "part": "rod-drill-jig (revised)", "stl": "out/revised/rod-drill-jig.stl", "after": ["render-rod-drill-jig"],
      "items": [
-       {"label": "axle guide at 0 deg through the wall (z 25.0)", "at": [10.0, 0.0, 25.0], "solid": false},
-       {"label": "axle guide at 90 deg", "at": [0.0, 10.0, 25.0], "solid": false},
+       {"label": "axle guide at 0 deg through the wall (z 22.5)", "at": [10.0, 0.0, 22.5], "solid": false},
+       {"label": "axle guide at 90 deg", "at": [0.0, 10.0, 22.5], "solid": false},
        {"label": "pulley guide at 0 deg through the wall (z 4.0)", "at": [10.0, 0.0, 4.0], "solid": false},
        {"label": "pulley guide at 120 deg", "at": [-5.0, 8.6603, 4.0], "solid": false},
        {"label": "no pulley guide at 90 deg", "at": [0.0, 10.0, 4.0], "solid": true},

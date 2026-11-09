@@ -862,7 +862,8 @@ CR-3A20, Diff Body B in Body A, the Split Gear's halves and the Roll Driver in t
   [C-506](007.1-Parts-Catalog.md#c-506--carbon-fibre-round-tube-8-mm-od--6-mm-id) and `diff_params.scad`
   name the CF rod's bore as the path. The rod's bore is kept open either way (#26, #27);
 - the CF rod's pulley-end tip stands at robot z 69.9, 4.87 mm above `ENV_L3_SKIN`'s top (65.001): the
-  rod grew only at its axle end, which runs 2.5 mm past the axle for its pins (#27);
+  rod grew only at its axle end, which now stands flush with the axle's back, under the Diff Cover's
+  wire gallery (#27, #28c);
 - [007.6](007-Bill-of-Materials.md#0076-differential) lists three `#642-005` M3 × 6 set screws that no
   step places;
 - the Split Gear Top's four cage windows and recessed band, which nothing uses now that the nails and zip
