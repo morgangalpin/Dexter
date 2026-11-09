@@ -38,7 +38,7 @@ committed but does not yet reproduce its reference geometry.
 | DC-9 | [Performance characterization](#performance-characterization) | P3 | REQ-PRE/WS confirmation | The build [009.2](009.2-Test-Build-Manifest.md) specifies | `[TBD]` |
 | DC-10 | [From-scratch calibration files](#from-scratch-calibration-files) | P2 | First bring-up | Running the calibration on a build | `[Provisional]` |
 | DC-11 | [Procurement data](#procurement-data) | P2 | Ordering, printing | A coupon print | `[Provisional]` |
-| DC-12 | [Wrist pulley rework](#wrist-pulley-rework) | P2 | J4/J5 drive parts | — | `[Specified]` ✔ closed |
+| DC-12 | [Wrist pulley rework](#wrist-pulley-rework) | P2 | J4/J5 drive parts | Reopened: whether the 80T inputs, with Diff Body A's opened chamber and the separate `#720-004` ring, are the right way to carry stage 2 | `[TBD]` |
 | DC-13 | [Base height and L1](#base-height-and-l1) | P2 | Kinematic accuracy | — | `[Specified]` ✔ closed |
 | DC-14 | [Power inlet mounting](#power-inlet-mounting) | P2 | Harness assembly | A mounting home for the panel receptacle | `[Provisional]` |
 | DC-15 | [Arm Body placement](#arm-body-placement) | P2 | Arm Body fits, assembly review | Every part's placement in the Arm Body | `[Provisional]` |
@@ -50,10 +50,10 @@ committed but does not yet reproduce its reference geometry.
 | DC-21 | [Span XL-320 spline seat](#span-xl-320-spline-seat) | P2 | Every gripper assembly's clash check | Measuring a servo with its horn off; deferred until one is bought | `[Provisional]` |
 | DC-22 | [Fastened joints](#fastened-joints) | P2 | Serviceable assembly; 008 without glue | The joints' bench checks and open questions; the joint coupon print | `[TBD]` |
 
-**Completion progress.** DC-1, DC-2, DC-3, DC-4, DC-5, DC-6, DC-8, DC-12, DC-13, DC-17, DC-19 and DC-20 are closed, and
+**Completion progress.** DC-1, DC-2, DC-3, DC-4, DC-5, DC-6, DC-8, DC-13, DC-17, DC-19 and DC-20 are closed, and
 DC-18 is superseded by DC-19. Every
 other item has been narrowed to the gap named in the table above, and each of those gaps is one of two kinds
-of work: **design authored here** (DC-14, DC-15, DC-16, DC-22), or **a check on a physical build** (DC-7, DC-9, DC-10, DC-11, DC-21).
+of work: **design authored here** (DC-12, DC-14, DC-15, DC-16, DC-22), or **a check on a physical build** (DC-7, DC-9, DC-10, DC-11, DC-21).
 DC-11 owes the model set neither a part nor a link, and all that is left of it is a coupon printed on the
 machine that will print the robot. DC-2 — the largest single piece of work in
 the set — is authored as parametric OpenSCAD source; all seven recreated parts now render as one clean
@@ -154,7 +154,14 @@ decomposition are [DC-12](#wrist-pulley-rework); resolution, range and backlash 
 [DC-9](#performance-characterization). Print the wrist pulleys from `config="revised"` only — see DC-12.
 
 ## Wrist pulley rework
-**DC-12 · P2 · Requirement: REQ-STR-3 · Specified in [004](004-Mechanical-Architecture.md#wrist-and-differential-j4j5)** — ✔ **closed**
+**DC-12 · P2 · Requirement: REQ-STR-3 · Specified in [004](004-Mechanical-Architecture.md#wrist-and-differential-j4j5)** — **reopened** `[TBD]`
+
+**Reopened (user, 2026-11-09).** The 80T inputs change the differential's shape. Diff Body A's measured
+smooth chamber gives way to two posts either side of a side window. The Diff Gear Shaft's input becomes a
+separate ring, `#720-004`, which needs its own lock into `#720-001`. The question is whether the stage-2
+tooth counts that [DC-3](#wrist-reduction-ratio) chose, and these parts, are the right way to realize the
+13.5:1 that `AxisCal` fixes. The text below records the closure as authored. It stands until this item is
+decided.
 
 **Closed by authoring.** `config="revised"` builds the tooth counts that
 [004 § Wrist and differential](004-Mechanical-Architecture.md#wrist-and-differential-j4j5) specifies.
