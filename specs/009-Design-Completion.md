@@ -855,8 +855,8 @@ CR-3A20, Diff Body B in Body A, the Split Gear's halves and the Roll Driver in t
   passage. Which route the belts take is to be settled in the model set;
 - the residual between Diff Body A's spigot axis and the L3 tube's, which
   [004 § Differential interface](004-Mechanical-Architecture.md#differential-interface) states, against
-  the spigot's slip clearance in the tube (#21), which is smaller: `robot_assembly.scad` draws the L3 Lap
-  Collar overlapping the tube by the difference. Confirm the two axes on the build;
+  the spigot's slip clearance in the tube (#21), which is smaller: `robot_assembly.scad` draws Diff Body A's
+  spigot overlapping the tube by the difference. Confirm the two axes on the build;
 - the differential's wiring path: the tool wires run through Diff Body B's channels and out of the Diff
   Gear Shaft's sides ([008.6](008-Assembly.md#0086-differential) step 14), but
   [C-506](007.1-Parts-Catalog.md#c-506--carbon-fibre-round-tube-8-mm-od--6-mm-id) and `diff_params.scad`
@@ -890,14 +890,27 @@ CR-3A20, Diff Body B in Body A, the Split Gear's halves and the Roll Driver in t
 - a bench test of one drilled C-506 end, pinned by an M3 dog point, to failure before the differential is
   printed (#26, #27). The pins' rating rests on an assumed 150 MPa bearing strength across the rod's
   fibres, which puts the End Pulley's three pins at about 2.8 N·m and the Diff Gear Axle's four at about
-  3.7 N·m, both short of the stall torque; past that the holes crush and leave backlash. The collar's
-  clamp adds to the pulley's pins;
+  3.7 N·m, both short of the stall torque; past that the holes crush and leave backlash;
+- the CF rod's float away from the gears' crossing (#26, #27). Only the Diff Gear Axle's boss on the front
+  MR128 locates the rod along its axis, and nothing stops it the other way. Measured on the clash meshes at
+  J4 = 0, the bevel's separating force, about 77 N at stall, can lift the rod and the axle 0.50 mm before
+  the rod's end bears on the Diff Cover's roof, which turns with J4 against the rod's input-A turn. That
+  lift opens the bevel backlash by about 0.26 mm and takes about 0.35 mm off the 4.1 mm working depth, and
+  the Split Gear's wedge, set with the axle down on its boss
+  ([008.6](008-Assembly.md#0086-differential) step 22), does not take it up. Past the roof, the axle's flat
+  back meets the cover at 3.0 mm, and the End Pulley's top face meets the rear MR128 at 5.69 mm, where the
+  teeth barely overlap and would skip. The rod's friction in the MR128s' inner rings may hold it, but
+  nothing designs that. Open: whether the cover's roof is accepted as the rod's thrust face, or a stop is
+  added at either end;
 - a bench check that the Diff Keeper's clamp does not crush Diff Body B's 0.95 mm tube wall before it
   holds the thrust stack's 150–180 N (#28);
 - the angle shroud `#824`'s skin between its beam bores' body run and its inner wall, 0.43 mm as drawn
   (0.56 as measured), under the [policy](004.1-Joints.md#joint-policy)'s minimum wall (#28b). The bores
   stay on J4's code track and the inner wall a [running](007.2-Printed-Parts.md#print-fits) gap off Diff
   Body B's r 24 collar, so the skin cannot grow. Accept it, or print-test it;
+- the Diff Cover's four M2 nuts (#28c) slide into side slots in Diff Body B's barrel wall under the front
+  6703's seat, each trap 1.1 mm from the seat's bore and 1.1 mm from the barrel's skin. Print-test that
+  the walls survive the nut's push past the crush ribs;
 - J5's reader in the Diff Cover `#730-004` (#28c) stands at r 24.5, not on the slot track's centre at
   r 23.25, so that the emitters' legs, which leave the cover's +X end face straight, clear the Tool
   Interface's lobes (r 23.65, turning with J5, at the place assumed above) by a running gap; they reach
