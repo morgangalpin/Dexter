@@ -48,7 +48,7 @@
      ]},
     {"kind": "render", "id": "render-rod-drill-jig", "config": "revised",
      "scad": "RodDrillJig.scad", "out": "out/revised/rod-drill-jig.stl",
-     "note": "The CF rod's pin-hole drill jig and its 1.0 shim: two blind bores at the press clearance, the axle station's 4 guides 7.0 from its floor (top), the pulley station's 3 guides 11.5 from its floor (bottom), 10.5 on the shim. The file asserts its walls."},
+     "note": "The CF rod's pin-hole drill jig: two blind bores at the press clearance, the axle station's 4 guides 7.0 from its floor (top), the pulley station's 3 guides 11.0 from its floor (bottom), each hole drilled once and round. The file asserts its walls."},
     {"kind": "extents", "id": "extent-rod-drill-jig", "part": "rod-drill-jig", "config": "revised", "after": ["render-rod-drill-jig"],
      "scad": "RodDrillJig.scad", "name": "rod_drill_jig_box", "stl": "out/revised/rod-drill-jig.stl", "out": "out/revised/rod-drill-jig-extent.csg"},
     {"kind": "fits", "id": "fits-rod-drill-jig", "part": "rod-drill-jig (revised)", "stl": "out/revised/rod-drill-jig.stl", "after": ["render-rod-drill-jig"],
@@ -59,16 +59,14 @@
      ]},
     {"kind": "probes", "id": "probes-rod-drill-jig", "part": "rod-drill-jig (revised)", "stl": "out/revised/rod-drill-jig.stl", "after": ["render-rod-drill-jig"],
      "items": [
-       {"label": "axle guide at 0 deg through the wall (z 25.5)", "at": [10.0, 0.0, 25.5], "solid": false},
-       {"label": "axle guide at 90 deg", "at": [0.0, 10.0, 25.5], "solid": false},
+       {"label": "axle guide at 0 deg through the wall (z 25.0)", "at": [10.0, 0.0, 25.0], "solid": false},
+       {"label": "axle guide at 90 deg", "at": [0.0, 10.0, 25.0], "solid": false},
        {"label": "pulley guide at 0 deg through the wall (z 4.0)", "at": [10.0, 0.0, 4.0], "solid": false},
        {"label": "pulley guide at 120 deg", "at": [-5.0, 8.6603, 4.0], "solid": false},
        {"label": "no pulley guide at 90 deg", "at": [0.0, 10.0, 4.0], "solid": true},
        {"label": "wall between the stations' guides", "at": [10.0, 0.0, 15.0], "solid": true},
        {"label": "the floor beside the vent", "at": [3.5, 0.0, 17.0], "solid": true},
-       {"label": "the vent through the floor", "at": [0.0, 0.0, 17.0], "solid": false},
-       {"label": "the shim's ring", "at": [23.1, 0.0, 0.5], "solid": true},
-       {"label": "the shim's vent", "at": [19.9, 0.0, 0.5], "solid": false}
+       {"label": "the vent through the floor", "at": [0.0, 0.0, 17.0], "solid": false}
      ]},
     {"kind": "outline", "id": "outline-830-001-front", "part": "830-001", "config": "previous",
      "scad": "830-001_SolderJig6PinHolder.scad", "out": "out/2d/830-001-front.svg", "layer": "front",

@@ -119,7 +119,7 @@ shared stem.
 | #720-002 | Diff Gear Axle | 1 | `720-002_DiffGearAxle.scad` | rendered; `compare`-gated (reference sheet) |
 | #720-003 | Diff End Pulley | 1 | `720-003_DiffEndPulley.scad` | rendered; `dist`- and `outline`-gated |
 | #720-004 | Diff Shaft Pulley | 1 | `720-004_DiffShaftPulley.scad` | rendered, `revised` only |
-| #720-007 | Diff Rod Collar | 1 | `720-007_DiffRodCollar.scad` | rendered, `revised` only; clamps the CF rod under the End Pulley, keyed to it |
+| #720-007 | Diff Rod Collar | 0 | — | withdrawn (CR-3A21), number not reused; the End Pulley's pins fix it on the rod |
 | #720-008 | Diff Shaft Cap | 1 | `720-008_DiffShaftCap.scad` | rendered, `revised` only; holds Body B on the Diff Gear Shaft |
 | #730-001 | Diff Body A | 1 | `730-001_DiffBodyA.scad` | rendered; `dist`- and `outline`-gated; `revised` seats J4's lower T-1s and traps #824's M2 nuts |
 | #730-002 | Diff Body B | 1 | `730-002_DiffBodyB.scad` | rendered; `compare`-gated (not yet a faithful recreation) |
