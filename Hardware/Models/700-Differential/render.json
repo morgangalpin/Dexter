@@ -164,14 +164,16 @@
     {"kind": "render", "id": "render-revised-730-004-A", "config": "revised", "scad": "730-004_DiffCover.scad", "out": "out/revised/730-004-A.stl"},
     {"kind": "render", "id": "render-revised-730-004-B", "config": "revised", "scad": "730-004_DiffCover_B.scad", "out": "out/revised/730-004-B.stl"},
     {"kind": "fits", "id": "fits-730-004-A", "part": "730-004-A (revised)", "stl": "out/revised/730-004-A.stl", "after": ["render-revised-730-004-A"],
-     "note": "The Diff Cover's sleeve on Diff Body B's r 15.5 barrel at the slip clearance (the halves' screws close it), in the cover's frame, below the wire port's corner.",
+     "note": "The Diff Cover's band and its 235 deg screw boss on Diff Body B's r 15.5 barrel at the slip clearance, in the cover's frame (the screw draws the boss onto the barrel): the band above the bosses, and the boss beside its screw's hole.",
      "probes": [
-       {"label": "sleeve bore, 225 deg", "at": [-10.9602, -10.9602, -3.0], "toward": [0.7071, 0.7071, 0.0], "fit": "slip"}
+       {"label": "band bore, 225 deg", "at": [-10.9602, -10.9602, 9.0], "toward": [0.7071, 0.7071, 0.0], "fit": "slip"},
+       {"label": "boss end, 235 deg", "at": [-8.8905, -12.6967, 1.5], "toward": [0.5736, 0.8192, 0.0], "fit": "slip"}
      ]},
     {"kind": "fits", "id": "fits-730-004-B", "part": "730-004-B (revised)", "stl": "out/revised/730-004-B.stl", "after": ["render-revised-730-004-B"],
-     "note": "Half B's sleeve on the barrel at the slip clearance, as A's; and each of J5's four T-1 bodies (Ø3.0, bought) in its bore at the press clearance, from the body's surface on the side toward J5, mid-body: the detectors (-X of the code disk's gap) at x 30.0, the emitters (+X) at x 36.6.",
+     "note": "Half B's band and its 125 deg screw boss on the barrel at the slip clearance, as A's; and each of J5's four T-1 bodies (Ø3.0, bought) in its bore at the press clearance, from the body's surface on the side toward J5, mid-body: the detectors (-X of the code disk's gap) at x 30.0, the emitters (+X) at x 36.6.",
      "probes": [
-       {"label": "sleeve bore, 135 deg", "at": [-10.9602, 10.9602, -3.0], "toward": [0.7071, -0.7071, 0.0], "fit": "slip"},
+       {"label": "band bore, 135 deg", "at": [-10.9602, 10.9602, 9.0], "toward": [0.7071, -0.7071, 0.0], "fit": "slip"},
+       {"label": "boss end, 125 deg", "at": [-8.8905, 12.6967, 1.5], "toward": [0.5736, -0.8192, 0.0], "fit": "slip"},
        {"label": "detector, beam at -8.15 deg", "at": [30.0, 22.7677, -3.2606], "toward": [0.0, 0.98990, -0.14177], "fit": "press"},
        {"label": "detector, beam at 7.56 deg", "at": [30.0, 22.8001, 3.0260], "toward": [0.0, 0.99131, 0.13156], "fit": "press"},
        {"label": "emitter, beam at -8.15 deg", "at": [36.6, 22.7677, -3.2606], "toward": [0.0, 0.98990, -0.14177], "fit": "press"},
