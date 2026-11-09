@@ -104,6 +104,7 @@ BRG_RING = 0.3;
 function inner_ring_od(spec) = spec[0] + BRG_RING * (spec[1] - spec[0]);
 function outer_ring_id(spec) = spec[1] - BRG_RING * (spec[1] - spec[0]);
 
+L3_TUBE_OD  = 22.00;        // C-505 L3 tube's outside dimension
 L3_TUBE_ID  = 20.07;        // C-505 L3 tube's inside dimension, over Body A's
                             //   20 x 20 arm spigot
 CF_ROD_D    = 8;            // #720-006 CF rod OD

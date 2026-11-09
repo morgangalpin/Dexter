@@ -98,7 +98,7 @@
 // longer cut either: Body A's spigot tip stands 51.000 mm back from the J4
 // axis, so the spigot crosses the whole 36.000 mm and reaches 15.000 mm inside
 // a tube cut stop to stop. C-505 is now cut 1.0 short of that (CR-3A21), so it
-// laps the spigot 14.000 mm, under the L3 Lap Collar. Both ends of C-505 are
+// laps the spigot 14.000 mm, bolted through it. Both ends of C-505 are
 // therefore female over the same 20 x 20 R4 male plug, L3_LAP at the hub
 // (longer, since the plug carries the hub's two clamp bolts) and 14.000 mm
 // here, and nothing is drawn for the span because nothing is
@@ -282,7 +282,7 @@ function box_slack(a, b) =
 // slides OVER the End Arm Hub's 20 x 20 R4 spigot and butts a counterbore
 // floor 28.500 mm from the J3 axis, the datum; its far end slides on Body A's
 // spigot to the span SpanGauge_L3 sets, 1.0 short of the spigot's step, and the
-// L3 Lap Collar #730-003 clamps it there (rows 18 and 21).
+// tube is drilled through the spigot's two holes and bolted there (rows 18 and 21).
 // ---------------------------------------------------------------------------
 L2_TUBE_OD  = 28.75;
 L2_TUBE_ID  = 26.21;
@@ -299,7 +299,7 @@ L3_TUBE_Z   = 36.000;                   // the hub's spigot axis, measured
 
 L3_TUBE_Y1  = L3_TUBE_Y0 + L3_TUBE_LEN; // 841.795
 L3_GAP      = J4_STN.y - L3_TUBE_Y1;    // 37.000: the 36.000 stop to stop, and C-505's 1.0 allowance
-L3_FAR_LAP  = L3_TUBE_Y1 - ARM_TIP_Y;   // 14.000 of tube over Body A's spigot, under the collar
+L3_FAR_LAP  = L3_TUBE_Y1 - ARM_TIP_Y;   // 14.000 of tube over Body A's spigot, bolted through it
 L3_LAP      = l3_spigot_lap();          // what C-505 laps the hub's plug by (420-001)
 
 // ---------------------------------------------------------------------------
@@ -484,10 +484,11 @@ module place_stock() {
         // C-504, the L2 span.
         if (drawn("l2_tube")) translate([0, L2_TUBE_Y0, L2_TUBE_Z]) xrot(-90)
             square_tube(L2_TUBE_OD, L2_TUBE_ID, L2_TUBE_LEN);
-        // C-505, the L3 span, drilled through the End Arm Hub's bolt holes.
+        // C-505, the L3 span, drilled through the End Arm Hub's bolt holes and Body A's.
         if (drawn("l3_tube")) difference() {
             translate([0, L3_TUBE_Y0, L3_TUBE_Z]) xrot(-90) square_tube(L3_TUBE_OD, L3_TUBE_ID, L3_TUBE_LEN);
             if (l3_clamp_drawn()) in_end_arm() l3_tube_holes();
+            in_diff() diff_l3_tube_holes();
         }
         // #520-006, on the Arm Body's -Y socket floor, in its collar's frame.
         if (drawn("spacer_tube")) in_arm_body() tube_collar_frame(-1) up(tube_collar_floor_z())
@@ -664,6 +665,10 @@ assert(abs(ARM_AXIS.z - L3_TUBE_Z) < 5.0 && abs(ARM_AXIS.x) < 0.001,
 // apart again, which is the state DC-11(h) was opened in.
 assert(ARM_TIP_Y < WRIST_C.y && L3_FAR_LAP > 0,
        "C-505 must lap Body A's spigot, which must face the elbow");
+// The tube's far end laps the spigot by the length Body A states, so the
+// holes diff_l3_tube_holes() cuts land on the tube where its bolts are drawn.
+assert(abs(L3_FAR_LAP - diff_l3_lap()) < 1e-6,
+       str("C-505 laps Body A's spigot ", L3_FAR_LAP, ", not the ", diff_l3_lap(), " its bolts are placed for"));
 // Body A's envelope is the forearm skin (specs/004 § Differential interface).
 // Its extent is the part's own statement, which render.rs --verify holds to the
 // render, so this bounds the part as built in either configuration.

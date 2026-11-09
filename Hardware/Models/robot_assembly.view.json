@@ -44,12 +44,11 @@
       {"id": "spacer_b", "name": "Pulley Spacer, external", "pn": "#421-006", "color": "#e8c87a"},
       {"id": "stainless_tube", "name": "Stainless tube, 8 × 6 × 113", "pn": "C-507", "color": "#b8bcc0"},
       {"id": "outer_set_screws", "name": "Outer pulleys' set screws, 3 × M3 × 6 and 3 × M3 × 4 cup point with nuts", "color": "#6f7782"}]},
-    {"name": "L3 tube", "role": "bolted through the End Arm Hub's brackets, clamped on Diff Body A's spigot", "parts": [
+    {"name": "L3 tube", "role": "bolted through the End Arm Hub's brackets and through Diff Body A's spigot", "parts": [
       {"id": "l3_tube", "name": "L3 tube, 0.75 in CF square", "pn": "#420-003", "color": "#202020"}]},
     {"name": "Differential, body", "role": "Body A static, the wrist frame; Body B the carrier, turns on J4", "parts": [
       {"id": "730-001", "name": "Diff Body A", "pn": "#730-001", "color": "#9aa3ad"},
-      {"id": "730-003", "name": "L3 Lap Collar, on the spigot", "pn": "#730-003", "color": "#9aa3ad"},
-      {"id": "l3_collar_screws", "name": "Collar screws, 2 × M3 × 10 with nuts", "color": "#6f7782"},
+      {"id": "l3_bolts", "name": "L3 tube bolts, 2 × M2 × 25 through the spigot, washers and nuts", "color": "#6f7782"},
       {"id": "824", "name": "Photointerrupter Shroud (Angle), J4's reader on Body A", "pn": "#824", "color": "#4d525c"},
       {"id": "angle_shroud_screws", "name": "Shroud hold-down screws, 2 × M2 × 10 with nuts", "color": "#6f7782"},
       {"id": "730-002", "name": "Diff Body B", "pn": "#730-002", "color": "#b8bdc7"},
