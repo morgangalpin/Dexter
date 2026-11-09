@@ -88,9 +88,11 @@
 // FASTENERS ("revised", the fastened-joints job). Each joint's screws, nuts
 // and inserts are drawn in their sub-component's group, so the clash check
 // covers them: the split lock's and the strake pinches' in the Output group,
-// #720-004's lock screw in Input B, the rod pins' in Input A, the Diff Keeper collar's in the Output group with the keeper, and
-// the angle shroud's (#824) hold-down screws and the Diff Cover's (#730-004) three
-// in the Body group, with Body A and Body B, which hold them.
+// #720-004's lock screw in Input B, the rod pins' in Input A, the Diff Keeper
+// collar's in the Output group with the keeper, and
+// the angle shroud's (#824) hold-down screws, the L3 tube's two through-bolts
+// and the Diff Cover's (#730-004) three in the Body group, with Body A and
+// Body B, which hold them.
 //
 // FOUR STACK-UPS THE PLACEMENT EXPOSES. "previous" states each one rather than
 // absorbing it, because those parts are measured recreations and moving one to
@@ -123,8 +125,8 @@
 // overrides, each pose its own mesh directory: J4_ANG at 0, +-45, +-90 and
 // +-108.3, the joint's travel, e.g.
 //   ./assembly-clash.rs 700-Differential/diff_assembly.clash.json --set J4_ANG=-108.3
-// J4 turns everything but Body A and what is fixed to it (the Lap Collar, the
-// angle shroud #824, their screws and the tube's end), so these poses are the
+// J4 turns everything but Body A and what is fixed to it (the L3 tube's end and
+// its bolts, the angle shroud #824 and its screws), so these poses are the
 // ones that move the carrier past the static parts.
 //
 // Kinematic conformance (specs/003 § Link lengths, 004). In a bevel
@@ -207,7 +209,6 @@ use <720-003_DiffEndPulley.scad>
 use <720-004_DiffShaftPulley.scad>
 use <730-001_DiffBodyA.scad>
 use <730-002_DiffBodyB.scad>
-use <730-003_L3LapCollar.scad>
 use <720-008_DiffShaftCap.scad>
 use <730-004_DiffCover.scad>
 use <../800-Harness/824_PhotointerrupterShroudAngle.scad>
@@ -331,12 +332,6 @@ function diff_end_pulley_box() =
 // The spigot's axis, on Body A's shell symmetry plane at ARM_Z.
 function diff_arm_axis() = [0, 0, ARM_Z];
 
-// The L3 Lap Collar's frame (730-003's header): its +Z out along the spigot
-// from the tip toward Body A's step, its z = 0 on the tip, and its slit and
-// ears (+Y) on Body A's -Z, which is up in the robot.
-module in_l3_collar()
-    multmatrix([[0, 0, 1, diff_body_a_box()[0].x], [-1, 0, 0, 0], [0, -1, 0, ARM_Z], [0, 0, 0, 1]]) children();
-
 // The angle shroud's (#824) frame: its z = 0 on Body A's top face, its pegs in
 // Body A's pins (730-001's angle_shroud_at()).
 module in_angle_shroud() translate(angle_shroud_at()) children();
@@ -345,17 +340,24 @@ module in_angle_shroud() translate(angle_shroud_at()) children();
 // with Body B, which it clamps.
 module in_cover() translate(C) children();
 
-// The L3 tube's end on the spigot, its end under the collar's inner end: a
-// stand-in stub, drawn as the other assemblies draw their tube ends, for the
-// view and the clash check (part = "l3_tube_end"). ../robot_assembly.scad
-// draws the whole tube, so PARTS does not list the stub and diff_assembly()
-// draws it under "all" only when this file is opened on its own.
-L3_END = [22.000, 20.070, 30.000];   // C-505: OD, ID, the stub drawn
-module l3_tube_end() color("#202020") in_l3_collar() translate([0, 0, l3_collar_len() - L3_END[2]])
-    linear_extrude(L3_END[2]) difference() {
+// The L3 tube's end on the spigot, at 730-001's l3_tube_end_x(), drilled for
+// its two bolts: a stand-in stub, drawn as the other assemblies draw their
+// tube ends, for the view and the clash check (part = "l3_tube_end").
+// ../robot_assembly.scad draws the whole tube, cut by diff_l3_tube_holes(), so
+// PARTS does not list the stub and diff_assembly() draws it under "all" only
+// when this file is opened on its own.
+L3_END = [L3_TUBE_OD, L3_TUBE_ID, 30.000];   // C-505: OD, ID, the stub drawn
+module l3_tube_end() color("#202020") difference() {
+    translate([l3_tube_end_x() - L3_END[2], 0, ARM_Z]) yrot(90) linear_extrude(L3_END[2], convexity = 4) difference() {
         offset(r = 1) offset(delta = -1) square(L3_END[0], center = true);
         offset(r = 0.5) offset(delta = -0.5) square(L3_END[1], center = true);
     }
+    if (config != "previous") l3_bolt_tube_holes();
+}
+// The tube's holes at its far end, for a parent that draws the whole tube.
+module diff_l3_tube_holes() if (config != "previous") l3_bolt_tube_holes();
+// L3's lap on the spigot, for a parent that places the tube by its own length.
+function diff_l3_lap() = l3_lap();
 
 // The ids `part` selects, for a parent's own section viewer: a -D override of
 // `part` reaches this file too, so diff_assembly() then draws that one id.
@@ -425,7 +427,6 @@ module part(id) {
     else if (id == "720-004") diff_shaft_pulley();
     else if (id == "730-001") diff_body_a();
     else if (id == "730-002") diff_body_b();
-    else if (id == "730-003") l3_lap_collar();
     else if (id == "720-008") diff_shaft_cap();
     else if (id == "824") shroud_angle();
     else if (id == "730-004-A") diff_cover_half();
@@ -449,14 +450,16 @@ CARBON_C = [0.16, 0.16, 0.18];
 // unit — a seat's bearings, the thrust stack, a set of screws — is one id.
 PARTS = concat(
     ["730-001", "730-002", "720-001", "720-004", "720-002", "720-003",
-     "710-001", "710-002", "710-004", "710-003", "730-003"],
+     "710-001", "710-002", "710-004", "710-003"],
     config == "previous" ? [] : ["720-008"],
     ["cf_rod", "brg_body_a", "brg_tunnel", "brg_column", "brg_shaft", "brg_split",
-     "brg_split_tube", "thrust_stack", "strakes", "l3_collar_screws"],
+     "brg_split_tube", "thrust_stack", "strakes"],
     config == "previous" ? [] : ["split_lock_screws", "strake_pinch_screws", "keeper_screw",
                                  "shaft_pulley_screw", "pulley_pin_screws", "axle_pin_screws"],
     // J4's angle shroud on Body A, and in "revised" its hold-down screws.
     ["824"], config == "previous" ? [] : ["angle_shroud_screws"],
+    // The L3 tube's two through-bolts in Body A's spigot ("revised").
+    config == "previous" ? [] : ["l3_bolts"],
     // The Diff Cover's two halves on Body B, and their screws ("revised").
     config == "previous" ? [] : ["730-004-A", "730-004-B", "diff_cover_screws"]);
 
@@ -476,8 +479,9 @@ module diff_assembly(l3_tube = false) {
 // frame the whole differential hangs on. Everything else is the carrier and
 // turns with J4.
 module draw(p) {
-    if (p == "730-001" || p == "730-003") color(BODY_C) placed(p);
-    else if (p == "l3_collar_screws") { if (show_hardware) color(STEEL_C) in_l3_collar() l3_collar_hardware(); }
+    if (p == "730-001") color(BODY_C) placed(p);
+    // L3's through-bolts, their heads up in the robot (Body A's -Z).
+    else if (p == "l3_bolts") { if (show_hardware) color(STEEL_C) l3_bolt_hardware(); }
     // J4's angle shroud, on Body A's top face with its pegs in the pins.
     else if (p == "824") color(ENC_C) in_angle_shroud() part(p);
     else if (p == "angle_shroud_screws") { if (show_hardware) color(STEEL_C) in_angle_shroud() angle_shroud_hardware(); }
@@ -647,7 +651,6 @@ module bearings(p) color(STEEL_C) {
 // caller's.
 module placed(id) {
     if (id == "730-001") part(id);
-    else if (id == "730-003") in_l3_collar() part(id);
     else if (id == "720-001" || id == "720-004") in_shaft() part(id);
     else if (id == "720-003") in_end_pulley() part(id);
     else assert(false, str("placed() does not place ", id));

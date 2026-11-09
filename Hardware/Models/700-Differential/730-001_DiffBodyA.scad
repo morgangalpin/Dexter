@@ -62,6 +62,8 @@
 //     ceiling (T1_LEAD) leads the package's legs out past the plate's edge.
 //   - #824's two M2 hold-down screws (824's S1) end in nuts in side-slot
 //     traps in the arm, entered from its side faces.
+//   - The L3 tube's two through-bolts pass vertically through the spigot,
+//     one each side of the belt slot (L3 BOLTS, below).
 
 include <diff_params.scad>
 include <../800-Harness/photo_shroud.scad>   // T1_BODY_D, the packages' body
@@ -116,7 +118,7 @@ ARM_STEP_X   = -36.0;           // where the outer section meets the plates
 // slides over: measured 20 x 20 against the tube's 20.07. This is L3's
 // adjusting end (specs/004.1 row 21): in "revised" the spigot is the tube's
 // bore less the SLIP clearance per side, so the tube slides to the length the
-// span gauge sets, and the L3 Lap Collar (#730-003) then clamps the tube on it.
+// span gauge sets, and two through-bolts then pin the tube to it (L3 BOLTS, below).
 ARM_FAR      = config == "previous" ? [20.0, 20.0, 4.0]
              : [fit_pin(L3_TUBE_ID, SLIP), fit_pin(L3_TUBE_ID, SLIP), 4.0 - SLIP];
 ARM_FAR_Z    = 11.0;            // centre of the rounded section
@@ -157,6 +159,68 @@ SHROUD_BOLT    = angle_shroud_bolt();          // [size, length, boss top, grip]
 SHROUD_GRIP    = SHROUD_BOLT[3];                // boss + Body A to the nut
 SHROUD_NUT_TOP = H + SHROUD_BOLT[2] - SHROUD_GRIP;
 SHROUD_SLOT    = 5.0;                          // nut centre to past the side face
+
+// L3 BOLTS ("revised"; specs/004.1 row 21). The L3 tube laps the spigot
+// l3_lap(), its end L3_ALLOW short of the step, and two through-bolts along
+// Z pin it there, one each side of the belt slot at the lap's middle: the
+// head on a washer on the tube's -Z face (up in the robot), a washer and nut
+// on its +Z face. The tube is drilled L3_DRILL in place, through these
+// holes, once the span gauge has set its length (specs/008 § 008.1).
+// The belt slot's mouth (MOUTH_Y) runs the spigot's whole length and a
+// vertical bolt passes every z, so each bolt stands a wall and its hole's
+// radius past the mouth. That rules out an M3: its shank would stand past
+// the tube's bore before its hole left a wall to the mouth. The M2's hole
+// then comes within 0.19 of the spigot's side face, too thin to print, so
+// it opens through the face as a slot the hole's width, which the tube's
+// side wall closes.
+L3_ALLOW  = 1.000;        // C-505 is cut this short of stop to stop
+L3_BOLT   = "M2";
+L3_BOLT_L = 25;           // the bolts' length (007.1)
+L3_BOLT_Y = 8.550;        // each bolt's |y|
+L3_DRILL  = 2.200;        // the drill the tube's holes are cut with
+L3_TUBE_FACES = [ARM_FAR_Z - L3_TUBE_OD / 2, ARM_FAR_Z + L3_TUBE_OD / 2];   // the tube's -Z and +Z faces
+function l3_lap()        = ARM_STEP_X - ARM_TIP - L3_ALLOW;
+function l3_tube_end_x() = ARM_TIP + l3_lap();
+L3_BOLT_X = ARM_TIP + l3_lap() / 2;
+function l3_bolts()      = [for (s = [1, -1]) [L3_BOLT_X, s * L3_BOLT_Y]];
+// The walls the bolts leave, and their fit in the tube.
+L3_CLEAR = fastener_clear_d(L3_BOLT);
+L3_WASHER = fastener_washer_h(L3_BOLT);
+assert(config == "previous" || L3_BOLT_Y - L3_CLEAR / 2 - MOUTH_Y >= JOINT_MIN_WALL,
+       "an L3 bolt's hole leaves under a wall to the belt slot's mouth");
+assert(config == "previous" || L3_TUBE_ID / 2 - (L3_BOLT_Y + L3_DRILL / 2) >= FIT_SLIP,
+       "an L3 bolt's drill reaches the tube's side wall");
+assert(config == "previous" || L3_BOLT_X - L3_CLEAR / 2 - ARM_TIP >= JOINT_MIN_WALL,
+       "an L3 bolt's hole leaves under a wall to the spigot's tip");
+assert(config == "previous" || l3_tube_end_x() - L3_BOLT_X - L3_DRILL / 2 >= 2 * L3_DRILL,
+       "an L3 bolt's hole is under 2 diameters from the tube's end");
+assert(config == "previous" || l3_tube_end_x() - L3_BOLT_X >= fastener_washer_od(L3_BOLT) / 2,
+       "an L3 bolt's washer overhangs the tube's end");
+assert(config == "previous" || L3_BOLT_L >= L3_TUBE_OD + 2 * L3_WASHER + fastener_nut_h(L3_BOLT)
+                                           + fastener_pitch(L3_BOLT) - 1e-9,
+       str("an ", L3_BOLT, " x ", L3_BOLT_L, " does not reach a thread through its nut"));
+if (config != "previous")
+    echo(str("L3 bolts at x ", L3_BOLT_X, ", y +/-", L3_BOLT_Y, ": wall to the belt slot's mouth ",
+             L3_BOLT_Y - L3_CLEAR / 2 - MOUTH_Y, ", drill to the tube's side wall ",
+             L3_TUBE_ID / 2 - L3_BOLT_Y - L3_DRILL / 2));
+
+// The spigot's holes, each opened through the side face; the tube's holes, as
+// a cutter for the assemblies; and the bolts, washers and nuts as they sit.
+module l3_bolt_cut() for (b = l3_bolts())
+    translate([b.x, b.y, -epsilon]) zrot(b.y > 0 ? 90 : -90) linear_extrude(H + 2 * epsilon)
+        joint_slot_2d(L3_CLEAR, ARM_FAR[0] / 2 - L3_BOLT_Y + 1, $fn = 32);
+module l3_bolt_tube_holes() for (b = l3_bolts())
+    translate([b.x, b.y, ARM_FAR_Z]) cylinder(d = L3_DRILL, h = L3_TUBE_OD + 2, center = true, $fn = 32);
+module l3_bolt_hardware() for (b = l3_bolts()) translate([b.x, b.y, 0]) {
+    translate([0, 0, L3_TUBE_FACES[0]]) mirror([0, 0, 1]) {
+        washer(L3_BOLT);
+        up(L3_WASHER) screw(L3_BOLT, L3_BOLT_L);
+    }
+    translate([0, 0, L3_TUBE_FACES[1]]) {
+        washer(L3_BOLT);
+        up(L3_WASHER) nut(L3_BOLT);
+    }
+}
 
 // Code-disk end-stop pockets. Not round holes: each is an annular sector
 // closed by two flat end faces, described in pocket_2d().
@@ -393,6 +457,9 @@ module diff_body_a() {
         if (config != "previous") for (b = SHROUD_BOLTS)
             translate([b.x, b.y, H + SHROUD_BOLT[2]]) zrot(b.y > 0 ? 90 : -90)
                 bolted_joint(SHROUD_BOLT[0], SHROUD_GRIP, side_slot = SHROUD_SLOT, $fn = 32);
+
+        // The L3 tube's through-bolts, either side of the belt slot.
+        if (config != "previous") l3_bolt_cut();
 
         for (p = PIN_POS)
             translate([p[0], p[1], PIN[1]])

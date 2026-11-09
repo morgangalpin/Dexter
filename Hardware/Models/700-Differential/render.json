@@ -11,7 +11,6 @@
     {"id": "720-004", "scad": "720-004_DiffShaftPulley.scad", "configs": ["revised"]},
     {"id": "730-001", "scad": "730-001_DiffBodyA.scad"},
     {"id": "730-002", "scad": "730-002_DiffBodyB.scad"},
-    {"id": "730-003", "scad": "730-003_L3LapCollar.scad", "configs": ["revised"]},
     {"id": "720-008", "scad": "720-008_DiffShaftCap.scad", "configs": ["revised"]},
     {"id": "730-004-A", "scad": "730-004_DiffCover.scad", "configs": ["revised"]},
     {"id": "730-004-B", "scad": "730-004_DiffCover_B.scad", "configs": ["revised"]}
@@ -136,21 +135,28 @@
     {"kind": "render", "id": "render-revised-720-004", "config": "revised", "scad": "720-004_DiffShaftPulley.scad", "out": "out/revised/720-004.stl"},
     {"kind": "render", "id": "render-revised-730-001", "config": "revised", "scad": "730-001_DiffBodyA.scad", "out": "out/revised/730-001.stl"},
     {"kind": "render", "id": "render-revised-730-002", "config": "revised", "scad": "730-002_DiffBodyB.scad", "out": "out/revised/730-002.stl"},
-    {"kind": "render", "id": "render-revised-730-003", "config": "revised", "scad": "730-003_L3LapCollar.scad", "out": "out/revised/730-003.stl",
-     "note": "The L3 Lap Collar, joints.scad's clamp_sleeve() on the C-505 tube; the library asserts its walls."},
     {"kind": "render", "id": "render-revised-720-008", "config": "revised", "scad": "720-008_DiffShaftCap.scad", "out": "out/revised/720-008.stl",
      "note": "The Diff Shaft Cap, a printed nut on the thread at the Diff Gear Shaft's front end (joints.scad's thread_fit, drawn in the shaft's phase); 720-001 and this file assert the walls round the thread."},
     {"kind": "fits", "id": "fits-730-001-spigot", "part": "730-001 (revised)", "stl": "out/revised/730-001.stl", "after": ["render-revised-730-001"],
-     "note": "Body A's spigot in the C-505 tube's 20.07 bore at the slip clearance: L3's adjusting end, where the tube slides to the gauged span before the L3 Lap Collar clamps it (specs/004.1 row 21). Probed on its top face and its +Y face mid-lap, outside the belt slot's mouth.",
+     "note": "Body A's spigot in the C-505 tube's 20.07 bore at the slip clearance: L3's adjusting end, where the tube slides to the gauged span before it is drilled through these holes and bolted (specs/004.1 row 21). Probed on its top face and its +Y face, outside the belt slot's mouth and the bolts' holes; then each M2 bolt in its hole (x -44, y +/-8.55), on the hole's +X side at mid-height.",
      "probes": [
        {"label": "spigot's top face", "at": [-45.0, 0.0, 21.035], "toward": [0.0, 0.0, 1.0], "fit": "slip"},
-       {"label": "spigot's +Y face", "at": [-45.0, 10.035, 11.0], "toward": [0.0, 1.0, 0.0], "fit": "slip"}
+       {"label": "spigot's +Y face", "at": [-48.5, 10.035, 11.0], "toward": [0.0, 1.0, 0.0], "fit": "slip"},
+       {"label": "+Y L3 bolt", "at": [-43.0, 8.55, 11.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
+       {"label": "-Y L3 bolt", "at": [-43.0, -8.55, 11.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"}
      ]},
-    {"kind": "fits", "id": "fits-730-003", "part": "730-003 (revised)", "stl": "out/revised/730-003.stl", "after": ["render-revised-730-003"],
-     "note": "The L3 Lap Collar's bore on the C-505 tube's 22.0 outside at the press clearance, on the faces clear of the slit.",
-     "probes": [
-       {"label": "bore, -Y face", "at": [0.0, -11.0, 7.0], "toward": [0.0, 1.0, 0.0], "fit": "press"},
-       {"label": "bore, +X face", "at": [11.0, 0.0, 7.0], "toward": [-1.0, 0.0, 0.0], "fit": "press"}
+    {"kind": "probes", "id": "probes-730-001-l3bolt", "part": "730-001 (revised)", "stl": "out/revised/730-001.stl", "after": ["render-revised-730-001"],
+     "note": "The L3 tube's bolt holes at x -44: each runs the spigot's full height and opens through its side face as a slot of the hole's width; the wall between the hole and the belt slot's mouth (|y| <= 6.35, z 3.348 .. 18.652) is 1.05, solid at the mouth's widest, and the mouth itself open.",
+     "items": [
+       {"label": "+Y bolt hole open, top", "at": [-44.0, 8.55, 19.5], "solid": false},
+       {"label": "+Y bolt hole open, bottom", "at": [-44.0, 8.55, 2.5], "solid": false},
+       {"label": "+Y bolt hole open through the side face", "at": [-44.0, 9.8, 11.0], "solid": false},
+       {"label": "-Y bolt hole open through the side face", "at": [-44.0, -9.8, 11.0], "solid": false},
+       {"label": "+Y wall to the mouth, low", "at": [-44.0, 6.9, 4.0], "solid": true},
+       {"label": "+Y wall to the mouth, high", "at": [-44.0, 6.9, 18.0], "solid": true},
+       {"label": "-Y wall to the mouth, low", "at": [-44.0, -6.9, 4.0], "solid": true},
+       {"label": "mouth open beside the wall", "at": [-44.0, 6.2, 4.0], "solid": false},
+       {"label": "spigot solid past the hole along x", "at": [-46.0, 9.5, 11.0], "solid": true}
      ]},
     {"kind": "render", "id": "render-revised-730-004-A", "config": "revised", "scad": "730-004_DiffCover.scad", "out": "out/revised/730-004-A.stl"},
     {"kind": "render", "id": "render-revised-730-004-B", "config": "revised", "scad": "730-004_DiffCover_B.scad", "out": "out/revised/730-004-B.stl"},

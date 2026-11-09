@@ -19,8 +19,7 @@
     {"id": "pulley_pin_screws",     "kind": "fastener", "side": "in_a"},
     {"id": "axle_pin_screws",       "kind": "fastener", "side": "in_a"},
     {"id": "strakes",               "kind": "bought",   "side": "out"},
-    {"id": "730-003",               "kind": "printed",  "side": "fixed"},
-    {"id": "l3_collar_screws",      "kind": "fastener", "side": "fixed"},
+    {"id": "l3_bolts",              "kind": "fastener", "side": "fixed"},
     {"id": "l3_tube_end",           "kind": "bought",   "side": "fixed"},
     {"id": "824",                   "kind": "printed",  "side": "fixed"},
     {"id": "angle_shroud_screws",   "kind": "fastener", "side": "fixed"},
@@ -66,8 +65,6 @@
     ["710-002", "720-001"], ["710-002", "720-002"]
   ],
   "exceptions": [
-    {"pair": ["730-003", "l3_collar_screws"], "at": [-47.5, 3.2, -6.399], "radius": 3.5, "reason": "the clamp ear's crush ribs bed into the M3 nut's flats line to line, as joints.scad draws a ribbed nut"},
-    {"pair": ["730-003", "l3_collar_screws"], "at": [-40.5, 3.2, -6.399], "radius": 3.5, "reason": "the clamp ear's crush ribs bed into the M3 nut's flats line to line, as joints.scad draws a ribbed nut"},
     {"pair": ["730-001", "angle_shroud_screws"], "at": [-32.8, 8.5, 15.9], "radius": 3.5, "reason": "the side slot's crush ribs stand just past the seated M2 nut's vertex, a detent it is pushed through, and meet it line to line, as joints.scad draws a side-slot trap"},
     {"pair": ["730-001", "angle_shroud_screws"], "at": [-32.8, -8.5, 15.9], "radius": 3.5, "reason": "the side slot's crush ribs stand just past the seated M2 nut's vertex, a detent it is pushed through, and meet it line to line, as joints.scad draws a side-slot trap"},
     {"pair": ["730-004-B", "diff_cover_screws"], "at": [-24.5, 5.05, 37.53], "radius": 3.5, "reason": "the trap's crush ribs bed into the M2 nut's flats line to line, as joints.scad draws a ribbed nut"},

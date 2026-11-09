@@ -41,9 +41,9 @@ flowchart TD
 - Rubber mallet; a short aluminum strake as a bearing drift; bearing/arbor press (for strain-wave flex-spline
   pressing)
 - Wave-generator depth-setting tool (a shop-made depth gauge; confirm form during 008.3)
-- Cordless drill with small chuck (reaming; improvised reamer from cut pin stock), and a 3.2 mm jobber
-  drill for the L3 tube's two holes ([008.1](#0081-tube-spans) step 6), and a 2.1 mm jobber drill for the
-  differential's CF rod ([008.6](#0086-differential) step 16)
+- Cordless drill with small chuck (reaming; improvised reamer from cut pin stock), a 3.2 mm and a 2.2 mm
+  jobber drill for the L3 tube's holes at the hub and at Diff Body A ([008.1](#0081-tube-spans) steps 6
+  and 9), and a 2.1 mm jobber drill for the differential's CF rod ([008.6](#0086-differential) step 16)
 - Soldering iron, solder, heat-shrink, wire strippers
 - Phillips and small flathead screwdrivers (the flathead spins M2 nuts too small for a wrench)
 - **Grounded anti-static wrist strap** whenever handling the FPGA board (present from 008.10 onward)
@@ -58,8 +58,9 @@ apply to every step below and are not repeated per step.
 ## 008.1 Tube Spans
 Parts: [007.1](007-Bill-of-Materials.md#0071-span-gauges). Joins each carbon tube to the parts at
 its two ends ([004.1](004.1-Joints.md) rows 9 to 12, 18 and 21). Nothing is bonded: each tube bottoms on a
-datum at one end and slides at the other, where a span gauge sets the span before a clamp closes (at the
-spacer, the gauge sets the nominal and the jacks then set it against the belts' tension). The gauges
+datum at one end and slides at the other, where a span gauge sets the span before a clamp closes or, at
+L3's far end, before the tube is drilled and bolted (at the spacer, the gauge sets the nominal and the
+jacks then set it against the belts' tension). The gauges
 and the span each one sets are listed in [007.2 § Tooling](007.2-Printed-Parts.md#tooling--span-gauges); each
 part's header owns its screws and where they go. Every joint here comes apart for service, and a span can
 be re-gauged on the finished arm.
@@ -90,12 +91,19 @@ be re-gauged on the finished arm.
    an M3 washer on each of 2 × M3 × 30 socket-head screws, drive each up from below through the lower
    bracket, the tube and the spigot into its nut with a 2.5 mm hex key, and tighten the two in turn
    ([004.1](004.1-Joints.md#links-l2-and-l3) row 18).
-8. Slide the L3 Lap Collar (#730-003) onto the tube's far end, ears up, then Diff Body A's spigot into the
-   tube. Lay SpanGauge_L3 beside the tube, level with its axis, its flat end on the hub's front face, and
-   slide Body A until its top plate meets the gauge's arc.
-9. Slide the collar until its end is flush with the tube's end, and tighten its two M3 × 10 screws, each
-   into an M3 nut in the far ear's trap. Their key crosses the stage-2 belts' lane, so this comes before
-   [008.9](#0089-belts).
+8. Slide Diff Body A's spigot into the L3 tube's far end. Lay SpanGauge_L3 beside the tube, level with its
+   axis, its flat end on the hub's front face, and slide Body A until its top plate meets the gauge's arc.
+9. Holding Body A on the gauge, mark the two holes on the tube's top face, each 8.0 mm along the tube from
+   the face where Body A's arm steps out of the spigot (the tube's end stands about 1 mm short of that face)
+   and 2.45 mm in from the tube's side. Centre-punch each mark and drill it with a 2.2 mm drill: down
+   through the top wall, on through the spigot's hole, which guides the drill past the belt slot, and out
+   through the bottom wall, so the tube is drilled in place at its gauged span. Wear a dust mask, and vacuum
+   the carbon dust out of the holes and the belt slot. This comes before [008.9](#0089-belts).
+10. Put an M2 washer on each of 2 × M2 × 25 socket-head screws and drive each down from the top through the
+    tube and the spigot with a 1.5 mm hex key. Put an M2 washer and an M2 nut on each screw's end under the
+    tube, hold the nut with flat-nose pliers, and tighten the two in turn
+    ([004.1](004.1-Joints.md#links-l2-and-l3) row 21). To take the tube off, take the two screws out;
+    `730-001_DiffBodyA.scad` § L3 BOLTS owns where they go.
 
 ## 008.2 Base
 Parts: [007.2](007-Bill-of-Materials.md#0072-base).

@@ -121,9 +121,9 @@ shared stem.
 | #720-004 | Diff Shaft Pulley | 1 | `720-004_DiffShaftPulley.scad` | rendered, `revised` only |
 | #720-007 | Diff Rod Collar | 0 | — | withdrawn (CR-3A21), number not reused; the End Pulley's pins fix it on the rod |
 | #720-008 | Diff Shaft Cap | 1 | `720-008_DiffShaftCap.scad` | rendered, `revised` only; holds Body B on the Diff Gear Shaft |
-| #730-001 | Diff Body A | 1 | `730-001_DiffBodyA.scad` | rendered; `dist`- and `outline`-gated; `revised` seats J4's lower T-1s and traps #824's M2 nuts |
+| #730-001 | Diff Body A | 1 | `730-001_DiffBodyA.scad` | rendered; `dist`- and `outline`-gated; `revised` seats J4's lower T-1s, traps #824's M2 nuts and takes the L3 tube's two through-bolts |
 | #730-002 | Diff Body B | 1 | `730-002_DiffBodyB.scad` | rendered; `compare`-gated (not yet a faithful recreation) |
-| #730-003 | L3 Lap Collar | 1 | `730-003_L3LapCollar.scad` | `revised` only; clamps the L3 tube on Body A's spigot |
+| #730-003 | L3 Lap Collar | 0 | — | withdrawn (CR-3A21), number not reused; the L3 tube is bolted through #730-001's spigot |
 | #730-004 | Diff Cover | 1 | `730-004_DiffCover.scad` | `revised` only; two halves on Body B's barrel at slip, closed by 3 × M2 × 10; half B (`730-004_DiffCover_B.scad`) carries J5's T-1 reader at press fits |
 
 ## 800-Harness — Wire harness
