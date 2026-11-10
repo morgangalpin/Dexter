@@ -911,11 +911,11 @@ CR-3A20, Diff Body B in Body A, the Split Gear's halves and the Roll Driver in t
   Body B's r 24 collar, so the skin cannot grow. Accept it, or print-test it;
 - the Diff Cover's four M2 nuts (#28c) go into Diff Body B's barrel wall through two windows in the bevel
   relief and slide round to their seats past crush ribs. The skin between each pocket and the relief is
-  1.0 mm, and the seats at 139° and 221° stand 1.24 mm off the wire bore's round into the relief.
+  1.5 mm, and the seats at 138° and 222° stand 1.74 mm off the wire bore's round into the relief.
   Print-test that the skin survives the nut's slide past the ribs, and that a nut can be set in a window
   with tweezers through the open bore;
 - the Diff Cover's seam (#28c) is a tongue and groove only along the top and down the +X end. Elsewhere
-  (over the rod's end, round the plate's rim, down the back and along the lower edges) the skin lies at
+  (over the wire gallery, round the plate's rim, down the keel and along the lower edges) the skin lies at
   the running or slip clearance to what it covers, which leaves no room for the rib, and the halves meet
   in a butt joint at slip. Print the halves and check how they line up there;
 - J5's reader in the Diff Cover `#730-004` (#28c) stands at r 24.5, not on the slot track's centre at
@@ -929,9 +929,12 @@ CR-3A20, Diff Body B in Body A, the Split Gear's halves and the Roll Driver in t
   soldered on before they are fitted ([008.6](008-Assembly.md#0086-differential) step 24.2), and the
   soldered joints lie in a 1.5 mm slot. Bench-check that two sleeved joints at 2.54 mm pitch fit the slot
   and that the package still seats;
-- the route of J5's emitter leads. They run straight out of the Diff Cover's end face before they bend
-  (008.6 step 24.5), into the space between the cover and the Tool Interface; from there to the harness,
-  turning with J4, no model draws them.
+- J5's emitters' legs run straight out of the Diff Cover's end face, bend inside the Reader Cap `#730-005`
+  (#28d) and run back along the tunnel in half B's reader to the detectors' slot
+  ([008.6](008-Assembly.md#0086-differential) step 24.3). The cap stands 3.5 mm past the end face, from
+  r 24.15 out, in the space the legs already take outside the Tool Interface's assumed lobes. When the
+  Tool Interface is placed, check that the cap clears it at every J5 angle; bench-check that the legs
+  and their sleeved joints fit the cap's room and the tunnel (2.0 × 3.9 mm).
 
 **Closed** on the differential's sensors (CR-3A21):
 - Diff Body A's two Ø3.2 holes, read before as M3 tap pilots, are the seats of J4's lower two T-1

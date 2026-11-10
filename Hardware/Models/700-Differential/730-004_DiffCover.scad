@@ -63,18 +63,23 @@
 //                   a gap RUN wide each side; two T-1 bores each side (READER). The +X
 //                   emitters go in from the end face, the -X detectors from the half's
 //                   inside, and the detectors' leads leave through a slot to W2
-//   W   wires       a gallery over the axle's back, where the wires come up the rod's
-//                   bore, and the channels from it, each a groove in half B open on
-//                   the split, which half A's face closes (user, 2026-11-09), so half A
-//                   comes off and leaves every wire in place:
-//     W1  tool      back through the cap, down a spine on the split over the cap's back
-//                   and the stem, and in to Body B's Ø8 wire hole
-//     W2  sensors   forward along the top, then round about J5 to R1's lead slot
-//     W3  emitters  a conduit on half B's outside, from the end face back to the slot
+//   W   wires       inside the cover's shape (user, 2026-11-10): a gallery over the
+//                   axle's back, where the wires come up the rod's bore, and the
+//                   channels from it, each a groove in half B open on the split, which
+//                   half A's face closes (user, 2026-11-09), so half A comes off and
+//                   leaves every wire in place:
+//     W1  tool      back through the cap and down inside the KEEL, the back's profile
+//                   filled in under the cap's rim at -X, to Body B's Ø8 wire hole
+//     W2  detectors forward along the top, then round about J5 to R1's lead slot
+//     W3  emitters  a tunnel in the reader over the plate's rim, from the end face
+//                   (under the Reader Cap) back to the slot
 //                   Half B carries the gallery's whole floor, which is the rod's stop.
 //   S1, S2          per half, two radial M2 socket-head screws through the stem into
 //                   M2 nuts in Body B's barrel (diff_params.scad, DIFF COVER SCREWS),
-//                   each head seated on the skin in a boss as high as the head
+//                   each head seated COVER_SCREW_SINK down in the flush skin, proud of it
+//   K   cap         the Reader Cap (#730-005), drawn here, over the emitters past the
+//                   end face; its ears lie flush in pads in half B's skin, screwed into
+//                   nuts in bosses inside
 //   T1  seam        half A's tongue in half B's groove along the seam's top and down
 //                   the end wall, in a rib TG_RIB thick inside the skin; see SEAM
 //
@@ -98,12 +103,14 @@
 //   - Everything that turns inside it stands RUN off.
 //   - The tongue stands SLIP inside its groove at both walls and its tip.
 //   - Half A stands SLIP off half B's floor, round its rim and over it.
+//   - The Reader Cap stands SLIP off the end face, and its ears SLIP inside their pads.
 //   - R1's bores take the T-1 bodies at the press class; the flange's
 //     counterbore keeps its size and its flat keys the package (photo_shroud.scad).
 //
 // WALLS. COVER_WALL everywhere it is a skin; the tongue's groove, the gallery's
-// floor and drum and the ducts round the channels have JOINT_MIN_WALL (asserted
-// below where they are not that by construction). Body B's side of each screw (the
+// floor and drum, the ducts round the channels, the tunnel's floor and roof, and the
+// cap's walls and its nuts' bosses have JOINT_MIN_WALL (asserted below where they are
+// not that by construction). Body B's side of each screw (the
 // nut's pocket in its barrel wall) is asserted in diff_params.scad.
 //
 // PRINT. Each half stands on its end wall's outer face (x = END_X), the dome up.
@@ -111,9 +118,9 @@
 // bores and the emitters' seats are vertical and round. What overhangs: the
 // reader's -X prong over the plate's gap, 5.25 mm in from the shell; the cap's
 // underside; and the back's crown. Each takes tree supports inside the half, the
-// prong's pulled out through the gap's open ends. The screws' counterbores, W3's way
-// in through the skin and the channels' roofs, WIRE_H across, run horizontal and
-// bridge; the spine's underside takes supports outside the half.
+// prong's pulled out through the gap's open ends. The screws' counterbores and holes,
+// the cap's nuts' slots and the channels' roofs, WIRE_H across, run horizontal and
+// bridge; the keel, at the top of the print, needs none.
 
 include <diff_bevel.scad>   // diff_params.scad, the fits and joints.scad with it
 include <../800-Harness/photo_shroud.scad>
@@ -125,7 +132,8 @@ assert(config == "revised", "#730-004 exists only in the revised configuration")
 
 /* [Hidden] */
 // Which half the file draws: A unless $half says B (joint-design, through-bolt
-// and captured nut: the halves are an A/B pair drawn from one file).
+// and captured nut: the halves are an A/B pair drawn from one file), or "cap" for
+// the Reader Cap (#730-005).
 function half() = is_undef($half) ? "A" : $half;
 
 SPLIT_GAP  = SLIP;         // between the halves' faces
@@ -293,46 +301,95 @@ WIRE_ZC  = GAL_Z[1] + WIRE_H / 2;                // the channels' centre height 
 // half A's face closes. The ducts inside the cover that carry them have JOINT_MIN_WALL
 // walls and floors.
 DUCT_HW  = CH_D + JOINT_MIN_WALL;                  // a duct, either side of the split
-// W1, the tool wires: out of the gallery toward -X, through the cap, and down the SPINE,
-// a fairing on the split over the cap's back, under its rim and down the stem to Body
-// B's Ø8 wire hole. The spine's path stands SP_OFF off the form's outside (the
-// mushroom's profile, revolved at the back), its inside corners rounded by SP_ROUND.
+// W1, the tool wires: out of the gallery toward -X, through the cap, and down inside the
+// KEEL to Body B's Ø8 wire hole. The channel's path stands SP_OFF off the mushroom's
+// profile, its inside corners rounded by SP_ROUND: over the cap's back, round the rim, in
+// under it and down the stem.
 SP_OFF   = WIRE_H / 2 + 0.25;
 SP_ROUND = 3;
-SP_N     = WIRE_H / 2 + COVER_WALL;                // the spine's half-thickness, square to its path
-SP_Y     = CH_D + 1.5;                             // and its half-width, either side of the split
 SP_PATH  = offset(offset(offset(MUSH_OUT, r = SP_OFF, closed = true, $fn = 48),
                          r = SP_ROUND, closed = true, $fn = 48), r = -SP_ROUND, closed = true, $fn = 48);
-// (x, z) in the plane of the split. SP_ARC runs down the spine's path from WIRE_ZC to J5's
-// height; W1_PATH, the channel, comes to it out of the gallery through the cap at WIRE_ZC
-// and leaves it in through the stem to the wire hole; SPINE, the fairing, starts under the
-// cap's level top, so that it rises out of it, and ends under the turn.
+// (x, z) in the plane of the split. SP_ARC runs down that path from WIRE_ZC to J5's height;
+// W1_PATH, the channel, comes to it out of the gallery through the cap at WIRE_ZC and
+// leaves it in through the stem to the wire hole.
 SP_ARC  = concat([[-half_w(SP_PATH, WIRE_ZC), WIRE_ZC]],
                  [for (p = reverse(sort([for (q = SP_PATH) if (q.x > 0 && q.y > 0 && q.y < WIRE_ZC) q], idx = 1))) [-p.x, p.y]],
                  [[-half_w(SP_PATH, 0), 0]]);
 W1_PATH = concat([[-(GAL_R - 2), WIRE_ZC]], SP_ARC, [[-(BORE_R - 1), 0]]);
-SPINE   = concat([[-(GAL_R + 2), WIRE_ZC - 1]], SP_ARC,[[-half_w(SP_PATH, 0), -SP_N / 2]]);
-// W2, the sensor wires: out of the gallery toward +X along the top, then round the inside
-// of the cylinder about J5, in the plane x = SENSE_X, down to the reader's lead slot.
+// The KEEL: the back's profile, at -X, grown to the convex hull of the mushroom and of the
+// channel KEEL_ENC round (no higher than the top), down to a 45 deg foot onto the stem
+// under the channel's turn, so it fills in under the cap's rim. Revolved at -X, it is
+// the hull out to KEEL_A[0] each side, and blends back level by level to the mushroom by
+// KEEL_A[1], as the front blends to the cylinder (user, 2026-11-10: the wires inside the
+// cover's shape, not on it). KEEL_ENC holds a wall round the channel and a second where
+// the round keel's sides fall off the split, CH_D out.
+KEEL_ENC = WIRE_H / 2 + 2 * JOINT_MIN_WALL;
+KEEL_A   = [20, 34];
+KEEL_N   = 68;                                     // its stations about J4
+KEEL_EPS = 0.05;                                   // its edges stand this far inside the form
+KEEL_ENC_PTS = [for (p = SP_ARC, k = [0 : 15]) let(q = [-p.x, p.y] + KEEL_ENC * [cos(22.5 * k), sin(22.5 * k)]) [q.x, min(q.y, R_OUT)]];
+KEEL_Z0  = SP_ARC[len(SP_ARC) - 1].y - KEEL_ENC - (-SP_ARC[len(SP_ARC) - 1].x + KEEL_ENC - (BORE_R + COVER_WALL));
+KEEL_PTS = concat(KEEL_ENC_PTS, [for (p = MUSH_OUT) if (p.x >= 0 && p.y >= KEEL_Z0) p],
+                  [[BORE_R + COVER_WALL, KEEL_Z0], [0, KEEL_Z0], [0, R_OUT]]);
+KEEL_2D  = [for (i = hull2d_path(KEEL_PTS)) KEEL_PTS[i]];
+assert(max([for (p = KEEL_2D) p.y]) <= R_OUT + 1e-9, "the keel stands over the top");
+assert(SP_OFF - WIRE_H / 2 > 0, "the tool wires' channel runs into the cap's skin");
+assert(asin((CH_D + JOINT_MIN_WALL) / (BORE_R + COVER_WALL)) <= KEEL_A[0], "the keel's full width does not cover the channel");
+assert(KEEL_A[1] <= 180 - max([for (a = COVER_SCREW_ANG) if (a < 180) a]) - 6, "the keel's blend runs into a cover screw");
+// W2, the detectors' leads: out of the gallery toward +X along the top, then round the
+// inside of the cylinder about J5, in the plane x = SENSE_X, down to the reader's lead slot.
 SENSE_X  = READER_X0 + 0.5 - WIRE_H / 2;           // the round's channel overlaps the lead slot by 0.5
 SENSE_A  = [0, 90];                                // the round, from +Y toward +Z
-// W3, the emitters' leads: back from the end face along a conduit on half B's outside at
-// +Y, and in through the skin to the lead slot.
-EC_D     = 3;                                      // the conduit's bore
-EC_WALL  = 1.2;
-EC_R     = R_OUT + EC_D / 2 + 0.1;                 // its axis from J5
-EC_X     = (LEAD_X[0] + LEAD_X[1]) / 2;            // where it goes in
-assert(SP_Y - CH_D >= JOINT_MIN_WALL, "the spine's wall beyond its channel is too thin");
-assert(SP_OFF - WIRE_H / 2 > 0, "the spine's channel runs into the cap's skin");
 assert(SENSE_X - WIRE_H / 2 - JOINT_MIN_WALL >= X_MORPH - 0.5, "the sensor wires' round about J5 starts in the blend");
+// W3, the emitters' leads: from under the Reader Cap at the end face back along a TUNNEL in
+// half B's reader, over the plate's rim and under the skin, to the lead slot. The plate's
+// gap stops RUN over its rim, so the tunnel has a floor, JOINT_MIN_WALL, under it.
+TUN_R    = [PLATE[0] + RUN + JOINT_MIN_WALL, R_OUT - JOINT_MIN_WALL];
+TUN_A    = 4;                                      // +- about +Y, between the beams
+assert(TUN_R[1] - TUN_R[0] >= 1.5, "the emitters' tunnel is too low for their leads");
+// Each beam's widest bore (the flange's) stands JOINT_MIN_WALL off the tunnel's nearest corner.
+for (a = READER_ANG) let(c = READER_R * [cos(a), sin(a)], s = a < 0 ? -1 : 1, p = TUN_R[0] * [cos(s * TUN_A), sin(s * TUN_A)])
+    assert(norm(p - c) - T1_STACK[2] / 2 >= JOINT_MIN_WALL, "the emitters' tunnel runs too near a T-1 bore");
 
 // --- S1, S2: the cover screws (diff_params.scad, DIFF COVER SCREWS) -------------
-// Each socket head seats on the stem's skin, in a counterbore in a boss as high as the head.
+// Each socket head seats COVER_SCREW_SINK down in the stem's skin, which stays flush.
 STEM_R  = BORE_R + COVER_WALL;
-BOSS_H  = fastener_head_h(COVER_SCREW_SIZE, COVER_SCREW_HEAD);
-BOSS_D  = fastener_cbore_d(COVER_SCREW_SIZE, COVER_SCREW_HEAD) + 2 * JOINT_MIN_WALL;
-assert(cover_screw_face_r() == STEM_R, "the cover screws' heads are not seated on the stem's skin");
+assert(cover_screw_face_r() == STEM_R - COVER_SCREW_SINK, "the cover screws' heads are not seated in the stem's skin");
 function half_screws() = [for (a = COVER_SCREW_ANG) if ((a < 180) == (half() == "B")) a];
+
+// --- K, the Reader Cap (#730-005, 730-005_ReaderCap.scad) ------------------------------
+// The emitters' legs leave half B's end face and stand past it, outside the Tool
+// Interface's sweep, before they bend into the tunnel (W3). The cap covers them and the
+// end face's bores (user, 2026-11-10): a sector about +Y, CAP_L past the end face, its
+// outside the cylinder's and open underneath over the Tool Interface's sweep. Two ears
+// run back from its skin into pads let into half B's skin, flush, each held by an M2
+// socket-head screw, radial, into a nut slid into a boss inside half B.
+CAP_L     = 3.5;
+CAP_R0    = TI_LOBE_R + RUN;
+EAR_A     = READER_SPAN + 3;                       // the ears, +- about +Y
+EAR_T     = 1.2;                                   // an ear's thickness, and its pad's depth less SLIP
+EAR_HA    = 3 / R_OUT * 180 / PI;                  // an ear's half width, as an angle
+CAP_A     = EAR_A + EAR_HA;                        // the cap's edges, +- about +Y
+CAP_SIDE  = JOINT_MIN_WALL / CAP_R0 * 180 / PI;    // its side walls, as an angle at their inside
+CAP_SCREW = ["M2", 4];
+// Each head seats on a flat spot-faced into its ear, CAP_SEAT under the outside on the
+// screw's axis, deep enough that the head's counterbore is flat all round.
+CAP_SEAT  = 0.1;
+assert(R_OUT - sqrt(R_OUT ^ 2 - fastener_cbore_d(CAP_SCREW[0]) ^ 2 / 4) <= CAP_SEAT, "a cap screw's spot face is not flat all round");
+assert(EAR_T - CAP_SEAT >= JOINT_MIN_WALL, "an ear is too thin under its screw's head");
+// Each screw's axis along J5: its nut, flats along J5, JOINT_MIN_WALL inside the end face.
+EAR_X     = END_X - JOINT_MIN_WALL - nut_trap_af(CAP_SCREW[0]) / 2;
+EAR_X0    = EAR_X - fastener_cbore_d(CAP_SCREW[0]) / 2 - JOINT_MIN_WALL;   // an ear's -X end
+PAD_R     = R_OUT - EAR_T - SLIP;                  // a pad's floor
+// The nut's pocket, radially: JOINT_MIN_WALL under the pad; the screw's head on the ear.
+CAP_NUT_R = [PAD_R - JOINT_MIN_WALL - nut_trap_depth(CAP_SCREW[0]), PAD_R - JOINT_MIN_WALL];
+CAP_BOSS_HA = 9;                                   // a boss, +- this about its ear
+assert(R_OUT - CAP_SEAT - CAP_SCREW[1] >= CAP_NUT_R[0] - JOINT_MIN_WALL / 2, "a cap screw's point runs past its hole in the boss's floor");
+assert(CAP_NUT_R[1] - (R_OUT - CAP_SEAT - CAP_SCREW[1]) >= 0.8 * fastener_nut_h(CAP_SCREW[0]), "a cap screw engages too little of its nut");
+assert(EAR_X - nut_trap_af(CAP_SCREW[0]) / 2 >= GAP_X[1], "a cap nut stands in the plate's running clearance");
+assert((EAR_A - joint_hex_r(nut_trap_af(CAP_SCREW[0])) / CAP_NUT_R[0] * 180 / PI
+        - max([for (a = READER_ANG) abs(a)]) - T1_STACK[2] / 2 / READER_R * 180 / PI) * PI / 180 * READER_R >= JOINT_MIN_WALL,
+       "a cap nut stands too near a T-1 bore");
 
 // --- T1, the seam ------------------------------------------------------------------
 TG_RIB    = 3.4;           // the skin's thickness under the tongue
@@ -412,26 +469,63 @@ module channel_section() hull() {
     rotate([-90, 0, 0]) cylinder(d = WIRE_H, h = CH_D - WIRE_H / 2, $fn = 24);
     translate([0, CH_D - WIRE_H / 2, 0]) sphere(d = WIRE_H, $fn = 24);
 }
-// The spine: on the split, SP_N each way square to its path and SP_Y either side of the split.
-module spine() along(SPINE) scale([1, SP_Y / SP_N, 1]) sphere(r = SP_N, $fn = 32);
-// W3's conduit (half B), its +X end on the end face.
-module conduit() intersection() {
-    hull() for (x = [END_X, EC_X - EC_D / 2]) translate([x, EC_R, 0]) sphere(d = EC_D + 2 * EC_WALL, $fn = 32);
-    translate([-100, -100, -100]) cube([100 + END_X, 200, 200]);
-}
-// The gallery's room and the floor's hole over the rod's bore; W1 down the spine; W2 along
-// the top and round to the lead slot; and (half B) W3's bore, along the conduit and in
-// through the skin to the slot.
+// The keel, as a shell from KEEL_EPS inside the form's outside out to the keel's: per
+// station about J4 a loop up the outside, level by level, and back down COVER_WALL / 2
+// inside the form, within the skin. Where the blend has run out, the loop lies in the skin.
+function keel_s(a) = let(f = abs(a - 180)) f <= KEEL_A[0] ? 1 : f >= KEEL_A[1] ? 0
+    : 1 - smooth((f - KEEL_A[0]) / (KEEL_A[1] - KEEL_A[0]));
+module keel() let(zs = levels(0), wm = [for (z = zs) half_w(MUSH_OUT, z)], wk = [for (z = zs) half_w(KEEL_2D, z)])
+    vnf_polyhedron(vnf_vertex_array([for (i = [0 : KEEL_N]) let(a = 180 - KEEL_A[1] + 2 * KEEL_A[1] * i / KEEL_N, s = keel_s(a))
+        [for (p = concat([for (k = [0 : N_Z - 1]) [wm[k] - KEEL_EPS + s * max(0, wk[k] - wm[k] + KEEL_EPS), zs[k]]],
+                         [for (k = [N_Z - 1 : -1 : 0]) [max(JOINT_MIN_WALL, wm[k] - COVER_WALL / 2), zs[k]]]))
+            [p.x * cos(a), p.x * sin(a), p.y]]], col_wrap = true, caps = true));
+// The gallery's room and the floor's hole over the rod's bore; W1 down the keel; W2 along
+// the top and round to the lead slot; and (half B) W3's tunnel, from the end face to the
+// slot.
 module wire_cuts() {
     translate([0, 0, GAL_Z[1]]) cylinder(r = GAL_R, h = WIRE_H, $fn = REV_FN);
     translate([0, 0, GAL_Z[0] - 1]) cylinder(d = GAL_HOLE, h = GAL_FLOOR + 1 + JOINT_LAP, $fn = 32);
     along(W1_PATH) channel_section();
     translate([GAL_R - 2, 0, GAL_Z[1]]) cube([SENSE_X + WIRE_H / 2 - (GAL_R - 2), CH_D, WIRE_H]);
     j5_sector(GAL_Z[1], Z_TOP_IN, SENSE_A[0], SENSE_A[1], SENSE_X - WIRE_H / 2, SENSE_X + WIRE_H / 2);
-    if (half() == "B") {
-        hull() for (x = [END_X + 1, EC_X]) translate([x, EC_R, 0]) sphere(d = EC_D, $fn = 24);
-        hull() for (r = [EC_R, Z_TOP_IN - EC_D / 2]) translate([EC_X, r, 0]) sphere(d = EC_D, $fn = 24);
+    if (half() == "B") j5_sector(TUN_R[0], TUN_R[1], -TUN_A, TUN_A, LEAD_X[0], END_X + 1);
+}
+
+// K on half B: each ear's pad, let into the skin SLIP round the ear; and inside, under the
+// pad, each ear's boss, with its nut's pocket, the nut slid in from the boss's far side
+// (away from the reader), and the screw's hole on down past the nut.
+function ear_sl() = SLIP / R_OUT * 180 / PI;
+module ear_pads() for (s = [-1, 1])
+    j5_sector(PAD_R, R_OUT + 1, s * EAR_A - EAR_HA - ear_sl(), s * EAR_A + EAR_HA + ear_sl(), EAR_X0 - SLIP, END_X + 1);
+module ear_bosses() for (s = [-1, 1])
+    j5_sector(CAP_NUT_R[0] - JOINT_MIN_WALL, R_OUT - COVER_WALL / 2, s * EAR_A - CAP_BOSS_HA, s * EAR_A + CAP_BOSS_HA,
+              EAR_X0 - SLIP - JOINT_MIN_WALL, END_X - COVER_WALL / 2);
+module ear_screw_hole(r0) for (s = [-1, 1]) rotate([s * EAR_A, 0, 0]) translate([EAR_X, R_OUT + 1, 0]) rotate([90, 0, 0])
+    cylinder(d = fastener_clear_d(CAP_SCREW[0]), h = R_OUT + 1 - r0, $fn = 24);
+module ear_cuts() {
+    ear_pads();
+    ear_screw_hole(CAP_NUT_R[0] - JOINT_MIN_WALL / 2);
+    for (s = [-1, 1]) rotate([s * EAR_A, 0, 0]) translate([EAR_X, CAP_NUT_R[1], 0]) rotate([-90, 0, 0]) rotate(-90 * s)
+        nut_trap(CAP_SCREW[0], side_slot = CAP_BOSS_HA * PI / 180 * CAP_NUT_R[1] + 1);
+}
+
+// The Reader Cap (#730-005), in this frame: the sector past the end face, SLIP off it, with
+// its skin, end wall and side walls round the open cavity; and its ears, back over the
+// pads, each with its screw's hole and spot face.
+module reader_cap() difference() {
+    union() {
+        j5_sector(CAP_R0, R_OUT, -CAP_A, CAP_A, END_X + SLIP, END_X + CAP_L);
+        for (s = [-1, 1]) j5_sector(R_OUT - EAR_T, R_OUT, s * EAR_A - EAR_HA, s * EAR_A + EAR_HA, EAR_X0, END_X + SLIP + JOINT_LAP);
     }
+    j5_sector(CAP_R0 - 1, R_OUT - COVER_WALL, -CAP_A + CAP_SIDE, CAP_A - CAP_SIDE, END_X, END_X + CAP_L - JOINT_MIN_WALL);
+    ear_screw_hole(R_OUT - EAR_T - 1);
+    for (s = [-1, 1]) rotate([s * EAR_A, 0, 0]) translate([EAR_X, R_OUT - CAP_SEAT, 0]) rotate([-90, 0, 0])
+        cylinder(d = fastener_cbore_d(CAP_SCREW[0]), h = 1, $fn = 32);
+}
+// Its two screws, tightened, and their nuts, drawn up onto their pockets' outer faces.
+module reader_cap_hardware() for (s = [-1, 1]) rotate([s * EAR_A, 0, 0]) {
+    translate([EAR_X, R_OUT - CAP_SEAT, 0]) rotate([-90, 0, 0]) screw(CAP_SCREW[0], CAP_SCREW[1], "socket", $fn = 24);
+    translate([EAR_X, CAP_NUT_R[1], 0]) rotate([90, 0, 0]) rotate(90) nut(CAP_SCREW[0]);
 }
 // Half B carries the gallery's whole floor, so that half A comes off and leaves the wires
 // on it: the floor runs on across the split under half A's drum, slotted toward -Y over
@@ -447,20 +541,18 @@ module floor_b() difference() {
     hull() for (y = [0, -(GAL_R + 2)]) translate([0, y, GAL_Z[0] - 1]) cylinder(d = GAL_HOLE, h = GAL_FLOOR + 2, $fn = 32);
 }
 
-// S: each screw's boss on the stem, as high as the head; its counterbore from the boss's face
-// down to the skin, run on out past anything of the blend's swell so the key reaches the
-// head; and its clearance hole through the skin.
-module screw_bosses() for (a = half_screws()) rotate(a) translate([STEM_R - COVER_WALL / 2, 0, COVER_SCREW_Z])
-    rotate([0, 90, 0]) cyl(d = BOSS_D, h = COVER_WALL / 2 + BOSS_H, chamfer2 = 0.4, anchor = BOTTOM, $fn = 32);
-module screw_cuts() for (a = half_screws()) rotate(a) translate([STEM_R + BOSS_H + 6, 0, COVER_SCREW_Z]) rotate([0, 90, 0])
-    bolt_hole(COVER_SCREW_SIZE, BOSS_H + 6 + COVER_WALL + 1, COVER_SCREW_HEAD, cbore_depth = BOSS_H + 6, $fn = 32);
+// S: each screw's counterbore, from its seat COVER_SCREW_SINK down in the skin, run on out
+// past anything of the blend's swell so the key reaches the head; and its clearance hole
+// through the skin.
+module screw_cuts() for (a = half_screws()) rotate(a) translate([STEM_R + 6, 0, COVER_SCREW_Z]) rotate([0, 90, 0])
+    bolt_hole(COVER_SCREW_SIZE, 6 + COVER_WALL + 1, COVER_SCREW_HEAD, cbore_depth = 6 + COVER_SCREW_SINK, $fn = 32);
 
-// R1's cuts, made through the whole half: the gap the plate runs in, and per
-// beam the -X package (aperture, body, flange, legs), the +X package (body,
-// flange, open through the end wall), and the slot through the cylinder's shell
-// that the -X leads leave by.
+// R1's cuts, made through the whole half: the gap the plate runs in, up to RUN over its
+// rim, and per beam the -X package (aperture, body, flange, legs), the +X package (body,
+// flange, open through the end wall); and the slot behind the -X packages, inside the
+// skin, that their leads and W3's turn up in to W2.
 module reader_cuts() {
-    j5_sector(HUB_R, Z_TOP_IN, -READER_SPAN - 1, READER_SPAN + 1, GAP_X[0], GAP_X[1]);
+    j5_sector(HUB_R, PLATE[0] + RUN, -READER_SPAN - 1, READER_SPAN + 1, GAP_X[0], GAP_X[1]);
     for (a = READER_ANG) {
         p = READER_R * [0, cos(a), sin(a)];
         rotate([a, 0, 0]) translate([GAP_X[0] - APERTURE[0] - JOINT_EPS, READER_R - 0.9, -APERTURE[1] / 2])
@@ -509,23 +601,21 @@ module cover_cuts() {
     shaft_keepout();
     wire_cuts();
     screw_cuts();
-    if (half() == "B") reader_cuts();
+    if (half() == "B") { reader_cuts(); ear_cuts(); }
 }
 
 module cover_whole() difference() {
     union() {
         difference() {
             intersection() {
-                form(0);
+                union() { form(0); keel(); }
                 translate([-100, -100, Z_FOOT]) cube([200, 200, 100]);
             }
             form(COVER_WALL + CAVITY_LAP);
         }
         seam_rib();
         wire_block();
-        spine();
-        screw_bosses();
-        if (half() == "B") { reader_block(); conduit(); }
+        if (half() == "B") { reader_block(); ear_bosses(); }
     }
     cover_cuts();
 }
@@ -545,8 +635,8 @@ module diff_cover_half() {
 // Half B's groove is cut after the split: it is the one cut that differs by half.
 module diff_cover_part() if (half() == "B") difference() { diff_cover_half(); groove(); } else diff_cover_half();
 
-// The four screws and their nuts, tightened, in this frame.
-module diff_cover_hardware() cover_screw_hardware();
+// The cover's four screws and the Reader Cap's two, and their nuts, tightened, in this frame.
+module diff_cover_hardware() { cover_screw_hardware(); reader_cap_hardware(); }
 
 
-diff_cover_part();
+if (half() == "cap") reader_cap(); else diff_cover_part();

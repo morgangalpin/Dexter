@@ -13,7 +13,8 @@
     {"id": "730-002", "scad": "730-002_DiffBodyB.scad"},
     {"id": "720-008", "scad": "720-008_DiffShaftCap.scad", "configs": ["revised"]},
     {"id": "730-004-A", "scad": "730-004_DiffCover.scad", "configs": ["revised"]},
-    {"id": "730-004-B", "scad": "730-004_DiffCover_B.scad", "configs": ["revised"]}
+    {"id": "730-004-B", "scad": "730-004_DiffCover_B.scad", "configs": ["revised"]},
+    {"id": "730-005", "scad": "730-005_ReaderCap.scad", "configs": ["revised"]}
   ],
   "checks": [
     {"kind": "clone", "id": "clone-710-003", "part": "710-003", "config": "previous",
@@ -160,6 +161,7 @@
      ]},
     {"kind": "render", "id": "render-revised-730-004-A", "config": "revised", "scad": "730-004_DiffCover.scad", "out": "out/revised/730-004-A.stl"},
     {"kind": "render", "id": "render-revised-730-004-B", "config": "revised", "scad": "730-004_DiffCover_B.scad", "out": "out/revised/730-004-B.stl"},
+    {"kind": "render", "id": "render-revised-730-005", "config": "revised", "scad": "730-005_ReaderCap.scad", "out": "out/revised/730-005.stl"},
     {"kind": "fits", "id": "fits-730-004-A", "part": "730-004-A (revised)", "stl": "out/revised/730-004-A.stl", "after": ["render-revised-730-004-A"],
      "note": "The Diff Cover's stem on Diff Body B's r 15.5 barrel at the slip clearance, in the cover's frame: high in the bore, and at the screws' height beside a screw's hole.",
      "probes": [

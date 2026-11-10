@@ -1770,7 +1770,15 @@ anything version 3 does not independently specify
   [007.1 §5 and §6](specs/007.1-Parts-Catalog.md#6-fasteners), [007.2](specs/007.2-Printed-Parts.md),
   [008.6](specs/008-Assembly.md#0086-differential) steps 16, 19 and 24,
   [009 § Fastened joints](specs/009-Design-Completion.md#fastened-joints); the parts `#720-002`,
-  `#730-004`, `diff_params.scad` and `RodDrillJig`, and the differential assembly.
+  `#730-004`, `diff_params.scad` and `RodDrillJig`, and the differential assembly;
+  round 6: [004.1](specs/004.1-Joints.md#differential-j4-j5) rows 28c and 28d,
+  [007 § 007.6](specs/007-Bill-of-Materials.md#0076-differential) and
+  [§ Aggregate](specs/007-Bill-of-Materials.md#aggregate-hardware-quantities-whole-robot),
+  [007.1 §6](specs/007.1-Parts-Catalog.md#6-fasteners), [007.2](specs/007.2-Printed-Parts.md),
+  [008.6](specs/008-Assembly.md#0086-differential) step 24,
+  [009 § Fastened joints](specs/009-Design-Completion.md#fastened-joints) and
+  [`Hardware/Models/PART-INDEX.md`](Hardware/Models/PART-INDEX.md); the parts `#730-002`, `#730-004`, `#730-005`
+  (new) and `diff_params.scad`, and the differential assembly.
 - **Was:** 36 interfaces held by adhesive: 28 epoxy bonds (CF tubes in sockets, strakes in slots, motors
   in their end caps, end caps on the Main Pivot, the elbow halves, nuts in traps, pulleys on rods), 5
   cyanoacrylate and 3 hot glue. Tube lengths were set in glue rigs, and replacing a motor, bearing or link
@@ -1939,6 +1947,14 @@ anything version 3 does not independently specify
   which is cut back to 96 mm (C-506), its end flush with the axle's back, and the cover's top stands
   2 mm higher. The cover screws become M2 × 5 socket heads (C-641), seated in bosses on the stems, so
   they take the 1.5 mm hex key the differential's other screws take.
+
+  **Round 6** (user review, 2026-11-10; register #28c and #28d): the wire routes go inside the Diff
+  Cover's shape. The tool wires' channel runs down a keel blended into the cover's back instead of a
+  spine on the split, and the emitters' legs run back through a tunnel inside half B's reader instead of
+  a conduit on its outside. A new Reader Cap (`#730-005`) closes over the emitters on the +X end face,
+  held to half B by 2 × M2 × 4 socket-head screws (C-641) into nuts in the half. The cover's screw bosses
+  are gone: the skin is flush over the screws, and each head seats 0.5 mm down in it. The cover screws
+  become M2 × 4, and Body B's nut pockets move 0.5 mm outward to keep their engagement.
 - **Driver:** serviceability: a robot that is maintained has to come apart.
 - **Status:** `[TBD]` until every register row is fastened
   ([DC-22](specs/009-Design-Completion.md#fastened-joints)).

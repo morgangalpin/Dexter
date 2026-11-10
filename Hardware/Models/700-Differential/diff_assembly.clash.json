@@ -25,6 +25,7 @@
     {"id": "angle_shroud_screws",   "kind": "fastener", "side": "fixed"},
     {"id": "730-004-A",             "kind": "printed",  "side": "carrier"},
     {"id": "730-004-B",             "kind": "printed",  "side": "carrier"},
+    {"id": "730-005",               "kind": "printed",  "side": "carrier"},
     {"id": "diff_cover_screws",     "kind": "fastener", "side": "carrier"},
     {"id": "brg_a_6703_inner",      "kind": "bought", "side": "in_b",    "bearing": "brg_a_6703", "race": "inner"},
     {"id": "brg_a_6703_outer",      "kind": "bought", "side": "fixed",   "bearing": "brg_a_6703", "race": "outer"},

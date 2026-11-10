@@ -431,6 +431,7 @@ module part(id) {
     else if (id == "824") shroud_angle();
     else if (id == "730-004-A") diff_cover_part();
     else if (id == "730-004-B") let($half = "B") diff_cover_part();
+    else if (id == "730-005") reader_cap();
     else assert(false, str("no such part: ", id));
 }
 
@@ -460,8 +461,8 @@ PARTS = concat(
     ["824"], config == "previous" ? [] : ["angle_shroud_screws"],
     // The L3 tube's two through-bolts in Body A's spigot ("revised").
     config == "previous" ? [] : ["l3_bolts"],
-    // The Diff Cover's two halves on Body B, and their screws ("revised").
-    config == "previous" ? [] : ["730-004-A", "730-004-B", "diff_cover_screws"]);
+    // The Diff Cover's two halves on Body B, the Reader Cap on half B, and their screws ("revised").
+    config == "previous" ? [] : ["730-004-A", "730-004-B", "730-005", "diff_cover_screws"]);
 
 // The assembly is a module rather than a run of top-level calls so that a
 // parent composition can place it: ../robot_assembly.scad reaches it with
@@ -502,8 +503,8 @@ module carried(p) {
     if (p == "720-004" && config == "revised") color(GEAR_C) placed(p);
     // In "revised" the shaft cap, on the thread at the shaft's front end.
     if (p == "720-008") color(GEAR_C) in_shaft() up(shaft_cap_z()[0]) part(p);
-    // In "revised" the Diff Cover, screwed to Body B's barrel.
-    if (p == "730-004-A" || p == "730-004-B") color(BODY_C) in_cover() part(p);
+    // In "revised" the Diff Cover, screwed to Body B's barrel, and the Reader Cap on its half B.
+    if (p == "730-004-A" || p == "730-004-B" || p == "730-005") color(BODY_C) in_cover() part(p);
 
     // Input A: the CF rod, its bevel at the top and its pulley at the bottom.
     if (p == "720-002") color(GEAR_C) in_axle() part(p);
