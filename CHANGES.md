@@ -1778,7 +1778,10 @@ anything version 3 does not independently specify
   [008.6](specs/008-Assembly.md#0086-differential) step 24,
   [009 § Fastened joints](specs/009-Design-Completion.md#fastened-joints) and
   [`Hardware/Models/PART-INDEX.md`](Hardware/Models/PART-INDEX.md); the parts `#730-002`, `#730-004`, `#730-005`
-  (new) and `diff_params.scad`, and the differential assembly.
+  (new) and `diff_params.scad`, and the differential assembly;
+  round 7: [004.1](specs/004.1-Joints.md#differential-j4-j5) row 28c, [007.2](specs/007.2-Printed-Parts.md),
+  [009 § Fastened joints](specs/009-Design-Completion.md#fastened-joints) and
+  [`Hardware/Models/PART-INDEX.md`](Hardware/Models/PART-INDEX.md); the part `#730-004`.
 - **Was:** 36 interfaces held by adhesive: 28 epoxy bonds (CF tubes in sockets, strakes in slots, motors
   in their end caps, end caps on the Main Pivot, the elbow halves, nuts in traps, pulleys on rods), 5
   cyanoacrylate and 3 hot glue. Tube lengths were set in glue rigs, and replacing a motor, bearing or link
@@ -1955,6 +1958,12 @@ anything version 3 does not independently specify
   held to half B by 2 × M2 × 4 socket-head screws (C-641) into nuts in the half. The cover's screw bosses
   are gone: the skin is flush over the screws, and each head seats 0.5 mm down in it. The cover screws
   become M2 × 4, and Body B's nut pockets move 0.5 mm outward to keep their engagement.
+
+  **Round 7** (user review, 2026-11-10; register #28c): the keel is reshaped. The tool wires' channel
+  follows the keel's outside instead of the cap's inside: level under the roof, then one straight run
+  down the back, and it is wider, 5 × 5 mm instead of 3.5 × 4.5 mm. The keel is a half-round bead on
+  half B's side, filleted into the shell, instead of a box shared by the halves; half A keeps only a lip
+  that closes the channel's open side, held by a tongue in a groove in the keel down the straight run.
 - **Driver:** serviceability: a robot that is maintained has to come apart.
 - **Status:** `[TBD]` until every register row is fastened
   ([DC-22](specs/009-Design-Completion.md#fastened-joints)).

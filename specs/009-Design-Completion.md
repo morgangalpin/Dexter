@@ -914,10 +914,12 @@ CR-3A20, Diff Body B in Body A, the Split Gear's halves and the Roll Driver in t
   1.5 mm, and the seats at 138° and 222° stand 1.74 mm off the wire bore's round into the relief.
   Print-test that the skin survives the nut's slide past the ribs, and that a nut can be set in a window
   with tweezers through the open bore;
-- the Diff Cover's seam (#28c) is a tongue and groove only along the top and down the +X end. Elsewhere
-  (over the wire gallery, round the plate's rim, down the keel and along the lower edges) the skin lies at
-  the running or slip clearance to what it covers, which leaves no room for the rib, and the halves meet
-  in a butt joint at slip. Print the halves and check how they line up there;
+- the Diff Cover's seam (#28c) is a tongue and groove only along the top, down the +X end and down the
+  keel's straight run. Elsewhere (over the wire gallery, round the plate's rim and along the lower edges)
+  the skin lies at the running or slip clearance to what it covers, which leaves no room for the rib, and
+  round the keel's turns a groove would cut into the cap's skin; there the halves meet in a butt joint at
+  slip. Print the halves and check how they line up there, and that half A's thin lip on the keel lies
+  flat on half B;
 - J5's reader in the Diff Cover `#730-004` (#28c) stands at r 24.5, not on the slot track's centre at
   r 23.25, so that the emitters' legs, which leave the cover's +X end face straight, clear the Tool
   Interface's lobes (r 23.65, turning with J5, at the place assumed above) by a running gap; they reach
