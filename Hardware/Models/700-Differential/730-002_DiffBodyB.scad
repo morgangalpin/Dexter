@@ -193,7 +193,7 @@ TIE_X      = 46.750;      // where the ties start; they overrun the RIM_X[1] fac
 TIE_R      = [[SLOT_R[0] - 1, 25.000], [28.574, SLOT_R[1] + 1]];
 
 // Wire bore blends.
-WIRE_R    = 4.000;        // Ø8 conductor bore below the tube
+WIRE_R    = BODY_B_WIRE_R;   // Ø8 conductor bore below the tube (diff_params.scad)
 GROOVE_R  = 11.000;       // Ø22 bevel relief — the bore breaks through here
 GROOVE_X  = [19.000, 23.000];
 BLEND_R   = 2.000;        // round between that relief and the wire bore

@@ -1781,7 +1781,8 @@ anything version 3 does not independently specify
   (new) and `diff_params.scad`, and the differential assembly;
   round 7: [004.1](specs/004.1-Joints.md#differential-j4-j5) row 28c, [007.2](specs/007.2-Printed-Parts.md),
   [009 § Fastened joints](specs/009-Design-Completion.md#fastened-joints) and
-  [`Hardware/Models/PART-INDEX.md`](Hardware/Models/PART-INDEX.md); the part `#730-004`.
+  [`Hardware/Models/PART-INDEX.md`](Hardware/Models/PART-INDEX.md); the part `#730-004`;
+  round 8: the parts `#730-004` and `#730-002`, and `diff_params.scad`, which now holds Body B's wire bore for both.
 - **Was:** 36 interfaces held by adhesive: 28 epoxy bonds (CF tubes in sockets, strakes in slots, motors
   in their end caps, end caps on the Main Pivot, the elbow halves, nuts in traps, pulleys on rods), 5
   cyanoacrylate and 3 hot glue. Tube lengths were set in glue rigs, and replacing a motor, bearing or link
@@ -1964,6 +1965,11 @@ anything version 3 does not independently specify
   down the back, and it is wider, 5 × 5 mm instead of 3.5 × 4.5 mm. The keel is a half-round bead on
   half B's side, filleted into the shell, instead of a box shared by the halves; half A keeps only a lip
   that closes the channel's open side, held by a tongue in a groove in the keel down the straight run.
+
+  **Round 8** (user review, 2026-11-10; register #28c): the channel and the keel are smoothed. The
+  channel no longer steps up in height at the top's corner and turns evenly round its bends, and the
+  keel's outside no longer ripples. The channel's mouth opens out through the stem's wall to the size
+  of Body B's Ø8 wire hole, across the split, where it was a 5 × 5 mm opening on half B's side only.
 - **Driver:** serviceability: a robot that is maintained has to come apart.
 - **Status:** `[TBD]` until every register row is fastened
   ([DC-22](specs/009-Design-Completion.md#fastened-joints)).

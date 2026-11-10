@@ -70,7 +70,7 @@
 //                   leaves every wire in place:
 //     W1  tool      back level under the roof, then straight down the back inside the
 //                   KEEL, a half-round bead on half B's side that half A's lip closes,
-//                   to Body B's Ø8 wire hole
+//                   opening out through the stem to Body B's Ø8 wire hole, across the split
 //     W2  detectors forward along the top, then round about J5 to R1's lead slot
 //     W3  emitters  a tunnel in the reader over the plate's rim, from the end face
 //                   (under the Reader Cap) back to the slot
@@ -230,7 +230,7 @@ assert(Z_TOP_IN + COVER_WALL - max([for (p = MUSH_OUT) p.y]) < 0.01, "the cap's 
 // cylinder, so seen from the side every line of the blend is level, as the top is.
 // The levels, d in: even in angle on the circle, so its top is drawn finely; the top
 // itself is one point on the split.
-function levels(d) = let(r = R_OUT - d, a0 = asin(Z_BOT / r)) [for (k = [0 : N_Z - 1]) r * sin(a0 + (90 - a0) * k / N_Z)];
+function levels(d, n = N_Z) = let(r = R_OUT - d, a0 = asin(Z_BOT / r)) [for (k = [0 : n - 1]) r * sin(a0 + (90 - a0) * k / n)];
 // A closed path's half width at height z: the farthest out it crosses that level.
 function half_w(path, z) = let(n = len(path)) max(concat([0], [for (i = [0 : n - 1])
     let(a = path[i], b = path[(i + 1) % n]) if ((a.y - z) * (b.y - z) <= 0 && a.y != b.y)
@@ -324,14 +324,31 @@ W1_BEND   = [STEM_R, W1_BEND_R];                   // (r, z): the path meets J5'
 W1_HULL_PTS = concat([for (p = MUSH_OUT) if (p.x >= 0 && p.y >= W1_BEND.y) p],
                      [for (k = [0 : 23]) W1_BEND + (W1_BEND_R - W1_OFF) * [cos(15 * k), sin(15 * k)]],
                      [[0, W1_BEND.y]]);
-W1_OUT  = offset([for (i = hull2d_path(W1_HULL_PTS)) W1_HULL_PTS[i]], r = W1_OFF, closed = true, $fn = 48);
+W1_OUT  = offset([for (i = hull2d_path(W1_HULL_PTS)) W1_HULL_PTS[i]], r = W1_OFF, closed = true, $fn = 144);
 W1_ARC  = concat([[-half_w(W1_OUT, WIRE_ZC), WIRE_ZC]],
                  [for (p = reverse(sort([for (q = W1_OUT) if (q.x > W1_BEND.x - 0.01 && q.y > -0.01 && q.y < WIRE_ZC) q], idx = 1))) [-p.x, p.y]]);
-W1_PATH = round_corners(concat([[-(GAL_R - 2), WIRE_ZC]], W1_ARC, [[-(BORE_R - 1), 0]]),
-                        radius = concat([0, W1_TOP_R], [for (p = W1_ARC) 0]), closed = false, $fn = 48);
-// Its unit tangent at each point, and its height there: WIRE_H along the top, W1_H on.
+W1_RAW  = round_corners(concat([[-(GAL_R - 2), WIRE_ZC]], W1_ARC, [[-(BORE_R - 1), 0]]),
+                        radius = concat([0, W1_TOP_R], [for (p = W1_ARC) 0]), closed = false, $fn = 144);
+// The path the channel and the keel are swept along: the same, taken every W1_STEP, so
+// the sweep turns evenly round the bends (user, 2026-11-10: smooth inside and out).
+W1_STEP = 0.4;
+W1_PATH = resample_path(W1_RAW, spacing = W1_STEP, closed = false);
+W1_LEN  = path_length(W1_PATH);
+W1_S    = W1_LEN * path_length_fractions(W1_PATH, closed = false);   // each point's distance along it
+// Its unit tangent at each point, and its normal out from the cover.
 function w1_t(j) = let(n = len(W1_PATH)) unit(W1_PATH[min(j + 1, n - 1)] - W1_PATH[max(j - 1, 0)]);
-function w1_h(j) = W1_PATH[j].y > WIRE_ZC - 0.01 ? WIRE_H : W1_H;
+function w1_n(j) = let(t = w1_t(j)) [t.y, -t.x];
+// Its height: WIRE_H along the top, rising to W1_H round the top's corner over W1_RAMP,
+// and never so high that the roof over it is thinner than COVER_WALL.
+W1_RAMP  = W1_TOP_R;
+W1_S_TOP = max([for (j = [0 : len(W1_PATH) - 1]) if (W1_PATH[j].y > WIRE_ZC - 0.01) W1_S[j]]);
+function w1_h(j) = let(n = w1_n(j), roof = n.y > 0.01 ? 2 * (R_OUT - COVER_WALL - W1_PATH[j].y) / n.y : W1_H)
+    min(W1_H, roof, WIRE_H + (W1_H - WIRE_H) * smooth(min(1, max(0, (W1_S[j] - W1_S_TOP) / W1_RAMP))));
+// The mouth: through the stem's wall the channel opens out to Body B's wire hole, a circle
+// W1_MOUTH_R round J5 across the split (user, 2026-11-10), from the stem's skin to its bore.
+W1_MOUTH_R = BODY_B_WIRE_R;
+W1_MOUTH_S = [W1_LEN - (STEM_R - (BORE_R - 1)), W1_LEN - 1];          // where it starts and where it is whole
+function w1_f(j) = smooth(min(1, max(0, (W1_S[j] - W1_MOUTH_S[0]) / (W1_MOUTH_S[1] - W1_MOUTH_S[0]))));
 assert(W1_OFF - W1_H / 2 > 0, "the tool wires' channel runs into the cap's skin");
 assert(WIRE_ZC + WIRE_H / 2 + COVER_WALL <= R_OUT + 1e-9, "the tool wires' channel has too little roof along the top");
 // The KEEL: what carries W1 outside the cover's shape, a bead square to the path, (u, y),
@@ -355,7 +372,7 @@ KEEL_K    = [8, 6];                               // the fillet's reach on half 
 KEEL_PSI  = 50;                                    // its stations about J4, +- this from -X
 KEEL_N    = 280;
 KEEL_EPS  = 0.05;                                  // its outside stands this far inside the smooth maximum's
-KEEL_ENC_PTS = [for (p = W1_PATH, k = [0 : 15]) let(q = [-p.x, p.y] + KEEL_T * [cos(22.5 * k), sin(22.5 * k)]) [q.x, min(q.y, R_OUT)]];
+KEEL_ENC_PTS = [for (p = W1_PATH, k = [0 : 31]) let(q = [-p.x, p.y] + KEEL_T * [cos(11.25 * k), sin(11.25 * k)]) [q.x, min(q.y, R_OUT)]];
 KEEL_FOOT_D  = W1_BEND.x + KEEL_T / sqrt(2) - (STEM_R - max(KEEL_K) - 1);
 KEEL_FOOT    = [W1_BEND.x + KEEL_T / sqrt(2), -KEEL_T / sqrt(2)] - KEEL_FOOT_D * [1, 1];
 KEEL_PTS  = concat(KEEL_ENC_PTS, [KEEL_FOOT]);
@@ -432,11 +449,11 @@ assert((TG_RIB - TG_W) / 2 - SLIP >= JOINT_MIN_WALL, "the tongue's groove leaves
 assert(TG_RIB_HW >= SPLIT_GAP / 2 + TG_L + SLIP + JOINT_MIN_WALL, "the groove runs out of the rib");
 assert(R_OUT - TG_RIB >= AX_BACK + RUN, "the seam's rib stands in the axle's running clearance");
 // T2, the keel's seam: half A's lip carries a tongue in a groove in half B, on the cover's side
-// of the channel, along the path's straight run down the back (KEEL_TG_I, the segment), where
+// of the channel, along the path's straight run down the back (KEEL_TG_I, W1_RAW's segment), where
 // the groove clears the cap's skin; its ends square to the run.
 KEEL_TG_U = [-(W1_H / 2 + JOINT_MIN_WALL), -(W1_H / 2 + JOINT_MIN_WALL + TG_W + 2 * SLIP)];   // the groove's edges
-KEEL_TG_I = max([for (i = [0 : len(W1_PATH) - 2]) if (W1_PATH[i + 1].y < W1_PATH[i].y - 1) i]);
-KEEL_TG_P = [W1_PATH[KEEL_TG_I], W1_PATH[KEEL_TG_I + 1]];
+KEEL_TG_I = max([for (i = [0 : len(W1_RAW) - 2]) if (W1_RAW[i + 1].y < W1_RAW[i].y - 1) i]);
+KEEL_TG_P = [W1_RAW[KEEL_TG_I], W1_RAW[KEEL_TG_I + 1]];
 KEEL_TG_N = let(t = unit(KEEL_TG_P[1] - KEEL_TG_P[0])) [t.y, -t.x];
 KEEL_TG_S = let(ok = [for (k = [0 : 100]) let(p = KEEL_TG_P[0] + k / 100 * (KEEL_TG_P[1] - KEEL_TG_P[0]))
                       if (point_in_polygon(p + KEEL_TG_U[1] * KEEL_TG_N, MUSH_OUT) < 0) k / 100]) [min(ok), max(ok)];
@@ -499,24 +516,39 @@ module wire_block() let(z0 = GAL_Z[0] - CAVITY_LAP, x_back = -half_w(MUSH_OUT, W
     }
 }
 // The channel's section, (u, y): w1_h high, W1_D deep into half B, KEEL_WALL inside the
-// keel's section all round.
-module w1_section(h) intersection() {
-    offset(delta = -KEEL_WALL) polygon(KEEL_SEC);
-    translate([-h / 2, 0]) square([h, W1_D]);
-}
-// W1 swept along its path: at each point a thin slab of its section, square to the path,
-// and a hull from point to point.
-module w1_slab(j) let(t = w1_t(j), p = W1_PATH[j])
-    multmatrix([[t.y, 0, t.x, p.x], [0, 1, 0, 0], [-t.x, 0, t.y, p.y], [0, 0, 0, 1]])
-        linear_extrude(0.02, center = true) w1_section(w1_h(j));
-module w1_channel() for (i = [0 : len(W1_PATH) - 2]) hull() for (j = [i, i + 1]) w1_slab(j);
+// keel's section all round. Every section is convex, so each is taken as W1_N points, one
+// on each of W1_N rays at even angles from a point inside it: the points of one section
+// pair with the next's, and the channel is one swept solid. (A union of hulls between thin
+// slabs left faces a float apart, which tore the exported mesh.)
+W1_N    = 48;
+KEEL_IN = ccw_polygon(offset(KEEL_SEC, delta = -KEEL_WALL, closed = true));
+// How far the ray from c along u runs inside the convex polygon poly (counterclockwise).
+function ray_convex(poly, c, u) = min([for (i = [0 : len(poly) - 1]) let(a = poly[i], b = poly[(i + 1) % len(poly)],
+                                       n = [b.y - a.y, a.x - b.x]) if (n * u > 1e-12) (n * a - n * c) / (n * u)]);
+// Its corners are rounded, W1_ROUND, so that none steps from ray to ray as the section changes.
+W1_ROUND = 0.75;
+// Through the mouth, f of the way open, each ray's reach runs from the channel's to a
+// circle's, the circle growing out to W1_MOUTH_R about the path on the split, and the rays'
+// origin moving down onto the split with it.
+function w1_section(h, f) = let(c = [0, (1 - f) * W1_D / 2], r = W1_D / 2 + f * (W1_MOUTH_R - W1_D / 2),
+                                box = ccw_polygon(move([0, W1_D / 2], rect([h, W1_D], rounding = W1_ROUND, $fn = 32))))
+    [for (k = [0 : W1_N - 1]) let(u = [cos(360 * k / W1_N), sin(360 * k / W1_N)])
+        c + ((1 - f) * -smax(-ray_convex(KEEL_IN, c, u), -ray_convex(box, c, u), W1_ROUND) + f * r) * u];
+// W1 swept along its path, each section square to the path.
+function w1_vnf() = vnf_vertex_array([for (j = [0 : len(W1_PATH) - 1]) let(t = w1_t(j), p = W1_PATH[j])
+    [for (q = w1_section(w1_h(j), w1_f(j))) [p.x + q.x * t.y, q.y, p.y - q.x * t.x]]], col_wrap = true, caps = true, reverse = true);
+module w1_channel() vnf_polyhedron(w1_vnf());
 
 // The keel, level by level. At level z: its crest's reach along -X, rc; how far its section
 // stretches along the level, as the path leans (up to 3); its half width, which narrows over
 // the top where the level cuts the crest along the run under the roof; the fillet's reach;
-// and the cover's own reach, wm.
-function keel_level(z) = let(rc = half_w(KEEL_2D, z), dr = (half_w(KEEL_2D, z + 0.25) - half_w(KEEL_2D, z - 0.25)) / 0.5,
-                             d = WIRE_ZC + KEEL_T - z, wm = half_w(MUSH_OUT, z),
+// and the cover's own reach, wm, between the form's levels as the form draws it. The lean is
+// taken across KEEL_DZ, so that the crest's facets do not ripple the section.
+KEEL_DZ  = 1.5;
+KEEL_NZ  = 3 * N_Z;                                // the keel's levels: finer than the form's
+FORM_WM  = [for (z = levels(0)) [z, half_w(MUSH_OUT, z)]];
+function keel_level(z) = let(rc = half_w(KEEL_2D, z), dr = (half_w(KEEL_2D, z + KEEL_DZ / 2) - half_w(KEEL_2D, z - KEEL_DZ / 2)) / KEEL_DZ,
+                             d = WIRE_ZC + KEEL_T - z, wm = lookup(z, FORM_WM),
                              hw = d < KEEL_RA ? KEEL_HW * sqrt(max(0, 1 - (1 - d / KEEL_RA) ^ 2)) : KEEL_HW,
                              ys = [KEEL_YC - hw, KEEL_YC + hw])
     [rc, KEEL_RA * min(3, sqrt(1 + dr * dr)), ys, [for (i = [0, 1]) max(0.5, min(KEEL_K[i], wm - abs(ys[i]) / sin(KEEL_PSI - 5)))], wm];
@@ -536,11 +568,11 @@ function smax(a, b, k) = let(h = max(k - abs(a - b), 0) / k) max(a, b) + h * h *
 // As a shell from the keel's outside down to COVER_WALL / 2 inside the form, within the skin:
 // per station about J4 a loop up the outside, level by level, and back down the inside. Where
 // the keel does not reach, the loop lies in the skin.
-module keel() let(zs = levels(0), lvs = [for (z = zs) keel_level(z)])
+module keel() let(zs = levels(0, KEEL_NZ), lvs = [for (z = zs) keel_level(z)])
     vnf_polyhedron(vnf_vertex_array([for (i = [0 : KEEL_N]) let(psi = KEEL_PSI - 2 * KEEL_PSI * i / KEEL_N, a = 180 - psi)
-        [for (p = concat([for (k = [0 : N_Z - 1]) [smax(lvs[k][4], keel_reach(psi, lvs[k]), lvs[k][3][psi < 0 ? 0 : 1]) - KEEL_EPS, zs[k]]],
-                         [for (k = [N_Z - 1 : -1 : 0]) [max(JOINT_MIN_WALL, lvs[k][4] - COVER_WALL / 2), zs[k]]]))
-            [p.x * cos(a), p.x * sin(a), p.y]]], col_wrap = true, caps = true));
+        [for (p = concat([for (k = [0 : KEEL_NZ - 1]) [smax(lvs[k][4], keel_reach(psi, lvs[k]), lvs[k][3][psi < 0 ? 0 : 1]) - KEEL_EPS, zs[k]]],
+                         [for (k = [KEEL_NZ - 1 : -1 : 0]) [max(JOINT_MIN_WALL, lvs[k][4] - COVER_WALL / 2), zs[k]]]))
+            [p.x * cos(a), p.x * sin(a), p.y]]], col_wrap = true, caps = true, style = "min_edge"));
 // T2 in the plane y = 0, (x, z): the groove, TG_W wide at SLIP each side, beside the channel
 // along the straight run, clear of the cap's skin; the tongue, SLIP inside it all round.
 module keel_groove_2d() let(p = [for (s = KEEL_TG_S) KEEL_TG_P[0] + s * (KEEL_TG_P[1] - KEEL_TG_P[0])])

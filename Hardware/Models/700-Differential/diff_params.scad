@@ -411,6 +411,10 @@ SHAFT_CAP_THREAD = [fit_pin(BRG_6703[0], PRESS) - 2 * SLIP, 1.5];   // [major d,
 // Its outside, the running clearance inside Body B's Ø23 front seat.
 SHAFT_CAP_OD = fit_bore(BRG_6703[1], PRESS) - 2 * RUN;
 
+// Body B's Ø8 conductor bore below its tube, on J5: the tool wires' way from
+// the Diff Cover's W1 (#730-004) down through Body B.
+BODY_B_WIRE_R = 4.000;
+
 // DIFF COVER SCREWS ("revised", 004.1 row 28c). Each half of the Diff Cover
 // (#730-004) is held to Diff Body B by two radial M2 socket-head screws, driven
 // in from outside the cover through the skin of its stem, into M2 nuts in Body
