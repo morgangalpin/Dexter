@@ -409,7 +409,7 @@ Reference/meshes/950-Tooling/830-002_SolderJigLEDRig.stl,Reference,161484,binary
 700-Differential/720-004_DiffShaftPulley.view.json,700-Differential,1812,,349c66410f4990989f7b4995e3eefebbc62abc095a4a788f058ae447eb038c59
 700-Differential/730-001_DiffBodyA.view.json,700-Differential,2748,,2e9653b769511738fa2c0669fcd1de9f9b5c2dc6d39d4ecc965ab5f29e7075ad
 700-Differential/730-002_DiffBodyB.view.json,700-Differential,2709,,764773cdd25617752eaf25242e903cc9a24057c75f7c06ed9f4d7f1c1bfa620b
-700-Differential/diff_assembly.clash.json,700-Differential,13699,,97772cfaf4bcafe274a4aef7677d997980448cacc59a368c47231380fb371005
+700-Differential/diff_assembly.clash.json,700-Differential,14017,,ecb0a8979100223ef06270c067521477949fe773752dcb0e45380a2de64fc73c
 800-Harness/800-001_WireEntryLeft.scad,800-Harness,9784,,214b11ce598ed59e5131a13410bf4b16448ae8d8d86d8032467173a6f2855f9e
 800-Harness/800-001_WireEntryLeft.view.json,800-Harness,2144,,5b3ad1a8691d967b5a5921918c5ea441686eb2754581047e537c14dd45d24f03
 800-Harness/800-002_WireEntryRight.scad,800-Harness,379,,e03fdbc1406dbd7f0dc632bb543889b83e9977958b295aeb7ea290d37efd2dd2
@@ -594,6 +594,6 @@ Reference/superseded/GlueRig_EpoxyPlunger.stl,Reference,158284,binary/3164,6c33a
 tour.rs,(all),38706,,7c8bba01c1bff792be762fbdda8b9b1c5aa45be7962695774b0ada7ee2bb87f6
 200-ArmBody/210-006_IdlerSpacer.scad,200-ArmBody,3163,,09e13b28ce230b5c90a08615838c388b7f14930e757ae2a7d2573685bcacca1e
 950-Tooling/RodDrillJig.scad,950-Tooling,3402,,9f782ebadca3dc65a20f5c39b3bc07e1e2a505cee27f64472571183cd4650a0c
-700-Differential/730-004_DiffCover.scad,700-Differential,51697,,d1951faf2796a8940988cdbbd162a80d0dc0cca86e44ca7f60073f1c43c7d729
+700-Differential/730-004_DiffCover.scad,700-Differential,65979,,7ea8da3bc86c7dc85a781d57e019c64edcf4b946f016479e34c68aa48b52ce2c
 700-Differential/730-004_DiffCover_B.scad,700-Differential,213,,795b4b326ca54a7c373b828e40f832b3a7b664205ffa389d366dbb7bebed941c
 700-Differential/730-005_ReaderCap.scad,700-Differential,376,,524af2c80179a12f408c0bad2f5f703b51afc339be192a1d4de999bc5bc36165

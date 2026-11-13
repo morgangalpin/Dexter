@@ -1782,7 +1782,10 @@ anything version 3 does not independently specify
   round 7: [004.1](specs/004.1-Joints.md#differential-j4-j5) row 28c, [007.2](specs/007.2-Printed-Parts.md),
   [009 § Fastened joints](specs/009-Design-Completion.md#fastened-joints) and
   [`Hardware/Models/PART-INDEX.md`](Hardware/Models/PART-INDEX.md); the part `#730-004`;
-  round 8: the parts `#730-004` and `#730-002`, and `diff_params.scad`, which now holds Body B's wire bore for both.
+  round 8: the parts `#730-004` and `#730-002`, and `diff_params.scad`, which now holds Body B's wire bore for both;
+  round 9: [004.1](specs/004.1-Joints.md#differential-j4-j5) row 28c, [007.2](specs/007.2-Printed-Parts.md),
+  [009 § Fastened joints](specs/009-Design-Completion.md#fastened-joints), the part `#730-004` and the
+  differential's clash check.
 - **Was:** 36 interfaces held by adhesive: 28 epoxy bonds (CF tubes in sockets, strakes in slots, motors
   in their end caps, end caps on the Main Pivot, the elbow halves, nuts in traps, pulleys on rods), 5
   cyanoacrylate and 3 hot glue. Tube lengths were set in glue rigs, and replacing a motor, bearing or link
@@ -1970,6 +1973,24 @@ anything version 3 does not independently specify
   channel no longer steps up in height at the top's corner and turns evenly round its bends, and the
   keel's outside no longer ripples. The channel's mouth opens out through the stem's wall to the size
   of Body B's Ø8 wire hole, across the split, where it was a 5 × 5 mm opening on half B's side only.
+
+  **Round 9** (user review, 2026-11-10 to 2026-11-12; register #28c): the mouth is reshaped and the keel
+  rebuilt. Seen from the side, the channel's walls run level out of the wire hole from its top and its
+  foot and turn up into the run down the back, where the top wall dipped below the hole's top before
+  it. Its sides funnel out to the hole at 45°, where half A closed half the hole within the stem's
+  wall. The keel is one section lofted along the channel and filleted onto the cover: a C round the
+  channel, closed on half A's side by its lip, that turns to an O round the funnel, so the bead carries
+  half A's side of the funnel and is round either side of the split there, where half A's lip stood
+  as a rib over a separate dome. Seen from behind, its foot is level and its U even either side of
+  the split, and no ridge or groove stands where the halves meet on it. The fillet is the same on both
+  halves and as wide as each side of the bead stands out of the cover, up to 6 mm, so the bead's
+  sides do not stand as steep walls over the cap's rim, and along the top it runs on from the cap's
+  rounded edge, where it ended in a notch. Under the mouth the keel's foot sweeps in to the stem's
+  skin at the stem's foot, where it ran on below the stem onto Body B's collar. Along the top the
+  keel's crest is the cover's top, and its section is flat across the split there, so the cap's flat
+  top runs out level onto it and it narrows to its round section down the back, where a ridge rose
+  out of the top. The halves' faces stand at the press
+  clearance, where they stood at the slip one ([007.2 § Print fits](specs/007.2-Printed-Parts.md)).
 - **Driver:** serviceability: a robot that is maintained has to come apart.
 - **Status:** `[TBD]` until every register row is fastened
   ([DC-22](specs/009-Design-Completion.md#fastened-joints)).

@@ -918,7 +918,7 @@ CR-3A20, Diff Body B in Body A, the Split Gear's halves and the Roll Driver in t
   keel's straight run. Elsewhere (over the wire gallery, round the plate's rim and along the lower edges)
   the skin lies at the running or slip clearance to what it covers, which leaves no room for the rib, and
   round the keel's turns a groove would cut into the cap's skin; there the halves meet in a butt joint at
-  slip. Print the halves and check how they line up there, and that half A's thin lip on the keel lies
+  the press clearance. Print the halves and check how they line up there, and that half A's thin lip on the keel lies
   flat on half B;
 - J5's reader in the Diff Cover `#730-004` (#28c) stands at r 24.5, not on the slot track's centre at
   r 23.25, so that the emitters' legs, which leave the cover's +X end face straight, clear the Tool
