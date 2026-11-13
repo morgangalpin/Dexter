@@ -119,9 +119,19 @@
        {"label": "D1 -X flat", "at": [-3.5, 0.0, -3.75], "toward": [1.0, 0.0, 0.0], "fit": "slip"},
        {"label": "N1 nut's flat", "at": [2.75, 0.0, -0.75], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
        {"label": "B1 bolt hole", "at": [1.5, 0.0, 3.2], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
-       {"label": "K1 nose's flat", "at": [3.0, 0.0, 5.25], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
-       {"label": "K1 nose's arc", "at": [0.0, 4.0, 5.25], "toward": [0.0, -1.0, 0.0], "fit": "slip"},
-       {"label": "K1 nose's chord", "at": [1.5, -3.3229, 5.25], "toward": [-0.4114, 0.9114, 0.0], "fit": "slip"}
+       {"label": "K1 nose's flat", "at": [2.85, 0.0, 5.25], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
+       {"label": "K1 nose's arc", "at": [0.0, 3.4, 5.25], "toward": [0.0, -1.0, 0.0], "fit": "slip"},
+       {"label": "K1 nose's chord", "at": [1.425, -2.627, 5.25], "toward": [-0.4768, 0.879, 0.0], "fit": "slip"}
+     ]},
+    {"kind": "probes", "id": "probes-920-005-collar", "part": "920-005 (revised)",
+     "stl": "out/revised/920-005.stl", "after": ["render-920-005"],
+     "note": "The revised R1 (COLLAR): Ø9.2, z 6 .. 6.5, with K1 through it and 1.05 of wall outside K1's arc.",
+     "items": [
+       {"label": "R1 on +X", "at": [4.5, 0.0, 6.25], "solid": true},
+       {"label": "past R1's rim", "at": [4.7, 0.0, 6.25], "solid": false},
+       {"label": "past R1's top", "at": [4.5, 0.0, 6.6], "solid": false},
+       {"label": "R1's wall outside K1's arc", "at": [0.0, 3.7, 6.25], "solid": true},
+       {"label": "K1 through R1", "at": [0.0, 3.45, 6.25], "solid": false}
      ]},
     {"kind": "probes", "id": "probes-920-001-grooves", "part": "920-001 (revised)",
      "stl": "out/revised/920-001.stl", "after": ["render-920-001"],
@@ -185,24 +195,24 @@
      "scad": "920-006_PinionBearingExt.scad", "out": "out/revised/920-006.stl"},
     {"kind": "fits", "id": "fits-920-006", "part": "920-006 (revised)",
      "stl": "out/revised/920-006.stl", "after": ["render-920-006"],
-     "note": "The revised #920-006's print fits: J1 in each MR128's Ø8 bore on +X, mid-bearing; the M3 bolt in B1 on +X; N1 in the Pinion Gear's recess on its +X flat, its +X lower face and its arc's crown, at y -1.0 within its engaged length (y -2 .. -0.5, the full section from -1.5).",
+     "note": "The revised #920-006's print fits: J1 in each MR128's Ø8 bore on +X, mid-bearing; the M3 bolt in B1 on +X; N1 in the Pinion Gear's recess on its +X flat, its +X lower face and its arc's crown, at y -1.0 within its engaged length (y -2 .. 0, the full section from -1.5).",
      "probes": [
        {"label": "J1 in the inner MR128", "at": [4.0, 1.75, 0.0], "toward": [1.0, 0.0, 0.0], "fit": "press"},
        {"label": "J1 in the outer MR128", "at": [4.0, 5.75, 0.0], "toward": [1.0, 0.0, 0.0], "fit": "press"},
        {"label": "B1 bolt bore", "at": [1.5, 4.0, 0.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
-       {"label": "N1 flat", "at": [3.0, -1.0, 0.0], "toward": [1.0, 0.0, 0.0], "fit": "slip"},
-       {"label": "N1 lower face", "at": [1.5, -1.0, -3.3229], "toward": [0.4114, 0.0, -0.9114], "fit": "slip"},
-       {"label": "N1 arc", "at": [0.0, -1.0, 4.0], "toward": [0.0, 0.0, 1.0], "fit": "slip"}
+       {"label": "N1 flat", "at": [2.85, -1.0, 0.0], "toward": [1.0, 0.0, 0.0], "fit": "slip"},
+       {"label": "N1 lower face", "at": [1.425, -1.0, -2.627], "toward": [0.4768, 0.0, -0.879], "fit": "slip"},
+       {"label": "N1 arc", "at": [0.0, -1.0, 3.4], "toward": [0.0, 0.0, 1.0], "fit": "slip"}
      ]},
-    {"kind": "probes", "id": "probes-920-006-spacer", "part": "920-006 (revised)",
+    {"kind": "probes", "id": "probes-920-006-nose", "part": "920-006 (revised)",
      "stl": "out/revised/920-006.stl", "after": ["render-920-006"],
-     "note": "The revised S1 spacer (Ø8.8, y -0.5 .. 0), which takes the place of the collar the revised Pinion Gear drops: material out to r 4.4 round N1's root, its face at y -0.5, and B1 open through it.",
+     "note": "The revised N1 (KEY), which passes nose first through both MR128s' Ø8 bores: nothing on its side of J1 stands past r 3.4, right up to J1's end face at y 0.",
      "items": [
-       {"label": "S1 on +X", "at": [4.35, -0.25, 0.0], "solid": true},
-       {"label": "S1 on -Z, below N1's point", "at": [0.0, -0.25, -4.35], "solid": true},
-       {"label": "past S1's rim", "at": [4.45, -0.25, 0.0], "solid": false},
-       {"label": "past S1's face", "at": [4.35, -0.6, 0.0], "solid": false},
-       {"label": "B1 through S1", "at": [1.575, -0.25, 0.0], "solid": false}
+       {"label": "N1's arc at its root", "at": [0.0, -0.25, 3.15], "solid": true},
+       {"label": "past N1's arc at its root", "at": [0.0, -0.25, 3.4], "solid": false},
+       {"label": "past N1's flat at its root", "at": [2.75, -0.25, 0.0], "solid": false},
+       {"label": "past N1's point at its root", "at": [0.0, -0.25, -3.4], "solid": false},
+       {"label": "J1 from its end face", "at": [3.85, 0.25, 0.0], "solid": true}
      ]}
   ]
 }

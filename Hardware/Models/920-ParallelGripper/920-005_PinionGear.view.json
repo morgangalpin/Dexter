@@ -17,8 +17,8 @@
     {"at": [0, 5.5, -3.75], "text": "D1 drive slot, flats x ±3.5, open toward +Y, z −5.5 to −2"},
     {"at": [2.75, 0, -0.5], "text": "N1 nut trap, hex 5.500 across flats, z −2 to 1.3"},
     {"at": [1.5, 0, 3], "text": "B1 bolt hole Ø3.000, z 1.3–4.5"},
-    {"at": [0, -4, 5.5], "text": "K1 key recess, Ø8 arc, flats x ±3, point toward −Y, z 4.5–6.5"},
-    {"at": [4.4, 0, 6.25], "text": "R1 collar Ø8.800, z 6–6.5 (previous only)"}
+    {"at": [0, -4, 5.5], "text": "K1 key recess, Ø8 arc, flats x ±3, point toward −Y, z 4.5–6.5; revised, the EXT's smaller key"},
+    {"at": [4.4, 0, 6.25], "text": "R1 collar Ø8.800, z 6–6.5; revised Ø9.200"}
   ],
   "presets": [
     {"label": "Top", "at": [0, 0, 6.5], "span": 28, "from": [0, 0, 1]},
@@ -26,6 +26,6 @@
     {"label": "Side", "at": [0, 0, 0.5], "span": 30, "from": [0, -1, 0]}
   ],
   "notes": [
-    {"heading": "Comparing", "text": "Toggle the reference against either render. The previous render is the dist-gated recreation. The revised one opens D1, N1, B1 and K1 by the slip fit and drops R1, as the FITS and COLLAR paragraphs of 920-005_PinionGear.scad's header gives. Run render.rs --verify before building this page, because the renders are its output."}
+    {"heading": "Comparing", "text": "Toggle the reference against either render. The previous render is the dist-gated recreation. The revised one opens D1, N1, B1 and K1 by the slip fit, and grows R1 round a smaller K1, as the FITS and COLLAR paragraphs of 920-005_PinionGear.scad's header gives. Run render.rs --verify before building this page, because the renders are its output."}
   ]
 }

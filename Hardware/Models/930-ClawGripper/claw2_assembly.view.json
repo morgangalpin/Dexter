@@ -27,15 +27,7 @@
       {"id": "pinch_fasteners", "name": "M2 × 4 set screw and M2 nut of the strake's pinch", "pn": "M2 × 4 set screw (DIN 913), M2 nut", "color": "#8a8f94"},
       {"id": "span_servo", "name": "Span XL-320's case", "pn": "C-102", "color": "#3c4250"},
       {"id": "span_spline", "name": "Span XL-320's output spline and key", "pn": "C-102", "color": "#9aa3ad"},
-      {"id": "span_fasteners", "name": "M2 × 12 bolts, washers and nuts, through the upright plate and the servo's tab", "pn": "M2 × 12, M2 washer, M2 nut", "color": "#8a8f94"}]},
-    {"name": "Roll", "role": "the wrist's roll, as ../900-ToolInterface/tool_assembly.view.json shows it", "parts": [
-      {"id": "roll_body", "name": "Roll Body, revised", "pn": "#911-001", "color": "#d4ad6b", "shown": false},
-      {"id": "roll_driver", "name": "Roll Driver, revised", "pn": "#911-002", "color": "#2f6db5", "shown": false},
-      {"id": "roll_bearings", "name": "Bearings: the two 6703s", "pn": "6703", "color": "#dcdcdc", "shown": false},
-      {"id": "roll_servo", "name": "Roll XL-320's case", "pn": "C-102", "color": "#3c4250", "shown": false},
-      {"id": "roll_horn", "name": "Roll XL-320's horn", "pn": "C-102", "color": "#9aa3ad", "shown": false},
-      {"id": "roll_fasteners", "name": "Countersunk M2 × 20 bolts on the roll bolt circle, into nuts in the Span Mount's hex traps", "pn": "M2 × 20 countersunk (ISO 14581), M2 nut", "color": "#8a8f94", "shown": false},
-      {"id": "rb_fasteners", "name": "M2 × 20 bolts through the Roll Body and the roll XL-320's tab, into nuts", "pn": "M2 × 20, M2 nut", "color": "#8a8f94", "shown": false}]}
+      {"id": "span_fasteners", "name": "M2 × 12 bolts, washers and nuts, through the upright plate and the servo's tab", "pn": "M2 × 12, M2 washer, M2 nut", "color": "#8a8f94"}]}
   ],
   "labels": [
     {"at": [0, 0, 41.7], "text": "Claw Body's socket ceiling on the Span Mount's column top"},
@@ -74,6 +66,6 @@
     {"heading": "Not drawn",
      "items": [
        "The M2.6 × 10 bolt that holds the Claw Pinion on the spline",
-       "The Tool Interface Body and the Roll Body's bolts, as ../900-ToolInterface/tool_assembly.view.json gives"]}
+       "The roll stack under the Span Mount, which ../900-ToolInterface/tool_assembly.view.json shows, and the Tool Interface Body"]}
   ]
 }

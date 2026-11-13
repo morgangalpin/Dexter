@@ -1991,6 +1991,14 @@ anything version 3 does not independently specify
   top runs out level onto it and it narrows to its round section down the back, where a ridge rose
   out of the top. The halves' faces stand at the press
   clearance, where they stood at the slip one ([007.2 § Print fits](specs/007.2-Printed-Parts.md)).
+
+  **The parallel gripper's pinion on review** (user review, 2026-11-13; register #34): the Pinion Bearing
+  EXT could not be fitted. It goes in nose first through both MR128s, and the spacer it carried at its
+  nose's root since CR-3A20 was wider than their bore. The spacer goes back onto the Pinion Gear as its
+  collar, grown to the inner race's diameter, and the key between the two parts shrinks so that the
+  collar keeps a 1 mm wall round its recess. The Static Finger's seats are unchanged: once the EXT is
+  bolted to the pinion, its collar and the pinion's hold both bearings against the shoulder between
+  them.
 - **Driver:** serviceability: a robot that is maintained has to come apart.
 - **Status:** `[TBD]` until every register row is fastened
   ([DC-22](specs/009-Design-Completion.md#fastened-joints)).

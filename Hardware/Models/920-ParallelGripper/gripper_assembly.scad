@@ -21,8 +21,8 @@
 //   - The MR128s on the EXT's journal and in the Static Finger's seats (step 41): the journal (#920-006
 //     J1) is 7.5 long, the two bearings' widths and the 0.5 shoulder between the seats, so each bearing
 //     stands against the shoulder.
-//   - The Pinion Gear on the hub's axis, its top face (z 6.0) on the EXT's spacer collar, whose far face
-//     is the inner MR128's: the pinion's z runs along +Y, 3.507 on, and its drive slot opens toward -Z
+//   - The Pinion Gear on the hub's axis, its collar's top (z 6.5) on the inner MR128's inner race: the
+//     pinion's z runs along +Y, 3.507 on, and its drive slot opens toward -Z
 //     of this frame, the side the Span Driver's head is flat on (steps 42 and 44).
 //   - The EXT's keyed nose in the pinion's key recess, point to point (step 43): its y runs along +Y,
 //     10.007 on, its hash mark on +Z.
@@ -69,7 +69,7 @@ $fn = 96;
 HUB         = span_axis();               // #920-001 hub axis (x, z), along +Y
 MR128       = [8, 12, 3.5, [10.007, 14.007]];  // bore, OD, width, y of each in #920-001
 MR128_RACES = [9.2, 10.8];
-PINION_Y    = 3.507;                     // #920-005 z 0 along +Y: its top (z 6.0) on the EXT's spacer at y 9.507
+PINION_Y    = 3.507;                     // #920-005 z 0 along +Y: its collar's top (z 6.5) at y 10.007
 EXT_Y       = 10.007;                    // #920-006 y 0 (its shoulder, the inner MR128's face)
 DRIVER_Y    = span_driver_y();           // #912-002 y 0: its head's end (y 13) on #920-005 D1's ceiling (z -2)
 DRIVER_B1   = [2.175, 5.325];            // #912-002 B1's y span, its mouth first
