@@ -358,28 +358,51 @@ function blade_upright_path(n = 48) = let(e = claw_base(), l = claw_shank_l(), r
 
 
 // --- Grip tubes ------------------------------------------------------------------------------------
-// GRIP TUBES (CR-3A21, specs/004.1 rows 35 and 36). Each finger's arc takes a length of silicone tubing
+// GRIP TUBES (CR-3A21, specs/004.1 rows 35 and 36). Each finger takes a length of silicone tubing
 // (../920-ParallelGripper/grip_tube.scad owns its size and the grooves' section), pulled on over the tip
-// round to end where the round begins, and running back along the arc's centreline for its length. A
-// groove round the blade, GRIP_GROOVE_IN in from each of the tube's ends, takes it in. All of it stands
-// on the arc, far outside the housing at every opening.
+// round to end where the round begins, and running back along the blade's centreline over the whole arc and
+// down the shank for the rest of its length, so that it covers the blade almost to where it leaves the
+// housing. A groove round the blade, GRIP_GROOVE_IN in from each of the tube's ends, takes it in: the tip
+// end's on the arc, the lower end's on the shank. The tube's lower end stands over the housing's top at every
+// opening, nearest at full open, where the finger leans furthest out: TUBE_CLEAR or more (claw_tube_clear()).
 GRIP_GROOVE_IN = 3.000;                          // each groove's centre in from the tube's end, on the centreline
-// The tube's span on the arc, deg about the arc's centre from the shank's end, and its grooves' centres.
-function claw_tube_arc() = [GRIP_ARC - grip_tube_claw()[2] / rc() * 180 / PI, GRIP_ARC];
-function claw_groove_arcs() = let(a = claw_tube_arc(), d = GRIP_GROOVE_IN / rc() * 180 / PI) [a[0] + d, a[1] - d];
+TUBE_CLEAR     = 1.000;                          // the least the tube's lower end stands over the housing's top
+function claw_arc_l() = rc() * GRIP_ARC * PI / 180;
+// The tube's span on the shank, along it from the pivot's level (blade_upright_path()), the arc being all
+// covered; and its grooves' centres, the lower end's along the shank, the tip end's in deg about the arc's centre.
+function claw_tube_shank() = [claw_shank_l() - (grip_tube_claw()[2] - claw_arc_l()), claw_shank_l()];
+function claw_groove_shank() = claw_tube_shank()[0] + GRIP_GROOVE_IN;
+function claw_groove_arc() = GRIP_ARC - GRIP_GROOVE_IN / rc() * 180 / PI;
+// The least that the tube's lower end, at its outer face, stands over the housing's top over the travel.
+function claw_tube_clear() = let(p = claw_pivot(), e = claw_base(), s = claw_tube_shank()[0],
+                                 w = BLADE_W / 2 + grip_tube_wall(grip_tube_claw()))
+    min([for (o = [0 : claw_open_max()], x = [e - w, e + w]) let(t = claw_lean() - o)
+        p.y + x * sin(t) + s * cos(t)]) - claw_shell_top();
 // The blade's section across the arc, in (radius about the arc's centre, y), its edges R1, grown by r.
 module claw_blade_section_2d(r = 0) translate([rc(), 0])
     offset(r = BLADE_F + r) square([BLADE_W - 2 * BLADE_F, BLADE_T - 2 * BLADE_F], center = true);
-// Children, a section in (radius, y), swept about the arc's centre from a[0] to a[1] deg, in finger s's own frame.
-module claw_on_arc(a, s = 1) let(l = claw_lean(), c0 = [claw_base() - rc(), claw_shank_l()],
+// Finger s's own frame moved to the arc's centre and turned with the lean: the shank's end on +X, the shank
+// along -Z under it.
+module claw_arc_centre(s = 1) let(l = claw_lean(), c0 = [claw_base() - rc(), claw_shank_l()],
                                   c = [c0.x * cos(l) - c0.y * sin(l), c0.x * sin(l) + c0.y * cos(l)])
-    mirror([s > 0 ? 0 : 1, 0, 0]) translate([c.x, 0, c.y]) rotate([0, -(l + a[0]), 0]) rotate([90, 0, 0])
-        rotate_extrude(angle = a[1] - a[0], $fn = 360) children();
-// The grooves, to subtract from finger s, and the tube on it, its inside 0.02 off the blade.
-module claw_grip_grooves(s = 1) let(w = grip_groove()[1] / 2 / rc() * 180 / PI) for (g = claw_groove_arcs())
-    claw_on_arc([g - w, g + w], s) difference() { claw_blade_section_2d(1); claw_blade_section_2d(-grip_groove()[0]); }
-module claw_grip_tube(s = 1) claw_on_arc(claw_tube_arc(), s)
-    difference() { claw_blade_section_2d(grip_tube_wall(grip_tube_claw())); claw_blade_section_2d(0.02); }
+    mirror([s > 0 ? 0 : 1, 0, 0]) translate([c.x, 0, c.y]) rotate([0, -l, 0]) children();
+// Children, a section in (radius, y), swept about the arc's centre from a[0] to a[1] deg, in finger s's own frame.
+module claw_on_arc(a, s = 1) claw_arc_centre(s) rotate([0, -a[0], 0]) rotate([90, 0, 0])
+    rotate_extrude(angle = a[1] - a[0], $fn = 360) children();
+// Children, the same section, run along the shank from z[0] to z[1] along it.
+module claw_on_shank(z, s = 1) claw_arc_centre(s) translate([0, 0, z[0] - claw_shank_l()]) linear_extrude(z[1] - z[0]) children();
+// The grooves, to subtract from finger s, and the tube on it, its inside 0.02 off the blade, its shank's part
+// 0.01 into its arc's.
+module claw_groove_2d() difference() { claw_blade_section_2d(1); claw_blade_section_2d(-grip_groove()[0]); }
+module claw_grip_grooves(s = 1) let(h = grip_groove()[1] / 2, g = claw_groove_shank(), a = claw_groove_arc(), w = h / rc() * 180 / PI) {
+    claw_on_shank([g - h, g + h], s) claw_groove_2d();
+    claw_on_arc([a - w, a + w], s) claw_groove_2d();
+}
+module claw_tube_2d() difference() { claw_blade_section_2d(grip_tube_wall(grip_tube_claw())); claw_blade_section_2d(0.02); }
+module claw_grip_tube(s = 1) {
+    claw_on_shank(claw_tube_shank() + [0, 0.01], s) claw_tube_2d();
+    claw_on_arc([0, GRIP_ARC], s) claw_tube_2d();
+}
 
 // --- Checks -----------------------------------------------------------------------------------------
 
@@ -431,3 +454,5 @@ assert(claw_screw_wall() >= 1.0, str("the set screw's hole stops ", claw_screw_w
 assert(claw_pinion_wall("revised") >= 1.0, str("the pinion's journal wall is ", claw_pinion_wall("revised")));
 assert(claw_hub_wall("revised") >= 1.0, str("the hub's wall is ", claw_hub_wall("revised")));
 assert(claw_hub_over_servo() >= FIT_RUN, str("the hubs stand ", claw_hub_over_servo(), " over the servo"));
+assert(claw_tube_shank()[0] < claw_shank_l(), "the grip tube is shorter than the arc");
+assert(claw_tube_clear() >= TUBE_CLEAR, str("the grip tube's lower end stands ", claw_tube_clear(), " over the housing's top"));

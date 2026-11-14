@@ -375,25 +375,29 @@
      ]},
     {"kind": "probes", "id": "probes-930-001-grooves", "part": "930-001 (revised)",
      "stl": "out/revised/930-001.stl", "after": ["render-930-001"],
-     "note": "The grip tube's two grooves round the blade's arc (claw_params.scad, GRIP TUBES), 0.5 deep and 2 wide, centred 10.98 and 59.17 deg about the arc's centre, on the mid-plane: the inner (grip) face's groove and its floor, the outer face's at the tip end, and the inner face between them.",
+     "note": "The grip tube's two grooves round the blade (claw_params.scad, GRIP TUBES), 0.5 deep and 2 wide, on the mid-plane: the tip end's centred 59.17 deg about the arc's centre, the lower end's on the shank, 19.886 along it from the pivot's level. Each groove's inner (grip) face and its floor, the outer face's of each, and the arc's inner face between the grooves and near the shank.",
      "items": [
        {"label": "Tip-end groove, inner face", "at": [-6.1492, 0.0, 72.7602], "solid": false},
        {"label": "Tip-end groove's floor", "at": [-5.9259, 0.0, 73.0297], "solid": true},
        {"label": "Tip-end groove, outer face", "at": [-2.0019, 0.0, 77.7652], "solid": false},
-       {"label": "Lower groove, inner face", "at": [1.266, 0.0, 57.7279], "solid": false},
-       {"label": "Lower groove's floor", "at": [1.6157, 0.0, 57.7411], "solid": true},
-       {"label": "Inner face between the grooves", "at": [-0.8254, 0.0, 66.0115], "solid": true}
+       {"label": "Lower groove, inner face", "at": [-4.0887, 0.0, 20.7584], "solid": false},
+       {"label": "Lower groove's floor", "at": [-3.7428, 0.0, 20.7048], "solid": true},
+       {"label": "Lower groove, outer face", "at": [2.3345, 0.0, 19.762], "solid": false},
+       {"label": "Inner face between the grooves", "at": [-0.8254, 0.0, 66.0115], "solid": true},
+       {"label": "Arc's inner face near the shank", "at": [1.266, 0.0, 57.7279], "solid": true}
      ]},
     {"kind": "probes", "id": "probes-930-007-grooves", "part": "930-007 (revised)",
      "stl": "out/revised/930-007.stl", "after": ["render-930-007"],
-     "note": "The grip tube's two grooves round the blade's arc (claw_params.scad, GRIP TUBES), 0.5 deep and 2 wide, centred 10.98 and 59.17 deg about the arc's centre, on the mid-plane: the inner (grip) face's groove and its floor, the outer face's at the tip end, and the inner face between them.",
+     "note": "As probes-930-001-grooves, mirrored about x = 0.",
      "items": [
        {"label": "Tip-end groove, inner face", "at": [6.1492, 0.0, 72.7602], "solid": false},
        {"label": "Tip-end groove's floor", "at": [5.9259, 0.0, 73.0297], "solid": true},
        {"label": "Tip-end groove, outer face", "at": [2.0019, 0.0, 77.7652], "solid": false},
-       {"label": "Lower groove, inner face", "at": [-1.266, 0.0, 57.7279], "solid": false},
-       {"label": "Lower groove's floor", "at": [-1.6157, 0.0, 57.7411], "solid": true},
-       {"label": "Inner face between the grooves", "at": [0.8254, 0.0, 66.0115], "solid": true}
+       {"label": "Lower groove, inner face", "at": [4.0887, 0.0, 20.7584], "solid": false},
+       {"label": "Lower groove's floor", "at": [3.7428, 0.0, 20.7048], "solid": true},
+       {"label": "Lower groove, outer face", "at": [-2.3345, 0.0, 19.762], "solid": false},
+       {"label": "Inner face between the grooves", "at": [0.8254, 0.0, 66.0115], "solid": true},
+       {"label": "Arc's inner face near the shank", "at": [-1.266, 0.0, 57.7279], "solid": true}
      ]},
     {"kind": "render", "id": "render-930-008", "config": "revised",
      "scad": "930-008_ClawFingerWall.scad", "out": "out/revised/930-008.stl"},

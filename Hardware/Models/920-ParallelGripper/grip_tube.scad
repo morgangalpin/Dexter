@@ -3,11 +3,12 @@
 // and pulled off to replace it. Two shallow grooves round the finger, one near each end of the tube, take
 // the stretched tube in, so that it neither rolls nor slides off. This file owns the tubing, the grooves
 // and the modules that cut and draw them on a tapered finger (920-001, 920-002); the claw's curved fingers
-// sweep the same tube and groove sections along their arc (930-ClawGripper/claw_params.scad, GRIP TUBES).
+// carry the same tube and groove sections along their shank and arc (930-ClawGripper/claw_params.scad, GRIP
+// TUBES).
 //
 //     fingers        tubing, relaxed            length   stretch round the grip section
 //     920-001/-002   silicone 15 ID x 18 OD     30       15 % at the tip, 23 % at the tube's lower end
-//     930 fingers    silicone 7 ID x 10 OD      26       19 %, round the 7 x 7 blade
+//     930 fingers    silicone 7 ID x 10 OD      64       19 %, round the 7 x 7 blade
 //
 // Both are Shore 50A. A tube is drawn at its stretched wall, the relaxed wall over the stretch (1.2), line
 // to line with the finger and bridging its grooves.
@@ -16,7 +17,7 @@ include <../joints.scad>
 
 /* [Hidden] */
 GRIP_TUBE_PARALLEL = [15.000, 18.000, 30.000];   // ID, OD, length
-GRIP_TUBE_CLAW     = [7.000, 10.000, 26.000];
+GRIP_TUBE_CLAW     = [7.000, 10.000, 64.000];
 GRIP_STRETCH       = 1.200;
 GRIP_GROOVE        = [0.500, 2.000];             // depth, width
 GRIP_GROOVE_IN     = [8.500, 3.500];             // a parallel finger's grooves' centres: in from the tip, and

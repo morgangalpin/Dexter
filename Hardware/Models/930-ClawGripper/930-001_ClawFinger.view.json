@@ -7,7 +7,7 @@
       {"id": "revised", "name": "config=\"revised\"", "color": "#3a6b8f", "stl": "out/revised/930-001.stl"}]}
   ],
   "labels": [
-    {"at": [-6.149, 0, 72.76], "text": "Q1 grip grooves ×2 round the arc, 0.5 deep, 2 wide, under the silicone grip tube"},
+    {"at": [-6.149, 0, 72.76], "text": "Q1 grip grooves ×2, 0.5 deep, 2 wide, under the silicone grip tube: this one on the arc, the other on the shank"},
     {"at": [0, 1.5, -9], "text": "H1 hub R9, 10 thick (y -3.5 .. 6.5), round off its teeth, its rear face flush with the blade's, on which the finger prints"},
     {"at": [-9.95, 0, -0.98], "text": "G1 hub teeth, 16-tooth pitch, module 1.25: they turn the follower finger"},
     {"at": [0, 0, 5.8], "text": "X1 hex bore, 10 across flats grown by slip: the box end over the Claw Axle's seat"},

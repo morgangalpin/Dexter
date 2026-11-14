@@ -415,7 +415,7 @@ parts from #920-001 down and its Span Driver, on the same tool interface, built 
 | — | M3 × 16 mm bolts | Off the shelf | 2 | 0 | Claw Cap to the body, the 2-finger's lower pair ([C-620](007.1-Parts-Catalog.md#6-fasteners)) |
 | #660-002 | M3 nuts | Off the shelf | 7 | 9 | Four for the cap bolts, one per set screw ([C-612](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M3 × 16 mm set screws (grub, cup point) | Off the shelf | 3 | 5 | One per finger, one for the Claw Gear ([C-621](007.1-Parts-Catalog.md#6-fasteners)) |
-| — | Silicone grip tubing, 7 mm ID | Off the shelf | 2 × 26 mm | 4 × 26 mm | One per finger ([C-810](007.1-Parts-Catalog.md#8-consumables-and-tooling)) |
+| — | Silicone grip tubing, 7 mm ID | Off the shelf | 2 × 64 mm | 4 × 64 mm | One per finger ([C-810](007.1-Parts-Catalog.md#8-consumables-and-tooling)) |
 
 Other optional alternates (baseline build qty 0): 3-Prong fingers, A6 Torque Link, skin/board
 brackets, gripper wire cover.

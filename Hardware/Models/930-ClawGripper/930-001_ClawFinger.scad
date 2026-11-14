@@ -35,8 +35,9 @@
 //                        cross hole: blind on the blade's side, stopped 8.0 from the pivot along 120 deg
 //                        under B1, and open only through H1's far side on 300 deg, where the screw goes
 //                        in and comes out, on the bench
-//     Q1  grip grooves   0.5 deep, 2 wide round B1's arc, centred 10.98 and 59.17 deg about its centre,
-//                        under the grip tube (claw_params.scad, GRIP TUBES; CR-3A21)
+//     Q1  grip grooves   0.5 deep, 2 wide round B1, under the grip tube's ends (claw_params.scad, GRIP TUBES;
+//                        CR-3A21): one on the arc, centred 59.17 deg about its centre, and one on the shank,
+//                        19.886 along it from the pivot's level
 //
 // FITS (revised). X1 takes the seat, a printed part: every face grown by FIT_SLIP. G1 meshes with the
 // other finger's G1, a printed part: each gear's teeth are thinned by FIT_SLIP / cos 20 along the pitch

@@ -1999,6 +1999,11 @@ anything version 3 does not independently specify
   collar keeps a 1 mm wall round its recess. The Static Finger's seats are unchanged: once the EXT is
   bolted to the pinion, its collar and the pinion's hold both bearings against the shoulder between
   them.
+
+  **The claw's grip tubes on review** (user review, 2026-11-14; register #36): each finger's tube runs
+  from the tip's round over the whole arc and down the shank, almost to the housing, rather than over
+  the arc alone. Its lower groove moves to the shank with its end, and the claw's tubing grows to match
+  ([007.1 C-810](specs/007.1-Parts-Catalog.md#8-consumables-and-tooling)).
 - **Driver:** serviceability: a robot that is maintained has to come apart.
 - **Status:** `[TBD]` until every register row is fastened
   ([DC-22](specs/009-Design-Completion.md#fastened-joints)).

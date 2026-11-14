@@ -796,8 +796,9 @@ table, and its differences are in *italics*.
     M3 × 60 mm and M3 × 30 mm.*
 11. Cut a length of the claw's silicone grip tubing for each finger
     ([`grip_tube.scad`](../Hardware/Models/920-ParallelGripper/grip_tube.scad) owns its size and length),
-    and pull it on over the tip's round onto the arc until its end stands where the round begins, over
-    both of the arc's grooves, as step 48.
+    and pull it on over the tip's round, round the arc and down the shank, until its leading end is just
+    over the housing and its trailing end stands where the tip's round begins, over both of the finger's
+    grooves, as step 48.
 
 ## 008.12 Firmware Configuration and Calibration
 Config: [006-Firmware-and-Calibration.md](006-Firmware-and-Calibration.md). Required before first use on a
