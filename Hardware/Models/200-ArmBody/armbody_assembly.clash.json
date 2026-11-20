@@ -38,7 +38,10 @@
     {"id": "l2_collar",        "kind": "printed",  "side": "fixed"},
     {"id": "spacer_collar",    "kind": "printed",  "side": "fixed"},
     {"id": "collar_fasteners", "kind": "fastener", "side": "fixed"},
-    {"id": "keys",             "kind": "fastener", "side": "fixed"}
+    {"id": "keys",             "kind": "fastener", "side": "fixed"},
+    {"id": "reader",           "kind": "printed",  "side": "fixed"},
+    {"id": "reader_screws",    "kind": "fastener", "side": "fixed"},
+    {"id": "reader_nuts",      "kind": "fastener", "side": "fixed"}
   ],
   "engaged": [["circular_spline", "flexspline"], ["flexspline", "wave_gen"], ["grub_screw", "coupler_nut"], ["arm_body", "idler_plug"]],
   "exceptions": [

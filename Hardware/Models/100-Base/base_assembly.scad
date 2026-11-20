@@ -225,7 +225,8 @@ SHROUD_Z      = LONG_TOP_Z + PIVOT_HOLE_Z - shroud_screw_y("revised");   // the 
 SHROUD_STRAKE = [shroud_disk_r("revised") + shroud_plate_rabbet("revised")[1] - norm([STRAKE_R + STRAKE[1] / 2, STRAKE[0] / 2]),
                  SHROUD_Z + shroud_plate_rabbet("revised")[0] - LONG_TOP_Z - STRAKE_PROUD];
 assert(min(SHROUD_STRAKE) >= SHROUD_RUN - 1e-9, str("#821 B's underside comes within the running clearance of the Long's strakes: ", SHROUD_STRAKE));
-echo(shroud_strake_radial = SHROUD_STRAKE[0], shroud_strake_axial = SHROUD_STRAKE[1]);
+echo(shroud_strake_radial = SHROUD_STRAKE[0]);
+echo(shroud_strake_axial = SHROUD_STRAKE[1]);
 echo(shroud_slot_mid_z = SHROUD_Z + shroud_slot_mid_y());       // S1's mid-plane
 echo(disc_mid_z = LONG_TOP_Z + shroud_disc_h() / 2);
 

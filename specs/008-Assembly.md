@@ -188,13 +188,15 @@ and the band in [`300-005_MotorBand.scad`](../Hardware/Models/300-Pivot/300-005_
 3. Load the Main Pivot's M3 nuts, each slid in until it clicks past its trap's ribs: one into each of the
    4 side-slot traps under the J1 end's holes and the 4 under the J2 end's, from the drum's face; and one
    into each of the J1 drum's 4 strake-pinch traps, up from the base face. Then slide an M2 nut into each of
-   the 4 code-disk traps behind the +X body face until it clicks past the ribs, each from the face nearest
-   it: one down from the top face, one in from each side face, and one up from the body's underside.
+   the 4 code-disk traps behind the +X body face until it clicks past the ribs, each along its side slot
+   from the side face nearest it: two in from the +Y face and two from the −Y face.
 4. Press the two Motor End Caps — Base `#311-001` and Pivot `#312-001` — onto two 6810 bearings.
 5. Slide the two-sided Pivot Code Disk onto the Main Pivot, flat side facing away from the body, and turn
-   it until its four pegs stand over the M2 nuts from step 3; the pegs set its turn. Drive an M2 × 12 mm
-   socket head cap screw through each peg into its nut, then tighten the four in a cross pattern, the hub's
-   top and the pegs' tops down on the body face. To take the disk off, remove the four screws.
+   it until its four pegs stand over the M2 nuts from step 3; the pegs set its turn. Drive an M2 × 25 mm
+   countersunk screw ([C-642](007.1-Parts-Catalog.md#6-fasteners)) through each peg's countersink in the
+   disk's flat face into its nut, then tighten the four in a cross pattern until each head sits flush in its
+   countersink and the hub's and the pegs' tops are down on the body face. To take the disk off, remove
+   the four screws.
 6. Bolt each End Cap to its end of the Main Pivot, its notches over that end's strakes: 4 × M3 × 16 mm
    socket head cap screws up through the cap's counterbores into the nuts from step 3, tightened in a cross
    pattern. They clamp the 6810's inner race between the cap and the pivot's face. Orient the long-end
@@ -236,6 +238,22 @@ and the band in [`300-005_MotorBand.scad`](../Hardware/Models/300-Pivot/300-005_
     [009.1 § 3.1](009.1-Performance-Characterization-Protocol.md#test-31-mounting-face-to-j2-axis).
 18. Hang the Pivot Skirt `#100-003` from the Main Pivot: an M3 nut in each of the pivot's three lower side
     traps (180° and ±135°), and an M3 screw through each of the skirt's bosses into it.
+19. Fit J1's photointerrupter shroud `#821` on the Main Pivot's −Y face, in the gap between the Pivot
+    Skirt's round part and the J2 end. It reads the Base Code Disk, which must already be on the Base Long
+    (step 9b): the body straddles the disk's edge
+    ([`shroud_base.scad`](../Hardware/Models/800-Harness/shroud_base.scad), MOUNT, owns where both parts
+    stand).
+    a. Press an M3 nut into each of the pivot's two lower side traps on its −Y face.
+    b. Slide an M2 nut into each of the plate's (`#821` B) two side-slot traps from its rabbet's face, past
+       the ribs, until it seats.
+    c. Set the plate on the −Y face, rabbet down toward the Base Long, its counterbored holes over the
+       side holes, and drive an M3 × 8 mm socket-head screw through each into its nut with a 2.5 mm hex
+       key. The heads sit below the plate's top face, where the body covers them.
+    d. Press J1's four T-1 packages into the body's (`#821` A) two beam bores, one from each end of each
+       bore, lens toward the disk's slot and flat on the bore's flat.
+    e. Set the body on the plate, its slot over the disk's edge, and drive an M2 × 16 mm socket-head screw
+       down through each of its two holes into the plate's nuts with a 1.5 mm hex key, to snug. No nails.
+    To take the shroud off, back out the body's two screws, then the plate's; the nuts stay in their traps.
 
 **Service.** Each step above reverses. The J1 band's set screws are reached through the Base Long's
 windows: turn J1 until a screw faces a window. The J1 strake pinches are reached with the Pivot Skirt off
@@ -275,6 +293,20 @@ Parts: [007.5](007-Bill-of-Materials.md#0075-arm-body).
     ([004.1](004.1-Joints.md#arm-body-and-end-arm) row 13a owns the joint). No glue. To service, unscrew
     the plug past the clicks and draw it out from below; the spacers and the pulley then come out of the
     gap.
+11. Fit J2's reader cap `#822` B under the Arm Body's encoder flap, which is the reader's emitter side;
+    `#822` A is not printed. The Pivot Code Disk is on the Main Pivot ([008.4](#0084-main-pivot) step 5)
+    and runs in the reader's slot, between the flap and the cap
+    ([`822_PhotointerrupterShroudPivot_B.scad`](../Hardware/Models/800-Harness/822_PhotointerrupterShroudPivot_B.scad),
+    THE FLAP, owns the reader).
+    a. Press J2's two T-1 emitters into the flap's two seats from its top face, lens first, until each
+       flange seats, its flat on the seat's flat, and lead its legs out through the top face.
+    b. Press the two T-1 detectors into the cap's seats from its outer face the same way, and slide an M2
+       nut into each of its two side-slot traps from its outer edge, past the ribs, until it seats.
+    c. Slide the cap in radially under the flap, its tongue outside the disk's rim and its detector jaw
+       under the disk, until its screw holes stand under the flap's. Drive an M2 × 14 mm socket-head screw
+       down through each of the flap's two holes, the flap and the tongue into its nut with a 1.5 mm hex
+       key, to snug.
+    To take the cap off, back both screws out and slide it out radially; the disk stays in place.
 
 **Service.** The J2 Motor Band's set screws ([008.4](#0084-main-pivot) step 8) are reached through the Arm
 Body's windows.
@@ -354,7 +386,7 @@ wrist, which does not match `AxisCal` ([DC-12](009-Design-Completion.md#wrist-pu
     shaft; Black/Green/Yellow through the bottom and out the other side (only 3 fit per channel). Confirm the
     wires slide freely before continuing.
 15. Feed the shaft wires through the assembled Split Gear and slide it down to meet Diff Body B.
-16. Drill the 96 mm CF rod for its pins in the Rod Drill Jig
+16. Drill the 91 mm CF rod for its pins in the Rod Drill Jig
     ([007.2](007.2-Printed-Parts.md#tooling--rod-drill-jig)), with a Ø2.1 mm drill through each guide and
     the rod's near wall only. Push one end into the jig's four-guide bore until it bottoms and drill four
     holes: that is the axle's end. Push the other end into the three-guide bore until it bottoms and drill
@@ -456,7 +488,7 @@ wrist, which does not match `AxisCal` ([DC-12](009-Design-Completion.md#wrist-pu
 ## 008.7 End Arm Hub
 Parts: [007.7](007-Bill-of-Materials.md#0077-end-arm-hub). Nothing is bonded: the Axis Intersection halves
 are bolted face to face, every strake goes in dry and is trapped, and every captive nut stands in a trap
-([004.1](004.1-Joints.md) rows 10 and 14 to 17). Each part's header owns its screws and where they go.
+([004.1](004.1-Joints.md) rows 10, 14 to 17 and 18a). Each part's header owns its screws and where they go.
 Steps 1 to 6 build the Axis Intersection on the L2 tube's end; [008.1](#0081-tube-spans) step 5 then slides it
 to its span and clamps the collar.
 
@@ -501,7 +533,10 @@ to its span and clamps the collar.
 17. Offer the Cap to the hub's open end, its flat to the opening's, feeding the four rods up through the
     hub's rod holes, the pulley and the code disk. Add an M3 washer and a thin M3 nut on each rod at the code
     disk, and tighten them evenly until the Cap seats on the hub. The External Inner Pulley turns 1.90 mm
-    over each thin nut.
+    over each thin nut. Then fit the two corner bolts beside the L3 spigot: slide an M3 nut into each of the
+    two side slots in the hub's top plate from the hub's side faces, and drive an M3 × 40 mm socket-head
+    screw up through each of the Cap's two corner holes from its plain face into its nut with a 2.5 mm hex
+    key, tightening the two in turn ([004.1](004.1-Joints.md#links-l2-and-l3) row 18a).
 18. Press an MR128 into the External Inner Pulley's pocket from its hub face until it stops on the floor.
     Slide the pulley onto the tube, its slots over the strakes' ends, until it stops on the Internal Inner
     Pulley's journal. Its blind slots now trap the strakes against the Internal Inner Pulley's, with
@@ -630,11 +665,11 @@ link's place).
       the Mount's plates over the shaft hole, hub down, and feed the motor's shaft back up through the
       lower plate into its bore. Bolt the motor back as in 008.8 step 15.
 3. **The lower loop (550T)**, on the External Inner Pulley, directors A and C, D's idler and the motor on
-   column A's side. It cannot yet be fitted: its strand from C to D runs through the columns' belt slot,
-   which the posts beside C and D close, so a welded loop cannot be threaded into it
-   ([DC-3](009-Design-Completion.md#wrist-reduction-ratio)). Once that is settled, it goes on as the upper
-   does, past the External Outer Pulley onto the Inner's band, with A and C drawn out, D's pulley taken out
-   with its plug (008.5 step 10's service), and its motor out.
+   column A's side. It goes on as the upper does, past the External Outer Pulley onto the Inner's band,
+   with A and C drawn out, D's pulley taken out with its plug (008.5 step 10's service), and its motor out.
+   Its strand from C to D runs through the columns' belt slot, which is open outboard, so slip the strand
+   into the slot from its open side (+Y in the Arm Body's frame), without bending the loop, before C and D
+   go back ([`200-001_ArmBody.scad`](../Hardware/Models/200-ArmBody/200-001_ArmBody.scad) owns the slot).
 4. **Align the motor pulleys.** Slide each pulley along its shaft until its belt runs straight onto it
    from the director above it, B for the upper and A for the lower, then turn it until one set screw is
    over the shaft's flat, and tighten that screw, then the other.

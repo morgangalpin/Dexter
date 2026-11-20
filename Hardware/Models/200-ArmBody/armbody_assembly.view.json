@@ -14,7 +14,7 @@
       {"id": "spacer_collar", "name": "Spacer Tube Collar", "pn": "#200-008", "color": "#e3b060"},
       {"id": "collar_fasteners", "name": "Collar screws: 6 × M2 × 20 into the N2 nuts, 4 × M3 × 10 with nuts across the slits", "color": "#6f7782"},
       {"id": "reader", "name": "J2 reader cap, under the encoder flap", "pn": "#822 B", "color": "#3a3f44"},
-      {"id": "reader_screws", "name": "Reader screws, 2 × M2 × 12, down through the flap", "pn": "C-601", "color": "#6f7782"},
+      {"id": "reader_screws", "name": "Reader screws, 2 × M2 × 14, down through the flap", "pn": "C-643", "color": "#6f7782"},
       {"id": "reader_nuts", "name": "Reader nuts, 2 × M2, in the cap's side slots", "pn": "C-604", "color": "#8a929b"}]},
     {"name": "Turns on J2", "role": "the Pivot's side of the joint, on the two 6810s (50 × 65 × 7) in the Arm Body", "parts": [
       {"id": "j2_cap", "name": "Pivot Motor End Cap", "pn": "#312-001", "color": "#e0a458"},

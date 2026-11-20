@@ -108,8 +108,9 @@ J2 shoulder structure ([004](004-Mechanical-Architecture.md#main-pivot-j2-and-ar
 |---|---|---|---|---|
 | #300-001 | Main Pivot (printed body) | 3D print | 1 | |
 | #300-002 | Pivot Code Disk | 3D print | 1 | |
-| #641-001 | M2 × 12 mm bolts | Off the shelf | 4 | Pivot Code Disk to the Main Pivot ([008.4](008-Assembly.md#0084-main-pivot) step 5) |
-| #660-001 | M2 nuts | Off the shelf | 4 | In the Main Pivot's +X face, for the code disk's bolts |
+| — | M2 × 25 mm countersunk screws | Off the shelf | 4 | **Were M2 × 12 socket head.** Pivot Code Disk to the Main Pivot, heads flush in its flat face ([008.4](008-Assembly.md#0084-main-pivot) step 5; [C-642](007.1-Parts-Catalog.md#6-fasteners)) |
+| — | M2 × 16 mm socket head screws | Off the shelf | 2 | J1's shroud `#821`, body to plate, in place of its nails ([008.4](008-Assembly.md#0084-main-pivot) step 19; [C-602](007.1-Parts-Catalog.md#6-fasteners)) |
+| #660-001 | M2 nuts | Off the shelf | **6** | **Was 4.** 4 in the Main Pivot's +X face, for the code disk's screws; 2 in `#821`'s plate, for its body's screws |
 | #300-003 | 126 × 12.6 × 3.2 mm CF strake | Fabricate | 2 | Cut from [C-501](007.1-Parts-Catalog.md#c-501--carbon-fibre-strip-125--500) — .125″ × .500″ stock. Unchanged in length; the strakes set no link length. L1 is set by the base stack in [004 § Base mounting plate](004-Mechanical-Architecture.md#base-mounting-plate) |
 | #300-006 | 81 × 12.6 × 3.2 mm CF strake | Fabricate | 2 | Cut from [C-501](007.1-Parts-Catalog.md#c-501--carbon-fibre-strip-125--500) — .125″ × .500″ stock. The J1 strakes in the two slots that stop short of the J2 strakes ([008.4](008-Assembly.md#0084-main-pivot) step 1) |
 | #300-004 | 146 × 12.6 × 3.2 mm CF strake | Fabricate | 4 | Cut from [C-501](007.1-Parts-Catalog.md#c-501--carbon-fibre-strip-125--500) — .125″ × .500″ stock |
@@ -117,8 +118,8 @@ J2 shoulder structure ([004](004-Mechanical-Architecture.md#main-pivot-j2-and-ar
 | — | M3 × 16 mm socket head screws | Off the shelf | 8 | Four per Motor End Cap, into the Main Pivot ([C-620](007.1-Parts-Catalog.md#6-fasteners)) |
 | #642-006 | M3 × 4 mm set screw (grub, cup point) | Off the shelf | 8 | Four per Motor Band ([C-618](007.1-Parts-Catalog.md#6-fasteners)) |
 | #642-005 | M3 × 6 mm set screw (grub) | Off the shelf | 4 | The J1 drum's strake pinches ([C-606](007.1-Parts-Catalog.md#6-fasteners)) |
-| #642-004 | M3 × 8 mm socket head screws | Off the shelf | 3 | Pivot Skirt to the Main Pivot ([008.4](008-Assembly.md#0084-main-pivot) step 18; [C-607](007.1-Parts-Catalog.md#6-fasteners)) |
-| #660-002 | M3 nuts | Off the shelf | 25 | 5 in the side traps (3 for the Pivot Skirt), 8 for the End Cap screws, 8 in the Motor Bands, 4 for the J1 pinches |
+| #642-004 | M3 × 8 mm socket head screws | Off the shelf | **5** | **Was 3.** Pivot Skirt to the Main Pivot ×3 ([008.4](008-Assembly.md#0084-main-pivot) step 18), and J1's shroud `#821`'s plate to its −Y face ×2 (step 19) ([C-607](007.1-Parts-Catalog.md#6-fasteners)) |
+| #660-002 | M3 nuts | Off the shelf | 25 | 5 in the side traps (3 for the Pivot Skirt, 2 for `#821`'s plate), 8 for the End Cap screws, 8 in the Motor Bands, 4 for the J1 pinches |
 
 Also consumes the two motor assemblies from [007.3](#0073-harmonic-drive-motors), and the Base Long's 6810
 bearing and the Base Code Disk / Base Stator Holder from [007.2](#0072-base) — see
@@ -146,7 +147,8 @@ L2 span (J2→J3) plus belt-director sub-unit. The L2 tube length is specific to
 | #620-001 | MR85 bearing | Off the shelf | **2** | **Was 1.** One in each end of the Belt Director Pulley |
 | #620-002 | MR128 bearing | Off the shelf | 6 | |
 | #641-003 | M2 × 20 mm bolt | Off the shelf | **6** | Through the Tube Collars' flanges, 3 each ([C-603](007.1-Parts-Catalog.md#6-fasteners)) |
-| #660-001 | M2 nut | Off the shelf | **6** | In the Arm Body's N2 pockets, for the collars' flange bolts |
+| #660-001 | M2 nut | Off the shelf | **8** | **Was 6.** 6 in the Arm Body's N2 pockets, for the collars' flange bolts; 2 in J2's reader cap `#822` B, for its screws |
+| — | M2 × 14 mm socket head screws | Off the shelf | 2 | J2's reader cap `#822` B, down through the encoder flap ([008.5](008-Assembly.md#0085-arm-body) step 11; [C-643](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M3 × 10 mm bolts | Off the shelf | 4 | Two across each Tube Collar's slit ([C-609](007.1-Parts-Catalog.md#6-fasteners)) |
 | #660-002 | M3 nuts | Off the shelf | 4 | In the collars' far ears |
 
@@ -176,7 +178,7 @@ parts list realizes the previous version's differential, built as a working subs
 | #720-002 | Diff Gear Axle | 3D print | 1 | |
 | #720-003 | Diff End Pulley | 3D print | 1 | **80T GT2** per [004 § Wrist](004-Mechanical-Architecture.md#wrist-and-differential-j4j5) |
 | #720-004 | Diff Shaft Pulley | 3D print | 1 | **80T GT2** — the Diff Gear Shaft's input ([DC-12](009-Design-Completion.md#wrist-pulley-rework)) |
-| #720-006 | 96 × 8 × 6 mm CF rod | Fabricate | 1 | Drilled for its pins at assembly in the Rod Drill Jig ([008.6](008-Assembly.md#0086-differential) step 16) |
+| #720-006 | 91 × 8 × 6 mm CF rod | Fabricate | 1 | **Was 96.** Cut to the length that brings the Diff End Pulley's band onto the Internal Inner Pulley's ([DC-12](009-Design-Completion.md#wrist-pulley-rework)). Drilled for its pins at assembly in the Rod Drill Jig ([008.6](008-Assembly.md#0086-differential) step 16) |
 | #720-008 | Diff Shaft Cap | 3D print | 1 | Holds Body B on the Diff Gear Shaft ([004.1](004.1-Joints.md#differential-j4-j5) row 28a) |
 | #730-001 | Diff Body A | 3D print | 1 | Its spigot takes the L3 tube's far end and its two through-bolts ([004.1](004.1-Joints.md#links-l2-and-l3) row 21) |
 | #730-002 | Diff Body B | 3D print | 1 | |
@@ -246,8 +248,8 @@ specific to this version.
 | #642-006 | M3 × 4 mm set screws (cup point) | Off the shelf | 3 | The External Outer Pulley's three, on the stainless tube, turned through its windows ([C-618](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M3 × 10 mm bolts | Off the shelf | 2 | Across the L2 Elbow Collar's slit ([C-609](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M3 × 30 mm socket head screws | Off the shelf | 2 | The L3 tube's clamp at the hub, up through its brackets ([004.1](004.1-Joints.md#links-l2-and-l3) row 18, [C-625](007.1-Parts-Catalog.md#6-fasteners)) |
-| — | M3 × 40 mm socket head screws | Off the shelf | 4 | The halves' face bolts ([C-631](007.1-Parts-Catalog.md#6-fasteners)) |
-| #660-002 | M3 nuts | Off the shelf | **18** | 4 face bolts, 2 L2 Elbow Collar, 6 set screws, 4 tie rods in the Cap, and 2 in the hub's upper bracket for the L3 clamp |
+| — | M3 × 40 mm socket head screws | Off the shelf | **6** | **Was 4.** The halves' four face bolts, and the Cap's two corner bolts into the hub ([004.1](004.1-Joints.md#links-l2-and-l3) row 18a; [C-631](007.1-Parts-Catalog.md#6-fasteners)) |
+| #660-002 | M3 nuts | Off the shelf | **20** | **Was 18.** 4 face bolts, 2 L2 Elbow Collar, 6 set screws, 4 tie rods in the Cap, 2 in the hub's upper bracket for the L3 clamp, and 2 in the hub's top plate for the Cap's corner bolts |
 | — | M3 thin nuts | Off the shelf | 4 | The tie rods' nuts at the code disk ([C-624](007.1-Parts-Catalog.md#6-fasteners)) |
 | #670-002 | M3 washers | Off the shelf | 6 | **Was 8.** One under each tie rod's thin nut, and one under each L3 clamp bolt's head |
 
@@ -348,7 +350,6 @@ previous version's Motor Control PCB ([DC-7](009-Design-Completion.md#motor-cont
 | #652-005 | 6-pin connector | Off the shelf | 10 | |
 | #652-006 | EEIO connector | Off the shelf | 1 | |
 | #652-007 | Square pins | Off the shelf | 6 | |
-| #680-001 | 1" #19 finishing nail | Off the shelf | 7 | Opto-board alignment dowels |
 | #810-001/002 | 6-pin strain relief top / bottom | 3D print | as needed | |
 | #821–824 | Photointerrupter shrouds (base/pivot/end/angle); #825 withdrawn, J5's reader is in #730-004 | 3D print | per joint | |
 | #830-001/002 | Solder jigs (6-pin holder, LED rig) | 3D print | 2 / 1 | |
@@ -356,6 +357,10 @@ previous version's Motor Control PCB ([DC-7](009-Design-Completion.md#motor-cont
 | #840-002 | **Power inlet connector** | Off the shelf | 1 | KYCON `KPJX-PM-4S` snap-and-lock 4-pin panel receptacle ([C-715](007.1-Parts-Catalog.md#7-electronics-and-wiring)); mates the supply plug specified in [005 § Power](005-Electronics-and-Control.md#power) |
 | #650-001 | **Power Supply** | Off the shelf | 1 | **36 V DC, ≥ 4 A** desktop brick, MEAN WELL `GST160A36-R7B` ([C-103](007.1-Parts-Catalog.md#c-103--power-supply-36-v-dc)). Rating and substitution limits per [005 § Power](005-Electronics-and-Control.md#power) |
 | — | Mains line cord | Off the shelf | 1 | IEC C13 to local mains plug — the supply has a C14 inlet and ships without one ([C-718](007.1-Parts-Catalog.md#7-electronics-and-wiring)) |
+
+The seven `#680-001` #19 finishing nails that pinned the photointerrupter shrouds are **withdrawn**: every
+reader is held by screws, `#821`'s and `#822` B's counted in [007.4](#0074-main-pivot) and
+[007.5](#0075-arm-body), `#824`'s in [007.6](#0076-differential).
 
 ## 007.11 Tool Interface / Gripper
 2-axis roll + grip; cross-version compatible.
@@ -441,18 +446,20 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 
 | Part | Total | Catalog |
 |---|---|---|
-| M2 nuts | 75 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 nuts | 104 | [C-612](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 nuts | 79 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 nuts | 106 | [C-612](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 thin nuts | 9 | [C-624](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 washers | 18 | [C-605](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 8 mm bolts | 1 | [C-634](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 10 mm bolts | 2 | [C-639](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 washers | 14 | [C-613](007.1-Parts-Catalog.md#6-fasteners) |
-| M2 × 12 mm bolts | 6 | [C-601](007.1-Parts-Catalog.md#6-fasteners) |
-| M2 × 16 mm bolts | 22 | [C-602](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 × 12 mm bolts | 2 | [C-601](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 × 14 mm bolts | 2 | [C-643](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 × 16 mm bolts | 24 | [C-602](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 20 mm bolts | 23 | [C-603](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 25 mm bolts | 2 | [C-640](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 20 mm countersunk bolts | 4 | [C-622](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 × 25 mm countersunk screws | 4 | [C-642](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 4 mm socket-head screws | 6 | [C-641](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 4 mm set screws, flat point | 7 | [C-623](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 4 mm set screws, cup point | 3 | [C-627](007.1-Parts-Catalog.md#6-fasteners) |
@@ -463,18 +470,17 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | M3 × 5 mm set screws, cone point | 4 | [C-637](007.1-Parts-Catalog.md#6-fasteners) |
 | Fan screws, Ø5 × 10 mm self-tapping | 4 | [C-619](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 6 mm set screws | 10 | [C-606](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 × 8 mm bolts | 11 | [C-607](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 8 mm bolts | 13 | [C-607](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 10 mm bolts | 17 | [C-609](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 12 mm socket head screws | 34 | [C-610](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 16 mm bolts | 9 | [C-620](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 16 mm hex head screws, fully threaded | 2 | [C-636](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 20 mm bolts | 5 | [C-611](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 30 mm bolts | 2 | [C-625](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 × 40 mm bolts | 4 | [C-631](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 40 mm bolts | 6 | [C-631](007.1-Parts-Catalog.md#6-fasteners) |
 | M6 × 18 mm bolts | 8 | [C-616](007.1-Parts-Catalog.md#6-fasteners) |
 | M6 bolt + 2 washers + nut sets | 4 | [C-615](007.1-Parts-Catalog.md#6-fasteners) |
 | #6 washers | 13 | [C-614](007.1-Parts-Catalog.md#6-fasteners) |
-| 1" #19 finishing nail | 7 | [C-617](007.1-Parts-Catalog.md#6-fasteners) |
 | 6703 bearing (17 × 23 × 4) | 11 | [C-404](007.1-Parts-Catalog.md#4-bearings) |
 | 6705 bearing (25 × 32 × 4) | 1 | [C-403](007.1-Parts-Catalog.md#4-bearings) |
 | 6808 bearing (40 × 52 × 7) | 2 | [C-402](007.1-Parts-Catalog.md#4-bearings) |

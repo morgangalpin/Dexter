@@ -300,8 +300,8 @@ robot_assembly.scad,(all),51890,,20e655f9891d2aeb44b9ae4f732750160374d1cc27be3e5
 100-Base/120-001_BaseLong.scad,100-Base,15842,,cf14bc0959f8dedcb1873932d6dba82da49890847fdb6ccacd4ce05ac894487f
 100-Base/120-001_BaseLong.view.json,100-Base,3846,,a2c085fda3ea0b97604b4c2474620857096e53f88f52eb6a246d04a3923ee858
 100-Base/120-001_BaseLong_rib.scad,100-Base,6992,,322b28d661760f58bfd761a69cd4431ac778af8c5df56043cb21b842d5d69734
-100-Base/base_assembly.scad,100-Base,25005,,a4dbb14986730cc5cd0e2443a5120eecfe6e15cd132dea7b34c5134a66a69287
-100-Base/base_assembly.view.json,100-Base,14675,,b45f4c49dd0716b044b4c2e297353b5fb0efe0bc5076c530d7b193ad8f35ddf2
+100-Base/base_assembly.scad,100-Base,25011,,cc102fda3cce080ff6892c7ba93249509ef98d5040d8d2d7fd6700dc453e11c3
+100-Base/base_assembly.view.json,100-Base,14705,,683f44c4acbf793bf036dcdfa32c4d636544bf223c44c5018e30e76b34b12ecb
 100-Base/base_dodecagon.scad,100-Base,1378,,853ab189edb81c56d952fb75ad4049f387dd36d80f4a413bdbc9dc0ebbe19410
 100-Base/window_round.scad,100-Base,6522,,3558faba4a84fc50769537f7ce203fe24c43666b980a93486cf9d904d1983610
 100-Base/base_assembly.clash.json,100-Base,4735,,8b42b3f3fd92fbc0b6225714ee06abee4c3ec506ab08b5bb715d9181c8a17b87
@@ -319,9 +319,9 @@ Reference/meshes/300-Pivot/311-001_MotorEndCapBase.stl,Reference,320884,binary/6
 end_cap_channel.scad,(all),15738,,108ac04072e9ae6fb6e77a7a2625c7179722e5c3f428dd68675ce3c2715a3b92
 c101_motor.scad,(all),1786,,613573e2ad9f20e7264acfaba5a58eb225217ca86f21c7bdb0b6a9e6d6fb57b6
 200-ArmBody/200-002_PivotStatorHolder.view.json,200-ArmBody,2724,,2e9bf2479442959c5a5ff2b366c8887d1755d4a42bffc70d00888547c6f9c5b5
-200-ArmBody/armbody_assembly.clash.json,200-ArmBody,7025,,59cfe74502895523524c4c4e26d0e565cc780b438ce55bfe1f6d90fea880b3b3
+200-ArmBody/armbody_assembly.clash.json,200-ArmBody,7232,,bd98ace1ebaf7c7abeb84529420cc136df7100ebd2a7c424c337dee050f7f35f
 200-ArmBody/armbody_assembly.scad,200-ArmBody,24405,,e86ace09ee1c392602e168c93c43c07684ec97cee919f8a345d9e7c29a8fa1a2
-200-ArmBody/armbody_assembly.view.json,200-ArmBody,7640,,29697cf3789a5e5ac12f6d3d20c6066ecaa099476ce369e07fadc8d27f65ff41
+200-ArmBody/armbody_assembly.view.json,200-ArmBody,7640,,a936f62d654b9df8ac4763a491db8c4468f981c4322b953d3cad10678d0a4ac6
 assembly-clash.rs,(all),11345,,0ded8ae4bbf14e77e503ced0f927588fe4b196ad8527ee86ebae8c33fafff760
 manifest.rs,(all),10346,,cb6aff5c9c2fd2b3c30be32b2b4390c89a84645913b9a00c9429ac348c6145c9
 render-check/src/cli.rs,(all),3818,,1f3bc853fb2dfcbc1793c598ca5c5366fee3ba17184c3db760652da333b56826
@@ -355,7 +355,7 @@ Reference/onshape-v1/README.md,Reference,6693,,cdc48d0c6dfaf3af78f191a79ad7a6e33
 300-Pivot/312-001_MotorEndCapPivot.view.json,300-Pivot,2295,,bab37a338a81e48d5cdd19155b31616717f072ea9afc05bff92e17acb9a9f659
 300-Pivot/pivot_assembly.clash.json,300-Pivot,3445,,75a0581b22007f2ffcaa48e76a79f225079e16c3ddeabbc3ae7f748d04c19305
 300-Pivot/pivot_assembly.scad,300-Pivot,10249,,69bb546ab6cb6a48ad9da1e8d4db67d94f887831a30f027f8e0c291906748941
-300-Pivot/pivot_assembly.view.json,300-Pivot,5008,,a6cb2b29912b11f9aea9dc146864da6ab3f1b91845d9cab19c9b61f34a133c51
+300-Pivot/pivot_assembly.view.json,300-Pivot,5023,,cc7d1ad789087dbbdfefda0a82529ff172eb63bce580b2019642b8f9fe43497e
 Reference/meshes/300-Pivot/300-002_PivotCodeDisk.stl,Reference,718784,binary/14374,0d955ff1545827ee67421ee9f420ee68d2220c589167cdf3f3b0dfcb260b9970
 Reference/meshes/300-Pivot/312-001_MotorEndCapPivot.stl,Reference,338584,binary/6770,a908b5d58994eae53ebae4b3625f18049addea5ab1a3c3d72e8e646418a8ecd4
 950-Tooling/830-001_SolderJig6PinHolder.scad,950-Tooling,3236,,eec5d4cfe59b8420d169bf96fda9a77d5f2ef2c977b80c312174d7fac5989d59
@@ -601,5 +601,5 @@ tour.rs,(all),48545,,c256a960e28976e3f4b2a2712d7093909aed9d3422e247b469cf23b5c6a
 800-Harness/harness_assembly.clash.json,800-Harness,4324,,e898f844cc9dcf9143d2d9a7c6b15560ad092d0f1b4f6f4ba3953f654d226b6e
 800-Harness/harness_assembly.scad,800-Harness,11289,,4fc1c14b48d6c94223530b5a206fecb6b0333a84c48f0be6d467fcfeb58438ba
 800-Harness/harness_assembly.view.json,800-Harness,3135,,166e09867096825cce15d89a20dc0a1ffead5b646cc0ecc8d566441333ce1558
-800-Harness/photo_reader.scad,800-Harness,17277,,47e1769d65fcb9bd977747bcd49c1bca5faf96309a762759b5ed667813f62115
+800-Harness/photo_reader.scad,800-Harness,17656,,d528d3ee2613c4c5c1b279f1cd76e7ad65627a12e64dfb72894517414c8c2498
 encoder_tracks.scad,(all),2945,,0b25dcd569dae7dbd150c07b050eaf3e258178a9c9905aa1ac830ea4f029c0e4

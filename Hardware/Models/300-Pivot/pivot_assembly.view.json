@@ -6,7 +6,7 @@
     {"name": "Main Pivot", "role": "J1's turning body", "parts": [
       {"id": "pivot", "name": "Main Pivot, revised", "pn": "#300-001", "color": "#d4ad6b"},
       {"id": "code_disk", "name": "Pivot Code Disk", "pn": "#300-002", "color": "#2f6db5"},
-      {"id": "disk_screws", "name": "Code disk screws, 4 × M2 × 25 countersunk, flush in its flat face, through its pegs", "color": "#6f7782"},
+      {"id": "disk_screws", "name": "Code disk screws, 4 × M2 × 25 countersunk, flush in its flat face, through its pegs", "pn": "C-642", "color": "#6f7782"},
       {"id": "disk_nuts", "name": "Code disk screws' M2 nuts, in the pivot's traps", "pn": "C-604", "color": "#8a929b"}]},
     {"name": "J1 end", "role": "the Base's drive hangs below the pivot", "parts": [
       {"id": "j1_cap", "name": "Base Motor End Cap", "pn": "#311-001", "color": "#e0a458"},

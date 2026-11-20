@@ -36,7 +36,8 @@
 //     screws        M2, at the tongue's middle radius, one radially outside each beam. "into_cap": in
 //                   from the host's far face, through the host and the tongue, into an M2 nut in a
 //                   ribbed side-slot trap in B, its slot running out through B's outer edge; "into_host":
-//                   in from B's outer face into a nut trapped in the host
+//                   in from B's outer face into a nut trapped in the host. Each is the shortest
+//                   stocked length that reaches READER_THREAD_PAST pitches past its nut's far face
 //     B's outline   the annular sector that holds the seats, the screws and their traps with
 //                   JOINT_MIN_WALL round each, its edges rounded READER_ROUND
 //
@@ -69,7 +70,8 @@ READER_T1        = [4.100, 1.000, 4.000, 1.500];   // the T-1: body's run from t
 READER_T1_RECESS = 0.300;              // the package's tip short of the slot face (emitter) or of the
                                        // aperture (detector), for its length's tolerance
 READER_SCREW     = "M2";
-READER_SCREW_LS  = [4, 5, 6, 8, 10, 12, 16, 20, 25];   // the M2 socket-head lengths stocked
+READER_SCREW_LS  = [4, 5, 6, 8, 10, 12, 14, 16, 20, 25];   // the M2 socket-head lengths stocked
+READER_THREAD_PAST = 1;                // the least whole threads a screw runs past its nut's far face
 READER_NUT_FLOOR = 1.500;              // a trap's floor to the slot face (B) or the host's slot face
 READER_ROUND     = 1.000;              // B's outline's corners
 
@@ -130,8 +132,9 @@ function reader_screw_reach(s) = reader_get(s, "hold") == "into_cap"
 function reader_b_half(s) = reader_beta(s) / 2 + max(
     asin((READER_T1[2] / 2 + JOINT_MIN_WALL) / reader_r(s)),
     asin((reader_screw_reach(s) + JOINT_MIN_WALL) / reader_screw_r(s)));
-// The screw: [size, length], the shortest stocked length that runs through its nut.
-function reader_screw_need(s) = let(n = fastener_nut_h(READER_SCREW))
+// The screw: [size, length], the shortest stocked length that runs READER_THREAD_PAST pitches past its
+// nut's far face: the clamped stack under its head, the nut, and that thread.
+function reader_screw_need(s) = let(n = fastener_nut_h(READER_SCREW) + READER_THREAD_PAST * fastener_pitch(READER_SCREW))
     reader_get(s, "hold") == "into_cap"
         ? reader_get(s, "host_t") + reader_slot_h(s) + READER_NUT_FLOOR + n
         : reader_b_t(s) + reader_slot_h(s) + READER_NUT_FLOOR + n;
