@@ -91,6 +91,8 @@ include <external_pulley.scad>
 R_CUT      = 26.0;
 RIM_LOWER  = [[1.090, 22.5], [1.090, 23.0], [0.090, 24.0]];
 RIM_UPPER  = [[0.103, 30.5], [1.103, 31.5], [1.103, 32.0]];
+function ext_outer_band() = [RIM_LOWER[2][1], RIM_UPPER[0][1]];   // the teeth between the rims, for the robot's belts
+function ext_pulley_teeth() = EXT_TEETH;   // both External Pulleys'
 
 BORE_D     = 8.000;                    // B1
 TUBE_D     = 8.000;

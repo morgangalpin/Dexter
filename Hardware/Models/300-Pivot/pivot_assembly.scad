@@ -58,7 +58,7 @@ CABLE_YZ     = [-9.350, 45.016];         // #300-001 H2, where it opens in the e
 CAP_LAND     = cap_land();               // #311-001 and #312-001: the 6810's journal, up to the top face
 CAP_TOP      = CAP_LAND[1];
 CAP_SEAT     = cap_seat("revised");      // the motor's rear; the revised seat stands the press clearance above it
-HUB_HEIGHT   = 6.200;                    // #300-002 H1: the hub's top above the flat face
+HUB_HEIGHT   = ph_disk()[2];             // #300-002 H1: the hub's top above the flat face
 B6810        = [50, 65, 7];
 B6810_FN     = 360;                      // facets: at 96 the Ø50 bore's chords stand inside the circle,
                                          // more than the clash check's facet slack
@@ -162,6 +162,12 @@ module draw(p) {
   if (p == "j1_pinch_nuts")   color("#8a929b") pinch_nuts();
   for (b = BEARINGS, r = RACES) if (p == str(b, "_", r)) color("#dcdcdc") bearing_in(b, r);
 }
+
+// For ../robot_assembly.scad, which sees this file's modules and functions but not its variables.
+function pivot_parts() = PARTS;
+function pivot_j2_z() = J2_Z;   // the J2 axis above the pivot's base face
+function pivot_j2_end_x() = J2_END_X;   // the J2 drum's end face, which the J2 cap's top face meets
+module pivot_draw(p) draw(p);
 
 for (p = PARTS) if (part == "all" || part == p) draw(p);
 for (p = RACE_PARTS) if (part == p) draw(p);

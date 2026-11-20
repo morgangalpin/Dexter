@@ -9,10 +9,10 @@
       {"id": "roll_bearings", "name": "Bearings: the two 6703s, in the Roll Body's seats", "pn": "6703", "color": "#dcdcdc"},
       {"id": "roll_servo", "name": "Roll XL-320's case, its front face on the Roll Body's bosses", "pn": "C-102", "color": "#3c4250"},
       {"id": "roll_horn", "name": "Roll XL-320's horn, on the Roll Driver's drive bosses", "pn": "C-102", "color": "#9aa3ad"},
-      {"id": "roll_fasteners", "name": "Countersunk M2 × 20 bolts on the roll bolt circle, into nuts in the Span Mount's hex traps", "pn": "M2 × 20 countersunk (ISO 14581), M2 nut", "color": "#8a8f94"},
       {"id": "rb_fasteners", "name": "M2 × 20 bolts through the Roll Body and the roll XL-320's tab, into nuts", "pn": "M2 × 20, M2 nut", "color": "#8a8f94"}]},
     {"name": "Span", "role": "the gripper's mount, bolted to the Roll Driver's end, and the span XL-320 on it", "parts": [
       {"id": "span_mount", "name": "Span Mount, revised", "pn": "#912-001", "color": "#e0a458"},
+      {"id": "roll_fasteners", "name": "Countersunk M2 × 20 bolts on the roll bolt circle, into nuts in the Span Mount's hex traps", "pn": "M2 × 20 countersunk (ISO 14581), M2 nut", "color": "#8a8f94"},
       {"id": "strake", "name": "Strake, in the Span Mount's slot", "pn": "C-502", "color": "#303030"},
       {"id": "strake_pad", "name": "Strake Pad, in the Span Mount's pinch pocket", "pn": "#912-004", "color": "#d99a45"},
       {"id": "pinch_fasteners", "name": "M2 × 4 set screw and M2 nut of the strake's pinch", "pn": "M2 × 4 set screw (DIN 913), M2 nut", "color": "#8a8f94"},

@@ -46,6 +46,14 @@
 // In previous the fan's frame bears on the taper and the 38 lip. Revised has
 // neither: it bears on the pads alone.
 //
+// Revised's plate is two constant sections (profile per layer): below the
+// seat's top the plate less the seat, holes and nothing else; above it the
+// plate with the pads in its section, less the diamond and the F1 holes, with
+// the lower layer lapped up into it. Pads extruded on their own and united to
+// the plate shared its top face and the seat's walls, and the union left
+// slivers along the +X corners that `scadmesh pinch` reports as 31 unpaired
+// edges at z 7.0.
+//
 // FAN SCREWS, revised only. The fan's four Ø4.3 holes lie on a 32 mm square
 // (C-716), inside the 38 lip, so the reference has no material over them and
 // glues the fan. Revised runs the seat's square up through the top face and
@@ -130,10 +138,22 @@ module bosses_2d() for (b = BOSSES) boss_2d(b);
 module fan_holes(cfg)
     for (p = fan_holes_at()) translate(p) circle(d = fit_bore(FAN_SCREW[0], slip(cfg)), $fn = 48);
 
+module seat_2d(cfg) aperture(SEAT[0] + 2 * press(cfg), SEAT[1]);
+
+module diamond_2d() translate(CENTRE) rotate(45) square(2 * PAD_EDGE, center = true);
+
 // The four corner pads: the seat's square less the diamond inside PAD_EDGE.
 module pads_2d(cfg) difference() {
-    aperture(SEAT[0] + 2 * press(cfg), SEAT[1]);
-    translate(CENTRE) rotate(45) square(2 * PAD_EDGE, center = true);
+    seat_2d(cfg);
+    diamond_2d();
+    fan_holes(cfg);
+}
+
+// Revised's plate above the seat's top: the plate with the pads in its section.
+module pad_layer_2d(cfg) difference() {
+    plate_outline();
+    holes();
+    intersection() { seat_2d(cfg); diamond_2d(); }
     fan_holes(cfg);
 }
 
@@ -141,18 +161,14 @@ module pads_2d(cfg) difference() {
 module slab(z, h) translate([0, 0, z]) linear_extrude(h) children();
 
 // The aperture's cutters: the seat run, the taper, and the lip, each pushed
-// past the faces it opens. Revised runs the seat through the top face instead.
+// past the faces it opens. Previous only: revised's plate is drawn by layers.
 module aperture_cut(cfg) {
-    seat = SEAT[0] + 2 * press(cfg);
-    seat_top = cfg == "revised" ? PLATE_Z[1] + 1 : SEAT_TOP;
-    slab(PLATE_Z[0] - 1, seat_top - PLATE_Z[0] + 1) aperture(seat, SEAT[1]);
-    if (cfg != "revised") {
-        hull() {
-            slab(SEAT_TOP - LAP, LAP) aperture(SEAT[0], SEAT[1]);
-            slab(LIP_FOOT, LAP) aperture(LIP[0], LIP[1]);
-        }
-        slab(LIP_FOOT - LAP, PLATE_Z[1] - LIP_FOOT + 1) aperture(LIP[0], LIP[1]);
+    slab(PLATE_Z[0] - 1, SEAT_TOP - PLATE_Z[0] + 1) seat_2d(cfg);
+    hull() {
+        slab(SEAT_TOP - LAP, LAP) aperture(SEAT[0], SEAT[1]);
+        slab(LIP_FOOT, LAP) aperture(LIP[0], LIP[1]);
     }
+    slab(LIP_FOOT - LAP, PLATE_Z[1] - LIP_FOOT + 1) aperture(LIP[0], LIP[1]);
 }
 
 module plate_body() slab(PLATE_Z[0], PLATE_Z[1] - PLATE_Z[0]) difference() { plate_outline(); holes(); }
@@ -172,24 +188,38 @@ module countersinks(cfg) {
             cylinder(d1 = hole, d2 = sink_d(cfg) + 2, h = depth + 1, $fn = 48);
 }
 
-module pads(cfg) difference() {
-    slab(SEAT_TOP, PLATE_Z[1] - SEAT_TOP) pads_2d(cfg);
+// Revised's plate, as two layers, the lower lapped up into the upper, whose
+// section holds it.
+module revised_plate(cfg) difference() {
+    union() {
+        slab(PLATE_Z[0], SEAT_TOP + LAP - PLATE_Z[0]) plate_2d(cfg, SEAT[0] + 2 * press(cfg), SEAT[1]);
+        slab(SEAT_TOP, PLATE_Z[1] - SEAT_TOP) pad_layer_2d(cfg);
+    }
     countersinks(cfg);
 }
 
-// The bought parts, in place: the fan's face on the seat's top, and each
-// screw's head sunk until its cone meets the countersink's.
-module fan_in_place() translate([CENTRE.x, CENTRE.y, SEAT_TOP - FAN_DEPTH]) c716_fan();
+// The bought parts, in place: the fan's outlet face (its struts) on the
+// seat's top, toward the bosses, so that it blows through the aperture onto
+// the board (specs/008.10 step 5); and each screw's head sunk until its cone
+// meets the countersink's.
+module fan_in_place() translate([CENTRE.x, CENTRE.y, SEAT_TOP]) rotate([180, 0, 0]) c716_fan();
 
 module screws_in_place(cfg)
     for (p = fan_holes_at())
         translate([p.x, p.y, PLATE_Z[1] - (sink_d(cfg) - FAN_SCREW[2]) / 2]) c619_screw();
 
+// For an assembly that places the bracket (harness_assembly.scad): the H1
+// holes' centres, the bosses' top, which stands on the board, and the H1
+// holes' far end, the plate's underside, which a screw's tip must stop short of.
+function fan_bracket_holes() = [for (b = BOSSES) [b[0], BOSS_Y]];
+function fan_bracket_boss_top() = BOSS_TOP;
+function fan_bracket_hole_end() = PLATE_Z[0];
+
 module fan_bracket(cfg = config)
     union() {
-        difference() { plate_body(); aperture_cut(cfg); }
+        if (cfg == "revised") revised_plate(cfg);
+        else difference() { plate_body(); aperture_cut(cfg); }
         bosses();
-        if (cfg == "revised") pads(cfg);
     }
 
 if (layer == "plate") plate_2d(config, SEAT[0] + 2 * press(config), SEAT[1]);

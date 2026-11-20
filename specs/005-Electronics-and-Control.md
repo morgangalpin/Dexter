@@ -67,7 +67,7 @@ internal control, commanded over the tool interface serial bus. *Source: wiki `H
 |---|---|---|
 | **Motor Control PCB** | Stepper drivers, power distribution, opto/tool connectors, FPGA carrier interface | `Hardware/Motor PCB/` gerbers and BOM; schematic `Hardware/09011-00135-A.PDF` |
 | **MicroZed FPGA/SoC** | Xilinx Zynq module: FPGA fabric (joint servo, gateware) + ARM core (DexRun, Linux) | [C-701](007.1-Parts-Catalog.md#7-electronics-and-wiring) for the exact module part number |
-| **Optical boards (×5)** | LED + phototransistor opto pickups, one per joint encoder | `Hardware/Opto/` gerbers/BOM |
+| **Optical boards (×5)** | LED + phototransistor opto pickups, one per joint encoder | Schematic and BOM in `Hardware/Opto/`; gerbers per [C-703](007.1-Parts-Catalog.md#7-electronics-and-wiring) |
 
 - **Motor Control PCB.** No Motor Control PCB design of this version's own exists; the
   previous version's "green" board is reused (`09051-00135-A`, the revision carrying the D3/D4 power fix).

@@ -58,6 +58,7 @@ $fn = 180;
 epsilon = 0.01;
 
 TEETH    = 26;
+function idler_teeth() = TEETH;   // for the robot's belts
 TIP_D    = 16.053;
 FLANGE_D = 17.313;
 BORE_D   = 8.000;

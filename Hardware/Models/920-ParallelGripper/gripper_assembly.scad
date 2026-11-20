@@ -149,5 +149,9 @@ echo(spline_past_b1 = c102_spline()[3] - SPLINE_IN_B1);    // beyond B1's end, i
 echo(m3_end_past_nut = (PINION_Y + M3_NUT_TOP - M3_NUT_H) - (EXT_Y + M3_BOLT[1] - M3_BOLT[0]));   // its far face
 echo(closed_on_tubes = 2 * grip_tube_wall(grip_tube_parallel()));
 
+// For ../robot_assembly.scad, which sees this file's modules and functions but not its variables.
+function gripper_parts() = PARTS;
+module gripper_draw(p) draw(p);
+
 for (p = PARTS) if (part == "all" || part == p) draw(p);
 for (p = RACE_PARTS) if (part == p) draw(p);

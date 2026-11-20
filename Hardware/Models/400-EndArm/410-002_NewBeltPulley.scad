@@ -1,13 +1,15 @@
 // #410-002 New Belt Pulley — parametric source.
 // The inner channel's stage-1 driven pulley at the elbow: twin 100T GT2 bands
-// on a hub that turns in the two Axis Intersection Halves' 6807s (008.7 steps
-// 1-5). Three 6703s in its bore carry the Internal Inner Pulley's tube (step
-// 7), and its four pegs locate the End Arm Hub's four back holes (step 8).
+// on a hub that turns in the two Axis Intersection Halves' J3 bearings (THE
+// BEARINGS; 008.7 steps 1-5). Three 6703s in its bore carry the Internal Inner
+// Pulley's tube (step 7), and its four pegs locate the End Arm Hub's four back
+// holes (step 8).
 //
 //   config = "previous" — a faithful recreation of the reference mesh
 //                         (../Reference/meshes/400-EndArm/), in that mesh's
 //                         frame.
-//   config = "revised"  — the same part with its print fits drawn (FITS).
+//   config = "revised"  — the same part with its print fits drawn (FITS), on
+//                         6808s (THE BEARINGS).
 //
 // FRAME. The axis is +Z through the origin, the lower journal's end at z -9
 // and the pegged face at z 38. The rod holes are on the axes and the windows
@@ -15,9 +17,10 @@
 //
 // CONSTRUCTION. A region split (the mesh-to-scad ladder's rung 8) into two
 // turned bodies that meet on the shoulders' cylinder, r 19.5:
-//   1. the hub, a revolved profile (rung 3) inside r 19.5: the two 6807
+//   1. the hub, a revolved profile (rung 3) inside r 19.5: the two
 //      journals and shoulders, the bore with its 6703 pockets and their R1
-//      edges, less the four rod holes (rung 2, patterned);
+//      edges, less the four rod holes (rung 2, patterned); in revised the
+//      journals and the shoulders stand outside r 19.5 (THE BEARINGS);
 //   2. the web, a revolved profile outside r 19.5 (lapped into the hub): the
 //      three flanges and the bands' core, with two 100T tooth rings of
 //      ../gt2_pulley.scad (rung 7), less the four windows, each one 2D outline
@@ -42,8 +45,11 @@
 // which labels each one on the mesh:
 //
 //     ID  feature                     value
-//     J1  6807 journals               Ø35.000, z -9 .. -2 and 28 .. 38
+//     J1  journals                    Ø35.000, the 6807's bore, z -9 .. -2 and
+//                                     28 .. 38 (revised, the 6808's: THE
+//                                     BEARINGS)
 //     J2  shoulders                   Ø39.000, z -2 .. 0.5 and 25.5 .. 28
+//                                     (revised, the 6808's land)
 //     F1  flanges, 3                  Ø64.000, z 0.5 .. 2.0, 11.5 .. 14.5 and
 //                                     24.0 .. 25.5; each 0.4 x 45 deg chamfered
 //                                     on the face toward a band
@@ -54,7 +60,8 @@
 //     B1  bore                        Ø21.000
 //     B2  6703 pockets                Ø23.000, z -9 .. -3.5 and 29.5 .. 38; the
 //                                     bore's edge into each floor R1
-//     H1  rod holes, 4 on the axes    Ø3.000 at r 15.250, through
+//     H1  rod holes, 4 on the axes    Ø3.000 at r 15.250, through (revised,
+//                                     at the End Arm Hub's rod_r(): THE RODS)
 //     W1  windows, 4 on the diagonals r 19.5 .. 28.28, through the web; each
 //                                     end's inner flank R5.0 and outer R4.91,
 //                                     their centres 28.4 and 28.0 deg off the
@@ -65,19 +72,36 @@
 //
 // FITS (../print_fit.scad), revised only:
 //
-//     J1, in the 6807's 35 mm bore              press
+//     J1, in the J3 bearing's bore              press
 //     B2, on the 6703's Ø23 OD                  press
 //     H1, on the M3 all-thread                  slip
 //     P1, in the End Arm Hub's back holes       slip (two printed parts)
-//     J2, each face on a 6807's inner race      run: the face ends FIT_RUN
-//                                               inside the race's land and is
+//     J2, each face on a J3 bearing's inner     run: the face ends FIT_RUN
+//         race                                  inside the race's land and is
 //                                               rebated FIT_RUN deep outside
 //                                               that, so it turns clear of the
 //                                               shield's edge (the reference's
 //                                               Ø39 reaches the land's edge)
+//
+// THE BEARINGS. J3 turns in two bearings, one in each Axis Intersection
+// Half: 6807s (35 x 47 x 7) in the reference, 6808s (40 x 52 x 7; 007.1
+// C-402) in revised. This file owns them (j3_bearing()); the halves, the shim
+// (#410-007), the code disk and endarm_assembly.scad take them from here. The
+// 6808's larger bore makes room inside the journals for the four rods (THE
+// RODS). Revised, J1 is the 6808's bore and each J2 runs out to its inner
+// race's land, r 22; between the shoulders the hub keeps the reference's
+// r 19.5, on which the web and its windows stand, so each shoulder closes
+// the windows' inner 2.5 at that end.
+//
+// THE RODS. The four M3 all-thread rods pass through the whole hub at the End
+// Arm Hub's rod_r() (420-001 § THE RODS), and so through both journals, inside
+// the bearings' bores. H1 is at slip all the way, and every wall round it is
+// asserted at JOINT_MIN_WALL or more: the journal's skin outside it, B2 inside
+// it and the J2 rebates outside it.
 
 include <../gt2_pulley.scad>
-include <../print_fit.scad>
+include <../joints.scad>       // JOINT_MIN_WALL; it includes print_fit.scad
+use <420-001_EndArmHub.scad>   // the rods' radius (THE RODS)
 
 /* [Configuration] */
 // Parameter set: revised (the default) or previous (reference)
@@ -92,16 +116,20 @@ epsilon = 0.01;
 TEETH      = 100;                          // T1
 TIP_D      = 63.144;                       // T1, measured
 BANDS      = [[2.000, 11.500], [14.500, 24.000]];   // T1: z spans
+function new_belt_pulley_teeth() = TEETH;   // for the robot's belts
+function new_belt_pulley_bands() = BANDS;
 ROOT_CLEAR = 0.1;                          // the web's core stops this far inside the grooves
 FLANGE     = [32.000, 0.400];              // F1: radius, chamfer
 FLANGES    = [[0.500, 2.000], [11.500, 14.500], [24.000, 25.500]];   // F1: z spans
+function new_belt_pulley_flange_r() = FLANGE[0];   // for the J3 belts' links (../robot_assembly.scad)
 JOURNAL    = [35.000, -9.000, -2.000, 28.000, 38.000];   // J1: Ø, lower span, upper span
 SHOULDER   = [39.000, 0.500, 25.500];      // J2: Ø; the web spans z 0.5 .. 25.5 between them
 BORE       = [21.000, 23.000, -3.500, 29.500, 1.000];
                                            // B1, B2: bore Ø, pocket Ø, lower floor z,
                                            //         upper floor z, edge round
-HOLE       = [15.250, 3.000];              // H1: centre radius, diameter
-WINDOW     = [28.280, 5.000, 28.400, 4.910, 28.000, 4.050];
+HOLE_D     = 3.000;                        // H1's diameter; its centre radius is the End Arm Hub's
+                                           //     rod_r()
+WINDOW    = [28.280, 5.000, 28.400, 4.910, 28.000, 4.050];
                                            // W1: outer r; inner flank R, its angle off
                                            //     the middle; outer flank R, its angle;
                                            //     tip R
@@ -110,27 +138,48 @@ END_TRIM   = [[0.11, 0.11], [0.11, 0], [0, 0], [0, 0]];
                                            //     in, in deg, from 45 deg + 90 deg k
 PEG        = [14.500, 5.000, 41.750];      // P1: centre radius, diameter, top z
 LAP        = 0.005;                        // the web's lap into the hub
-BEARING    = [35.000, 23.000];             // 6807 ID, 6703 OD
-LAND_D     = 39.000;                       // the 6807's inner race land, d + (D - d) / 3
-                                           // (endarm_assembly.scad draws its races so)
+J3_BEARINGS = [[35.000, 47.000, 7.000, 0.300],   // THE BEARINGS: d, D, B, the corner chamfer r_s min; the
+               [40.000, 52.000, 7.000, 0.300]];  //     6807 (previous) and the 6808 (revised; 007.1 C-402)
+B6703_OD   = 23.000;
 M3_D       = 3.000;
 PEG_HOLE_D = 5.000;                        // the End Arm Hub's back holes, as drawn
 
+// THE BEARINGS in configuration cfg, and their races' lands, d + (D - d) / 3 and D - (D - d) / 3, where the
+// parts that seat on one race keep their rebates (endarm_assembly.scad draws the races so). Each takes cfg
+// because a file that `use`s this one does not set this file's `config`: each passes its own.
+function j3_bearing(cfg)     = J3_BEARINGS[cfg == "revised" ? 1 : 0];
+function j3_inner_land(cfg)  = let(b = j3_bearing(cfg)) b[0] + (b[1] - b[0]) / 3;
+function j3_outer_land(cfg)  = let(b = j3_bearing(cfg)) b[1] - (b[1] - b[0]) / 3;
+
 FITS = fit_clearances(config);
-function rebate_r() = LAND_D / 2 - FITS[2];   // J2's face ends here
-function journal_d() = min(JOURNAL[0], fit_pin(BEARING[0], FITS[1]));
-function pocket_d()  = max(BORE[1], fit_bore(BEARING[1], FITS[1]));
-function hole_d()    = max(HOLE[1], fit_bore(M3_D, FITS[0]));
+function rebate_r()   = j3_inner_land(config) / 2 - FITS[2];   // J2's face ends here
+function journal_d()  = config == "revised" ? fit_pin(j3_bearing(config)[0], FITS[1]) : JOURNAL[0];
+function shoulder_d() = max(SHOULDER[0], j3_inner_land(config));   // J2, out to the land
+function pocket_d()   = max(BORE[1], fit_bore(B6703_OD, FITS[1]));
+function hole_r()     = rod_r(config);
+function hole_d()     = max(HOLE_D, fit_bore(M3_D, FITS[0]));
+
+// THE RODS' walls round H1: J1's skin outside it (revised; the reference's is 0.75), B2 inside it, and the
+// J2 rebates outside it.
+let(skin = journal_d() / 2 - hole_r() - hole_d() / 2) {
+    if (config == "revised") assert(skin >= JOINT_MIN_WALL, str("J1's skin outside H1 is ", skin, ", under 1"));
+    assert(hole_r() - hole_d() / 2 - pocket_d() / 2 >= JOINT_MIN_WALL, "H1 is under 1 from B2");
+    assert(rebate_r() - hole_r() - hole_d() / 2 >= JOINT_MIN_WALL, "H1 is under 1 from J2's rebates");
+}
 function peg_d()     = min(PEG[1], fit_pin(PEG_HOLE_D, FITS[0]));
 
 function arc(c, r, a0, a1, n = 8) = [for (i = [0 : n]) c + r * [cos(a0 + (a1 - a0) * i / n), sin(a0 + (a1 - a0) * i / n)]];
 
 // The hub's outline [r, z]: the bore with its pockets and R1 edges, and the
-// journals and shoulders.
+// journals and shoulders. Where J2 stands outside the web's r 19.5 (revised),
+// the hub steps in to it between the shoulders, lapped into the web.
 function hub_profile() =
-    let (rb = BORE[0] / 2, rp = pocket_d() / 2, rj = journal_d() / 2, rs = SHOULDER[0] / 2, e = BORE[4])
-    concat([[rp, JOURNAL[1]], [rj, JOURNAL[1]], [rj, JOURNAL[2]], [rs, JOURNAL[2]],
-            [rs, JOURNAL[3]], [rj, JOURNAL[3]], [rj, JOURNAL[4]], [rp, JOURNAL[4]],
+    let (rb = BORE[0] / 2, rp = pocket_d() / 2, rj = journal_d() / 2, rs = shoulder_d() / 2,
+         rh = SHOULDER[0] / 2, e = BORE[4],
+         waist = rs > rh ? [[rs, SHOULDER[1] + LAP], [rh, SHOULDER[1] + LAP],
+                            [rh, SHOULDER[2] - LAP], [rs, SHOULDER[2] - LAP]] : [])
+    concat([[rp, JOURNAL[1]], [rj, JOURNAL[1]], [rj, JOURNAL[2]], [rs, JOURNAL[2]]], waist,
+           [[rs, JOURNAL[3]], [rj, JOURNAL[3]], [rj, JOURNAL[4]], [rp, JOURNAL[4]],
             [rp, BORE[3]]],
            arc([rb + e, BORE[3] - e], e, 90, 180),
            arc([rb + e, BORE[2] + e], e, 180, 270),
@@ -201,15 +250,15 @@ module axis_places()   for (k = [0 : 3]) rotate(90 * k) children();
 // run out into the air beside the journal.
 module shoulder_rebates() {
     if (FITS[2] > 0) for (f = [[JOURNAL[2], 1], [JOURNAL[3], -1]])
-        rotate_extrude() polygon([[rebate_r(), f[0] - f[1]], [SHOULDER[0] / 2 + 1, f[0] - f[1]],
-                                  [SHOULDER[0] / 2 + 1, f[0] + f[1] * FITS[2]],
+        rotate_extrude() polygon([[rebate_r(), f[0] - f[1]], [shoulder_d() / 2 + 1, f[0] - f[1]],
+                                  [shoulder_d() / 2 + 1, f[0] + f[1] * FITS[2]],
                                   [rebate_r(), f[0] + f[1] * FITS[2]]]);
 }
 
 module hub() {
     difference() {
         rotate_extrude() polygon(hub_profile());
-        axis_places() translate([HOLE[0], 0, JOURNAL[1] - 1])
+        axis_places() translate([hole_r(), 0, JOURNAL[1] - 1])
             cylinder(d = hole_d(), h = JOURNAL[4] - JOURNAL[1] + 2, $fn = 48);
         shoulder_rebates();
     }
@@ -245,7 +294,7 @@ module web_section_2d() {
     difference() {
         circle(r = FLANGE[0]);
         circle(d = BORE[0]);
-        axis_places() translate([HOLE[0], 0]) circle(d = hole_d(), $fn = 48);
+        axis_places() translate([hole_r(), 0]) circle(d = hole_d(), $fn = 48);
         windows_2d();
     }
 }

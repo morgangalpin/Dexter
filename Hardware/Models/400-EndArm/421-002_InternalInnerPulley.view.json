@@ -18,7 +18,8 @@
     {"at": [13, 0, 29.75], "text": "F2 upper flange Ø26.0, z 29.5…30.0"},
     {"at": [4.5, 0, 0], "text": "B1 bore Ø9.0, through"},
     {"at": [6, 0, 28], "text": "B2 MR128 pocket Ø12.0, z 25.8…30.0, 45° cone to the bore"},
-    {"at": [2.5, 7, -42.4], "text": "S1 strake slots ×3, 5.0 × 2.0 at r 6.091…8.091, through"}
+    {"at": [2.5, 7, -42.4], "text": "S1 strake slots ×3, 5.0 × 2.0 at r 6.091…8.091, through (reference)"},
+    {"at": [0, 6.293, 23.8], "text": "S1 revised: 1.55 × 4.60 at r 5.518…7.068, from J1's end, blind at z 23.8, 1.04 short of B2's cone"}
   ],
   "presets": [
     {"label": "Top", "at": [0, 0], "part": "ref", "span": 35, "from": [0, 0, 1]},
@@ -28,6 +29,6 @@
     {"label": "Teeth", "at": [11.7, 0, 24.5], "span": 8, "from": [1, -0.3, 0.4]}
   ],
   "notes": [
-    {"heading": "Comparing", "text": "Toggle the reference against either render. The previous render is the dist-gated recreation, and the revised one presses J1 and B2 on their bearings; B1 and S1 already stand off their mates and keep their size, and the tooth count stays 40T. The dimensions and fits are in 421-002_InternalInnerPulley.scad's header. Run render.rs --verify before building this page, because the renders are its output."}
+    {"heading": "Comparing", "text": "Toggle the reference against either render. The previous render is the dist-gated recreation, and the revised one presses J1 and B2 on their bearings and S1 on the C-503 strakes, its slots moved in to r 6.293 and blind short of B2 so that every wall round them is 1 mm or more (the header's THE BLIND SLOTS); B1 already stands off the tube and keeps its size, and the tooth count stays 40T. The dimensions and fits are in 421-002_InternalInnerPulley.scad's header. Run render.rs --verify before building this page, because the renders are its output."}
   ]
 }

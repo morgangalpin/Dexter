@@ -1,8 +1,8 @@
 // The Belt Director: a shouldered sleeve, shared by the two lengths of it, and the cap that presses in
 // behind it.
 //
-//     210-004_SmallBeltDirector.scad   S1 17.000 long, revised 16.700
-//     210-005_LargeBeltDirector.scad   S1 27.000 long, revised 26.000
+//     210-004_SmallBeltDirector.scad   S1 17.000 long, revised 17.200
+//     210-005_LargeBeltDirector.scad   S1 27.000 long, revised 27.300
 //     210-001_BeltDirectorCap.scad     the cap, for either
 //
 // Two MR128s press onto S1, whose Ø8.000 is their bore, and their Ø12 outer races press into the Arm
@@ -32,7 +32,7 @@
 // THE CAP. A threaded plug, CAP_PLUG long, under a disc of the head's size, with a screwdriver slot across
 // the disc's outer face. FRAME: the disc's underside at z = 0, the plug below it. The cap's disc sits on
 // the inner race of the bearing behind the shank: `revised` S1 is the span between a column's outer bearings
-// (the Arm Body draws B and C 16.7 apart, A 26.0), so it ends flush with the bearing behind it and the disc bears
+// (the Arm Body draws B and C 17.2 apart, A 27.3), so it ends flush with the bearing behind it and the disc bears
 // on the race and the shank both. S1's `previous` length is the reference's.
 //
 // THE THREAD (CR-3A21, specs/004.1 row 36a), revised only. The cap screws into T1, a female thread at
@@ -59,6 +59,7 @@ include <../joints.scad>
 
 BELT_DIRECTOR_HEAD  = [5.500, 0.500];   // previous: radius, thickness
 BELT_DIRECTOR_SHANK = 4.000;            // radius
+function belt_director_r() = BELT_DIRECTOR_SHANK;   // S1, which the belt runs on, for the robot's belts
 BELT_DIRECTOR_CORE  = 2.350;            // radius
 DISC_D              = 9.500;            // revised: both discs
 DISC_T              = 2.000;            // revised: both discs' thickness
@@ -67,6 +68,7 @@ CAP_PLUG            = 5.000;            // the plug's length: past the bearing's
 THREAD              = [5.400, 1.500];   // revised: T1 and the cap's plug, diameter and pitch, right hand
 CAP_THREAD          = 5.500;            // revised: T1's length, 0.5 past the plug's end
 CAP_SLOT            = [1.000, 0.800];   // revised: the disc's screwdriver slot, width and depth
+function belt_director_cap_slot() = CAP_SLOT;   // the Idler Plug's head takes the same slot
 
 // T1's wall: S1's radius outside the female's root.
 function thread_wall(cfg = "revised") = fit_pin(2 * BELT_DIRECTOR_SHANK, fit_clearances(cfg)[1]) / 2 - (THREAD[0] / 2 + FIT_THREAD);

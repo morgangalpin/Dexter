@@ -130,6 +130,12 @@
 //     whose slot opens into K1 inside the tube's flat, so the nut goes in
 //     through K1 before the tube and the tube closes the slot. The flange's
 //     outline lies inside the back face (asserted).
+//   - THE MOTORS MOVED OUT. G1, G2 and P1's pockets stand MOTOR_OUT further
+//     out along y than the reference's, so J3's two C-303 belts, whose backs
+//     run past the motors' inner faces, clear them (exgear_assembly.scad
+//     asserts the clearance). E1's inner face moves out with them, to the
+//     outer G2 holes' edge, so a washer still drops through P3 past the wall
+//     onto its counterbore floor. The outline does not change.
 //   - THE BOSSES' TOPS grow to BOSS_TOP_REV, so the lower 6810's inner race
 //     rests on them; in the reference they stop short of its bore.
 //   - TWO SEAMS CLOSED, so the mesh is a solid a renderer takes (render.rs
@@ -207,6 +213,7 @@ TUBE_Z      = (CHANNEL[1] + CHANNEL[2]) / 2;   // K1's and the tube's axis, 41.2
 FLANGE_DEPTH = 18.000;        // the collar's flange screws' holes, from the back face
 BOSS_TOP_REV = 4.600;         // the bosses' top radius: reaches r 26.52 about the axis
 BLEND_INSET = 0.050;          // the plate blend's pieces, inside the bore
+MOTOR_OUT   = 1.000;          // the motors' axes, out along y from the reference's
 
 // The fitted sizes in the configuration being drawn.
 function prev() = $mount_cfg == "previous";
@@ -217,10 +224,16 @@ function m3_d() = prev() ? M3_D[0] : fit_bore(M3, slip());
 function rod_d() = prev() ? ROD_D : fit_bore(M3, slip());
 // G2's Ø6.99 parts, which an M3 washer passes and sits in.
 function access_d() = prev() ? M3_D[1] : fit_bore(fastener_washer_od("M3"), slip());
+// The +y motor's axis (G1), its screws' (G2), and E1's inner face, in the
+// configuration drawn: in revised moved MOTOR_OUT out, E1's face to the outer
+// G2 holes' edge (see the header).
+function motor_c() = MOTOR_C + [0, prev() ? 0 : MOTOR_OUT];
+function m3_pos() = [for (p = M3_POS) p + motor_c() - MOTOR_C];
+function wall_in() = prev() ? WALL_IN : max(WALL_IN, max([for (p = m3_pos()) p.y]) + access_d() / 2);
 // P1's pocket round each motor's body: its back wall's x and its sides' |y|.
 function pocket_half() = c101_half() + press();
-function pocket_x() = prev() ? POCKET_X : MOTOR_C.x - pocket_half();
-function pocket_y() = prev() ? POCKET_Y : [MOTOR_C.y - pocket_half(), MOTOR_C.y + pocket_half()];
+function pocket_x() = prev() ? POCKET_X : motor_c().x - pocket_half();
+function pocket_y() = prev() ? POCKET_Y : [motor_c().y - pocket_half(), motor_c().y + pocket_half()];
 // The bridge's half-width: the pockets' inner sides.
 function bridge_half() = prev() ? BRIDGE[2] : min(BRIDGE[2], pocket_y()[0]);
 function nut_slot_y() = let (c = (NUT_SLOT[1] + NUT_SLOT[2]) / 2, w = prev() ? NUT_SLOT[2] - NUT_SLOT[1] : HOLDER_W + 2 * slip())
@@ -248,9 +261,9 @@ function mount_flange_axes() = [for (h = tube_collar_flange_holes()) [-h.x, TUBE
 // faces), G2's axes and counterbore floor (the heads' washers' seat), the box
 // between P2's top and P3's underside, and K1's near edge of the bore, along
 // the tube's side.
-function mount_motor_axes() = [[MOTOR_C.x, MOTOR_C.y], [MOTOR_C.x, -MOTOR_C.y]];
+function mount_motor_axes(cfg = "revised") = let($mount_cfg = cfg, c = motor_c()) [[c.x, c.y], [c.x, -c.y]];
 function mount_motor_face() = PLATE_LOW[0];
-function mount_motor_screw_axes() = [for (p = M3_POS, s = [1, -1]) [p.x, s * p.y]];
+function mount_motor_screw_axes(cfg = "revised") = let($mount_cfg = cfg) [for (p = m3_pos(), s = [1, -1]) [p.x, s * p.y]];
 function mount_motor_cbore_floor() = PLATE_LOW[1];
 function mount_motor_box() = [PLATE_LOW[2], TOP_PLATE[0]];
 // K1's half-width in the configuration drawn.
@@ -402,8 +415,8 @@ module plate_outline_2d() difference() {
     bore_2d(BORE_R);
 }
 
-module m3_holes_2d(d) for (p = M3_POS) mirror_y() translate(p) circle(d = d, $fn = 96);
-module motor_holes_2d(d) mirror_y() translate(MOTOR_C) circle(d = d);
+module m3_holes_2d(d) for (p = m3_pos()) mirror_y() translate(p) circle(d = d, $fn = 96);
+module motor_holes_2d(d) mirror_y() translate(motor_c()) circle(d = d);
 
 module plate_lower_2d(upper) difference() {
     plate_outline_2d();
@@ -421,7 +434,7 @@ module walls_2d() {   // z 70 .. 93.5
         frame_rect_2d();
         mirror_y() union() {
             back_block_2d();
-            translate([BACK_X - 1, WALL_IN]) square([FRONT_X - BACK_X + 2, 10]);
+            translate([BACK_X - 1, wall_in()]) square([FRONT_X - BACK_X + 2, 10]);
         }
     }
 }
@@ -434,8 +447,8 @@ function tangent_from(p, c, r, side) = let (d = norm(p - c), a = atan2(p.y - c.y
     b = acos(r / d)) c + r * [cos(a + side * b), sin(a + side * b)];
 module top_plate_wing_2d() {
     p0 = [BLOCK[0], BLOCK[2]];
-    m = MOTOR_C;
-    s = M3_POS[3];   // (-29.846, 69)
+    m = motor_c();
+    s = m3_pos()[3];   // the front outer one
     t1 = tangent_from(p0, m, HULL_R, 1);
     a1 = atan2(t1.y - m.y, t1.x - m.x);
     a2 = WING_A;
@@ -542,10 +555,15 @@ let(s = tube_collar_flange_screw(), r = fastener_clear_d(s) / 2, n = flange_nut_
     assert(FLANGE_DEPTH >= tube_collar_flange_screw_l() - tube_collar_flange_t() + FIT_RUN, "a flange screw bottoms in its hole");
 }
 // The motors' walls: P1's round each pocket (its back wall, its side wall)
-// and, in P3, the boss round the front outer G2 hole.
+// and, in P3, the boss round the front outer G2 hole; E1, and the plates
+// outside the outer G2 holes. Each washer drops past E1's inner face.
 assert(pocket_x() - BACK_X >= JOINT_MIN_WALL, "P1's back wall behind a motor's pocket is under 1");
 assert(SIDE_Y - pocket_y()[1] >= JOINT_MIN_WALL, "P1's side wall beside a motor's pocket is under 1");
 assert(WING_R - access_d() / 2 >= JOINT_MIN_WALL, "P3's boss round the front outer motor screw hole is under 1");
+assert(SIDE_Y - wall_in() >= JOINT_MIN_WALL, "E1 beside a motor is under 1");
+assert(SIDE_Y - m3_pos()[3].y - access_d() / 2 >= JOINT_MIN_WALL, "P2 and P3 outside an outer motor screw hole are under 1");
+assert(wall_in() >= m3_pos()[3].y + fastener_washer_od("M3") / 2, "E1 stands over an outer motor screw's washer, which cannot pass it");
+echo(motor_walls = [pocket_x() - BACK_X, SIDE_Y - pocket_y()[1], SIDE_Y - wall_in(), SIDE_Y - m3_pos()[3].y - access_d() / 2]);
 
 module cuts() {
     // the CF tube channel

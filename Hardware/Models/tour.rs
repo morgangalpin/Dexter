@@ -14,6 +14,13 @@
 //! over HTTP. `--only` rebuilds the named views and rewrites the index; `--jobs` (default 4) is how many
 //! views build at once; `--models` is the Hardware/Models directory, by default this script's own.
 //!
+//! The robot's view is composed rather than written whole. `robot_assembly.scad` draws every group's assembly and
+//! echoes the ids it draws (`echo(parts = PARTS)`), each `<slug>-<id>` for a part of the view `<slug>`, or its own
+//! (the stock, the belts, the frame). `robot_assembly.view.json` names only its own; each other part takes its
+//! name, number, colour and group from its view (`compose`). There are hundreds, so they are exported to
+//! `out/robot-parts/` in parallel by OpenSCAD (`$OPENSCAD`, else `openscad` on PATH), with the composed sidecar
+//! and the echoes beside them, and `scadmesh view --stl-dir` reads them there.
+//!
 //! Each view's part list marks the parts that are new or changed since `--base` (default `version-3`), and
 //! can show only those. A part with its own file (`<group>/<number>_<name>.scad`) is marked by that file and
 //! the group libraries it uses; any other part, by whether the view's sidecar at the base has its id (see
@@ -35,12 +42,16 @@ use std::time::Instant;
 
 const SUFFIX: &str = "_assembly.view.json";
 const ROBOT: &str = "robot_assembly.view.json";
+const ROBOT_SLUG: &str = "robot";
+/// The most robot parts exported at once: each OpenSCAD evaluates the whole robot.
+const EXPORT_JOBS: usize = 12;
 const BASE: &str = "version-3";
 const MARKS_OPEN: &str = "<!--tour-marks-->";
 const MARKS_CLOSE: &str = "<!--/tour-marks-->";
 /// What mark_page() adds to a view's page, the marks at `/*MARKS*/{}` and the base at `/*BASE*/""`. It works
 /// on the page `scadmesh view` writes: a row per part in `#parts`, each holding an `input[data-part]`, a
-/// swatch, the name's span and the heights' span. Ticking a row's box shows the part, as a click does.
+/// swatch, the name's span and the heights' span. Ticking a row's box shows the part, as a click does. The
+/// page builds its rows in a module script, so this script is a module too: modules run in document order.
 const MARKS: &str = r###"<!--tour-marks-->
 <style>
   .mark { font: 600 10px/1.5 var(--mono); letter-spacing: .04em; text-transform: uppercase; padding: 0 5px;
@@ -51,7 +62,7 @@ const MARKS: &str = r###"<!--tour-marks-->
     font-size: 12.5px; color: var(--muted); }
   .marks label { margin-left: auto; color: var(--ink); white-space: nowrap; }
 </style>
-<script>
+<script type="module">
 // Written by tour.rs: the parts new or changed since the base, marked in the part list.
 (() => {
   const MARKS = /*MARKS*/{}, BASE = /*BASE*/"";
@@ -206,7 +217,7 @@ fn main() -> Result<()> {
     let out = models.join("out").join("tour");
     // Marked first, so a bad --base fails before a long build.
     let marks = mark_views(&models, &args.base, &views)?;
-    build_views(to_build(&args, &views)?, args.jobs, &|v| build_view(&models, &out, v))?;
+    build_views(to_build(&args, &views)?, args.jobs, &|v| build_view(&models, &out, v, &views))?;
     write_marks(&out, &views, &marks, &args.base)?;
     write_index(&out, &views, &marks)?;
     println!("tour: {} views in {}", views.len(), out.display());
@@ -291,16 +302,22 @@ fn select(views: &[View], only: &[String]) -> Result<Vec<View>> {
 
 /// Build the views, `jobs` at a time; every failure is reported before the run fails.
 fn build_views(views: Vec<View>, jobs: usize, build: &(dyn Fn(&View) -> Result<()> + Sync)) -> Result<()> {
-    let queue = Mutex::new(views.into_iter().rev().collect::<Vec<_>>());
+    in_parallel(views, jobs, "view", &|v| v.slug.clone(), build)
+}
+
+/// Run `work` on each item, `jobs` at a time; every failure is reported, by the item's label, before the run fails.
+fn in_parallel<T: Send>(items: Vec<T>, jobs: usize, what: &str, label: &(dyn Fn(&T) -> String + Sync),
+                        work: &(dyn Fn(&T) -> Result<()> + Sync)) -> Result<()> {
+    let queue = Mutex::new(items.into_iter().rev().collect::<Vec<_>>());
     let failures = Mutex::new(vec![]);
     std::thread::scope(|s| {
         for _ in 0..jobs {
             s.spawn(|| {
-                // Pop in its own statement: in a `while let`, the lock would be held through the build.
+                // Pop in its own statement: in a `while let`, the lock would be held through the work.
                 loop {
-                    let Some(view) = queue.lock().unwrap().pop() else { break };
-                    if let Err(e) = build(&view) {
-                        failures.lock().unwrap().push(format!("{}: {e:#}", view.slug));
+                    let Some(item) = queue.lock().unwrap().pop() else { break };
+                    if let Err(e) = work(&item) {
+                        failures.lock().unwrap().push(format!("{}: {e:#}", label(&item)));
                     }
                 }
             });
@@ -308,25 +325,121 @@ fn build_views(views: Vec<View>, jobs: usize, build: &(dyn Fn(&View) -> Result<(
     });
     let failures = failures.into_inner().unwrap();
     if !failures.is_empty() {
-        bail!("{} view(s) failed:\n{}", failures.len(), failures.join("\n"));
+        bail!("{} {what}(s) failed:\n{}", failures.len(), failures.join("\n"));
     }
     Ok(())
 }
 
-fn build_view(models: &Path, out: &Path, view: &View) -> Result<()> {
+fn build_view(models: &Path, out: &Path, view: &View, views: &[View]) -> Result<()> {
     let dir = out.join(&view.slug);
     if dir.exists() {
         std::fs::remove_dir_all(&dir).with_context(|| format!("clearing {}", dir.display()))?;
     }
     let started = Instant::now();
     let scadmesh = std::env::var_os("SCADMESH").unwrap_or_else(|| "scadmesh".into());
-    let run = Command::new(&scadmesh).arg("view").arg(&view.sidecar).arg("--out").arg(&dir).current_dir(models).output()
-        .with_context(|| format!("running {}", scadmesh.to_string_lossy()))?;
+    let mut command = Command::new(&scadmesh);
+    command.arg("view").current_dir(models);
+    match view.slug == ROBOT_SLUG {
+        true => { let parts = robot_parts(models, view, views)?; command.arg(parts.join(ROBOT)).arg("--stl-dir").arg(parts) }
+        false => command.arg(&view.sidecar),
+    };
+    let run = command.arg("--out").arg(&dir).output().with_context(|| format!("running {}", scadmesh.to_string_lossy()))?;
     if !run.status.success() {
         bail!("scadmesh view failed:\n{}", tail(&String::from_utf8_lossy(&run.stderr), 12));
     }
     println!("built {} ({:.0} s)", view.slug, started.elapsed().as_secs_f64());
     Ok(())
+}
+
+/// The robot's parts, exported to `out/robot-parts/` with its echoes and its composed sidecar; returns that directory.
+fn robot_parts(models: &Path, view: &View, views: &[View]) -> Result<PathBuf> {
+    let dir = models.join("out").join("robot-parts");
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).with_context(|| format!("clearing {}", dir.display()))?;
+    }
+    std::fs::create_dir_all(&dir)?;
+    let robot = read_json(&models.join(&view.sidecar))?;
+    let scad = robot["scad"].as_str().context("the robot's view names no scad")?.to_string();
+    openscad(models, &scad, &[], &dir.join("assembly.echo"))?;
+    let parts = echoed_parts(&std::fs::read_to_string(dir.join("assembly.echo"))?)?;
+    let subs = views.iter().filter(|v| v.slug != ROBOT_SLUG)
+        .map(|v| Ok((v.slug.clone(), read_json(&models.join(&v.sidecar))?))).collect::<Result<BTreeMap<_, _>>>()?;
+    let mut sidecar = compose(&robot, &parts, &subs)?;
+    sidecar["scad"] = format!("../../{scad}").into();
+    std::fs::write(dir.join(ROBOT), serde_json::to_string_pretty(&sidecar)?)?;
+    let jobs = std::thread::available_parallelism().map_or(1, |n| n.get()).min(EXPORT_JOBS);
+    let export = |p: &String| openscad(models, &scad, &["-D", &format!("part=\"{p}\"")], &dir.join(format!("{p}.stl")));
+    in_parallel(parts, jobs, "part", &|p| p.clone(), &export)?;
+    Ok(dir)
+}
+
+/// Run OpenSCAD (`$OPENSCAD`, else `openscad` on PATH) on `scad` in `models`, writing `out`.
+fn openscad(models: &Path, scad: &str, args: &[&str], out: &Path) -> Result<()> {
+    let exe = std::env::var_os("OPENSCAD").unwrap_or_else(|| "openscad".into());
+    let run = Command::new(&exe).args(args).arg("-o").arg(out).arg(scad).current_dir(models).output()
+        .with_context(|| format!("running {}", exe.to_string_lossy()))?;
+    if !run.status.success() {
+        bail!("openscad failed:\n{}", tail(&String::from_utf8_lossy(&run.stderr), 12));
+    }
+    Ok(())
+}
+
+fn read_json(path: &Path) -> Result<serde_json::Value> {
+    let text = std::fs::read_to_string(path).with_context(|| format!("reading {}", path.display()))?;
+    serde_json::from_str(&text).with_context(|| format!("parsing {}", path.display()))
+}
+
+/// The ids the robot's assembly draws, from its `echo(parts = PARTS)`.
+fn echoed_parts(echo: &str) -> Result<Vec<String>> {
+    let list = echo.lines().find_map(|l| l.strip_prefix("ECHO: parts = ")).context("the robot's assembly echoes no parts")?;
+    serde_json::from_str(list).context("reading the echoed parts")
+}
+
+/// The robot's sidecar with its legend completed. An id the assembly draws is the robot sidecar's own, or
+/// `<slug>-<id>`, which takes its name, number, colour and group from the view `slug`; those groups come first,
+/// titled `<view title> · <group>`, in the order the assembly draws them. Every id drawn must be named, and
+/// every id the robot's sidecar names must be drawn.
+fn compose(robot: &serde_json::Value, parts: &[String], subs: &BTreeMap<String, serde_json::Value>) -> Result<serde_json::Value> {
+    let own: Vec<String> = sidecar_parts(&robot.to_string())?.into_iter().map(|(id, _)| id).collect();
+    let drawn: HashSet<&str> = parts.iter().map(String::as_str).collect();
+    if let Some(id) = own.iter().find(|id| !drawn.contains(id.as_str())) {
+        bail!("robot_assembly.view.json names {id}, which the robot's assembly does not draw");
+    }
+    let mut named: HashSet<String> = own.into_iter().collect();
+    let mut slugs: Vec<&str> = vec![];
+    for slug in parts.iter().filter_map(|p| p.split_once('-').map(|(s, _)| s)).filter(|s| subs.contains_key(*s)) {
+        if !slugs.contains(&slug) {
+            slugs.push(slug);
+        }
+    }
+    let mut groups: Vec<serde_json::Value> = slugs.iter().flat_map(|s| sub_groups(s, &subs[*s], &drawn, &mut named)).collect();
+    let unnamed: Vec<&str> = parts.iter().filter(|p| !named.contains(*p)).map(String::as_str).collect();
+    if !unnamed.is_empty() {
+        bail!("no view names {}", unnamed.join(", "));
+    }
+    groups.extend(robot["groups"].as_array().into_iter().flatten().cloned());
+    let mut out = robot.clone();
+    out["groups"] = groups.into();
+    Ok(out)
+}
+
+/// The groups of the view `slug` that hold a drawn part not yet named, each holding only those, renamed `<slug>-<id>`.
+fn sub_groups(slug: &str, sub: &serde_json::Value, drawn: &HashSet<&str>, named: &mut HashSet<String>) -> Vec<serde_json::Value> {
+    let title = sub["title"].as_str().unwrap_or(slug);
+    let mut groups = vec![];
+    for g in sub["groups"].as_array().into_iter().flatten() {
+        let kept: Vec<serde_json::Value> = g["parts"].as_array().into_iter().flatten().filter_map(|p| {
+            let id = format!("{slug}-{}", p["id"].as_str()?);
+            (drawn.contains(id.as_str()) && named.insert(id.clone())).then(|| { let mut p = p.clone(); p["id"] = id.into(); p })
+        }).collect();
+        if !kept.is_empty() {
+            let mut g = g.clone();
+            g["name"] = format!("{title} · {}", g["name"].as_str().unwrap_or_default()).into();
+            g["parts"] = kept.into();
+            groups.push(g);
+        }
+    }
+    groups
 }
 
 fn tail(text: &str, lines: usize) -> String {
@@ -804,7 +917,7 @@ mod tests {
         let m = scratch("fail");
         std::env::set_var("SCADMESH", "tour-test-no-such-binary");
         let out = m.join("out");
-        let err = build_views(vec![view("base")], 2, &|v| build_view(&m, &out, v)).unwrap_err().to_string();
+        let err = build_views(vec![view("base")], 2, &|v| build_view(&m, &out, v, &[])).unwrap_err().to_string();
         assert!(err.contains("base: running tour-test-no-such-binary"), "{err}");
         std::fs::remove_dir_all(&m).unwrap();
     }
@@ -826,6 +939,59 @@ mod tests {
             Ok(())
         };
         build_views(vec![view("a"), view("b")], 2, &build).unwrap();
+    }
+
+    #[test]
+    fn reads_the_echoed_parts() {
+        let echo = "ECHO: \"x\"\nECHO: parts = [\"base-plate\", \"l2_tube\"]\nECHO: l1 = 2\n";
+        assert_eq!(echoed_parts(echo).unwrap(), ["base-plate", "l2_tube"]);
+        assert!(echoed_parts("ECHO: l1 = 2").is_err());
+    }
+
+    fn sidecar(title: &str, groups: &[(&str, &[&str])]) -> serde_json::Value {
+        let groups: Vec<_> = groups.iter().map(|(name, ids)| serde_json::json!({
+            "name": name, "role": "r", "parts": ids.iter().map(|id| serde_json::json!({"id": id, "name": id.to_uppercase(), "color": "#000"})).collect::<Vec<_>>()})).collect();
+        serde_json::json!({"scad": "a.scad", "title": title, "groups": groups})
+    }
+
+    fn ids_by_group(v: &serde_json::Value) -> Vec<(String, Vec<String>)> {
+        v["groups"].as_array().unwrap().iter().map(|g| (g["name"].as_str().unwrap().to_string(),
+            g["parts"].as_array().unwrap().iter().map(|p| p["id"].as_str().unwrap().to_string()).collect())).collect()
+    }
+
+    #[test]
+    fn composes_the_robot_from_its_views_in_drawing_order() {
+        let robot = sidecar("Robot", &[("Stock", &["l2_tube", "tool-body"])]);
+        let subs = BTreeMap::from([
+            ("base".to_string(), sidecar("Base", &[("Frame", &["plate", "unused"]), ("Drive", &["motor"])])),
+            ("diff".to_string(), sidecar("Diff", &[("Body", &["730-001"])])),
+            ("tool".to_string(), sidecar("Tool", &[("Roll", &["servo"])]))]);
+        let parts: Vec<String> = ["diff-730-001", "base-plate", "base-motor", "tool-body", "l2_tube"].map(String::from).to_vec();
+        let got = compose(&robot, &parts, &subs).unwrap();
+        let want = [("Diff · Body", vec!["diff-730-001"]), ("Base · Frame", vec!["base-plate"]), ("Base · Drive", vec!["base-motor"]),
+                    ("Stock", vec!["l2_tube", "tool-body"])];
+        assert_eq!(ids_by_group(&got), want.map(|(g, ids)| (g.to_string(), ids.into_iter().map(String::from).collect())));
+        assert_eq!(got["groups"][1]["parts"][0]["name"], "PLATE");
+        assert_eq!(got["groups"][1]["role"], "r");
+        assert_eq!(got["title"], "Robot");
+    }
+
+    #[test]
+    fn composing_names_every_part_drawn_and_draws_every_part_named() {
+        let robot = sidecar("Robot", &[("Stock", &["l2_tube"])]);
+        let subs = BTreeMap::from([("base".to_string(), sidecar("Base", &[("Frame", &["plate"])]))]);
+        let parts = |ids: &[&str]| ids.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+        let err = compose(&robot, &parts(&["l2_tube", "base-plate", "base-ghost", "belt"]), &subs).unwrap_err().to_string();
+        assert!(err.contains("no view names base-ghost, belt"), "{err}");
+        let err = compose(&robot, &parts(&["base-plate"]), &subs).unwrap_err().to_string();
+        assert!(err.contains("names l2_tube, which"), "{err}");
+    }
+
+    #[test]
+    fn a_failing_item_is_named_by_its_label() {
+        let err = in_parallel(vec![1, 2, 3], 2, "part", &|n| format!("p{n}"), &|n| if *n == 2 { bail!("broke") } else { Ok(()) })
+            .unwrap_err().to_string();
+        assert!(err.starts_with("1 part(s) failed:\np2: broke"), "{err}");
     }
 
     #[test]

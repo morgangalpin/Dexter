@@ -362,14 +362,34 @@ function diff_l3_lap() = l3_lap();
 // The ids `part` selects, for a parent's own section viewer: a -D override of
 // `part` reaches this file too, so diff_assembly() then draws that one id.
 function diff_parts() = PARTS;
+// One id, for a parent that draws the parts one at a time.
+module diff_draw(p) draw(p);
+
+// The two inputs' belt bands on the J4 axis, for ../robot_assembly.scad's
+// belts, each [teeth, band's centre z]: the End Pulley's (#720-003) on the
+// rod, then the Shaft Pulley's (#720-004) ring on the shaft.
+function diff_belts() = let(e = end_pulley_belt_z()) [
+    [PULLEY_TEETH, ROD_BOT + PULLEY_FROM_TIP - PULLEY_REF_Z0 + (e[0] + e[1]) / 2],
+    [PULLEY_TEETH, SHAFT_Z0 - (SHAFT_RING_Z[0] + SHAFT_RING_Z[1]) / 2]];
+
+// The tool seat, for a parent that mounts the Tool Interface Body (#900-001) on
+// the Split Gear: the Top's base face, SPLIT_BASE_Z, which the body stands on
+// (diff_params.scad), its +z out along J5 away from C, and its angles the
+// Top's own turned over, so the Top's strakes, which key the body (004.1 row
+// 24), stand on diff_tool_keys().
+module diff_tool_seat() j4() in_split() up(SPLIT_BASE_Z) yrot(180) children();
+function diff_tool_keys() = [for (a = STRAKE_ANG) (540 - a) % 360];
 
 // ---------------------------------------------------------------------------
 // Frames. Each turns a part's own coordinates into this one, so every
 // placement below reads as the number the part states and nothing else.
 // ---------------------------------------------------------------------------
 
-// The carrier: everything that pivots about J4. Body A alone stays put.
-module j4() { zrot(J4_ANG) children(); }
+// The carrier: everything that pivots about J4. Body A alone stays put. A
+// parent composition poses it through $j4_ang, since `use` keeps this file's
+// own J4_ANG.
+function j4_ang() = is_undef($j4_ang) ? J4_ANG : $j4_ang;
+module j4() { zrot(j4_ang()) children(); }
 
 // Diff Body B's frame. Its +X — the tunnel, toward the mating rim — runs down
 // this frame's -Z, and its column runs out along +X.
@@ -680,7 +700,7 @@ echo(str("C over Body A's arm centreline: ", C_OVER_ARM, " mm (C at ", C.z,
 echo(str("  L4 is specified at ", L4, " mm and is not read from this file; ",
          "Firmware/Defaults.make_ins still carries ", L4_SUPERSEDED, " mm"));
 echo(str("differential centre C=", C, "  geometry=", geometry,
-         "  J4=", J4_ANG, " deg"));
+         "  J4=", j4_ang(), " deg"));
 echo(config == "previous"
      ? str("Split Gear brads: NOT drawn - 710-001 drills z=", BRAD_Z_TOP,
            " and 710-002 z=", BRAD_Z, ", ", BRAD_Z - BRAD_Z_TOP,
@@ -727,6 +747,13 @@ assert(diff_end_pulley_box()[1].z < diff_body_a_box()[0].z,
        "the Diff End Pulley reaches Diff Body A");
 echo(str("Diff End Pulley top z=", diff_end_pulley_box()[1].z,
          ", Diff Body A base z=", diff_body_a_box()[0].z));
+// Nearer than Body A is the shaft's rear MR128, which stands out of the
+// shaft's end: the pulley's top face runs past its outer race, which turns with
+// Input B, so it stands the running clearance off it.
+END_PULLEY_MR128_GAP = SEAT_SHAFT_R - diff_end_pulley_box()[1].z;
+assert(config == "previous" || END_PULLEY_MR128_GAP >= RUN,
+       str("the Diff End Pulley stands ", END_PULLEY_MR128_GAP, " off the rear MR128"));
+echo(end_pulley_gaps = [END_PULLEY_MR128_GAP, diff_body_a_box()[0].z - diff_end_pulley_box()[1].z]);
 
 // In "revised" the axle's boss is the spacer on the front MR128's inner race:
 // the bearing's outer face is the boss's tip.
@@ -751,7 +778,7 @@ echo(str("rod ", CF_ROD_LEN, " long, z ", ROD_BOT, " .. ", ROD_TOP, "; pin holes
 AXLE_BOSS_Z = [for (z = boss_z()) C.z + BEVEL_APEX_AXLE - z];
 echo(config = config);
 echo(geometry = geometry);
-echo(j4_ang = J4_ANG);
+echo(j4_ang = j4_ang());
 echo(axle_boss_d = boss_d());
 echo(axle_boss_wall = boss_wall());                   // the boss's body around the rod bore
 echo(axle_boss_face_wall = boss_face_wall());         // its tip face, on the MR128's inner race

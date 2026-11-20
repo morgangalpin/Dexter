@@ -1,5 +1,5 @@
 // #421-001 Internal Outer Pulley — parametric source.
-// The outer channel's stage-2 driver: a 40T GT2 pulley locked on the 113 mm
+// The outer channel's stage-2 driver: a 40T GT2 pulley locked on the
 // stainless tube (C-507, Ø8) by three M3 set screws, each running in an M3 nut
 // held in a crush-rib slot (008.7; specs/004.1 row 16). Its belt runs along L3
 // to the differential's 80T input (specs/004 § Wrist and differential).
@@ -7,8 +7,9 @@
 //   config = "previous" — a faithful recreation of the reference mesh
 //                         (../Reference/meshes/400-EndArm/), in that mesh's
 //                         frame.
-//   config = "revised"  — the same part with its print fits drawn (FITS). The
-//                         count stays 40T, which specs/004 holds fixed.
+//   config = "revised"  — the same part with its print fits drawn (FITS), and
+//                         U1 longer (THE DROP). The count stays 40T, which
+//                         specs/004 holds fixed.
 //
 // FRAME. The axis is +Z through the origin, the hub's end at z 17.5 and the
 // slotted face at z 33.0, the frame the End Arm group's J3-axis parts share
@@ -67,9 +68,15 @@
 //                                                        grown, left 0.68;
 //                                                        asserted)
 //     S1, on the M3 set screw                            slip; revised at SCREW_Z,
-//                                                        0.6 lower, so the ribs
-//                                                        stand inside the top
-//                                                        face (asserted)
+//                                                        0.5 higher, so the hole
+//                                                        stands 1.1 over T1's
+//                                                        band (on z 28.9 it met
+//                                                        the band's top and
+//                                                        opened into a groove)
+//                                                        and the ribs stand
+//                                                        inside the top face,
+//                                                        which THE DROP raised
+//                                                        (both asserted)
 //     H1's end, on the Cap's MR128's inner race          run: the end ends
 //                                                        FIT_SLIP inside the
 //                                                        race's land and is
@@ -85,6 +92,17 @@
 //
 // This part has no Ø12 seat: the MR128 across the first Pulley Spacer is the
 // Internal Inner Pulley's (008.7 step 10; specs/009 DC-17).
+//
+// THE DROP, revised only. U1 runs BAND_DROP further up, to z 33.82, so the
+// part is that much longer between its hub's end and its slotted face. Its
+// slotted face stays where the stack puts it (endarm_assembly.scad § STACK),
+// so its hub's end, flange and band stand BAND_DROP lower in the End Arm,
+// which puts its band on the Diff Shaft Pulley's (#720-004), at the other end
+// of the lower C-301 (../robot_assembly.scad echoes what is left between the
+// two). The Cap's MR128 drops with the hub's end, and the face round it with
+// the flange (420-002 § THE DROP); the stainless tube is that much longer at
+// its lower end. N1's slots run from the top face down to S1, which stands
+// on SCREW_Z (FITS).
 
 include <../gt2_pulley.scad>
 include <../joints.scad>
@@ -98,6 +116,7 @@ $fn = 180;
 epsilon = 0.01;
 
 TEETH     = 40;          // T1
+function int_outer_teeth() = TEETH;   // for the robot's belts
 TIP_D     = 24.968;      // T1, measured
 BAND      = [19.750, 27.250];   // T1: z span
 ROOT_CLEAR = 0.1;        // the revolved core stops this far inside the grooves
@@ -118,10 +137,18 @@ M3_D      = 3.000;
 LAND_D    = 9.333;       // the MR128's inner race land, d + (D - d) / 3
                          // (endarm_assembly.scad draws its races so)
 NUT_IN    = 5.100;       // N1 revised: the trap's inner face, r
-SCREW_Z   = 28.900;      // S1 revised: its z, lowered so the slot's ribs stand inside the top face
+SCREW_Z   = 30.000;      // S1 revised: its z, JOINT_MIN_WALL or more over T1's band with the slot's ribs inside the top face
 SET_SCREW = "M3";
+BAND_DROP = 0.820;       // U1 revised: how much further up it runs (THE DROP)
 
 FITS = fit_clearances(config);
+// U1's top face; and, for the End Arm (as revised draws them, whatever `config` a user of this file
+// sees), THE DROP, U1's top, T1's band and F1's radius.
+function top()                = TOP + (config == "previous" ? 0 : BAND_DROP);
+function int_outer_drop()     = BAND_DROP;
+function int_outer_top()      = TOP + BAND_DROP;
+function int_outer_band()     = BAND;
+function int_outer_flange_r() = FLANGE[0];
 function nut_out() = NUT_IN + nut_trap_depth(SET_SCREW);   // N1 revised: the trap's outer face, r
 // For the assembly, as revised draws them (whatever `config` a user of this file sees): each nut's
 // bearing face on its trap's outer face, where the set screw's thrust seats it, on S1's axis, for
@@ -132,7 +159,9 @@ function int_outer_set_slots() = SLOT_AT;
 
 assert(config == "previous" || NUT_IN - bore_d() / 2 >= JOINT_MIN_WALL, "N1's wall to the bore is under 1");
 assert(config == "previous" || FLANGE[0] - nut_out() >= JOINT_MIN_WALL, "N1's wall to the outside is under 1");
-assert(config == "previous" || screw_z() + joint_hex_r(nut_trap_af(SET_SCREW)) + JOINT_RIB_R <= TOP, "N1's ribs stand above the top face");
+assert(config == "previous" || screw_z() + joint_hex_r(nut_trap_af(SET_SCREW)) + JOINT_RIB_R <= top(), "N1's ribs stand above the top face");
+assert(config == "previous" || screw_z() - screw_d() / 2 - BAND[1] >= JOINT_MIN_WALL,
+       str("S1 stands ", screw_z() - screw_d() / 2 - BAND[1], " over T1's band, under 1"));
 function bore_d()  = max(BORE_D, fit_bore(TUBE_D, FITS[1]));
 function slot_w()  = max(SLOT[1], fit_bore(NUT[0], FITS[0]));
 function slot_t()  = max(SLOT[2], fit_bore(NUT[1], FITS[0]));
@@ -149,7 +178,7 @@ function body_profile() =
            [[HUB[0], HUB[1]]],
            arc([SHOULDER[0], HUB[1] + SHOULDER[1]], SHOULDER[1], -90, -30),
            [[FLANGE[0], FLANGE[1]], [FLANGE[0], BAND[0]], [rb, BAND[0]], [rb, BAND[1]],
-            [FLANGE[0], BAND[1]], [FLANGE[0], TOP], [bore_d() / 2, TOP]]);
+            [FLANGE[0], BAND[1]], [FLANGE[0], top()], [bore_d() / 2, top()]]);
 
 module tooth_ring() {
     translate([0, 0, BAND[0] - epsilon]) linear_extrude(BAND[1] - BAND[0] + 2 * epsilon)
@@ -188,7 +217,7 @@ module slot_cutter() {
 // slot (its +X) runs up through the top face.
 module nut_slot() translate([nut_out(), 0, screw_z()])
     multmatrix([[0, 0, 1, 0], [0, -1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1]])
-        nut_trap(SET_SCREW, nut_trap_depth(SET_SCREW), TOP - screw_z() + 1);
+        nut_trap(SET_SCREW, nut_trap_depth(SET_SCREW), top() - screw_z() + 1);
 
 // One set-screw hole, on +X, from inside the bore out past the face.
 module screw_cutter() {

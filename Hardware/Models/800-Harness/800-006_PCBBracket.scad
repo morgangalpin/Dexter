@@ -1,7 +1,7 @@
 // #800-006 PCB Bracket — parametric source.
 // Two per robot. Each clamps the L2 tube (#200-005, C-504: 28.75 square, not the
 // 1 inch the reference was drawn round); the Motor Control Board bolts to its
-// end blocks with M3 x 20 bolts through the PCB spacers (008.10 steps 4 to 6).
+// end blocks with M3 x 20 bolts through the PCB spacers (008.10 steps 4, 7 and 8).
 //
 //   config = "previous" — faithful recreation of the reference mesh
 //                         (../Reference/meshes/800-Harness/).
@@ -59,6 +59,14 @@
 //
 // The walls are asserted. The screw's point bears on the tube's flat face and
 // pushes it onto the +y arm.
+//
+// SEAT, revised only. The board's back bears on the arms' end faces at
+// RING_END, the plan's flat there. The rounds that meet those faces (the
+// ring's R2 corners, the blocks' R1 corners) would leave the board a gap
+// opening from nothing beside each flat, under the press clearance a printed
+// part keeps off a bought one; so the plan is cut back SEAT_RELIEF (FIT_PRESS)
+// everywhere but the flats, which stand as square-edged pads SEAT_RELIEF proud
+// (seat_2d()).
 
 include <../joints.scad>
 
@@ -81,6 +89,8 @@ RING_WALL = 4.60;                // revised: each arm's wall round W1
 RING_END = 19.0;                 // revised: the arms' +x end, the blocks' end
 PINCH_X  = 8.0;                  // revised: K1's axis, along x
 PINCH_SCREW = "M3";
+SEAT_RELIEF = FIT_PRESS;         // revised: the end face cut back off the board, but for its flats (SEAT)
+SEAT_SLICE  = 0.001;             // the slice of the plan at RING_END that finds the flats
 
 // Points of the arc about c, radius r, from angle a0 to a1 (degrees), ends included.
 function arc(c, r, a0, a1) =
@@ -116,10 +126,13 @@ module profile_2d() polygon(profile_points());
 function opening_half() = fit_bore(C504, FIT_SLIP) / 2;
 function ring_half()    = opening_half() + RING_WALL;
 function bracket_height() = HEIGHT;   // along the tube
+function bracket_end()    = RING_END; // the blocks' +x face, which the board's back bears on
+function bracket_hole()   = [HOLE_Y, HOLE_Z];   // H1's centres: +-y, and z along the tube
+function bracket_half_w() = max([for (p = profile_points()) abs(p.y)]);   // E1's and E2's outer faces
 
 // Revised: the reference's profile, the ring grown to RING_WALL round W1, and
 // W1 redrawn, open on +x.
-module revised_2d() difference() {
+module ring_2d() difference() {
     union() {
         profile_2d();
         translate([-ring_half(), -ring_half()])
@@ -127,6 +140,24 @@ module revised_2d() difference() {
     }
     translate([-opening_half(), -opening_half()])
         offset(r = 2) offset(delta = -2) square([RING_END + opening_half() + 10, 2 * opening_half()]);
+}
+
+// SEAT: the flats of ring_2d() at RING_END, found by a SEAT_SLICE-thin slice there and stretched back
+// along -x to SEAT_RELIEF (and a lap into the cut-back plan), so each stands square-edged.
+module seat_2d() let(depth = SEAT_RELIEF + JOINT_LAP)
+    translate([RING_END, 0]) scale([depth / SEAT_SLICE, 1]) translate([-RING_END, 0])
+        intersection() {
+            ring_2d();
+            translate([RING_END - SEAT_SLICE, -2 * ring_half()]) square([SEAT_SLICE, 4 * ring_half()]);
+        }
+
+// Revised: ring_2d() cut back SEAT_RELIEF from RING_END, and the seat's flats on it.
+module revised_2d() union() {
+    intersection() {
+        ring_2d();
+        translate([-2 * ring_half(), -2 * ring_half()]) square([2 * ring_half() + RING_END - SEAT_RELIEF, 4 * ring_half()]);
+    }
+    seat_2d();
 }
 
 module plan_2d() if (config == "revised") revised_2d(); else profile_2d();

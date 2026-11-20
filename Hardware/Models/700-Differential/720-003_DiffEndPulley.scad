@@ -100,6 +100,7 @@ BODY_PROFILE = [
 // 0.027 mm over the lead-in.
 LOBE_APEX_Z  = 14.984;
 BELT_Z       = [19.750, 27.250];   // tooth band, between the flanges
+function end_pulley_belt_z() = BELT_Z;   // for the robot's belts
 TOOTH_PITCH  = 360 / PULLEY_TEETH; // 9.000 deg at 40T, confirmed on the mesh
 
 // The rim, moved out to the configured tooth count. RIM_R0 splits the profile:

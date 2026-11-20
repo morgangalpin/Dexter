@@ -127,11 +127,11 @@
 //                         others.
 //     T3  code disk nuts  an M2 nut DISK_NUT_SEAT in from the +X face on each of
 //                         the Pivot Code Disk's four peg axes (#300-002
-//                         FASTENING), 90 deg apart, two on each side of J2; each
-//                         slid in along a side slot from the face nearest it
-//                         (DISK_NUT_SLOTS): up through the top face and E3, out
-//                         to +Y, down through the bottom face, out to -Y. The
-//                         disk's M2 × 12 screws run through the pegs into them.
+//                         FASTENING), two on each side of J2, 60 deg apart; each
+//                         slid in along a side slot from the side face nearest
+//                         it (DISK_NUT_SLOTS), out to +Y or to -Y. The
+//                         disk's M2 screws (PH_DISK's length) run through the
+//                         pegs into them, their tails on into the solid below.
 //                         The disk's turn (pivot_hardware.scad PH_DISK) keeps
 //                         them clear of H8, S2 and the face's edges
 //
@@ -223,7 +223,7 @@ RELIEF    = [25.250, 0.300];           // R1, R2: radius, depth; outside the cap
                                        // inside the 6810's inner race (r 25 .. 27.25)
 PINCH_Z   = 6.000;                     // P1's screws above D1's face
 DISK_NUT_SEAT = 2.000;                 // T3's nuts' bearing faces below the +X face
-DISK_NUT_SLOTS = [0, 90, 180, 270];    // T3's side slots, in the +X face's frame, up at 0: one per peg, in its order
+DISK_NUT_SLOTS = [90, 90, 270, 270];  // T3's side slots, in the +X face's frame, up at 0: one per peg, in its order
 
 function cone_r(x) = CONE[0] - CONE[1] * (X_FACE - x);
 

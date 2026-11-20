@@ -6,7 +6,9 @@
 //   config = "previous" — a faithful recreation of the reference mesh
 //                         (../Reference/meshes/400-EndArm/), in that mesh's
 //                         frame.
-//   config = "revised"  — the same part with its print fits drawn (FITS).
+//   config = "revised"  — the same part with its print fits drawn (FITS), its
+//                         joints (JOINT, THE BAND) and its bore dropped
+//                         (THE DROP).
 //
 // FRAME. The axis is +Z through the origin, the plain face at z = 0 and the
 // MR128 pocket opening in the face at z = 8. The flat on the outline is on -X.
@@ -42,7 +44,9 @@
 //     W5  rounds                      R3.000 hub-spoke and spoke-boss,
 //                                     R1.150 boss-ring (fitted by outline:
 //                                     R1.0 and R1.25 leave 0.18 and 0.13)
-//     H1  rod holes, 4 on the axes    Ø3.000 at r 15.250, through
+//     H1  rod holes, 4 on the axes    Ø3.000 at r 15.250, through (revised,
+//                                     at the hub's rod_r(): 420-001 § THE
+//                                     RODS; W3, W4 and N1 go with them)
 //     B1  bore                        Ø7.980 to z 2.500, a 45 deg chamfer to
 //                                     Ø7.000 at z 3.000, Ø7.000 to z 4.000
 //     B2  MR128 pocket                Ø12.000, z 4.000 .. 8.000; its floor is the
@@ -63,11 +67,28 @@
 //
 // JOINT, revised only (specs/004.1). N1: an M3 nut in a crush-rib trap
 // (joints.scad nut_trap) round each H1, pressed in from the plain face, its
-// flats radial so the -X flat keeps 1.35 and W4 1.65 at the corners. The rod
+// flats radial so that W4 keeps its wall at the nut's corners and, on -X, F1's
+// slot (THE BAND) its wall at the nut's flat; both are asserted. The rod
 // runs in from the hub side; its thin nut on the code disk draws the Cap onto
 // the hub's face at z 8, which replaces the reference's snap.
+//
+// THE BAND, revised only. The Cap is the End Arm Hub's whole bottom face: O1 is the hub's outline, so the
+// windows, the wheel, B2 and N1 stand in a plate that runs out to the hub's front face. The hub's foot F1
+// stands in a slot from the front face, which keys the Cap in x and y; K2, the L3 clamp's lower bracket,
+// stands out of the front face under the tube; and two corner bolts J1 run up from the plain face into the
+// hub. 420-001 § THE CAP'S BAND owns all four; this file draws them in its own frame (in_hub_frame). To
+// fit or replace the stage-2 loops, the Cap comes off downward once the rods, J1 and K3 are undone (008).
+//
+// THE DROP, revised only. The Internal Outer Pulley's hub end, flange and band stand lower than the
+// reference's by its BAND_DROP (421-001 § THE DROP), so everything the Cap holds under that pulley drops as
+// far: B1, B2 and its floor's relief as one, and the top face out to RECESS_CLEAR past the pulley's flange,
+// a recess of Ø28 that keeps the flange 1.0 and the hub's shoulder 0.5 over the Cap, as before. The
+// recess stops JOINT_MIN_WALL or more inside each H1 (asserted), which sets the rods' least radius
+// (420-001 § THE RODS).
 
 include <../joints.scad>       // which includes print_fit.scad
+use <420-001_EndArmHub.scad>    // the rods' radius; the band, F1's slot, K2, K3 and J1 (revised)
+use <421-001_InternalOuterPulley.scad>   // THE DROP and its flange's radius (revised)
 
 /* [Configuration] */
 // Parameter set: revised (the default) or previous (reference)
@@ -90,7 +111,7 @@ SPOKE_W    = 8.000;                     // W3
 BOSS_R     = 5.000;                     // W4
 ROUND_HUB  = 3.000;                     // W5
 ROUND_RING = 1.150;                     // W5
-HOLE       = [15.250, 3.000];           // H1: centre radius, diameter
+HOLE_D     = 3.000;                     // H1's diameter; its centre radius is the hub's rod_r()
 BORE       = [7.980, 2.500, 7.000, 3.000, 4.000];   // B1: Ø, z, Ø after the chamfer, z, z
 POCKET_D   = 12.000;                    // B2
 M3_D       = 3.000;                     // the all-thread
@@ -98,30 +119,51 @@ ROD_NUT    = "M3";                      // N1: the all-thread's nut
 MR128_OD   = 12.000;
 OUTER_LAND_D = 10.667;                  // the MR128's outer race land, D - (D - d) / 3
                                         // (endarm_assembly.scad draws its races so)
+RECESS_CLEAR = 1.000;                   // THE DROP: the recess's wall off #421-001's flange
 
 FITS = fit_clearances(config);
-function hole_d()   = max(HOLE[1], fit_bore(M3_D, FITS[0]));
+// THE DROP: how far B1, B2 and the recess stand below the reference's; the recess's radius; and B2's
+// floor, the MR128's seat, for endarm_assembly.scad's STACK.
+function seat_drop()      = config == "revised" ? int_outer_drop() : 0;
+function recess_r()       = int_outer_flange_r() + RECESS_CLEAR;
+function cap_seat_floor() = BORE[4] - seat_drop();
+function hole_r()   = rod_r(config);    // H1's, W3's, W4's and N1's centre radius (420-001 § THE RODS)
+function hole_d()   = max(HOLE_D, fit_bore(M3_D, FITS[0]));
 function pocket_d() = max(POCKET_D, fit_bore(MR128_OD, FITS[1]));
 
 // N1, revised: each rod's nut, in a crush-rib trap from the plain face (z 0) round H1, its flats
-// radial, so the -X flat and the boss's edge keep their walls.
+// radial, so the boss's edge and, on -X, F1's slot keep their walls. There is no check against O1's flat
+// (FLAT_X): in revised O1 is the hub's outline, which has no flat on -X, and the wall on that side is to
+// F1's slot, asserted with the band below.
 function rod_nut_depth() = nut_trap_depth(ROD_NUT);
 let(af = nut_trap_af(ROD_NUT)) if (config == "revised") {
     assert(BOSS_R - joint_hex_r(af) >= JOINT_MIN_WALL, "N1's corner is under 1 from W4");
-    assert(-HOLE[0] - af / 2 - FLAT_X >= JOINT_MIN_WALL, "N1 on -X is under 1 from O1's flat");
-    assert(HEIGHT - rod_nut_depth() >= JOINT_MIN_WALL, "N1's roof is under 1");
+    assert(HEIGHT - seat_drop() - rod_nut_depth() >= JOINT_MIN_WALL, "N1's roof under THE DROP's recess is under 1");
+    let(e = hole_r() - hole_d() / 2 - recess_r())
+        assert(e >= JOINT_MIN_WALL, str("THE DROP's recess leaves a wall of ", e, " inside H1"));
 }
-module rod_nut_traps() on_axes() translate([HOLE[0], 0, 0]) rotate(30) mirror([0, 0, 1])
+module rod_nut_traps() on_axes() translate([hole_r(), 0, 0]) rotate(30) mirror([0, 0, 1])
     nut_trap(ROD_NUT, rod_nut_depth(), $fn = 48);
 
 module on_axes() for (a = [0 : 90 : 270]) rotate(a) children();
 
-// O1.
+// O1; in revised the hub's outline, the band's.
 module outline_2d() {
-    intersection() {
+    if (config == "revised") rotate(180) hub_outline_2d();
+    else intersection() {
         circle(r = OUTLINE_R);
         translate([FLAT_X, -OUTLINE_R - 1]) square([2 * OUTLINE_R + 2, 2 * OUTLINE_R + 2]);
     }
+}
+
+// The hub's frame (420-001's), from this one: endarm_assembly.scad's cap_frame() inverted.
+module in_hub_frame() rotate(180) translate([0, 0, -hub_bottom_plate()[0]]) children();
+if (config == "revised") let(b = hub_bottom_plate(), af = nut_trap_af(ROD_NUT)) {
+    assert(abs(b[1] - b[0] - HEIGHT) < 1e-9, "the Cap is not the hub's band's height");
+    assert(cap_foot_slot_x() - hole_r() - af / 2 >= JOINT_MIN_WALL, "N1 on -X is under 1 from F1's slot");
+    assert(cap_foot_slot_x() + RING_FLAT >= JOINT_MIN_WALL, "W1 is under 1 from F1's slot");
+    echo(cap_n1_to_slot = cap_foot_slot_x() - hole_r() - af / 2, cap_w1_to_slot = cap_foot_slot_x() + RING_FLAT,
+         cap_h1_to_recess = hole_r() - hole_d() / 2 - recess_r());
 }
 
 // The ring between O1 and W1.
@@ -141,8 +183,8 @@ module wheel_2d() {
     offset(r = -ROUND_HUB) offset(r = ROUND_HUB) union() {
         circle(r = HUB_R);
         on_axes() {
-            translate([0, -SPOKE_W / 2]) square([HOLE[0], SPOKE_W]);
-            translate([HOLE[0], 0]) circle(r = BOSS_R);
+            translate([0, -SPOKE_W / 2]) square([hole_r(), SPOKE_W]);
+            translate([hole_r(), 0]) circle(r = BOSS_R);
         }
     }
 }
@@ -159,7 +201,7 @@ module section_2d() {
             }
             outline_2d();
         }
-        on_axes() translate([HOLE[0], 0]) circle(d = hole_d(), $fn = 60);
+        on_axes() translate([hole_r(), 0]) circle(d = hole_d(), $fn = 60);
         circle(d = BORE[2]);
     }
 }
@@ -180,11 +222,19 @@ module bore_cutter() {
                                     [[rp, BORE[4]], [rp, HEIGHT + 1], [0, HEIGHT + 1]]));
 }
 
+// THE DROP's recess, from the dropped top face up out past it.
+module recess_cutter() if (seat_drop() > 0)
+    translate([0, 0, HEIGHT - seat_drop()]) cylinder(r = recess_r(), h = seat_drop() + 1);
+
 module end_arm_hub_cap() {
     difference() {
-        linear_extrude(HEIGHT) section_2d();
-        bore_cutter();
-        if (config == "revised") rod_nut_traps();
+        union() {
+            linear_extrude(HEIGHT) section_2d();
+            if (config == "revised") in_hub_frame() cap_k2();
+        }
+        translate([0, 0, -seat_drop()]) bore_cutter();
+        recess_cutter();
+        if (config == "revised") { rod_nut_traps(); in_hub_frame() cap_cuts(); }
     }
 }
 

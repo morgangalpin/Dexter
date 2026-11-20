@@ -18,7 +18,8 @@
 //
 //     lower layer   z 0 .. 0.25     disc - bore - holes - underside groove
 //     upper layer   z 0.25 .. 1.5   disc - bore - holes - code slits
-//     hub           z 1.5 .. 4      ring - bore - holes
+//     hub           z 1.5 .. 4      ring - bore - holes (revised, taller:
+//                                   THE BEARINGS)
 //
 // The slits are drafted: each narrows by the same amount on every side as it
 // rises, so a slit is not a constant section. slit_2d(z) owns its section at
@@ -36,7 +37,9 @@
 //     D1  outer edge                  Ø76.222
 //     F1  top face, F2 flat face      z 1.5, z 0
 //     B1  bore                        Ø23.000, through
-//     H1  rod holes, 4 on the axes    Ø3.000 at r 15.250, through
+//     H1  rod holes, 4 on the axes    Ø3.000 at r 15.250, through (revised,
+//                                     at the End Arm Hub's rod_r(): 420-001
+//                                     § THE RODS)
 //     G1  underside groove            Ø66.000 .. Ø73.000, lower layer only
 //     C1  code slits, 157             centred on (k + 3/4) * 360/157 deg; each
 //                                     the gap between two bars (C2), its ends
@@ -46,15 +49,24 @@
 //     C1, C2 draft                    every side moves 0.061 per mm up: at
 //                                     z 1.5 the ends are at r 31.591 and 37.409
 //                                     and the bars 0.643 wide
-//     U1  hub                         Ø41.000, z 1.5 .. 4.0
+//     U1  hub                         Ø41.000, z 1.5 .. 4.0 (revised, HUB_REV
+//                                     and taller: THE BEARINGS)
 //
 // FITS (../print_fit.scad), revised only:
 //
 //     H1, on the M3 all-thread           slip
-//     U1's face, on the 6807's inner     run: the face ends FIT_RUN inside
-//     race                               the race's land and is rebated
+//     U1's face, on the J3 bearing's     run: the face ends FIT_RUN inside
+//     inner race                         the race's land and is rebated
 //                                        FIT_RUN deep outside that, so it
 //                                        turns clear of the shield's edge
+//
+// THE BEARINGS, revised only. U1 seats on the upper 6808's inner race (410-002 § THE BEARINGS), so it
+// grows to HUB_REV, past that race's land and 1.0 inside half B's lip R3, which it turns in. F1 turns
+// over half B's outer face, which stands R3's depth (410-001 pocket_floor_z()) over the race; U1 rises
+// that and DISK_GAP above F1 (code_disk_u1_top()), so F1 turns DISK_GAP over half B, where the
+// reference's U1 left 0.5. The code track (D1, C1) and the rest of the disc keep their sizes; the
+// disc stands as much further out along J3 as U1 grew (endarm_assembly.scad seats it on U1's face),
+// and J3's reader, which straddles the track, follows it.
 //
 // The faces are clamped between nuts and the hub: face contacts, which take no
 // clearance. B1 turns round the External Inner Pulley's hub (R10.5) 1.0 off,
@@ -66,30 +78,52 @@ config = "revised"; // [revised, previous]
 // What to draw: the part, or one layer's 2D profile
 layer = "part"; // [part, lower, upper, hub]
 
-include <../print_fit.scad>
+include <../joints.scad>       // JOINT_MIN_WALL; it includes print_fit.scad
+include <../encoder_tracks.scad>
+use <420-001_EndArmHub.scad>   // the rods' radius
+use <410-002_NewBeltPulley.scad>   // the bearing (THE BEARINGS)
+use <410-001_AxisIntersectionHalf.scad>   // R3's depth (THE BEARINGS)
 
 /* [Hidden] */
 $fn = 240;
 epsilon = 0.01;
 
-DISC_D   = 76.222;                  // D1
-HEIGHT   = 1.500;                   // F1
+// The code track (D1, F1, C1's count and its ends' radii) is ../encoder_tracks.scad's, which J3's
+// reader shares.
+DISC_D   = 2 * track_rim_r("J3");   // D1
+HEIGHT   = track_t("J3");           // F1
 LOWER_H  = 0.250;                   // the lower layer's top
 BORE_D   = 23.000;                  // B1
-HOLE     = [15.250, 3.000];         // H1: centre radius, diameter
+HOLE_D   = 3.000;                   // H1's diameter; its centre radius is the End Arm Hub's rod_r()
 M3_D     = 3.000;                   // the all-thread
 GROOVE_D = [66.000, 73.000];        // G1: inner and outer diameter
-SLITS    = 157;                     // C1
+SLITS    = track_slits("J3");       // C1
 SLIT_AT  = 0.75;                    // C1: the first slit's angle, in pitches
-SLIT     = [31.515, 37.485];        // C1 at z = LOWER_H: inner and outer end radius
+SLIT     = track_slit_ends("J3");   // C1 at z = LOWER_H: inner and outer end radius
 BAR      = 0.492;                   // C2 at z = LOWER_H: the bars' width
 DRAFT    = 0.061;                   // C1, C2: each side moves this far per mm up
 HUB      = [20.500, 4.000];         // U1: radius, top z
-LAND_D   = 39.000;                  // the 6807's inner race land, d + (D - d) / 3
-                                    // (endarm_assembly.scad draws its races so)
+HUB_REV  = 22.500;                  // U1's radius, revised: 0.5 past the 6808's inner race land (THE BEARINGS)
+DISK_GAP = 1.000;                   // F1 over half B's outer face, revised (THE BEARINGS)
 
 FITS = fit_clearances(config);
-function hole_d() = max(HOLE[1], fit_bore(M3_D, FITS[0]));
+function hole_r() = rod_r(config);
+function hole_d() = max(HOLE_D, fit_bore(M3_D, FITS[0]));
+function hub_r()  = config == "revised" ? HUB_REV : HUB[0];
+function rebate_r() = j3_inner_land(config) / 2 - FITS[2];   // U1's face ends here
+// U1's face, the disc's seat on the race, in this frame; endarm_assembly.scad places the disc by it.
+function code_disk_u1_top(cfg) = cfg == "revised" ? HEIGHT + pocket_floor_z() + DISK_GAP : HUB[1];
+function hub_top()  = code_disk_u1_top(config);
+assert(hub_r() > rebate_r(), "U1 does not reach its face's rebate");
+// F1 over half B's outer face: U1's face on the race, R3's depth under half B's face.
+let(g = hub_top() - HEIGHT - pocket_floor_z()) if (config == "revised") {
+    assert(g >= DISK_GAP - 1e-9, str("F1 turns ", g, " over half B, under ", DISK_GAP));
+    echo(code_disk_over_half_b = g);
+}
+// H1's walls: to B1 inside it, and outside it to U1's rebate and to the code track's inner end.
+assert(hole_r() - hole_d() / 2 - BORE_D / 2 >= JOINT_MIN_WALL, "H1 is under 1 from B1");
+assert(rebate_r() - hole_r() - hole_d() / 2 >= JOINT_MIN_WALL, "H1 is under 1 from U1's rebate");
+assert(SLIT[0] - hole_r() - hole_d() / 2 >= JOINT_MIN_WALL, "H1 is under 1 from the code track");
 
 // One slit's section at height z, centred on +X: the band between its end
 // arcs, less the bars either side, each bar BAR wide about its own radial
@@ -115,7 +149,7 @@ module slit_places() {
 
 module through_2d() {
     circle(d = BORE_D);
-    for (a = [0 : 90 : 270]) rotate(a) translate([HOLE[0], 0]) circle(d = hole_d(), $fn = 48);
+    for (a = [0 : 90 : 270]) rotate(a) translate([hole_r(), 0]) circle(d = hole_d(), $fn = 48);
 }
 
 module lower_2d() {
@@ -135,7 +169,7 @@ module upper_2d(slit_z = undef) {
     }
 }
 
-module hub_2d() difference() { circle(r = HUB[0]); through_2d(); }
+module hub_2d() difference() { circle(r = hub_r()); through_2d(); }
 
 // A slit's cutter: the hull of thin slices of its section at the layer's two
 // faces, run out ε below the layer's lap and a millimetre above the top face
@@ -160,8 +194,8 @@ module upper_layer() {
 // back, run out past the hub's side and its face.
 module hub_rebate() {
     if (FITS[2] > 0)
-        translate([0, 0, HUB[1] - FITS[2]]) linear_extrude(FITS[2] + 1)
-            difference() { circle(r = HUB[0] + 1); circle(r = LAND_D / 2 - FITS[2]); }
+        translate([0, 0, hub_top() - FITS[2]]) linear_extrude(FITS[2] + 1)
+            difference() { circle(r = hub_r() + 1); circle(r = rebate_r()); }
 }
 
 module end_arm_code_disk() {
@@ -169,7 +203,7 @@ module end_arm_code_disk() {
         linear_extrude(LOWER_H) lower_2d();
         upper_layer();
         difference() {
-            translate([0, 0, HEIGHT - epsilon]) linear_extrude(HUB[1] - HEIGHT + epsilon) hub_2d();
+            translate([0, 0, HEIGHT - epsilon]) linear_extrude(hub_top() - HEIGHT + epsilon) hub_2d();
             hub_rebate();
         }
     }

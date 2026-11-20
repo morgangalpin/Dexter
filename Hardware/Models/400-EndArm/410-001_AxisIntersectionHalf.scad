@@ -1,6 +1,7 @@
 // #410-001 Axis Intersection Half — parametric source.
 // One of the two halves that make the elbow's axis intersection: each holds a
-// 6807 the New Belt Pulley turns in, and the two, seated face to face at z 24,
+// J3 bearing the New Belt Pulley turns in (a 6807 in previous, a 6808 in
+// revised: 410-002 § THE BEARINGS), and the two, seated face to face at z 24,
 // close a 29 x 29 channel round the L2 tube's end (C-504; 007.1 § C-504).
 //
 //   config = "previous" — a faithful recreation of the reference mesh
@@ -48,8 +49,10 @@
 //
 //     ID  feature                     value
 //     R1  ring                        R32.500 about the axis, z 0 .. 9
-//     R2  6807 pocket                 Ø47.000, z 2 .. 9; open above
-//     R3  lip                         Ø42.000, z 0 .. 2
+//     R2  bearing pocket              Ø47.000, the 6807's OD, z 2 .. 9; open
+//                                     above
+//     R3  lip                         Ø42.000, z 0 .. 2; 0.5 inside the 6807's
+//                                     outer race land (LIP_IN)
 //     E1  tangents (H)                tangent to R1 at 16.89 deg below +-X, down
 //                                     to the channel's end, y -57.5
 //     E2  teardrop                    H within R39.0, z 0 .. 3; a 45 deg cone to
@@ -69,7 +72,7 @@
 //
 // FITS (../print_fit.scad), revised only:
 //
-//     R2, on the 6807's Ø47 OD                      press; its floor is the
+//     R2, on the J3 bearing's OD                    press; its floor is the
 //                                                   bearing's seat (half A's
 //                                                   on the shim, JOINTS)
 //     S1, on the C-502 strake (2.337 x 5.588)       press. Radially the slot
@@ -82,9 +85,23 @@
 //                                                   stands 0.125 off the tube
 //     K1, K2, round the L2 collar (#410-008)        slip (two printed parts)
 //     B1, the M3 screws and nuts                    slip (joints.scad)
+//     P2, the posts' inner faces round the J3       BELT_GAP off the back of a
+//         belts (C-303 on #410-002's 100T)          belt on the pitch circle,
+//                                                   above the ring only (the
+//                                                   reference's R1 continued
+//                                                   up the posts stood 0.29
+//                                                   off it); the ring and the
+//                                                   block keep R1
+//
+// THE BEARINGS, revised only. R2 takes the 6808's Ø52 OD (410-002 § THE
+// BEARINGS), and R3 stands LIP_IN inside its outer race's land, as the
+// reference's does inside the 6807's, so the race seats on it and the inner
+// race turns clear of it. Nothing else moves: the ring keeps R1, and R2's
+// walls to it, to the strake slots and to the face bolts are asserted with
+// the joints' walls.
 //
 // JOINTS, revised only (specs/004.1 rows 10 and 14; CR-3A21). The halves seat
-// face to face at z 24, which is the 6807s' spacing: that face is the datum
+// face to face at z 24, which is the bearings' spacing: that face is the datum
 // and nothing is bonded.
 //
 //     B1  face bolts                4 x M3 x 40 socket head along Z: two in the
@@ -97,7 +114,7 @@
 //                                   deep (joints.scad nut_trap), so every head,
 //                                   nut and screw's tip stands inside z 0: the
 //                                   hub turns 1.0 under half A and the code disk
-//                                   0.5 over half B
+//                                   over half B (410-003 § THE BEARINGS)
 //     S1  block strakes             the two on -54 and -126 deg stay, dry, as
 //                                   dowels: their slots are blind, SLOT_FLOOR
 //                                   above z 0, so the seated halves trap a 45 mm
@@ -115,13 +132,15 @@
 //                                   by two M3) stands outside the end face
 //     B2  shim room                 half A only: R2's floor SHIM_ROOM deeper,
 //                                   taken up at assembly by a #410-007 shim
-//                                   under the 6807's outer race (Q2 of the
+//                                   under the bearing's outer race (Q2 of the
 //                                   review; 008.7)
 //
 // Every wall these leave is asserted at JOINT_MIN_WALL or more.
 
 include <../joints.scad>
 use <../200-ArmBody/tube_collar.scad>
+use <../gt2_pulley.scad>
+use <410-002_NewBeltPulley.scad>
 
 /* [Configuration] */
 // Parameter set: revised (the default) or previous (reference)
@@ -138,7 +157,7 @@ function half() = is_undef($half) ? "A" : $half;
 
 RING      = [32.500, 9.000];          // R1: radius, top z
 POCKET    = [47.000, 2.000];          // R2: Ø, floor z
-LIP_D     = 42.000;                   // R3
+LIP_D     = 42.000;                   // R3 (previous; lip_d())
 TANGENT_A = 16.890;                   // E1: the tangent point's angle below +-X
 END_Y     = -57.500;                  // E1, C1, C2
 TEAR      = [39.000, 3.000, 4.000];   // E2: radius, top z, the cone's top z
@@ -151,7 +170,7 @@ POST      = [54.000, 5.794, 37.470, 3.000];   // P1: angle, half-width, outer r,
 SLOT      = [34.016, 5.637, 2.580];   // S1: centre r, tangential, radial
 SLOT_A    = [54, 126, -54, -126];     // S1
 STRAKE    = [2.337, 5.588];           // C-502
-BEARING_OD = 47.000;                  // 6807
+LIP_IN    = 0.500;                    // R3's edge inside the bearing's outer race land (THE BEARINGS)
 LAP       = 0.005;
 
 // JOINTS (revised)
@@ -169,12 +188,18 @@ STRAKE_L      = 45.000;               // #410-004
 SHIM_ROOM     = 0.300;                // B2: half A's R2 floor this much deeper
 MOUTH_T       = 3.000;                // K1: deep from the end face
 GROOVE        = [17.500, 2.150, 3.000];   // K2: the collar flange's half-width, corner R, thickness
+BELT_GAP      = 1.000;                // P2: the J3 belts' backs to the posts' inner faces
 
 FITS = fit_clearances(config);
 function revised()  = config == "revised";
-function pocket_d() = max(POCKET[0], fit_bore(BEARING_OD, FITS[1]));
+function pocket_d() = max(POCKET[0], fit_bore(j3_bearing(config)[1], FITS[1]));
+function lip_d()    = revised() ? j3_outer_land(config) - 2 * LIP_IN : LIP_D;
 function slot()     = [max(SLOT[1], fit_bore(STRAKE[1], FITS[1])), max(SLOT[2], fit_bore(STRAKE[0], FITS[1]))];
 function post_r()   = revised() ? POST_R_REV : POST[2];
+// P2: the posts' inner face above the ring, r. Revised, it stands BELT_GAP off the back of a C-303
+// belt wrapped on the New Belt Pulley's 100T pitch circle; the reference's is the ring's circle.
+function belt_back_r() = gt2_pitch_r(new_belt_pulley_teeth()) + gt2_back_over_pitch();
+function post_in()  = revised() ? belt_back_r() + BELT_GAP : RING[0];
 function slot_a()   = revised() ? SLOT_A_REV : SLOT_A;
 function pocket_floor() = POCKET[1] - (revised() && half() == "A" ? SHIM_ROOM : 0);
 
@@ -188,7 +213,7 @@ function bolt_seat()  = BOLT_SEAT;
 function nut_seat()   = NUT_SEAT;
 function shim_room()  = SHIM_ROOM;
 function pocket_floor_z() = POCKET[1];   // the shim's seat in half A is this less shim_room()
-function pocket_d_revised() = fit_bore(BEARING_OD, FIT_PRESS);   // R2 as revised draws it, whatever `config` a user of this file sees
+function pocket_d_revised() = fit_bore(j3_bearing("revised")[1], FIT_PRESS);   // R2 as revised draws it, whatever `config` a user of this file sees
 function block_strakes() = [SLOT[0], SLOT_A_REV, STRAKE, STRAKE_L, SLOT_FLOOR];
 function end_y()      = END_Y;
 function seat_z()     = TOP;            // the seated face, the L2 tube's axis
@@ -222,7 +247,7 @@ module joint_walls() let(hr = joint_hex_r(nut_trap_af(BOLT)), af = nut_trap_af(B
            "B1's trap in the block is under 1 from the -54 deg slot");
     assert(BOLT_BLOCK.x - cl - CHANNEL[0] / 2 >= JOINT_MIN_WALL, "B1's shank in the block is under 1 from C1");
     // B1 in the posts: its shank to R1 above the ring, its hex's flat to the post's end, its corner to the sides
-    assert(BOLT_POST_R - cl - RING[0] >= JOINT_MIN_WALL, "B1's shank in a post is under 1 from R1");
+    assert(BOLT_POST_R - cl - post_in() >= JOINT_MIN_WALL, "B1's shank in a post is under 1 from P2");
     assert(POST_R_REV - BOLT_POST_R - af / 2 >= JOINT_MIN_WALL, "B1's trap in a post is under 1 from its end");
     assert(POST[1] - hr >= JOINT_MIN_WALL, "B1's trap in a post is under 1 from its sides");
     // the screw: through its nut, its tip and head inside half B's and half A's z 0
@@ -234,6 +259,15 @@ module joint_walls() let(hr = joint_hex_r(nut_trap_af(BOLT)), af = nut_trap_af(B
     assert(SLOT_FLOOR >= JOINT_MIN_WALL, "S1's floor is under 1");
     assert(STRAKE_L <= 2 * (TOP - SLOT_FLOOR), "the 45 mm strake is longer than the seated slots");
     assert(POCKET[1] - SHIM_ROOM >= JOINT_MIN_WALL, "R3's lip under the shim is under 1");
+    // R2 and R3 (THE BEARINGS): R2's walls to R1's outside, to the kept slots, and to each B1's widest cut (the
+    // trap's lead-in, or the counterbore); R3's edge outside the inner race's land by the running gap
+    let(rp = pocket_d() / 2, b = max(joint_hex_r(af + 2 * JOINT_LEAD_IN), fastener_cbore_d(BOLT) / 2),
+        w = [RING[0] - rp, SLOT[0] - slot()[1] / 2 - rp, min([for (p = bolt_at()) norm(p)]) - b - rp],
+        lip = (lip_d() - j3_inner_land(config)) / 2) {
+        assert(min(w) >= JOINT_MIN_WALL, str("R2's walls to R1, S1 and B1 are ", w, ", one under 1"));
+        assert(lip >= FIT_RUN && lip_d() < j3_outer_land(config), "R3 is not between the bearing's two lands");
+        echo(ai_pocket_walls_r1_s1_b1 = w, ai_lip_off_inner_land = lip);
+    }
     // K1, K2 inside C2: the sides, the underside and the chamfers
     assert(END[0] - g >= JOINT_MIN_WALL && TOP - g - END[1] >= JOINT_MIN_WALL, "K2 is under 1 from C2's sides or underside");
     assert(chamfer_wall(g, gr) >= JOINT_MIN_WALL, "K2's corner is under 1 from C2's chamfer");
@@ -296,7 +330,7 @@ module bodies() {
     // ring and posts
     linear_extrude(RING[1] + LAP) ring_2d();
     translate([0, 0, RING[1]]) linear_extrude(TOP - RING[1])
-        difference() { posts_2d(); circle(r = RING[0]); }
+        difference() { posts_2d(); circle(r = post_in()); }
     // teardrop
     linear_extrude(TEAR[1]) teardrop_2d();
     intersection() { tear_cone(); translate([0, 0, -1]) linear_extrude(TOP + 2) h_2d(); }
@@ -316,7 +350,7 @@ module slot_cutters() let(s = slot(), z0 = revised() ? SLOT_FLOOR : -1)
     for (a = slot_a()) rotate(a) translate([SLOT[0] - s[1] / 2, -s[0] / 2, z0]) cube([s[1], s[0], TOP + 1 - z0]);
 
 module cutters() {
-    translate([0, 0, -1]) cylinder(d = LIP_D, h = pocket_floor() + 1 + LAP);
+    translate([0, 0, -1]) cylinder(d = lip_d(), h = pocket_floor() + 1 + LAP);
     translate([0, 0, pocket_floor()]) cylinder(d = pocket_d(), h = TOP);
     translate([-CHANNEL[0] / 2, END_Y - 1, CHANNEL[1]]) cube([CHANNEL[0], CHANNEL[2] - END_Y + 1, TOP]);
     slot_cutters();
@@ -345,7 +379,7 @@ module axis_intersection_half() difference() {
 // The plan sections the gates compare, each with its bore and slots.
 module slots_2d() for (a = slot_a()) rotate(a) translate([SLOT[0], 0]) square([slot()[1], slot()[0]], center = true);
 
-if (layer == "ring") difference() { union() { ring_2d(); teardrop_2d(); } circle(d = LIP_D); slots_2d(); }
+if (layer == "ring") difference() { union() { ring_2d(); teardrop_2d(); } circle(d = lip_d()); slots_2d(); }
 else if (layer == "teardrop") difference() { union() { ring_2d(); teardrop_2d(); } circle(d = pocket_d()); slots_2d(); }
 else if (layer == "block") difference() {
     union() { upper_2d(); posts_2d(); translate([-END[0], END_Y]) square([2 * END[0], END[2] - END_Y]); }

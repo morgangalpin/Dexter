@@ -17,11 +17,15 @@
     {"at": [13.35, 13.35, 4], "text": "W1 ring's inner edge Ø37.75"},
     {"at": [6.98, 6.98, 4], "text": "W2 hub Ø19.75"},
     {"at": [11.1, 4, 4], "text": "W3 spokes 8.0 wide on the axes"},
-    {"at": [15.25, 5, 4], "text": "W4 bosses R5.0 about each rod hole"},
+    {"at": [15.25, 5, 4], "text": "W4 bosses R5.0 about each rod hole; revised, with the rods at r 17.0"},
     {"at": [9.376, 4.366, 4], "text": "W5 rounds R3.0 hub-spoke and spoke-boss, R1.15 boss-ring"},
-    {"at": [15.25, 1.5, 8], "text": "H1 rod holes ×4 Ø3.0 at r 15.25, through"},
+    {"at": [15.25, 1.5, 8], "text": "H1 rod holes ×4 Ø3.0 at r 15.25, through; revised at r 17.0, with N1 round each"},
     {"at": [3.745, 0, 2.75], "text": "B1 bore Ø7.98 to z 2.5, 45° chamfer to Ø7.0 at z 3.0"},
-    {"at": [6, 0, 6], "text": "B2 MR128 pocket Ø12.0, z 4.0…8.0"}
+    {"at": [6, 0, 6], "text": "B2 MR128 pocket Ø12.0, z 4.0…8.0"},
+    {"at": [-27, 18, 4], "text": "Revised: O1 is the End Arm Hub's outline, the Cap the hub's whole bottom face (z 0…8 here, the hub's z -38…-30)"},
+    {"at": [-24, 0, 5], "text": "Revised: F1's slot |y| ≤ 11.15 from x -19.45 out through the front face, floor at z 1.85, the hub's foot in it at the slip fit"},
+    {"at": [-43, 0, 1], "text": "Revised: K2, the L3 clamp's lower bracket, under the tube to x -53.5, with K3's two bolt holes"},
+    {"at": [-21.625, 17.539, 4], "text": "Revised: J1 corner bolt holes ×2, M3 × 40 from the plain face into nuts in the hub's top plate"}
   ],
   "presets": [
     {"label": "Top", "at": [0, 0], "part": "ref", "span": 55, "from": [0, 0, 1]},

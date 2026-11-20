@@ -21,6 +21,10 @@ GT2_BELT_BACK = 0.63;   // belt back over the tip circle: the 1.38 mm belt
 
 // Tip diameter of an n-tooth pulley: pitch Ø n*p/PI, less the PLD each side.
 function gt2_tip_d(n) = n * GT2_PITCH / PI - 2 * GT2_PLD;
+// The pitch radius of an n-tooth pulley, and how far a belt's back stands outside its pitch line, where a
+// plain roller bears on it.
+function gt2_pitch_r(n) = n * GT2_PITCH / (2 * PI);
+function gt2_back_over_pitch() = GT2_BELT_BACK - GT2_PLD;
 
 // Groove-bottom (root) diameter for a given tip diameter.
 function gt2_root_d(tip_d) = tip_d - 2 * GT2_TOOTH_H;

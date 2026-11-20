@@ -145,10 +145,8 @@ L2 span (J2→J3) plus belt-director sub-unit. The L2 tube length is specific to
 | #210-006 | Idler Spacer | 3D print | **2** | One between each MR85's inner race and its plate ([008.5](008-Assembly.md#0085-arm-body) step 9) |
 | #620-001 | MR85 bearing | Off the shelf | **2** | **Was 1.** One in each end of the Belt Director Pulley |
 | #620-002 | MR128 bearing | Off the shelf | 6 | |
-| #641-003 | M2 × 20 mm bolt | Off the shelf | **7** | 1 Idler Plug; 6 through the Tube Collars' flanges, 3 each ([C-603](007.1-Parts-Catalog.md#6-fasteners)) |
-| #660-001 | M2 nut | Off the shelf | **7** | 1 Idler Plug; 6 in the Arm Body's N2 pockets, for the collars' flange bolts |
-| #670-001 | M2 washer | Off the shelf | 1 | Under the Idler Plug's nut |
-| #670-002 | M3 washer | Off the shelf | 1 | Under the Idler Plug's M2 washer, across the plug's end and the lower plate ([C-613](007.1-Parts-Catalog.md#6-fasteners)) |
+| #641-003 | M2 × 20 mm bolt | Off the shelf | **6** | Through the Tube Collars' flanges, 3 each ([C-603](007.1-Parts-Catalog.md#6-fasteners)) |
+| #660-001 | M2 nut | Off the shelf | **6** | In the Arm Body's N2 pockets, for the collars' flange bolts |
 | — | M3 × 10 mm bolts | Off the shelf | 4 | Two across each Tube Collar's slit ([C-609](007.1-Parts-Catalog.md#6-fasteners)) |
 | #660-002 | M3 nuts | Off the shelf | 4 | In the collars' far ears |
 
@@ -226,24 +224,24 @@ specific to this version.
 | #410-002 | New Belt Pulley | 3D print | 1 | |
 | #410-003 | End Arm Code Disk | 3D print | 1 | |
 | #410-004 | 45 × 5.6 × 2.5 mm CF strake | Fabricate | 2 | Cut from [C-502](007.1-Parts-Catalog.md#c-502--carbon-fibre-strip-092--220) — .092″ × .220″ stock. Dry dowels in the halves' blind block slots |
-| #410-006 | M3 × 95.0 mm all-thread | Fabricate | 4 | **Was 107.** The tie rods, from their nuts in the Cap to a thin nut at the code disk ([008.7](008-Assembly.md#0087-end-arm-hub) steps 15 and 17) |
-| #410-007 | 6807 Shim | 3D print | 3 | A set of 0.2, 0.3 and 0.4 mm; one, or two stacked, takes up the 6807 stack's end play ([008.7](008-Assembly.md#0087-end-arm-hub) step 6) |
+| #410-006 | M3 × 95.5 mm all-thread | Fabricate | 4 | **Was 107.** The tie rods, from their nuts in the Cap to a thin nut at the code disk ([008.7](008-Assembly.md#0087-end-arm-hub) steps 15 and 17) |
+| #410-007 | Bearing Shim | 3D print | 3 | A set of 0.2, 0.3 and 0.4 mm; one, or two stacked, takes up the 6808 stack's end play ([008.7](008-Assembly.md#0087-end-arm-hub) step 6) |
 | #410-008 | L2 Elbow Collar | 3D print | 1 | Clamps the L2 tube at the halves ([004.1](004.1-Joints.md#links-l2-and-l3) row 10) |
 | #420-001 | End Arm Hub (printed) | 3D print | 1 | Holds the L3 tube ([004.1](004.1-Joints.md#links-l2-and-l3) row 18) |
 | #420-002 | End Arm Hub Cap | 3D print | 1 | |
 | #420-003 | 0.75" CF square tube | Fabricate | 1 | **Cut length 242.0 mm.** This span is L3 ([C-505](007.1-Parts-Catalog.md#c-505--braided-carbon-fibre-square-tube-075)) |
 | #421-001 | Internal Outer Pulley | 3D print | 1 | **40T GT2** — unchanged; the count [004 § Wrist](004-Mechanical-Architecture.md#wrist-and-differential-j4j5) holds fixed |
 | #421-002 | Internal Inner Pulley | 3D print | 1 | **40T GT2** — unchanged. Its Ø17 6703 seat is the constraint that floors this count |
-| #421-003 | 113 × 8 × 6 mm stainless steel rod | Fabricate | 1 | Cut from [C-507](007.1-Parts-Catalog.md#c-507--stainless-steel-tube-8-mm-od--6-mm-id) |
-| #421-004 | 80.6 × 4.4 × 1.5 mm CF strake | Fabricate | 3 | Cut from [C-503](007.1-Parts-Catalog.md#c-503--carbon-fibre-strip-057--177) — .057″ × .177″ stock. Dry, trapped between the Pulley Spacers |
-| #421-005 | 940 mm (470T) × 6 mm GT2 belt | Off the shelf | 2 | Stage 2, 40T → 80T. Was 90 cm at 40T → 40T; length derived in [007.1 § 3](007.1-Parts-Catalog.md#3-belts-and-pulleys) — confirm against the measured centre distance before ordering |
+| #421-003 | 115.17 × 8 × 6 mm stainless steel rod | Fabricate | 1 | Cut from [C-507](007.1-Parts-Catalog.md#c-507--stainless-steel-tube-8-mm-od--6-mm-id) |
+| #421-004 | 70.15 × 4.4 × 1.5 mm CF strake | Fabricate | 3 | Cut from [C-503](007.1-Parts-Catalog.md#c-503--carbon-fibre-strip-057--177) — .057″ × .177″ stock. Dry, trapped between the Internal and External Inner Pulleys' blind slot ends |
+| #421-005 | 6 mm GT2 belt, cut | Fabricate | 2 | Stage 2, 40T → 80T ([C-301](007.1-Parts-Catalog.md#3-belts-and-pulleys)). Was 90 cm at 40T → 40T. How it is closed into a loop is open ([007.1 § Where the joint runs](007.1-Parts-Catalog.md#where-the-joint-runs)) |
 | #421-006 | Pulley Spacer | 3D print | 2 | |
 | #430-001 | External Outer Pulley | 3D print | 1 | **108T GT2** per [004 § Wrist](004-Mechanical-Architecture.md#wrist-and-differential-j4j5) |
 | #430-002 | External Inner Pulley | 3D print | 1 | **108T GT2**, as `#430-001` |
-| #430-004 | 1140 mm (570T) × 6 mm GT2 belt | Off the shelf | 2 | Stage 1, 16T → 108T. Was 112 cm at 16T → 90T; length derived in [007.1 § 3](007.1-Parts-Catalog.md#3-belts-and-pulleys) — confirm against the measured centre distance before ordering |
+| #430-004 | 6 mm GT2 belt, welded endless loop | Off the shelf | 2 | Stage 1, 16T → 108T ([C-302](007.1-Parts-Catalog.md#3-belts-and-pulleys)), the two of different lengths. Was 112 cm at 16T → 90T. Lengths in [007.1 § Cut lengths](007.1-Parts-Catalog.md#cut-lengths) |
 | #620-002 | MR128 bearing | Off the shelf | 3 | **Was 2.** The Cap, `#421-002` and `#430-002` |
 | #620-003 | 6703 bearing | Off the shelf | 3 | |
-| #620-005 | 6807 bearing | Off the shelf | 2 | |
+| #620-005 | 6808 bearing | Off the shelf | 2 | **Was 6807.** J3's pair, in the Axis Intersection Halves ([C-402](007.1-Parts-Catalog.md#4-bearings)) |
 | #642-005 | M3 × 6 mm set screws (cup point) | Off the shelf | 3 | The Internal Outer Pulley's three, on the stainless tube |
 | #642-006 | M3 × 4 mm set screws (cup point) | Off the shelf | 3 | The External Outer Pulley's three, on the stainless tube, turned through its windows ([C-618](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M3 × 10 mm bolts | Off the shelf | 2 | Across the L2 Elbow Collar's slit ([C-609](007.1-Parts-Catalog.md#6-fasteners)) |
@@ -271,7 +269,7 @@ Builds the **3rd strain-wave drive (J3 elbow)** plus the external gear housing.
 | PBS # | Part | Type | Qty | Notes |
 |---|---|---|---|---|
 | #510-001 | External Gear (printed) | 3D print | 1 | |
-| #510-002 | 132 cm × 9 mm GT2 belt | Off the shelf | 2 | |
+| #510-002 | 9 mm GT2 belt, cut and laced into a loop | Fabricate | 2 | J3, 100T ↔ 100T ([C-303](007.1-Parts-Catalog.md#3-belts-and-pulleys)). Was 132 cm as a welded loop. Cut length and laced link in [007.1 § Cut lengths](007.1-Parts-Catalog.md#cut-lengths) |
 | #511-001 | Ex Gear Motor End Cap | 3D print | 1 | |
 | #511-002 | Ex Gear Stator Holder | 3D print | 1 | |
 | #511-003 | 73 × 12.6 × 3.2 mm CF strake | Fabricate | 3 | Cut from [C-501](007.1-Parts-Catalog.md#c-501--carbon-fibre-strip-125--500) — .125″ × .500″ stock. All four long edges chamfered 0.8 × 45°: the inner ones clear the Flex Spline Attach's notch fillets, the outer ones the 6810 bores |
@@ -290,6 +288,10 @@ Builds the **3rd strain-wave drive (J3 elbow)** plus the external gear housing.
 | #660-001 | M2 nuts | Off the shelf | 13 | **Was 10.** 10, and one in each End Cap bridge |
 | #660-002 | M3 nuts | Off the shelf | 13 | 4 End Cap, 2 all-thread, 6 circular spline, 1 Wave Gen Coupler |
 | #670-001 | M2 washers | Off the shelf | 4 | |
+
+Consumables: for the two J3 belts' laced links, thin Kevlar thread to bind their eyes, thick Kevlar cord to
+lace them, and cyanoacrylate for their knots
+([C-812, C-813 and C-802](007.1-Parts-Catalog.md#8-consumables-and-tooling)).
 
 The four `#670-003` #6 washers are **withdrawn**: they went under the M3 × 12 screws that replaced the End
 Cap's temporary bolts, a step that no longer exists.
@@ -336,9 +338,10 @@ previous version's Motor Control PCB ([DC-7](009-Design-Completion.md#motor-cont
 | #660-002 | M3 nuts | Off the shelf | 2 | In the PCB Brackets' arms, for the set screws |
 | #651-001 | **Motor Control Board** | Fabricate | 1 | Board of record and its gerbers per [005 § Boards](005-Electronics-and-Control.md#boards) ([DC-7](009-Design-Completion.md#motor-control-pcb)) |
 | #651-002 | **FPGA Board (MicroZed)** | Off the shelf | 1 | Confirm module P/N via wiki `MicroZed` |
-| #651-003 | Optical Board | Fabricate | 5 | One per joint encoder; gerbers/BOM in `Hardware/Opto/` |
+| #651-003 | Optical Board | Fabricate | 5 | One per joint encoder; fabrication per [C-703](007.1-Parts-Catalog.md#7-electronics-and-wiring) |
 | #652-001 | Fan | Off the shelf | 1 | |
 | #643-001 | Fan screws, Ø5 × 10 mm self-tapping | Off the shelf | 4 | Through the Fan Bracket's corner pads into the fan's holes |
+| — | M3 × 10 mm bolts | Off the shelf | 2 | Fan Bracket to the Motor Control Board: up through the board's holes into the bracket's boss pilots, which they tap ([C-609](007.1-Parts-Catalog.md#6-fasteners)) |
 | #652-002 | LED | Off the shelf | 10 | Digikey LTE-4206 |
 | #652-003 | Phototransistor | Off the shelf | 10 | Digikey LTR-4206E |
 | #652-004 | 2-pin connector | Off the shelf | 1 | |
@@ -438,16 +441,16 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 
 | Part | Total | Catalog |
 |---|---|---|
-| M2 nuts | 76 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 nuts | 75 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 nuts | 104 | [C-612](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 thin nuts | 9 | [C-624](007.1-Parts-Catalog.md#6-fasteners) |
-| M2 washers | 19 | [C-605](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 washers | 18 | [C-605](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 8 mm bolts | 1 | [C-634](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 10 mm bolts | 2 | [C-639](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 washers | 15 | [C-613](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 washers | 14 | [C-613](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 12 mm bolts | 6 | [C-601](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 16 mm bolts | 22 | [C-602](007.1-Parts-Catalog.md#6-fasteners) |
-| M2 × 20 mm bolts | 24 | [C-603](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 × 20 mm bolts | 23 | [C-603](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 25 mm bolts | 2 | [C-640](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 20 mm countersunk bolts | 4 | [C-622](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 4 mm socket-head screws | 6 | [C-641](007.1-Parts-Catalog.md#6-fasteners) |
@@ -461,7 +464,7 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | Fan screws, Ø5 × 10 mm self-tapping | 4 | [C-619](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 6 mm set screws | 10 | [C-606](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 8 mm bolts | 11 | [C-607](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 × 10 mm bolts | 15 | [C-609](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 10 mm bolts | 17 | [C-609](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 12 mm socket head screws | 34 | [C-610](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 16 mm bolts | 9 | [C-620](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 16 mm hex head screws, fully threaded | 2 | [C-636](007.1-Parts-Catalog.md#6-fasteners) |
@@ -474,7 +477,7 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | 1" #19 finishing nail | 7 | [C-617](007.1-Parts-Catalog.md#6-fasteners) |
 | 6703 bearing (17 × 23 × 4) | 11 | [C-404](007.1-Parts-Catalog.md#4-bearings) |
 | 6705 bearing (25 × 32 × 4) | 1 | [C-403](007.1-Parts-Catalog.md#4-bearings) |
-| 6807 bearing (35 × 47 × 7) | 2 | [C-402](007.1-Parts-Catalog.md#4-bearings) |
+| 6808 bearing (40 × 52 × 7) | 2 | [C-402](007.1-Parts-Catalog.md#4-bearings) |
 | 6810 bearing (50 × 65 × 7) | 7 | [C-401](007.1-Parts-Catalog.md#4-bearings) |
 | MR85 bearing (5 × 8 × 2.5) | 2 | [C-406](007.1-Parts-Catalog.md#4-bearings) |
 | MR128 bearing (8 × 12 × 3.5) | 15 | [C-405](007.1-Parts-Catalog.md#4-bearings) |
@@ -510,8 +513,9 @@ not merely where from.
   [C-101](007.1-Parts-Catalog.md#c-101--nema-17-stepper-09step).
 - **Strain-wave sets** — the long-lead, high-risk item; start vendor contact before anything else on this
   list ([DC-1](009-Design-Completion.md#strain-wave-component-set)).
-- **Motor Control / Opto PCBs** — fabricate from gerbers in `Hardware/Motor PCB/` (`09051-00135-A`) and
-  `Hardware/Opto/`.
+- **Motor Control / Opto PCBs** — fabricate from gerbers: the Motor Control PCB's are in
+  `Hardware/Motor PCB/` (`09051-00135-A`); the opto board's are not in this repo, and
+  [C-703](007.1-Parts-Catalog.md#7-electronics-and-wiring) says where they are and how to order it.
 - **MicroZed** — the module is Avnet **`AES-Z7MB-7Z020-SOM-G`**: the Zynq **7020** commercial version,
   **not** the 7010 ([C-701](007.1-Parts-Catalog.md#7-electronics-and-wiring)). Powering a MicroZed with no
   SD card fitted destroys it.
@@ -523,6 +527,6 @@ not merely where from.
   [`110-004_BaseMountingPlate.scad`](../Hardware/Models/100-Base/110-004_BaseMountingPlate.scad).
 - **Wrist driven pulleys** — printed, not purchased ([007.2](007.2-Printed-Parts.md#end-arm-hub-and-pulleys--0077)).
   Tooth counts are specified in [004 § Wrist](004-Mechanical-Architecture.md#wrist-and-differential-j4j5) and built by
-  `config="revised"`. Confirm both belt lengths against the measured centre distance before ordering.
+  `config="revised"`.
 - **3D printed parts** — model files are not held in this repository. Sources, print quantities, and the
   material of record are in [007.2](007.2-Printed-Parts.md#model-file-sources).

@@ -23,7 +23,9 @@
 //                         specs/009-Design-Completion.md) then moved the
 //                         drive 4.0 of it further from the motor, which
 //                         leaves 0.3. armbody_assembly.scad asserts the
-//                         closure.
+//                         closure. Its ear slots move out with the Arm
+//                         Body's K1 and the balancers in them
+//                         (arm_body_outline.scad).
 //
 // FRAME. The reference's own: the axis on +Z, the recess opening at z = 0,
 // its floor at z = 11.000 (revised 11.300), the back face at 16.000 (revised
@@ -62,7 +64,9 @@
 //
 // The ear slots take the four Stator Balancers (#200-003), whose shanks also
 // enter the Arm Body's matching 4.0 x 10.0 slots and hold the stator against
-// the drive's torque. Each slot opens about its own centre.
+// the drive's torque. Each slot opens about its own centre, which stands where
+// the Arm Body's K1 does: arm_body_outline.scad's arm_body_slot(), which
+// revised moves out.
 
 include <../print_fit.scad>
 include <arm_body_outline.scad>
@@ -104,7 +108,7 @@ function slot_size(cfg) = [max(ARM_BODY_SLOT[1] - ARM_BODY_SLOT[0], fit_bore(SHA
 module flange_2d(cfg)
     difference() {
         arm_body_outline_2d();
-        arm_body_slots_2d(slot_size(cfg));
+        arm_body_slots_2d(cfg, slot_size(cfg));
     }
 
 // --- Part ------------------------------------------------------------------

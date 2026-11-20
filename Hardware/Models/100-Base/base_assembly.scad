@@ -78,6 +78,15 @@
 // columns (#120-001 FASTENING), their hardware where long_hardware.scad puts
 // it in the Long's frame.
 //
+// J1'S PHOTOINTERRUPTER (#821, revised) turns with the pivot and reads the
+// fixed disc. Its plate (#821 B) stands on the pivot's -Y face, which is +Y
+// here, in the gap the Pivot Skirt leaves between the end of its round part
+// (E1) and the J2 end; two M3 x 8 screws hold it, into M3 nuts in that face's
+// H6 traps. Its body (#821 A) stands on the plate, held by two M2 x 16 screws
+// into nuts in the plate, and the disc's edge runs centred in the body's slot
+// (../800-Harness/shroud_base.scad, MOUNT). Both are built from source; the
+// optical board (C-703) and the T-1 packages are not drawn.
+//
 // GEOMETRY. The 100-Base parts are the binary mesh cache `render.rs
 // 100-Base --meshes` builds in out/asm/, so run it first. Building them here
 // from source would take over an hour, and a `use`d file keeps its own
@@ -111,6 +120,9 @@ use <../300-Pivot/311-001_MotorEndCapBase.scad>
 use <../300-Pivot/300-005_MotorBand.scad>
 use <../300-Pivot/pivot_hardware.scad>
 use <long_hardware.scad>
+use <../joints.scad>
+use <../800-Harness/821_PhotointerrupterShroudBase_A.scad>
+use <../800-Harness/821_PhotointerrupterShroudBase_B.scad>
 
 part     = "all";   // "all", or one name from PARTS for per-part export
 section  = false;   // true cuts the model on the XZ plane
@@ -206,6 +218,17 @@ echo(strake_proud = STRAKE_PROUD);
 // Where the viewer's cut, in its 0.5 steps, shows a clash that y = 0 misses.
 echo(cut_lugs = 10);                                            // a lug of the Attach and of the End Cap
 
+// J1's photointerrupter over the Long's strakes, which turn under it with J1:
+// the plate's step (R1) outside them, and its rabbet's -y edge above them.
+SHROUD_RUN    = fit_clearances("revised")[2];
+SHROUD_Z      = LONG_TOP_Z + PIVOT_HOLE_Z - shroud_screw_y("revised");   // the shroud frame's y = 0
+SHROUD_STRAKE = [shroud_disk_r("revised") + shroud_plate_rabbet("revised")[1] - norm([STRAKE_R + STRAKE[1] / 2, STRAKE[0] / 2]),
+                 SHROUD_Z + shroud_plate_rabbet("revised")[0] - LONG_TOP_Z - STRAKE_PROUD];
+assert(min(SHROUD_STRAKE) >= SHROUD_RUN - 1e-9, str("#821 B's underside comes within the running clearance of the Long's strakes: ", SHROUD_STRAKE));
+echo(shroud_strake_radial = SHROUD_STRAKE[0], shroud_strake_axial = SHROUD_STRAKE[1]);
+echo(shroud_slot_mid_z = SHROUD_Z + shroud_slot_mid_y());       // S1's mid-plane
+echo(disc_mid_z = LONG_TOP_Z + shroud_disc_h() / 2);
+
 // --- Parts ------------------------------------------------------------------
 module printed(id) import(str("out/asm/", id, ".stl"), convexity = 10);
 
@@ -253,6 +276,30 @@ module long_frame()       translate([0, 0, LONG_Z]) rotate(SLOT_TURN) children()
 module long_pinch_screws() color("#6f7782") long_frame() long_set_screws();
 module long_pinch_nuts()   color("#8a929b") long_frame() long_set_nuts();
 
+// J1's photointerrupter (#821, revised), in its own frame: the plate's
+// underside on the pivot's -Y face, its screws on H6, PIVOT_HOLE_Z above the
+// pivot's base. Its x is the pivot's, its y the pivot's z, its z out of the face.
+SHROUD_CFG    = "revised";
+SHROUD_M3     = 8;                 // the plate's screws, M3 x 8 socket head
+SHROUD_M2     = 16;                // the body's screws, M2 x 16 socket head
+SHROUD_Y      = shroud_screw_y(SHROUD_CFG);
+module shroud_frame() pivot_frame()
+  translate([0, -shroud_disk_r(SHROUD_CFG), PIVOT_HOLE_Z - SHROUD_Y]) rotate([90, 0, 0]) children();
+module shroud_body()  color("#e05a4f") shroud_frame() shroud_base_a();
+module shroud_plate() color("#c0463c") shroud_frame() shroud_base_b();
+// The plate's screws, heads on its counterbores' seats; their nuts in the
+// pivot's H6 traps, drawn up against the plate's underside, where the traps,
+// open on the face, let the screws pull them.
+module shroud_screws() color("#6f7782") shroud_frame() for (x = shroud_plate_screw_x())
+  translate([x, SHROUD_Y, shroud_plate_seat(SHROUD_CFG)]) screw("M3", SHROUD_M3);
+module shroud_nuts() color("#8a929b") shroud_frame() for (x = shroud_plate_screw_x())
+  translate([x, SHROUD_Y, -fastener_nut_h("M3")]) rotate(90) nut("M3");
+// The body's screws, heads on its top face, into their nuts in the plate.
+module shroud_body_screws() color("#6f7782") shroud_frame() for (x = shroud_body_screw_x())
+  translate([x, shroud_body_screw_y(), shroud_body_top()]) screw("M2", SHROUD_M2);
+module shroud_body_nuts() color("#8a929b") shroud_frame() for (x = shroud_body_screw_x())
+  translate([x, shroud_body_screw_y(), shroud_plate_nut_roof() - fastener_nut_h("M2")]) rotate(90) nut("M2");
+
 module tube(od, id, h) difference() { cylinder(d = od, h = h); translate([0, 0, -1]) cylinder(d = id, h = h + 2); }
 
 BEARINGS = [["bearing_lower", BRG_LOW], ["bearing_upper", BRG_UP]];
@@ -285,7 +332,8 @@ PARTS = ["plate", "mount", "clamp", "long", "strakes_mount", "strakes_long", "th
          "pivot", "skirt", "end_cap", "motor", "coupler", "grub_screw", "coupler_nut", "attach", "hub_screws", "fs_cap", "flexspline", "wave_gen",
          "circular_spline", "holder", "bearing_lower", "bearing_upper",
          "j1_strakes", "j1_cap_screws", "j1_cap_nuts", "j1_pinch_screws", "j1_pinch_nuts", "band", "band_screws", "band_nuts",
-         "long_pinch_screws", "long_pinch_nuts"];
+         "long_pinch_screws", "long_pinch_nuts",
+         "shroud_body", "shroud_plate", "shroud_screws", "shroud_nuts", "shroud_body_screws", "shroud_body_nuts"];
 
 module draw(p) {
   if (p == "plate")           plate();
@@ -322,8 +370,20 @@ module draw(p) {
   if (p == "band_nuts")       band_nuts();
   if (p == "long_pinch_screws") long_pinch_screws();
   if (p == "long_pinch_nuts")   long_pinch_nuts();
+  if (p == "shroud_body")        shroud_body();
+  if (p == "shroud_plate")       shroud_plate();
+  if (p == "shroud_screws")      shroud_screws();
+  if (p == "shroud_nuts")        shroud_nuts();
+  if (p == "shroud_body_screws") shroud_body_screws();
+  if (p == "shroud_body_nuts")   shroud_body_nuts();
   for (b = BEARINGS, r = RACES) if (p == str(b[0], "_", r)) color("#dcdcdc") bearing_race(b[1], r);
 }
+
+// For ../robot_assembly.scad, which sees this file's modules and functions but not its variables.
+function base_parts() = PARTS;
+function base_long_top() = LONG_TOP_Z;   // the Long's top face, where the Main Pivot's base stands
+function base_pivot_turn() = PIVOT_TURN;   // the Main Pivot about J1, from its own frame
+module base_draw(p) draw(p);
 
 module assembly() {
   for (p = PARTS)      if (part == "all" || part == p) draw(p);

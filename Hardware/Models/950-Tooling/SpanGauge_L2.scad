@@ -5,7 +5,7 @@
 // end until their end face meets the bar's far end. The L2 Elbow Collar (#410-008) has its flange
 // trapped in the halves' groove, behind that face, and its neck, sleeve and clamp ears stand out past
 // it, so the bar passes beside the sleeve, under the ears, to the face. A tab on the bar is the bottom
-// PCB Bracket's (#800-006) stop, 37.5 from the Arm Body joint (specs/008.10). span_gauge.scad owns the
+// PCB Bracket's (#800-006) stop, where specs/008.10 step 7 puts it. span_gauge.scad owns the
 // frame, the section and the print; the bar lies on the tube's side away from the PCB.
 //
 //   config = "revised"  — the only configuration: no reference mesh exists for this part.
@@ -36,12 +36,16 @@ config = "revised"; // [revised]
 
 /* [Hidden] */
 L2_SPAN    = 339.0945;   // specs/003 § Link lengths: J2..J3
-BRACKET_AT = 37.500;     // specs/008.10: the bottom PCB bracket's near face from the Arm Body joint
+BRACKET_AT = 72.000;     // specs/008.10 step 7: the bottom PCB bracket's near face from the Arm Body joint
 TAB_L      = 5.500;      // the tab's length along the bar
 TAB_IN     = 15.000;     // the tab's inner edge from the tube's axis
 
 function near_face() = tube_collar_box_face() + tube_collar_flange_t();   // from J2
 function far_face()  = L2_SPAN + end_y();                                 // from J2
+// For ../800-Harness/harness_assembly.scad: the bracket's place, and the L2 tube's exposed span it
+// centres the board on, the Arm Body's box face to the halves' end face, both from the box face.
+function bracket_at() = BRACKET_AT;
+function l2_exposed() = [0, far_face() - tube_collar_box_face()];
 function span()  = L2_SPAN - tube_collar_box_face() - tube_collar_flange_t() + end_y();
 function stop()  = BRACKET_AT - tube_collar_flange_t();
 function jog_y() = ring_half() + GAUGE_CLEAR;

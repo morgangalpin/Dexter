@@ -14,7 +14,7 @@
     {"at": [0, 25, -15], "text": "O1 outline R25.0 about the axis, tangent lines to the front face x 32.5, z -38…4"},
     {"at": [11.5, 0, 2], "text": "S1 6703 seat Ø23.0, z -0.15…4, 45° chamfer to Ø20.0, lip to z -2.0"},
     {"at": [12.753, 10.253, 2], "text": "P1 peg holes ×4 on the diagonals Ø5.0 at r 14.5, z 0…4"},
-    {"at": [15.25, 1.5, -10], "text": "H1 rod holes ×4 on the axes Ø3.0 at r 15.25, z -30…4, tangent to C1"},
+    {"at": [15.25, 1.5, -10], "text": "H1 rod holes ×4 on the axes Ø3.0 at r 15.25, z -30…4, tangent to C1; revised at r 17.0, slip, 1.6 off C1 (THE RODS)"},
     {"at": [-9.723, 9.723, -15], "text": "C1 bore Ø27.5, z -30…-2"},
     {"at": [20, 13.5, -15], "text": "C2 belt channels ×2, |y| 11.0…13.5, out through the front face"},
     {"at": [25, 11, -15], "text": "C3 front block |y| ≤ 11.0, back corners R2.0"},
@@ -26,7 +26,10 @@
     {"at": [45, 11, -37], "text": "Revised: K2 lower bracket |y| ≤ 11.0 under the tube, z -38…-36.15, its underside's edges rounded 1.5"},
     {"at": [36.5, 0, -38], "text": "Revised: K3 M3 bolt holes at x 36.5 and 48.5, the tube's drill guide"},
     {"at": [51.4, 0, -10.1], "text": "Revised: K4 M3 nut traps, crush-ribbed, open at K1's top, flats to the tip"},
-    {"at": [48.5, 3.5, -25], "text": "Revised: K5 columns Ø7.0 left solid across T3 round each bolt"}
+    {"at": [48.5, 3.5, -25], "text": "Revised: K5 columns Ø7.0 left solid across T3 round each bolt"},
+    {"at": [24, 0, -33], "text": "Revised: B1 and the bottom plate go to the Cap (#420-002), with K2; F1 foot under C3, |y| ≤ 11.0, x 21.1…28.5, z -36…-30, keys the Cap"},
+    {"at": [20, 14.9, -15], "text": "Revised: C2's outer wall a line from C1 at x 0.5 to 1.0 off the splayed strands' backs at the front face"},
+    {"at": [21.625, 17.539, -15], "text": "Revised: J1 corner bolt holes ×2, M3 × 40 from the Cap, nuts in side slots in the top plate, open on the outline's side"}
   ],
   "presets": [
     {"label": "Top", "at": [4, 0], "part": "ref", "span": 65, "from": [0, 0, 1]},

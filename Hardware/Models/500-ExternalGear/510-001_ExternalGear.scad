@@ -118,13 +118,15 @@ OUTER_D     = 65.000;       // the 6810's outer race
 INNER_D     = 54.500;       // the 6810's inner race, its outside
 
 // For the assembly: the shoulders the two 6810s stand on, the notched end, the
-// lower end, the largest radius, and the two tooth bands (T1, T2) as [bottom, top].
+// lower end, the largest radius, the two tooth bands (T1, T2) as [bottom, top],
+// and the bands' tooth count.
 function gear_lower_shoulder() = LOWER_SHLDR;
 function gear_upper_shoulder() = UPPER_SHLDR;
 function gear_keyed_end() = KEYED_END;
 function gear_bottom() = BOTTOM;
 function gear_rotor_r() = 73.954 / 2;
 function gear_bands() = [BAND_LOWER, BAND_UPPER];
+function gear_teeth() = TEETH;
 
 function seat_r(cfg) = (cfg == "previous" ? SEAT_D : fit_bore(OUTER_D, fit_clearances(cfg)[1])) / 2;
 function bore_r(cfg) = cfg == "previous" ? BORE_R : fit_bore(INNER_D, fit_clearances(cfg)[2]) / 2;

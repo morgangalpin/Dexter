@@ -31,8 +31,8 @@ matches rest on naming convention alone. Check the geometry before committing fi
 
 | PBS # | Part | Qty | File | |
 |---|---|---|---|---|
-| #200-001 | Arm Body | 1 | `200-001_ArmBody.scad` | `revised` fillets C onto the +Y box as D is, and the -Y ear onto its box as the +Y ear is, opens A and takes D through, widens D's gap to 8.6 for the idler's two bearings, and draws its print fits, the upper 6810's press bore from L2 up among them (the flap holes wait) |
-| #200-002 | Pivot Stator Holder | 1 | `200-002_PivotStatorHolder.scad` | seats the C-201 spline in `revised`, its floor 0.3 deeper, where J2's drive closes on it (DC-19), and its body at the slip fit to the Arm Body's Ø65.1 bore |
+| #200-001 | Arm Body | 1 | `200-001_ArmBody.scad` | `revised` fillets C onto the +Y box as D is, and the -Y ear onto its box as the +Y ear is, opens A and takes D through, widens D's gap to 8.6 for the idler's two bearings, relieves the ±X pillars off the J3 belts with K1 moved out behind them, lowers the webs' belt slot's floor off the lower stage-1 belt, and draws its print fits, the upper 6810's press bore from L2 up among them (the flap holes wait) |
+| #200-002 | Pivot Stator Holder | 1 | `200-002_PivotStatorHolder.scad` | seats the C-201 spline in `revised`, its floor 0.3 deeper, where J2's drive closes on it (DC-19), and its body at the slip fit to the Arm Body's Ø65.1 bore; its ear slots move out with the Arm Body's K1 |
 | #200-003 | Stator Balancer | 4 | `200-003_StatorBalancer.scad` | draws no fits of its own; the Arm Body's K1 and the holder's ear slot carry them |
 | #200-006 | Calibration Arrows | 2 | `200-006_CalibrationArrows.scad` | fits wait for the arm body's assembly |
 | #200-007 | L2 Tube Collar | 1 | `200-007_L2TubeCollar.scad` | `revised` only; `tube_collar.scad` owns the collar it and #200-008 share |
@@ -62,18 +62,18 @@ matches rest on naming convention alone. Check the geometry before committing fi
 
 | PBS # | Part | Qty | File | |
 |---|---|---|---|---|
-| #410-001 | Axis Intersection Half | 2 | `410-001_AxisIntersectionHalf.scad` (half A) and `410-001_AxisIntersectionHalf_B.scad` (half B) | `revised` draws the bolted pair: it presses the 6807 pockets and the two block strakes' blind slots, opens the channel's mouth and groove for the L2 Elbow Collar, and slips the four face bolts, their heads in A and their nuts in B's crush-rib traps |
-| #410-002 | New Belt Pulley | 1 | `410-002_NewBeltPulley.scad` | `revised` presses the journals and the 6703 pockets and slips the rod holes and pegs |
-| #410-003 | End Arm Code Disk | 1 | `410-003_EndArmCodeDisk.scad` | `revised` slips the rod holes on the M3 all-thread |
-| #410-007 | 6807 Shim | 3 | `410-007_BearingShim.scad` | `revised` only; `layer="set"` draws the 0.2, 0.3 and 0.4 mm rings |
+| #410-001 | Axis Intersection Half | 2 | `410-001_AxisIntersectionHalf.scad` (half A) and `410-001_AxisIntersectionHalf_B.scad` (half B) | `revised` draws the bolted pair: it presses the 6808 pockets and the two block strakes' blind slots, opens the channel's mouth and groove for the L2 Elbow Collar, and slips the four face bolts, their heads in A and their nuts in B's crush-rib traps |
+| #410-002 | New Belt Pulley | 1 | `410-002_NewBeltPulley.scad` | `revised` presses the journals, on 6808s, and the 6703 pockets and slips the pegs and the rod holes; its rod holes follow #420-001's rods out |
+| #410-003 | End Arm Code Disk | 1 | `410-003_EndArmCodeDisk.scad` | `revised` slips the rod holes on the M3 all-thread, which follow #420-001's rods out, and grows the hub to the 6808's inner race, taller so the disk clears #410-001 half B |
+| #410-007 | Bearing Shim | 3 | `410-007_BearingShim.scad` | `revised` only; `layer="set"` draws the 0.2, 0.3 and 0.4 mm rings |
 | #410-008 | L2 Elbow Collar | 1 | `410-008_L2ElbowCollar.scad` | `revised` only; `flanged_tube_clamp` on `tube_collar.scad`'s section, its flange trapped in the halves' groove |
-| #420-001 | End Arm Hub | 1 | `420-001_EndArmHub.scad` | ⚠️ `revised` presses the 6703 seat, the spigot and the tube's counterbore, slips the cap's opening and the tie rods' holes in the top plate, and bolts the L3 tube between two brackets, the bolts' holes guiding the tube's drill and their nuts in crush-rib traps |
-| #420-002 | End Arm Hub Cap | 1 | `420-002_EndArmHubCap.scad` | `revised` presses the MR128 pocket, slips the rod holes, and traps the tie rods' M3 nuts in crush-rib traps in its plain face |
-| #421-001 | Internal Outer Pulley | 1 | `421-001_InternalOuterPulley.scad` | 40T in both configs; `revised` presses the bore on the tube, slips the set-screw holes, and takes the set screws' nuts in side-slot crush-rib traps |
-| #421-002 | Internal Inner Pulley | 1 | `421-002_InternalInnerPulley.scad` | 40T in both configs; `revised` presses the journal, the MR128 pocket and the strake slots; the bore already clears the tube |
+| #420-001 | End Arm Hub | 1 | `420-001_EndArmHub.scad` | ⚠️ `revised` presses the 6703 seat, the spigot and the tube's counterbore, slips its foot in #420-002's slot (the Cap takes the bottom plate, its THE CAP'S BAND) and the tie rods' holes, and bolts the L3 tube between its upper bracket and the Cap's lower one, the bolts' holes guiding the tube's drill and their nuts in crush-rib traps; it owns the tie rods' radius, moved out from the reference's (its THE RODS) |
+| #420-002 | End Arm Hub Cap | 1 | `420-002_EndArmHubCap.scad` | `revised` presses the MR128 pocket, slips the rod holes, carries the hub's bottom plate with the slot round #420-001's foot and the L3 clamp's lower bracket, and traps the tie rods' M3 nuts in crush-rib traps in its plain face, the holes, traps and bosses following #420-001's rods out; its MR128 pocket and the face under #421-001 stand lower by that pulley's drop |
+| #421-001 | Internal Outer Pulley | 1 | `421-001_InternalOuterPulley.scad` | 40T in both configs; `revised` presses the bore on the tube, slips the set-screw holes and raises them 1.1 over the band, and takes the set screws' nuts in side-slot crush-rib traps; its slotted hub runs further up, dropping its band onto the Diff Shaft Pulley's |
+| #421-002 | Internal Inner Pulley | 1 | `421-002_InternalInnerPulley.scad` | 40T in both configs; `revised` presses the journal, the MR128 pocket and the strake slots, the slots moved in to r 6.293 and blind short of the MR128 (walls ≥ 1 mm); the bore already clears the tube |
 | #421-006 | Pulley Spacer | 2 | `421-006_PulleySpacer.scad` | `revised` is `previous`: the bore already stands the press clearance off the tube |
 | #430-001 | External Outer Pulley | 1 | `430-001_ExternalOuterPulley.scad` | 108T in `revised`, which takes the set screws' nuts in side-slot crush-rib traps and turns the set screws through the windows, the teeth whole; `previous` is a parametric recreation of the 90T mesh |
-| #430-002 | External Inner Pulley | 1 | `430-002_ExternalInnerPulley.scad` | 108T in `revised`, which presses the strake slots and the MR128 seat; `previous` is a parametric recreation of the 90T mesh |
+| #430-002 | External Inner Pulley | 1 | `430-002_ExternalInnerPulley.scad` | 108T in `revised`, which presses the strake slots and the MR128 seat, the slots moved in to r 6.293 and blind over the MR128 (walls ≥ 1 mm); `previous` is a parametric recreation of the 90T mesh |
 
 ## 500-ExternalGear — External gear and mount
 

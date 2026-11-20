@@ -112,8 +112,15 @@ CF_ROD_ID   = 6;            // #720-006 CF rod bore; the tool conductors' path
 // The rod's cut length. Its end is flush with the Diff Gear Axle's back face, in
 // "revised" as in "previous": the Diff Cover's wire gallery is over it (730-004),
 // and the axle's pin holes stand ROD_PIN_AXLE_Z from its end (user, 2026-11-09).
+// The pulley end is where the length tells: the End Pulley stands
+// PULLEY_FROM_TIP off the rod's tip, so the cut sets its band's height on J4.
+// "previous" is cut to the reference 96, which 008.6 set rather than geometry;
+// "revised" to ROD_CUT_REVISED, which puts the band on the Internal Inner
+// Pulley's (#421-002), at the other end of its C-301 (specs/009 DC-12;
+// ../robot_assembly.scad echoes what is left between the two).
 ROD_END_L   = 0;
-CF_ROD_LEN  = 96 + ROD_END_L;      // reference 96: set by 008.6, not by geometry
+ROD_CUT_REVISED = 91;
+CF_ROD_LEN  = (config == "previous" ? 96 : ROD_CUT_REVISED) + ROD_END_L;
 PULLEY_FROM_TIP = 6.000;           // the End Pulley's bottom face from the rod's tip (008.6 step 16)
 // ROD PINS ("revised", 004.1 rows 26, 27). The End Pulley and the Diff Gear
 // Axle each hold the rod with M3 dog-point set screws (ISO 4028) whose dogs

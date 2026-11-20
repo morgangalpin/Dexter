@@ -49,6 +49,7 @@
 // one is there.
 
 include <diff_params.scad>
+include <../encoder_tracks.scad>
 
 // MOUNTING ("revised", 004.1 row 24). As measured, nothing held this disk: its
 // bore cleared the Split Gear Top's Ø37 body by 0.25 a side, it could turn
@@ -71,9 +72,12 @@ include <diff_params.scad>
 // split z 1.0.
 
 /* [Hidden] */
-SLOTS        = 100;     // J5 encoder slot count
-DISK_OD      = 52.5;    // disk outside diameter
-DISK_H       = 1.0;     // disk thickness
+// The code track (the slot count, the disk's outside and thickness, the slots' span, and the recess
+// annulus, which is the band the slots open through) is ../encoder_tracks.scad's, which J5's reader
+// shares.
+SLOTS        = track_slits("J5");       // J5 encoder slot count
+DISK_OD      = 2 * track_rim_r("J5");   // disk outside diameter
+DISK_H       = track_t("J5");           // disk thickness
 HUB_OD       = config == "previous" ? 40.2 : 40.0;   // hub outside diameter
 HUB_H        = 3.0;     // hub height (from the disk base)
 BORE_D       = config == "previous" ? 37.5 : fit_bore(TOP_BODY_D, SLIP);   // over the Top's Ø37 body
@@ -92,8 +96,8 @@ function code_disk_hub_r() = [BORE_D / 2, HUB_OD / 2];
 // The plate, for the gear cover's J5 reader (#730-004): its outside radius, its thickness, and the
 // radii between which the slots open right through (the recess annulus).
 function code_disk_plate() = [DISK_OD / 2, DISK_H, RECESS[0] / 2, RECESS[1] / 2];
-RECESS       = [43.0, 50.0, 0.2];   // underside recess annulus [ID, OD, depth]
-SLOT_SPAN    = [42.0, 51.0];        // slot radial span [inner Ø, outer Ø]
+RECESS       = concat(2 * track_band("J5"), 0.2);   // underside recess annulus [ID, OD, depth]
+SLOT_SPAN    = 2 * track_slit_ends("J5");          // slot radial span [inner Ø, outer Ø]
 SLOT_W       = 0.7;     // slot width (beam opening)
 
 // The slots stand on the recess floor, so they share its depth rather than

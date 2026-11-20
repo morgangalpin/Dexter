@@ -1,10 +1,13 @@
 // robot_assembly.scad — whole-robot composition.
 //
-// Places the printed parts, the structural stock and the cover envelopes in
-// their assembled positions, so the build can be reviewed by looking at it and
-// so a part that is missing shows up as a hole rather than as an absence
-// nobody notices. It is the counterpart of 700-Differential/diff_assembly.scad
-// one level up: that file composes one subassembly, this one composes the arm.
+// Places every group's assembly in its assembled position — the base, the
+// Main Pivot, the Arm Body, the External Gear stack, the End Arm, the
+// differential, the Tool Interface and a gripper, each with its motors,
+// drives, bearings and fasteners — with the structural stock, the six belts
+// and the cover envelopes, so the whole build can be reviewed by looking at it
+// and so a part that is missing shows up as a hole rather than as an absence
+// nobody notices. Each group's own assembly file places its parts; this one
+// places the groups on each other and owns nothing finer.
 //
 // FRAME. The CAD model frame: +y runs along the arm from the base mount, +z
 // across the arm, +x out to the tool. This is the frame specs/003 § Link
@@ -14,26 +17,59 @@
 // Z-up; relating the two is a question about the pose this model is drawn in,
 // and nothing here depends on the answer.
 //
-// J2 and J3 run along z. J1 runs along y. J5 runs along x, out through the
-// tool. J4 runs along z, which the wrist section below reads off two mating
-// features rather than assuming.
+// J2 and J3 run along z. J1 runs along y. J4 runs along z, which the wrist
+// section below reads off two mating features rather than assuming. J5 is
+// posed along x, out through the tool (THE POSE).
 //
-// WHAT PLACES WHAT. Every placement below is solved from a feature the part
-// itself carries, matched against the CAD assembly in dde/HDIMeterModel.gltf —
-// the same file specs/003 and specs/004 read the joint stations from. The
-// derivation is written at each call site and names the feature, because a
-// placement that cannot be traced to a feature is a guess that renders.
+// WHAT PLACES WHAT. Each group's assembly is drawn whole, in its own frame,
+// through the entry points it offers a parent (<group>_parts(),
+// <group>_draw()), and that frame is carried into this one by a feature the
+// group shares with the one it stands on:
 //
-// Two rules keep that honest:
+//   - The base (100-Base/base_assembly.scad) on the origin, J1 on y: the
+//     mount's foot on y = 0. Its Main Pivot is the pivot assembly's, so the
+//     base is turned about J1 to put its pivot on that one (J1 is a joint, and
+//     the base's own turn about it is free).
+//   - The Main Pivot (300-Pivot/pivot_assembly.scad) on the base Long's top
+//     face, base_long_top(), its own x on this frame's z: the model spans x
+//     -32.500..55.000 and the CAD body spans z -32.500..55.000, the same two
+//     numbers, which is what identifies the mapping.
+//   - The Arm Body (200-ArmBody/armbody_assembly.scad) on the pivot's J2 axis,
+//     its own frame parallel to this one, its J2 cap's face on the pivot's J2
+//     end face (ARM_Z).
+//   - The External Gear stack (500-ExternalGear/exgear_assembly.scad) on the
+//     spacer tube in the Arm Body's -Y socket, through the Arm Body's collar
+//     frame and exgear_on_arm_collar(), at the jacks' nominal span.
+//   - The End Arm (400-EndArm/endarm_assembly.scad) on J3, by its hub.
+//   - The differential (700-Differential/diff_assembly.scad) on the wrist
+//     landing below.
+//   - The Tool Interface Body (900-ToolInterface/tool_assembly.scad) on the
+//     Split Gear Top's base face, its lobes on the Top's three strakes
+//     (diff_tool_seat()), and the tool interface and its gripper on the body,
+//     by the roll XL-320's case in its S1 (tool_in_ti()).
+//   - The harness's board stack (800-Harness/harness_assembly.scad) on the L2
+//     tube, through the L2 Tube Collar's frame: its PCB Brackets on the tube,
+//     the bottom one where SpanGauge_L2's tab stops it (specs/008.10 step 7),
+//     and the board on the side the collar's clamp ears face, its driver end
+//     toward J2, centred on the tube's exposed span.
 //
-//   1. A mating feature outranks a bounding box. Where a printed part and its
-//      CAD body disagree in size — and two of them do — the part is placed by
-//      the face that locates it in the build, and the disagreement is recorded
-//      at the call site rather than split between the two ends.
+// A part two groups both draw, one of them for context, is drawn once, by the
+// group it is seated in; the SKIP lists below name the others and say why.
 //
-//   2. A part whose placement is not determined by anything in the model set
-//      is NOT drawn at a plausible position. It goes in UNPLACED below. The
-//      value of this file is that the holes in it are real.
+// Every placement is solved from a feature the part itself carries, matched
+// against the CAD assembly in dde/HDIMeterModel.gltf — the same file specs/003
+// and specs/004 read the joint stations from — and a part whose placement is
+// not determined by anything in the model set is NOT drawn at a plausible
+// position. It goes in UNPLACED below. The value of this file is that the holes
+// in it are real.
+//
+// THE ARM'S RISE. The printed base stack puts the J2 axis at L1 = 235.500, the
+// figure specs/003 holds, where the CAD chain's J2 station stands 4.300 lower:
+// the CAD has no Stator Holder flange under its long member, and its long
+// member is 0.300 mm shorter. The Arm Body is placed on the pivot's J2 axis,
+// so everything from J2 up is the CAD chain lifted ARM_RISE onto the printed
+// stack: its stations, its stock and its cover envelopes. The along-arm
+// differences, L2..L5, are unchanged.
 //
 // THE WRIST LANDING, AND THE TWO FEATURES THAT FIX IT. The differential
 // arrives on one transform. Both halves of it are read off a mating feature,
@@ -47,10 +83,10 @@
 //   differential frame's -x runs onto this frame's -y.
 //
 //   Across the arm. The Diff End Pulley hangs off the CF rod below the
-//   differential centre, at that assembly's own z -18.838..-8.588, and the belt
-//   that drives it comes from the elbow, whose four pulleys stand at
-//   z 78.500..96.500 here. The pulley faces the side they are on, so the
-//   differential frame's -z runs onto this frame's +z and the J4 axis onto -z.
+//   differential centre, and the belt that drives it comes from the elbow,
+//   whose Internal pulleys stand above it along J3. The pulley faces the side
+//   they are on, so the differential frame's -z runs onto this frame's +z and
+//   the J4 axis onto -z.
 //
 // Those two fix the third: the remaining row is their cross product, which is
 // what makes WRIST_BASIS below a proper rotation and the whole of the
@@ -63,108 +99,127 @@
 // WHAT THE LANDING THEN MEASURES, none of it fitted. Body A's spigot axis lands
 // on (x = 0, z = 35.5335) along y, against the C-505 tube's own
 // (x = 0, z = 36.000): coaxial to 0.4665 mm, which is the size of the residuals
-// these measured parts already carry. Its 6 x 6 belt slot runs down the spigot
-// on x +/-3, z 32.5335..38.5335 -- inside the tube's 20.07 mm bore -- and opens
-// at the tip, facing the elbow the belts come from. The spigot is 21.000 mm
-// long, against the L3_LAP that C-505 laps the hub's plug by.
+// these measured parts already carry. The spigot is 21.000 mm long, against the
+// L3_LAP that C-505 laps the hub's plug by.
 //
-// FOUR READINGS ARE WITHDRAWN, and all four were one mistake. This file drew
-// the differential four ways, on the grounds that specs/003 § DH model reads
-// the J4 axis parallel to J3 while specs/004 § Differential interface fits Body
-// A to the gripper covers by a radius bounding two perpendicular directions at
-// once. All four sent the differential frame's -x onto this frame's +x, on the
-// reading that Body A's arm is the tool mount. It is not: it is the L3 spigot,
-// and the section above is what says so. 003's reading survives -- J4 does run
-// along z -- but neither record addressed the quarter turn about that axis, and
-// that turn is what the spigot settles. 004's argument is withdrawn with the
-// readings it produced: ENV_GRIPPER's +/-30.250 in x and z about z = -2.000 is
-// the gripper cover's own section about the tool axis, which begins at the J5
-// station and runs out to the tool, and it bounds no plate of Body A's.
+// FOUR READINGS ARE WITHDRAWN, and all four were one mistake: they sent the
+// differential frame's -x onto this frame's +x, on the reading that Body A's
+// arm is the tool mount. It is the L3 spigot, and the section above is what
+// says so. ENV_GRIPPER's +/-30.250 in x and z about z = -2.000 is the gripper
+// cover's own section about the tool axis, which begins at the J5 station and
+// runs out to the tool, and it bounds no plate of Body A's.
 //
-// WHERE THAT LEAVES THE COVERS. Body A lands inside ENV_L3_SKIN, the forearm
-// skin, and inside none of the three wrist boxes, every one of which ends at or
-// below z = 18.000 while this axis runs at z = 36.000. The skin begins on that
-// same z = 18.000 plane and runs to 65.001, so over the wrist the skin and
-// ENV_DIFF_COVER read as the two halves of one shell split there, and the
-// differential sits in the upper half. What the wrist boxes measure on their
-// own is then either a revision the printed differential does not match -- as
-// the Main Pivot's and the Arm Body's already are -- or a cover the measured
-// set is missing, and the echoes report it rather than absorbing it.
+// THE L3 JOINT. Body A's spigot tip stands 51.000 mm back from the J4 axis, so
+// the spigot crosses the whole 36.000 mm between the hub's tube spigot and the
+// J4 station and reaches 15.000 mm inside a tube cut stop to stop. C-505 is cut
+// 1.0 short of that (CR-3A21), so it laps the spigot 14.000 mm, bolted through
+// it. Both ends of C-505 are female over the same 20 x 20 R4 male plug, L3_LAP
+// at the hub and 14.000 mm here, and nothing is drawn for the span because
+// nothing is missing from it.
 //
-// THE L3 JOINT, WHICH THE LANDING CLOSES. The forearm's far end was read as
-// open. The End Arm Hub's tube spigot and the then 243 mm C-505 tube put the
-// tube's far face 36.000 mm short of the J4 station, and specs/009 DC-11(h) was
-// opened on the part that closes that span. There is no such part, and no
-// longer cut either: Body A's spigot tip stands 51.000 mm back from the J4
-// axis, so the spigot crosses the whole 36.000 mm and reaches 15.000 mm inside
-// a tube cut stop to stop. C-505 is now cut 1.0 short of that (CR-3A21), so it
-// laps the spigot 14.000 mm, bolted through it. Both ends of C-505 are
-// therefore female over the same 20 x 20 R4 male plug, L3_LAP at the hub
-// (longer, since the plug carries the hub's two clamp bolts) and 14.000 mm
-// here, and nothing is drawn for the span because nothing is
-// missing from it.
+// THE POSE. The arm is drawn straight, J1 and J2 as their assemblies draw
+// them. The wrist stands at J4 = J4_POSE, which diff_assembly.scad takes as
+// $j4_ang: at 90 deg it puts J5 along +x and the Tool Interface's roll axis up
+// the arm, which is where the CAD's Link6 frame (TOOL_STN) and its gripper
+// cover (ENV_GRIPPER) have them. The Tool Interface Body's lobes take the
+// Top's strakes in three ways; TI_CLOCK takes the one that puts its channel,
+// and the roll axis with it, on the seat's -y, which J4_POSE turns up the arm.
+// The gripper is `gripper`'s, in its own assembly's pose.
 //
-// RENDERING IT. A preview needs nothing but this file. A full render asks OpenSCAD
-// for a closed solid of everything drawn, the nine meshes 700-Differential/
-// imports included, so it needs the cache that render.rs --meshes
-// builds, which makes each mesh renderable as it goes: the render program's header
-// says why a mesh that previews correctly can still stop a render, and running
-// it is the one step this file cannot take for itself. Expect minutes rather
-// than seconds either way, since a render converts every imported mesh.
+// THE BELTS. Each is drawn on its pitch line from the land its teeth stand on
+// to its back, its teeth left out, round the pulleys and rollers its route
+// names, in the plane square to their parallel axes. A stage-1 belt runs on
+// its Arm Body lane, which its motor pulley and directors share, and the upper
+// C-301 on the Internal Inner Pulley's band, which the CF rod's cut sets the
+// End Pulley's to (700-Differential/diff_params.scad), so a band off the lane
+// shows where it is; every other belt runs at the mean of the bands' heights
+// it runs between. The echoes give each belt's length against the
+// catalogue's (specs/007.1 § 3) and how far each band stands off its plane.
+//
+//   - C-303 ×2, J3's: the External Gear's two bands to the New Belt Pulley's.
+//   - C-301 ×2, stage 2: the Internal Outer and Inner Pulleys to the
+//     differential's Shaft Pulley ring and End Pulley, each to the band nearer
+//     its height (specs/004 lists the pairs but does not pair them).
+//   - C-302 ×2, stage 1: the 16T motor pulleys to the External Inner and Outer
+//     Pulleys, past the Arm Body's belt directors. No record states this
+//     route, so it is this file's reading of the directors (UNPLACED says so):
+//     the +y motor's belt, on the upper lane, has its back bent round B's
+//     shank, which holds it off the J2 housing; the -y motor's, on the lower,
+//     has its back round A's shank and then C's, runs across the columns'
+//     webs in their belt slot (200-001_ArmBody.scad's slot_floor, whose
+//     revised floor stands off the strand), and has its teeth round D's idler. The lower belt's
+//     other strand runs straight, clear of the columns; the upper belt's strand
+//     from the External Outer Pulley to B crosses the arm over column D's top,
+//     1 mm from its axis, which is flat for it (armbody_assembly.scad echoes
+//     the clearance).
+//
+// RENDERING IT. Every group's assembly imports its printed parts from the mesh
+// cache its `render.rs <group> --meshes` builds, so build those first. Expect
+// minutes rather than seconds for a full render.
 
 include <BOSL2/std.scad>
 
-// The differential subassembly, for place_differential(). `use` imports its
-// modules and diff_centre() without firing its own top-level call, echoes or
-// asserts, and leaves its mesh paths resolving against its own directory.
-use <700-Differential/diff_assembly.scad>
-// The External pulleys are sources, not meshes: their tooth count follows the
-// same `-D config=` switch as the differential (DC-12).
-use <400-EndArm/430-001_ExternalOuterPulley.scad>
-use <400-EndArm/430-002_ExternalInnerPulley.scad>
-use <400-EndArm/420-001_EndArmHub.scad>
-use <400-EndArm/421-001_InternalOuterPulley.scad>
-use <400-EndArm/421-002_InternalInnerPulley.scad>
-use <400-EndArm/410-001_AxisIntersectionHalf.scad>
-use <400-EndArm/410-002_NewBeltPulley.scad>
-use <400-EndArm/410-003_EndArmCodeDisk.scad>
-use <400-EndArm/420-002_EndArmHubCap.scad>
-use <400-EndArm/421-006_PulleySpacer.scad>
-use <400-EndArm/410-007_BearingShim.scad>
-use <400-EndArm/410-008_L2ElbowCollar.scad>
-// The End Arm's part frames about J3, and its hardware, stock and bearings, from its own assembly
-// (endarm_assembly.scad § STACK).
-use <400-EndArm/endarm_assembly.scad>
-// Converted base parts are sources too, drawn in the same configuration.
-use <100-Base/100-001_BaseClamp.scad>
-use <100-Base/110-001_BaseMountBottom.scad>
-use <100-Base/120-001_BaseLong.scad>
-use <100-Base/110-002_BaseStatorHolder.scad>
-use <300-Pivot/300-001_MainPivot.scad>
-use <200-ArmBody/200-001_ArmBody.scad>
-// The tube collars at the Arm Body, their frame and their hardware (tube_collar.scad).
+// The groups' assemblies, each through the entry points it offers a parent.
+// `use` imports their modules and functions without firing their own top-level
+// calls, echoes or asserts, and leaves their mesh paths resolving against their
+// own directories.
+use <100-Base/base_assembly.scad>
+use <300-Pivot/pivot_assembly.scad>
+use <200-ArmBody/armbody_assembly.scad>
 use <200-ArmBody/tube_collar.scad>
-use <200-ArmBody/200-007_L2TubeCollar.scad>
+use <400-EndArm/endarm_assembly.scad>
+// The L3 clamp and spigot, for C-505's length and holes (420-001 § CLAMP).
+use <400-EndArm/420-001_EndArmHub.scad>
+use <500-ExternalGear/exgear_assembly.scad>
+use <700-Differential/diff_assembly.scad>
+use <900-ToolInterface/tool_assembly.scad>
+use <920-ParallelGripper/gripper_assembly.scad>
+use <930-ClawGripper/claw2_assembly.scad>
+use <800-Harness/harness_assembly.scad>
+use <gt2_pulley.scad>
+// What the J3 belts' links run past (THE LACED LINKS): the differential motors' bodies, the Arm Body's
+// pillars and the New Belt Pulley's flanges.
+use <c101_motor.scad>
+use <200-ArmBody/arm_body_outline.scad>
+use <400-EndArm/410-002_NewBeltPulley.scad>
+// The jacks' travel, which tensions C-302's welded loops (THE WELDED LOOPS).
 use <200-ArmBody/200-008_SpacerTubeCollar.scad>
 
 /* [View] */
-// The differential subassembly, on the landing WRIST_BASIS states.
-show_differential = true;
-// Printed parts, from the group directories.
+// The groups' assemblies.
 show_parts = true;
 // Carbon fibre tube stock, drawn from its catalogued section and cut length.
 show_stock = true;
+// The six belts.
+show_belts = true;
 // Joint stations and axes.
 show_frame = true;
 // Cover envelopes, as boxes from the CAD bodies' measured extents.
 show_envelopes = true;
+// The gripper on the tool interface.
+gripper = "parallel";   // [parallel, claw2, claw4]
 // "all", or one id from PARTS: that part alone, in its assembled place, for
 // the section viewer (robot_assembly.view.json). "all" draws what the show_
 // switches above select; one id draws that part whatever they say.
 part = "all";
 
+/* [Pose] */
+// The wrist's pitch, deg: see THE POSE.
+J4_POSE = 90;   // [-90:1:90]
+
 /* [Hidden] */
 $fn = 64;
+$j4_ang = J4_POSE;
+$claw_fingers = gripper == "claw4" ? 4 : 2;
+
+// ---------------------------------------------------------------------------
+// The base stack, from specs/004 § Base mounting plate: the base assembly's
+// Long top face, and the Main Pivot's J2 axis above its base on it. L1 is the
+// sum.
+// ---------------------------------------------------------------------------
+BASE_LONG_TOP = base_long_top();
+L1_BUILT      = BASE_LONG_TOP + pivot_j2_z();
+assert(abs(L1_BUILT - 235.500) < 1e-6, "the base stack no longer sums to specs/003's L1");
 
 // ---------------------------------------------------------------------------
 // The joint stations, from specs/003 § Link lengths. Each is the origin of a
@@ -172,16 +227,26 @@ $fn = 64;
 // along-arm differences between them are L1..L5. A station is a frame origin
 // on its axis, not the axis itself, and at the wrist it is not even that —
 // specs/004 § Differential interface records that the J4 and J5 axes intersect
-// while these two stations do not lie on one line. Nothing below is placed by
-// a station; they are drawn so that what IS placed can be read against them.
+// while these two stations do not lie on one line. Those from J2 up are lifted
+// ARM_RISE onto the printed stack (THE ARM'S RISE).
 // ---------------------------------------------------------------------------
 BASE_STN = [0,        0.0000,   0.000];
 J1_STN   = [0,      193.7000,   0.000];   // MainPivot_KinematicAssembly
-J2_STN   = [0,      231.2000,  55.000];
-J3_STN   = [0,      570.2945,  65.000];
-J4_STN   = [0,      877.7945,  18.000];
-J5_STN   = [0,      917.2945,  -2.000];
-TOOL_STN = [54.815, 939.8440,  -2.000];   // Link6, the tool roll frame
+J2_CAD   = [0,      231.2000,  55.000];
+J3_CAD   = [0,      570.2945,  65.000];
+J4_CAD   = [0,      877.7945,  18.000];
+J5_CAD   = [0,      917.2945,  -2.000];
+TOOL_CAD = [54.815, 939.8440,  -2.000];   // Link6, the tool roll frame
+
+ARM_RISE = L1_BUILT - J2_CAD.y;
+function lift(p) = p + [0, ARM_RISE, 0];
+function lift_box(b) = [lift(b[0]), lift(b[1])];
+
+J2_STN   = lift(J2_CAD);
+J3_STN   = lift(J3_CAD);
+J4_STN   = lift(J4_CAD);
+J5_STN   = lift(J5_CAD);
+TOOL_STN = lift(TOOL_CAD);
 
 // ---------------------------------------------------------------------------
 // The wrist frame — see THE WRIST LANDING above.
@@ -268,6 +333,110 @@ function box_slack(a, b) =
          b[1].x - a[1].x, b[1].y - a[1].y, b[1].z - a[1].z]);
 
 // ---------------------------------------------------------------------------
+// The groups' frames, each as the matrix that carries the group's own frame
+// into this one, so the parts and the belts' pulleys are placed by one
+// definition.
+// ---------------------------------------------------------------------------
+// The base, turned about J1 so that its Main Pivot (turned base_pivot_turn()
+// in its frame) is the pivot assembly's.
+function base_m()  = xrot(-90) * zrot(-90 - base_pivot_turn());
+function pivot_m() = back(BASE_LONG_TOP) * xrot(-90) * zrot(-90);
+// The Arm Body: its J2 on the pivot's (the J2 station, lifted), its J2 cap's
+// top face, flush with its L1 6810's lower face, on the pivot's J2 end face.
+ARM_Z = pivot_j2_end_x() - armbody_cap_face_z();
+function arm_m()    = move([0, J2_STN.y, ARM_Z]);
+function exgear_m() = arm_m() * tube_collar_matrix(-1) * exgear_on_arm_collar_matrix();
+// The End Arm Hub's own frame carries the End Arm group. Its x is this frame's
+// y and its z is this frame's z, so the mapping is a quarter turn about z;
+// placed so, its own x = 0 lands on the J3 station and its spigot axis, at its
+// own z = -25.000, on z = 36.000, which is where specs/004 § Differential
+// interface independently puts the L3 tube.
+END_ARM_Z = 61.000;   // the hub's z = 0, in this frame
+function end_arm_m() = move([0, J3_STN.y, END_ARM_Z]) * zrot(90);
+// The differential: its centre carried to the origin, turned, and set down on
+// WRIST_C. Its parts, their bearings and their clocking are that file's.
+function diff_m() = move(WRIST_C) * wrist_matrix() * move(-diff_centre());
+// The board stack: the L2 Tube Collar's frame (its z up the tube from the
+// Arm Body's box face, its y toward the clamp ears), turned so that the
+// harness frame's +x, the board's side, is the collar's +y.
+function harness_m() = arm_m() * tube_collar_matrix(1) * zrot(90);
+
+module in_base()     multmatrix(base_m()) children();
+module in_pivot()    multmatrix(pivot_m()) children();
+module in_arm_body() multmatrix(arm_m()) children();
+module in_exgear()   multmatrix(exgear_m()) children();
+module in_end_arm()  multmatrix(end_arm_m()) children();
+module in_diff()     multmatrix(diff_m()) children();
+module in_harness()  multmatrix(harness_m()) children();
+
+// The Tool Interface Body on the Split Gear Top's base face, its lobes on the
+// Top's strakes and its channel on the seat's -y (THE POSE); the tool
+// interface's own frame in it, by the roll XL-320's case.
+TI_CLOCK = 90;
+module in_ti()   in_diff() diff_tool_seat() zrot(TI_CLOCK) up(-ti_under()) children();
+module in_tool() in_ti() tool_in_ti() children();
+assert([for (a = ti_lobes()) if (!in_list(posmod(a + TI_CLOCK, 360), diff_tool_keys())) a] == [],
+       "the Tool Interface Body's lobes are not on the Split Gear Top's strakes");
+
+// ---------------------------------------------------------------------------
+// The groups, each [slug, its parts, the parts another group draws]. The slug
+// is the group's view's (tour.rs), and a part's id here is "<slug>-<id>".
+// ---------------------------------------------------------------------------
+// The Main Pivot is the pivot assembly's.
+BASE_SKIP   = ["pivot"];
+// J1's drive is the base's, which closes it; J2's lower 6810 the Arm Body's,
+// which seats it.
+PIVOT_SKIP  = ["j1_cap", "j1_motor", "bearing_j1", "j1_strakes", "j1_cap_screws", "j1_cap_nuts",
+               "j1_band", "j1_band_screws", "j1_band_nuts", "j1_pinch_screws", "j1_pinch_nuts",
+               "bearing_j2"];
+// J2's cap and motor are the pivot's, whose J2 end they bolt to; the L2 tube is
+// drawn whole below.
+ARMBODY_SKIP = ["j2_cap", "motor", "l2_tube"];
+// The L2 and L3 tubes are drawn whole below.
+ENDARM_SKIP = ["l2_tube", "l3_tube"];
+// The spacer tube is the Arm Body's, the same 68 mm in the same socket.
+EXGEAR_SKIP = ["spacer"];
+
+// A gripper's assembly draws the tool interface it is built on, in its own
+// pose; those parts are the tool interface's (900-ToolInterface), so they are
+// listed under it and drawn by the gripper.
+GRIPPER_SUB = gripper == "parallel" ? ["gripper", gripper_parts(), tool_parts()]
+                                    : [gripper, claw_parts(), tool_parts()];
+SUBS = [["base",    base_parts(),      BASE_SKIP],
+        ["pivot",   pivot_parts(),     PIVOT_SKIP],
+        ["armbody", armbody_parts(),   ARMBODY_SKIP],
+        ["endarm",  endarm_parts(),    ENDARM_SKIP],
+        ["exgear",  exgear_parts(),    EXGEAR_SKIP],
+        ["diff",    diff_parts(),      []],
+        ["tool",    concat(tool_body_parts(), tool_parts()), []],
+        GRIPPER_SUB,
+        ["harness", harness_parts(),   []]];
+
+function sub_ids(s) = [for (id = s[1]) if (!in_list(id, s[2])) str(s[0], "-", id)];
+SUB_PARTS = [for (s = SUBS) each sub_ids(s)];
+
+// One group's part, in its place.
+module place(slug, id) {
+    if (slug == "base")    in_base() base_draw(id);
+    if (slug == "pivot")   in_pivot() pivot_draw(id);
+    if (slug == "armbody") in_arm_body() armbody_draw(id);
+    if (slug == "endarm")  in_end_arm() endarm_draw(id);
+    if (slug == "exgear")  in_exgear() exgear_draw(id);
+    if (slug == "diff")    in_diff() diff_draw(id);
+    if (slug == "harness") in_harness() harness_draw(id);
+    if (slug == "tool" && in_list(id, tool_body_parts())) in_ti() tool_body_draw(id);
+    else if (slug == "tool" || slug == GRIPPER_SUB[0]) gripped(id);
+}
+
+module gripped(id) in_tool() {
+    if (gripper == "parallel") gripper_draw(id);
+    else claw_draw(id, 0);
+}
+
+module place_groups() for (s = SUBS) for (id = s[1])
+    if (!in_list(id, s[2]) && drawn(str(s[0], "-", id))) place(s[0], id);
+
+// ---------------------------------------------------------------------------
 // Carbon fibre tube stock (specs/007.1 §5).
 //
 // C-504, the L2 tube: 1.032 inch inside, .050 inch wall, so 28.75 mm outside.
@@ -276,7 +445,8 @@ function box_slack(a, b) =
 // 1.0 short of the Axis Intersection Half's blind channel at 37.500 mm from the
 // J3 axis, the end that slides, so the span is set by SpanGauge_L2 and the
 // collars clamp it there (specs/004.1 rows 9 and 10, CR-3A21). The same stock,
-// cut 68.0 mm, is the External Gear spacer #520-006, on the -Y socket's floor.
+// cut 68.0 mm, is the External Gear spacer #520-006, which the Arm Body's
+// assembly draws on the -Y socket's floor.
 //
 // C-505, the L3 tube: 22.0 mm outside, 20.07 mm inside, cut 242.0 mm. It
 // slides OVER the End Arm Hub's 20 x 20 R4 spigot and butts a counterbore
@@ -287,7 +457,6 @@ function box_slack(a, b) =
 L2_TUBE_OD  = 28.75;
 L2_TUBE_ID  = 26.21;
 L2_TUBE_LEN = 263.0;
-SPACER_TUBE_LEN = 68.0;                 // #520-006
 L2_TUBE_Y0  = J2_STN.y + 37.513;        // the Arm Body socket floor
 L2_TUBE_Z   = 89.750;                   // the socket's own centre, measured
 
@@ -297,177 +466,31 @@ L3_TUBE_LEN = 242.0;
 L3_TUBE_Y0  = J3_STN.y + 28.500;        // the End Arm Hub counterbore floor
 L3_TUBE_Z   = 36.000;                   // the hub's spigot axis, measured
 
-L3_TUBE_Y1  = L3_TUBE_Y0 + L3_TUBE_LEN; // 841.795
+L3_TUBE_Y1  = L3_TUBE_Y0 + L3_TUBE_LEN;
 L3_GAP      = J4_STN.y - L3_TUBE_Y1;    // 37.000: the 36.000 stop to stop, and C-505's 1.0 allowance
 L3_FAR_LAP  = L3_TUBE_Y1 - ARM_TIP_Y;   // 14.000 of tube over Body A's spigot, bolted through it
 L3_LAP      = l3_spigot_lap();          // what C-505 laps the hub's plug by (420-001)
 
 // ---------------------------------------------------------------------------
-// Cover envelopes, as world extents measured on the CAD bodies. These are not
-// printed parts and no model of them is in this repository; they are drawn as
-// boxes because where the covers are is what says where the mechanism they
-// enclose has to be. ENV_DIFF_COVER and ENV_DIFF_CAP are the HD set's cover
-// and cap; the repository's cover is #730-004 Diff Cover (CR-3A21), which
-// diff_assembly.scad draws; the boxes stay as the HD envelope the skin is
-// measured against. Each entry is [min, max].
+// Cover envelopes, as world extents measured on the CAD bodies, lifted with
+// the arm. These are not printed parts and no model of them is in this
+// repository; they are drawn as boxes because where the covers are is what
+// says where the mechanism they enclose has to be. ENV_DIFF_COVER and
+// ENV_DIFF_CAP are the HD set's cover and cap; the repository's cover is
+// #730-004 Diff Cover (CR-3A21), which diff_assembly.scad draws; the boxes
+// stay as the HD envelope the skin is measured against. Each entry is [min, max].
 // ---------------------------------------------------------------------------
-ENV_DIFF_COVER = [[-38.998, 838.795, -32.500], [38.992, 912.295, 18.000]];
-ENV_DIFF_CAP   = [[-35.000, 912.295, -32.250], [33.477, 921.795, 28.643]];
-ENV_GRIPPER    = [[-30.250, 917.295, -32.250], [54.815, 970.795, 28.250]];
-ENV_L3_SKIN    = [[-38.963, 534.795,  18.000], [38.963, 916.795, 65.001]];
-ENV_J3_COVER   = [[-45.346, 551.200,  65.996], [45.346, 616.842, 153.000]];
+ENV_DIFF_COVER = lift_box([[-38.998, 838.795, -32.500], [38.992, 912.295, 18.000]]);
+ENV_DIFF_CAP   = lift_box([[-35.000, 912.295, -32.250], [33.477, 921.795, 28.643]]);
+ENV_GRIPPER    = lift_box([[-30.250, 917.295, -32.250], [54.815, 970.795, 28.250]]);
+ENV_L3_SKIN    = lift_box([[-38.963, 534.795,  18.000], [38.963, 916.795, 65.001]]);
+ENV_J3_COVER   = lift_box([[-45.346, 551.200,  65.996], [45.346, 616.842, 153.000]]);
 
-// Colours by role, as in diff_assembly.scad.
-PRINT_C  = [0.72, 0.74, 0.78];
+// Colours by role.
 CARBON_C = [0.16, 0.16, 0.18];
 FRAME_C  = [0.90, 0.75, 0.20];
-STEEL_C  = [0.55, 0.60, 0.66];
+BELT_C   = [0.17, 0.17, 0.17];
 ENV_C    = [0.45, 0.55, 0.70, 0.22];
-
-// ---------------------------------------------------------------------------
-// The printed parts.
-//
-// Each module states the transform that carries the model's own frame into
-// this one, and the feature that fixes it. A transform derived only from a
-// bounding box says so.
-// ---------------------------------------------------------------------------
-
-// The base stack, from specs/004 § Base mounting plate. Each part seats on a
-// face of the one below it: the Stator Holder's flange on the base mount's top
-// face, the long member on the flange, and the Main Pivot's base on the 6810
-// that sits flush in the long member's top. The clamp is not in the stack — it
-// seats on the mount's 82.000 shoulder, below the top face, and sets no
-// height. L1 is the sum.
-BASE_SEAT_Y   = 98.000;   // #110-001 top face
-HOLDER_FLANGE = holder_flange("revised");    // #110-002 flange: back, face, in its own z
-BASE_LONG_SEAT = BASE_SEAT_Y + HOLDER_FLANGE[1] - HOLDER_FLANGE[0];
-BASE_LONG_H   = 96.000;   // #120-001, the printed part
-PIVOT_J2_H    = 37.500;   // #300-001, J2 axis above its base
-BASE_LONG_TOP = BASE_LONG_SEAT + BASE_LONG_H;
-L1_BUILT      = BASE_LONG_TOP + PIVOT_J2_H;
-assert(abs(L1_BUILT - 235.500) < 1e-6, "the base stack no longer sums to specs/003's L1");
-
-// Base group. All three sit on the J1 axis, which is this frame's y, and each
-// model is drawn with that axis on its own z — so one quarter turn about x
-// serves all three and only the height along the arm differs. The heights are
-// the stack's: the base mount's foot on y = 0, the clamp's underside on its
-// shoulder at y = 82.000, the Stator Holder turned over with its flange's face
-// on the mount's top face, and the long member's underside on the flange.
-module place_base() {
-    color(PRINT_C) {
-        if (drawn("base_mount"))    xrot(-90) base_mount_bottom();
-        if (drawn("base_clamp"))    back( 82) xrot(-90) base_clamp();
-        if (drawn("stator_holder")) back(BASE_SEAT_Y + HOLDER_FLANGE[1]) xrot(-90) xrot(180) base_stator_holder("revised");
-        // The model's own z runs -28.000..68.000.
-        if (drawn("base_long"))     back(BASE_LONG_SEAT + 28) xrot(-90) base_long();
-    }
-}
-
-// Main Pivot. Its own z is the J1 axis and its own x is this frame's z: the
-// model spans x -32.500..55.000 and the CAD body spans z -32.500..55.000, the
-// same two numbers, which is what identifies the mapping. Placed with its base
-// plane on the long member's top face, BASE_LONG_TOP.
-//
-// The model is 6.5 mm taller along the J1 axis than the CAD body (71.500
-// against 65.000) and 4.0 mm narrower across the arm (67.965 against 72.000),
-// and the CAD body is not symmetric about the arm plane while the model is.
-// Two revisions of one part. It is placed on the mating plane, where it meets
-// the long member, so the difference shows at the far end instead of being
-// split between the two ends. That plane is the printed long member's top,
-// 4.300 mm above the J1 station: the CAD chain has no Stator Holder flange
-// under its long member, and its long member is 0.300 mm shorter. This part's
-// J2 bore stands the same 4.300 mm above the J2 station, while every part
-// above it stays on the CAD chain, so the Arm Body sits that far low against
-// it (the base stack echo below reports it).
-module place_main_pivot() {
-    if (drawn("main_pivot")) color(PRINT_C) back(BASE_LONG_TOP) xrot(-90) zrot(-90) main_pivot("revised");
-}
-
-// Arm Body. Already drawn in a frame parallel to this one: its own z is this
-// frame's z and its own y = 0 is the J2 axis. The translation is the J2
-// station's y with the CAD body's z = 62.000, and the part confirms it rather
-// than being assumed into it — placed so, the model's low y face lands within
-// 0.08 mm of the CAD body's, and its 29 x 29 socket lands on the L2 tube.
-//
-// The CAD body runs 23.4 mm further along the arm than the model. That end is
-// the cone-drive boss, which the printed part does not carry.
-module in_arm_body() { translate([0, J2_STN.y, 62.000]) children(); }
-
-// The collars on the box's two front faces, each in tube_collar.scad's frame.
-module place_arm_body() {
-    if (drawn("arm_body")) color(PRINT_C) in_arm_body() arm_body("revised");
-    color(PRINT_C) in_arm_body() {
-        if (drawn("l2_collar"))     tube_collar_frame(1) tube_collar(l2_collar_len());
-        if (drawn("spacer_collar")) tube_collar_frame(-1) spacer_tube_collar();
-    }
-    if (drawn("collar_fasteners")) color(STEEL_C) in_arm_body() {
-        tube_collar_frame(1) tube_collar_hardware(l2_collar_len());
-        tube_collar_frame(-1) tube_collar_hardware(spacer_collar_len());
-    }
-}
-
-// End Arm group. The End Arm Hub's own frame carries the group: its origin is
-// on the J3 axis, and 400-EndArm/endarm_assembly.scad places every other part
-// of the group in it by a feature each part carries (the halves on their
-// 6807s, the New Belt Pulley's pegs in the hub, the two belt channels by the
-// axial stack). Its frame modules are used here as they are, so the group is
-// drawn as it assembles, and not where the CAD export left each mesh.
-//
-// The transform is fixed by the hub and checked by two of its features. The
-// model's x is this frame's y and its z is this frame's z, so the mapping is a
-// quarter turn about z; the offsets follow from the CAD body's extents. Placed
-// that way the hub's own x = 0 lands on the J3 station and its spigot axis, at
-// its own z = -25.000, lands on z = 36.000 — which is where specs/004
-// § Differential interface independently puts the L3 tube. The halves' L2
-// channel lands on z 90.000, 0.250 above the Arm Body socket's L2_TUBE_Z.
-END_ARM_Z = 61.000;   // the hub's z = 0, in this frame
-module in_end_arm() { translate([0, J3_STN.y, END_ARM_Z]) zrot(90) children(); }
-
-module place_end_arm() {
-    color(PRINT_C) in_end_arm() {
-        if (drawn("hub"))         end_arm_hub();
-        if (drawn("ai_a"))        ai_frame(0) axis_intersection_half();
-        if (drawn("ai_b"))        ai_frame(1) { $half = "B"; axis_intersection_half(); }
-        if (drawn("belt_pulley")) pulley_frame() new_belt_pulley();
-        if (drawn("code_disk"))   disk_frame() end_arm_code_disk();
-        if (drawn("cap"))         cap_frame() end_arm_hub_cap();
-        if (drawn("int_outer"))   int_outer_frame() internal_outer_pulley();
-        if (drawn("int_inner"))   int_inner_frame() internal_inner_pulley();
-        if (drawn("spacer_a"))    spacer_frame(0) pulley_spacer();
-        if (drawn("spacer_b"))    spacer_frame(1) pulley_spacer();
-        if (drawn("ext_inner"))   ext_inner_frame() external_inner_pulley();
-        if (drawn("ext_outer"))   ext_outer_frame() external_outer_pulley();
-        // Half A's 6807 shim on its pocket's floor: the set's middle ring, as endarm_assembly draws it.
-        if (drawn("shim"))         ai_frame(0) translate([0, 0, pocket_floor_z() - shim_room()])
-                                       bearing_shim(shim_set()[1]);
-        if (drawn("elbow_collar")) collar_frame() elbow_collar();
-    }
-    // The L3 clamp's bolts, washers and nuts, which the hub's file places (420-001 § CLAMP).
-    if (drawn("l3_clamp_fasteners") && l3_clamp_drawn()) color(STEEL_C) in_end_arm() l3_clamp_hardware();
-    // The End Arm's hardware and stock, each where endarm_assembly.scad places it: the face bolts,
-    // the L2 Elbow Collar's screws, the outer pulleys' set screws, the tie rods (C-508, 95.0) with
-    // their nuts in the Cap and at the code disk, and the stainless tube (C-507, 113), its far end
-    // in the External Outer Pulley.
-    color(STEEL_C) in_end_arm() {
-        if (drawn("ai_bolts"))               ai_bolts();
-        if (drawn("elbow_collar_fasteners")) collar_fasteners();
-        if (drawn("outer_set_screws"))       { int_outer_fasteners(); ext_outer_fasteners(); }
-        if (drawn("tie_rods"))               rods();
-        if (drawn("rod_nuts"))               rod_nuts();
-    }
-    if (drawn("stainless_tube")) color(STEEL_C) in_end_arm() shaft();
-}
-
-// The differential. The transform is the one wrist_matrix states and nothing
-// more: carry the assembly's own diff_centre() to the origin, turn it, and set
-// that point down on WRIST_C. Its nine parts, their bearings and their clocking
-// are that file's business, not this one's.
-module in_diff() {
-    translate(WRIST_C) multmatrix(wrist_matrix())
-        translate(-diff_centre()) children();
-}
-
-module place_differential() { in_diff() diff_assembly(); }
 
 // ---------------------------------------------------------------------------
 // Structural stock.
@@ -490,14 +513,180 @@ module place_stock() {
             if (l3_clamp_drawn()) in_end_arm() l3_tube_holes();
             in_diff() diff_l3_tube_holes();
         }
-        // #520-006, on the Arm Body's -Y socket floor, in its collar's frame.
-        if (drawn("spacer_tube")) in_arm_body() tube_collar_frame(-1) up(tube_collar_floor_z())
-            square_tube(L2_TUBE_OD, L2_TUBE_ID, SPACER_TUBE_LEN);
     }
 }
 
 // ---------------------------------------------------------------------------
-// The frame, and the gap.
+// The belts (THE BELTS). A route is a loop of [centre (x, y), radius, side]:
+// the radius is where the belt's pitch line runs, and side is +1 where the
+// belt runs counterclockwise round it, its teeth on it, and -1 where it runs
+// clockwise, its back on it. Every centre is in this frame's (x, y): all the
+// axes the belts run round are parallel to z.
+// ---------------------------------------------------------------------------
+BELT_W = [9, 6, 6];   // C-303, C-302, C-301 widths (specs/007.1 § 3)
+// Each belt's length (specs/007.1 § 3 Cut lengths): C-303's the length it is
+// cut to and laced into a loop, C-302's the welded loops bought whole, and
+// C-301's the length it was cut to for a joint that does not fit it (how it is
+// closed is open, specs/009 DC-12). The two stage-1 loops differ, so C-302's
+// entry is [upper, lower].
+BELT_L    = [1194, [1034, 1100], 780];
+BELT_MADE = ["laced", "loop", "open"];
+// BELTS[i]'s length.
+function belt_cut(i) = let(b = BELTS[i], l = BELT_L[b[1]]) is_list(l) ? l[b[0] == "belt_stage1_upper" ? 0 : 1] : l;
+// What the echo calls it.
+function belt_made(i) = let(l = belt_cut(i), m = BELT_MADE[BELTS[i][1]])
+    m == "loop"  ? str("a welded loop of ", l, " mm (", l / 2, "T)") :
+    m == "laced" ? str("cut to ", l, " mm and laced") :
+                   str("cut to ", l, " mm; how it is closed is open (DC-12)");
+// The belt's land, where its teeth stand on a pulley's tips, inside its pitch line.
+BELT_LAND = 0.254;
+
+function xy(p) = [p.x, p.y];
+function in_frame(m, p) = apply(m, p);
+
+// The strand from one circle to the next: its ends on each.
+function strand(a, b) = let(d = b[0] - a[0], ra = a[2] * a[1], rb = b[2] * b[1],
+                            t = atan2(d.y, d.x) - asin((rb - ra) / norm(d)), n = [-sin(t), cos(t)])
+    [a[0] - ra * n, b[0] - rb * n];
+// Each circle's arc, from the strand coming in to the strand going out.
+function arc_sweep(c, a, b) = c[2] > 0 ? posmod(b - a, 360) : -posmod(a - b, 360);
+function belt_arcs(cs) = let(k = len(cs), s = [for (i = [0 : k - 1]) strand(cs[i], cs[(i + 1) % k])])
+    [for (i = [0 : k - 1]) let(c = cs[i], p = s[(i + k - 1) % k][1] - c[0], q = s[i][0] - c[0],
+                                a = atan2(p.y, p.x))
+        [c, a, arc_sweep(c, a, atan2(q.y, q.x)), s[i]]];
+function belt_path(cs, n = 36) = [for (r = belt_arcs(cs)) for (j = [0 : n])
+    r[0][0] + r[0][1] * [cos(r[1] + r[2] * j / n), sin(r[1] + r[2] * j / n)]];
+function belt_length(cs) = sum([for (r = belt_arcs(cs)) r[0][1] * abs(r[2]) * PI / 180 + norm(r[3][1] - r[3][0])]);
+
+// The belt on its route, centred on z, w wide.
+module belt(cs, z, w) translate([0, 0, z - w / 2]) linear_extrude(w) difference() {
+    offset(delta = gt2_back_over_pitch()) polygon(belt_path(cs));
+    offset(delta = -BELT_LAND) polygon(belt_path(cs));
+}
+
+// The pulleys, each [centre (x, y), pitch radius, band's centre z] in this frame.
+function drive(m, axis, r, z) = let(p = in_frame(m, [axis.x, axis.y, z])) [xy(p), r, p.z];
+// A pulley on a z axis through a group's origin, its band at z there.
+function on_axis(m, teeth, z) = drive(m, [0, 0], gt2_pitch_r(teeth), z);
+
+GEAR_BELTS  = [for (g = exgear_gear_belts())  drive(exgear_m(), g[0], g[1], g[2])];
+MOTOR_BELTS = [for (g = exgear_motor_belts()) drive(exgear_m(), g[0], g[1], g[2])];
+EA_BELTS    = endarm_belts();
+NBP_BELTS   = [for (b = EA_BELTS[0]) on_axis(end_arm_m(), b[0], b[1])];
+EXT_BELTS   = [for (b = EA_BELTS[1]) on_axis(end_arm_m(), b[0], b[1])];
+INT_BELTS   = [for (b = EA_BELTS[2]) on_axis(end_arm_m(), b[0], b[1])];
+DIFF_BELTS  = [for (b = diff_belts()) on_axis(diff_m(), b[0], b[1])];
+// The directors, [centre, the radius the belt's pitch line runs at]: A, B and C
+// bear on its back, D's idler on its teeth.
+DIRECTORS = [for (i = [0 : 3]) let(d = armbody_directors()[i], p = in_frame(arm_m(), [d[0].x, d[0].y, 0]))
+    [xy(p), d[1] + (i < 3 ? gt2_back_over_pitch() : 0)]];
+function lowest(list) = [for (b = list) if (b[2] == min([for (c = list) c[2]])) b][0];
+function highest(list) = [for (b = list) if (b[2] == max([for (c = list) c[2]])) b][0];
+function wrap(b, side) = [b[0], b[1], side];
+
+// Each belt: [id, catalogue number, route, the bands it runs between, and, for
+// a belt drawn on a lane (THE BELTS), the lane's height].
+BELTS = let(ga = lowest(GEAR_BELTS), gb = highest(GEAR_BELTS), na = lowest(NBP_BELTS), nb = highest(NBP_BELTS),
+            mu = highest(MOTOR_BELTS), ml = lowest(MOTOR_BELTS), eu = highest(EXT_BELTS), el = lowest(EXT_BELTS),
+            ia = lowest(INT_BELTS), ib = highest(INT_BELTS), da = lowest(DIFF_BELTS), db = highest(DIFF_BELTS),
+            a = DIRECTORS[0], b = DIRECTORS[1], c = DIRECTORS[2], d = DIRECTORS[3]) [
+    ["belt_j3_lower", 0, [wrap(ga, 1), wrap(na, 1)], [ga, na]],
+    ["belt_j3_upper", 0, [wrap(gb, 1), wrap(nb, 1)], [gb, nb]],
+    ["belt_stage1_upper", 1, [wrap(mu, 1), wrap(eu, 1), [b[0], b[1], -1]], [mu, eu], mu[2]],
+    ["belt_stage1_lower", 1, [wrap(ml, 1), [a[0], a[1], -1], [c[0], c[1], -1], [d[0], d[1], 1], wrap(el, 1)], [ml, el], ml[2]],
+    ["belt_stage2_lower", 2, [wrap(ia, 1), wrap(da, 1)], [ia, da]],
+    ["belt_stage2_upper", 2, [wrap(ib, 1), wrap(db, 1)], [ib, db], ib[2]]];
+BELT_PARTS = [for (b = BELTS) b[0]];
+function belt_z(b) = len(b) > 4 ? b[4] : (b[3][0][2] + b[3][1][2]) / 2;
+
+module place_belts() for (b = BELTS) if (drawn(b[0])) color(BELT_C) belt(b[2], belt_z(b), BELT_W[b[1]]);
+
+// ---------------------------------------------------------------------------
+// THE LACED LINKS (specs/007.1 § 3 The loop joint, Where the joint runs). A
+// laced belt's ends are each folded back on the belt's own back into an eye,
+// and the eyes are laced LINK_GAP apart. The link stands link_proud() off the
+// belt's back, more than the 1.000 the Arm Body's pillars and the 1.143 the
+// differential motors leave the J3 belts (200-001_ArmBody.scad's
+// pillar_belt_gap(), exgear_assembly.scad's belts_off_motors()), so it must
+// never pass them: over J3's whole travel each J3 belt's link stays in the
+// straight run between the pillars and the New Belt Pulley's flanges. Both
+// strands run past the same parts at the same places along the arm, so the
+// check holds on either. Along that run the link passes the harness's board
+// stack on the L2 tube (800-Harness/harness_assembly.scad): the PCB Brackets
+// and the Fan Bracket's screw heads under the board reach across the tube
+// inside the link's teeth side, and the board stands above both J3 belts'
+// bands, and all three must leave it LINK_CLEAR.
+// ---------------------------------------------------------------------------
+LINK_TEETH = 6;              // the teeth folded into each eye (the video's 5..7)
+LINK_HOLE  = 2.2;            // the eye's hole: three passes of the thick lacing
+LINK_WRAP  = 0.6;            // the thin binding's two layers over the eye's throat
+LINK_GAP   = [20, 30, 40];   // the eyes' tips apart: least before a trim, nominal, most
+LINK_CLEAR = 1.000;          // a belt to a part it runs past, preferred
+J3_LIMIT   = 158.3;          // deg either way (specs/003 § Joint travel limits)
+function gt2_p()       = 2 * PI * gt2_pitch_r(1);
+function gt2_pld()     = gt2_pitch_r(1) - gt2_tip_d(1) / 2;                  // pitch line over the land
+function gt2_tooth_h() = (gt2_tip_d(1) - gt2_root_d(gt2_tip_d(1))) / 2;
+function belt_t()      = gt2_back_over_pitch() + gt2_pld() + gt2_tooth_h();   // the belt's whole thickness
+// The belt one eye takes up beyond its tip: the folded teeth and the turn round the hole, on the pitch line.
+function link_fold()  = LINK_TEETH * gt2_p() + PI * (LINK_HOLE / 2 + gt2_back_over_pitch());
+// One eye's length along the belt, tip to tail, and the link's, both eyes and the gap.
+function link_eye()   = LINK_TEETH * gt2_p() + LINK_HOLE / 2 + belt_t();
+function link_len(g)  = 2 * link_eye() + g;
+function link_proud() = belt_t() + LINK_HOLE;
+// The cut length: the route, plus both eyes' folds, less the nominal gap, up to whole teeth.
+function laced_cut(route) = gt2_p() * ceil((route + 2 * link_fold() - LINK_GAP[1]) / gt2_p());
+// C-303's clear run along the arm: from past the motors' bodies and the pillars to where the link's
+// teeth side, its binding over the tooth tips, comes within LINK_CLEAR of the pulley's flanges.
+J3_TRAVEL = 2 * J3_LIMIT / 360 * new_belt_pulley_teeth() * gt2_p();   // belt travel, mm
+J3_STRAND = belt_arcs(BELTS[0][2])[0][3];                             // gear to New Belt Pulley
+J3_RUN = let(tips = abs(J3_STRAND[0].x) - gt2_pld() - gt2_tooth_h() - LINK_WRAP,
+             f = new_belt_pulley_flange_r() + LINK_CLEAR)
+    [max(max([for (m = MOTOR_BELTS) m[0].y + c101_half()]), J2_STN.y + arm_body_ear()[1] + arm_body_ear()[2]),
+     J3_STRAND[1].y - sqrt(f * f - tips * tips)];
+J3_LINK_C = (J3_RUN[0] + J3_RUN[1]) / 2;                              // the link's centre at mid-travel
+J3_LINK_ENV = let(h = J3_TRAVEL / 2 + link_len(LINK_GAP[2]) / 2) [J3_LINK_C - h, J3_LINK_C + h];
+assert(abs(J3_STRAND[0].x - J3_STRAND[1].x) < 1e-6 && J3_STRAND[1].y > J3_STRAND[0].y,
+       "J3's strand no longer runs along the arm: the link's run is measured along y");
+assert(BELT_L[0] == laced_cut(belt_length(BELTS[0][2])),
+       str("C-303 is cut to ", BELT_L[0], ", not the ", laced_cut(belt_length(BELTS[0][2])), " its route and link give"));
+assert(J3_LINK_ENV[0] - J3_RUN[0] >= LINK_CLEAR && J3_RUN[1] - J3_LINK_ENV[1] >= LINK_CLEAR,
+       str("C-303's link, ", J3_LINK_ENV, " over J3's travel, leaves its clear run ", J3_RUN));
+// The link past the board stack: its binding's inner face, across the arm, against the PCB Brackets'
+// outer faces and the Fan Bracket's screw heads' outer edges, and the J3 belts' top edge against the
+// board's back.
+J3_LINK_TIPS = abs(J3_STRAND[0].x) - gt2_pld() - gt2_tooth_h() - LINK_WRAP;
+J3_BELTS_TOP = max([for (b = [BELTS[0], BELTS[1]]) belt_z(b) + BELT_W[0] / 2]);
+J3_TO_PCB_BRACKETS = J3_LINK_TIPS - harness_bracket_half_w();
+J3_TO_FAN_SCREWS = J3_LINK_TIPS - harness_fan_screw_reach();
+J3_TO_BOARD = L2_TUBE_Z + harness_board_back() - J3_BELTS_TOP;
+assert(J3_TO_PCB_BRACKETS >= LINK_CLEAR, str("C-303's link passes ", J3_TO_PCB_BRACKETS, " off the PCB Brackets"));
+assert(J3_TO_FAN_SCREWS >= LINK_CLEAR, str("C-303's link passes ", J3_TO_FAN_SCREWS, " off the Fan Bracket's screw heads"));
+assert(J3_TO_BOARD >= LINK_CLEAR, str("C-303 runs ", J3_TO_BOARD, " under the Motor Control Board"));
+
+// ---------------------------------------------------------------------------
+// THE WELDED LOOPS (specs/007.1 § 3 Tension). C-302's two loops are bought
+// whole, so the jacks under the Ex Gear Mount take up each one's difference from
+// its route: they move the Mount, and the motor pulley at the head of each
+// stage-1 route with it, along the arm, away from the Arm Body (-y) as the span
+// grows. c302_route(i, d) is BELTS[i]'s route with the Mount d off its nominal
+// span; each loop must fit its route somewhere inside the jacks' travel, and
+// go on slack with the jacks fully in.
+// ---------------------------------------------------------------------------
+function c302_route(i, d) = let(r = BELTS[i][2])
+    belt_length([[r[0][0] + [0, -d], r[0][1], r[0][2]], each [for (k = [1 : len(r) - 1]) r[k]]]);
+// The span offset at which loop i is exactly its route's length.
+function c302_fit(i) = (belt_cut(i) - c302_route(i, 0)) / (c302_route(i, 1) - c302_route(i, 0));
+C302 = [2, 3];   // BELTS' stage-1 loops: upper, lower
+for (i = C302) {
+  assert(BELT_MADE[BELTS[i][1]] == "loop", str(BELTS[i][0], " is not the welded loop this check is for"));
+  assert(abs(c302_fit(i)) < spacer_collar_travel(),
+         str(BELTS[i][0], "'s loop fits its route ", c302_fit(i), " off the nominal span, past the jacks' ±", spacer_collar_travel()));
+  assert(belt_cut(i) - c302_route(i, -spacer_collar_travel()) > 0,
+         str(BELTS[i][0], "'s loop has no slack to go on with the jacks fully in"));
+}
+
+// ---------------------------------------------------------------------------
+// The frame.
 // ---------------------------------------------------------------------------
 module station(p, axis) {
     translate(p) {
@@ -507,9 +696,8 @@ module station(p, axis) {
     }
 }
 
-// The J4 station's axis is drawn from the landing rather than from a record, so
-// that the line and the differential cannot disagree: it is where WRIST_BASIS
-// sends the differential frame's own J4 axis.
+// The J4 and J5 stations' axes are drawn from the landing and the pose rather
+// than from a record, so that the lines and the differential cannot disagree.
 module place_frame() {
     if (drawn("frame")) {
         station(BASE_STN, BACK);
@@ -517,7 +705,7 @@ module place_frame() {
         station(J2_STN, UP);
         station(J3_STN, UP);
         station(J4_STN, wrist_vec([0, 0, 1]));
-        station(J5_STN, RIGHT);
+        station(J5_STN, wrist_vec(zrot(J4_POSE, p = [1, 0, 0])));
         station(TOOL_STN, RIGHT);
     }
 }
@@ -536,49 +724,27 @@ module place_envelopes() {
 }
 
 // ---------------------------------------------------------------------------
-// The arm. Each id in PARTS names one part as the section viewer lists it.
-// Each place_ module draws the ids that drawn() selects: under "all", those
-// the show_ switches select; otherwise only the one `part` names.
-//
-// The ids are passed as literals rather than looped over: on OpenSCAD
-// 2026.10.05 a `for` variable handed to a module that instantiates BOSL2 parts
-// arrived as unrelated numbers or undef, and the parts silently went undrawn.
-//
-// The differential's ids are its own assembly's. A -D override of `part`
-// reaches every file, diff_assembly.scad's `part` included, so one call to
-// place_differential() draws all of it under "all" and that one id otherwise.
+// The arm. Each id in PARTS names one part as the section viewer lists it:
+// the groups' parts as "<slug>-<id>", then this file's own.
 // ---------------------------------------------------------------------------
-BASE_PARTS    = ["base_mount", "base_clamp", "stator_holder", "base_long"];
-END_ARM_PARTS = ["hub", "ai_a", "ai_b", "belt_pulley", "code_disk", "cap",
-                 "int_outer", "int_inner", "spacer_a", "spacer_b",
-                 "ext_inner", "ext_outer", "l3_clamp_fasteners",
-                 "shim", "elbow_collar", "ai_bolts", "elbow_collar_fasteners",
-                 "outer_set_screws", "tie_rods", "rod_nuts"];
-ARM_BODY_PARTS = ["arm_body", "l2_collar", "spacer_collar", "collar_fasteners"];
-PRINTED_PARTS = concat(BASE_PARTS, ["main_pivot"], ARM_BODY_PARTS, END_ARM_PARTS);
-STOCK_PARTS   = ["l2_tube", "l3_tube", "spacer_tube", "stainless_tube"];
-ENV_PARTS     = ["env_diff_cover", "env_diff_cap", "env_gripper", "env_l3_skin",
-                 "env_j3_cover"];
-DIFF_PARTS    = diff_parts();
-PARTS = concat(PRINTED_PARTS, STOCK_PARTS, ["frame"], ENV_PARTS, DIFF_PARTS);
+STOCK_PARTS = ["l2_tube", "l3_tube"];
+ENV_PARTS   = ["env_diff_cover", "env_diff_cap", "env_gripper", "env_l3_skin", "env_j3_cover"];
+PARTS = concat(SUB_PARTS, STOCK_PARTS, BELT_PARTS, ["frame"], ENV_PARTS);
 
 function shown(id) =
-    in_list(id, PRINTED_PARTS) ? show_parts :
-    in_list(id, STOCK_PARTS)   ? show_stock :
-    id == "frame"              ? show_frame :
-                                 show_envelopes;
+    in_list(id, SUB_PARTS)   ? show_parts :
+    in_list(id, STOCK_PARTS) ? show_stock :
+    in_list(id, BELT_PARTS)  ? show_belts :
+    id == "frame"            ? show_frame :
+                               show_envelopes;
 
 function drawn(id) = part == "all" ? shown(id) : part == id;
 
 module arm() {
     assert(in_list(part, concat(["all"], PARTS)), str("no such part: ", part));
-    place_base();
-    place_main_pivot();
-    place_arm_body();
-    place_end_arm();
-    if (part == "all" ? show_parts && show_differential : in_list(part, DIFF_PARTS))
-        place_differential();
+    place_groups();
     place_stock();
+    place_belts();
     place_frame();
     place_envelopes();
 }
@@ -591,20 +757,18 @@ arm();
 // position is chosen that looks right.
 // ---------------------------------------------------------------------------
 UNPLACED = [
-  ["#100-002, #300-002 code disks",
-   "each on its joint's axis, but the seat that sets its height is unmeasured"],
-  ["600-StrainWave, the J2 and J3 stator holders, motor end caps",
-   "the drives at J1, J2 and J3, but for the Base Stator Holder, which is in the base stack; no mating feature measured yet"],
-  ["500-ExternalGear, 6 parts",
-   "the spacer #520-006 places it: drive axis parallel to J2, 155.917 behind it (B1's span), z +13.505 from the Arm Body's socket centre, turned by the square tube; a second Spacer Tube Collar (#200-008), its ears up, is bolted flush on the Mount and clamped on the tube, and its two jack screws bear on the Arm Body's #200-008's lugs, the collars' ends 8.0 apart at the nominal span. The S1 slots hold the J3 motor's own strakes; they are not a mate with the Main Pivot"],
   ["800-Harness, 13 part numbers (15 files)",
-   "harness parts placed by 008.10 against parts not yet in this file: plugs in the Main Pivot's H1; PCB brackets on the L2 1\" tube 37.5 mm above the Arm Body joint; fan bracket on the Motor Control PCB; shrouds on each joint's code disk (J5's in the Diff Cover #730-004); wire entry's mate open (DC-14)"],
-  ["900-ToolInterface, 920-ParallelGripper, 930-ClawGripper, 950-Tooling",
-   "tool interface, grippers and build fixtures"],
+   "harness parts placed by 008.10 against parts now drawn, but not yet placed: plugs in the Main Pivot's H1; shrouds on each joint's code disk (J1's #821 on the Main Pivot's face, J2's #822 B under the Arm Body's flap, J4's on Body A and J5's in the Diff Cover #730-004 are drawn); wire entry's mate open (DC-14)"],
+  ["#200-006 Calibration Arrows", "no spec or part says where on the arm they stand"],
+  ["The Roll Body's 4 x M2 x 16 bolts (008.11 step 23)",
+   "into #900-001's M1 nuts, but the Roll Body (#911-001) has no holes on M1's four"],
+  ["C-302's route past the belt directors",
+   "drawn as this file reads the directors (THE BELTS); no record states which side of each director the strands pass"],
+  ["950-Tooling", "build fixtures, not parts of the robot"],
 ];
 
-echo(str("base stack: L1 = ", L1_BUILT, " mm; the J2 station is at ", J2_STN.y,
-         ", ", L1_BUILT - J2_STN.y, " mm below the printed stack's J2 axis"));
+echo(str("base stack: L1 = ", L1_BUILT, " mm; the CAD chain's J2 station is ", ARM_RISE,
+         " mm below it, and the arm is lifted that far onto it"));
 echo(str("robot_assembly: J2..J3 = ", J3_STN.y - J2_STN.y,
          "  J3..J4 = ", J4_STN.y - J3_STN.y,
          "  J4..J5 = ", J5_STN.y - J4_STN.y, " mm along the arm"));
@@ -614,9 +778,20 @@ echo(str("L2 tube ", L2_TUBE_Y0, "..", L2_TUBE_Y0 + L2_TUBE_LEN,
 echo(str("L3 joint: ", L3_GAP, " mm along the arm from the tube's far face to the J4 station, ",
          "all of it Body A's spigot, which the tube laps by ", L3_FAR_LAP, " mm. DC-11(h)."));
 for (u = UNPLACED) echo(str("UNPLACED: ", u[0], " - ", u[1]));
+for (i = [0 : len(BELTS) - 1]) let(b = BELTS[i]) echo(str("belt ", b[0], " (", ["C-303", "C-302", "C-301"][b[1]], "): ",
+                         round(belt_length(b[2]) * 10) / 10, " mm on its route, ", belt_made(i),
+                         "; its bands ", round((b[3][0][2] - belt_z(b)) * 100) / 100, " and ",
+                         round((b[3][1][2] - belt_z(b)) * 100) / 100, " mm off its plane"));
+
+// Every id this file draws, which ../tour.rs composes the section viewer's
+// legend from: the groups' parts by their own views' names, this file's own by
+// robot_assembly.view.json's.
+echo(parts = PARTS);
 
 // The values the section viewer quotes (robot_assembly.view.json).
 echo(l1_built = L1_BUILT);
+echo(arm_rise = ARM_RISE);
+echo(j4_pose = J4_POSE);
 echo(l2_tube_len = L2_TUBE_LEN);
 echo(l2_tube_y0 = L2_TUBE_Y0);
 echo(l2_tube_y1 = L2_TUBE_Y0 + L2_TUBE_LEN);
@@ -626,6 +801,38 @@ echo(l3_tube_y1 = L3_TUBE_Y1);
 echo(l3_lap = L3_LAP);
 echo(l3_far_lap = L3_FAR_LAP);
 echo(l3_gap = L3_GAP);
+function belt_len(i) = round(belt_length(BELTS[i][2]) * 10) / 10;
+echo(belt_j3_lower_len = belt_len(0));
+echo(belt_j3_upper_len = belt_len(1));
+echo(belt_stage1_upper_len = belt_len(2));
+echo(belt_stage1_lower_len = belt_len(3));
+echo(belt_stage2_lower_len = belt_len(4));
+echo(belt_stage2_upper_len = belt_len(5));
+echo(belt_j3_lower_cut = belt_cut(0));
+echo(belt_j3_upper_cut = belt_cut(1));
+echo(belt_stage1_upper_cut = belt_cut(2));
+echo(belt_stage1_lower_cut = belt_cut(3));
+echo(belt_stage2_lower_cut = belt_cut(4));
+echo(belt_stage2_upper_cut = belt_cut(5));
+// The J3 belts' links (THE LACED LINKS), mm.
+function r1(x) = round(x * 10) / 10;
+echo(link_fold = r1(link_fold()));                         // the belt one eye takes up
+echo(link_proud = r1(link_proud()));                       // the eye off the belt's back
+echo(c303_link_len = [r1(link_len(LINK_GAP[0])), r1(link_len(LINK_GAP[2]))]);   // both eyes and the gap, least and most
+echo(c303_run = [r1(J3_RUN[0]), r1(J3_RUN[1])]);           // the clear run along the arm, y
+echo(c303_link_c = r1(J3_LINK_C));                         // the link's centre at J3's mid-travel, y
+echo(c303_link_from_j3 = r1(J3_STN.y - J3_LINK_C));        // the same, short of the J3 axis
+echo(c303_link_env = [r1(J3_LINK_ENV[0]), r1(J3_LINK_ENV[1])]);   // its reach over J3's travel at the most gap
+echo(c303_link_margin = r1(min(J3_LINK_ENV[0] - J3_RUN[0], J3_RUN[1] - J3_LINK_ENV[1])));
+echo(c303_link_to_pcb_brackets = r1(J3_TO_PCB_BRACKETS));  // across the arm, the link's binding to the brackets
+echo(c303_link_to_fan_screws = r1(J3_TO_FAN_SCREWS));      // across the arm, the link's binding to the screw heads
+echo(c303_to_board = r1(J3_TO_BOARD));                     // the J3 belts' top edge to the board's back
+// C-302's loops (THE WELDED LOOPS), mm: where each fits off the nominal span, upper and lower, and the
+// slack each has with the jacks fully in.
+function r2(x) = round(x * 100) / 100;
+echo(c302_fit = [for (i = C302) r2(c302_fit(i))]);
+echo(c302_route_per_span = [for (i = C302) r2(c302_route(i, 1) - c302_route(i, 0))]);
+echo(c302_slack_jacks_in = [for (i = C302) r1(belt_cut(i) - c302_route(i, -spacer_collar_travel()))]);
 
 // The landing, reported against the features that fix it and the records that
 // bear on it. Every figure comes through wrist_box, so this measures the
@@ -652,6 +859,11 @@ assert(abs(L3_GAP - 37.000) < 0.001,
 // on the J5 station instead would turn the differential about a line 39.500 mm
 // further out, stand its J4 axis 347.000 mm from J3 against specs/003's
 // 307.500, and reopen the span DC-11(h) closed.
+// The board stack's frame is the L2 tube's: its axis on the tube's, up the
+// arm, its z = 0 on the Arm Body's box face.
+assert(norm(apply(harness_m(), [0, 0, 0]) - [0, J2_STN.y + tube_collar_box_face(), L2_TUBE_Z]) < 1e-6
+       && norm(apply(harness_m(), [0, 0, 1]) - apply(harness_m(), [0, 0, 0]) - [0, 1, 0]) < 1e-9,
+       "the board stack's frame has left the L2 tube's axis");
 assert(WRIST_C.x == J4_STN.x && WRIST_C.y == J4_STN.y && WRIST_C.z == J5_STN.z,
        "the J4/J5 crossing sits on the J4 axis at the J4 station, dropped to the J5 station's z");
 // The landing is fixed by Body A's spigot being the L3 tube's far end, so the

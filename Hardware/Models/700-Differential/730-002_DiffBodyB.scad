@@ -121,6 +121,7 @@
 // added for printability, because every edge here has to match a measurement.
 
 include <diff_bevel.scad>          // and, through it, diff_params.scad
+include <../encoder_tracks.scad>
 use <720-001_DiffGearShaft.scad>
 
 /* [Hidden] */
@@ -160,15 +161,17 @@ FRONT_SHIFT = config == "previous" ? 0
 REAR_END_X  = config == "previous" ? CYL_X
             : COL_XY[0] - crown_zone()[0][1] - RUN;
 
-RIM_OD    = 29.4925;      // mating rim, against Diff Body A's Ø60 plate
-RIM_X     = [45.700, 47.000];
+// The mating rim and the J4 code track in it (its radius, its thickness, the slots' count and span,
+// and the read slit) are ../encoder_tracks.scad's, which J4's reader shares.
+RIM_OD    = track_rim_r("J4");      // mating rim, against Diff Body A's Ø60 plate (a radius)
+RIM_X     = [47.000 - track_t("J4"), 47.000];
 
 // J4 encoder track. 115 radial slots on an exact 360/115 pitch; each is a true
 // rectangle (its sides hold a constant perpendicular offset from the radius
 // over the whole 4.3 mm length, so it is a cuboid cut, not a wedge). Same
 // construction as 710-004's disk, which carries J5's 100.
-SLOTS      = 115;
-SLOT_R     = [24.500, 28.800];
+SLOTS      = track_slits("J4");
+SLOT_R     = track_slit_ends("J4");
 SLOT_W     = 0.800;
 SLOT_PHASE = 2.270;       // angle of the first slot, from +y toward +z
 
@@ -190,7 +193,7 @@ SLOT_PHASE = 2.270;       // angle of the first slot, from +y toward +z
 // difference sheds a sliver per slot instead of closing (231 loops of
 // 0.007 mm2 where there should be 115 of 2.86).
 TIE_X      = 46.750;      // where the ties start; they overrun the RIM_X[1] face
-TIE_R      = [[SLOT_R[0] - 1, 25.000], [28.574, SLOT_R[1] + 1]];
+TIE_R      = [[SLOT_R[0] - 1, track_band("J4")[0]], [track_band("J4")[1], SLOT_R[1] + 1]];
 
 // Wire bore blends.
 WIRE_R    = BODY_B_WIRE_R;   // Ø8 conductor bore below the tube (diff_params.scad)

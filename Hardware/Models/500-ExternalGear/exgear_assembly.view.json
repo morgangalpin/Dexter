@@ -7,8 +7,10 @@
       {"id": "mount", "name": "Ex Gear Mount", "pn": "#520-001", "color": "#9aa7b4"},
       {"id": "mount_top", "name": "Ex Gear Mount Top", "pn": "#520-002", "color": "#b8c4cf"},
       {"id": "end_cap", "name": "Motor End Cap", "pn": "#511-001", "color": "#d99a45"},
+      {"id": "bearing_lower", "name": "Lower, on End Cap land", "pn": "6810", "color": "#dcdcdc"},
       {"id": "motor", "name": "NEMA 17 motor", "pn": "C-101", "color": "#50565c"},
       {"id": "attach", "name": "Flex Spline Attach", "pn": "#630-005", "color": "#e3b060"},
+      {"id": "bearing_upper", "name": "Upper, on Attach land", "pn": "6810", "color": "#dcdcdc"},
       {"id": "fs_cap", "name": "Flex Spline Cap", "pn": "#630-006", "color": "#c98a3a"},
       {"id": "nut_holder_a", "name": "Nut Holder A", "pn": "#520-003", "color": "#d99a45"},
       {"id": "nut_holder_b", "name": "Nut Holder B", "pn": "#520-004", "color": "#d99a45"},
@@ -16,7 +18,13 @@
       {"id": "pinch_screws", "name": "End Cap lock screws, M2 × 4, and nuts", "pn": "C-623", "color": "#7d7d7d"},
       {"id": "attach_screws", "name": "Attach motor screws, 4 × M3 × 12", "pn": "C-610", "color": "#7d7d7d"},
       {"id": "attach_washers", "name": "#6 washers under the Attach's motor screws ×4", "pn": "C-614", "color": "#a7adb3"},
-      {"id": "cap_nuts", "name": "M2 nuts in the Cap's traps ×6", "pn": "C-604", "color": "#8a929b"}]},
+      {"id": "cap_nuts", "name": "M2 nuts in the Cap's traps ×6", "pn": "C-604", "color": "#8a929b"},
+      {"id": "hub_screws", "name": "Hub screws, 6 × M2 × 16", "color": "#6f7782"},
+      {"id": "rods", "name": "M3 × 46 all-threads", "pn": "#520-005", "color": "#7d7d7d"},
+      {"id": "trap_nuts", "name": "M3 nuts in the Nut Holders", "pn": "C-612", "color": "#7d7d7d"},
+      {"id": "locknuts", "name": "M3 locknuts on the Mount Top", "pn": "C-612", "color": "#7d7d7d"},
+      {"id": "endcap_screws", "name": "M3 × 10 screws, Mount to End Cap", "pn": "C-609", "color": "#7d7d7d"},
+      {"id": "endcap_nuts", "name": "M3 nuts in the End Cap", "pn": "C-612", "color": "#7d7d7d"}]},
     {"name": "Spacer", "role": "fixed: the Mount on the arm", "parts": [
       {"id": "spacer", "name": "Spacer tube", "pn": "#520-006", "color": "#202020"},
       {"id": "spacer_collar", "name": "Spacer Tube Collar, the Mount's", "pn": "#200-008", "color": "#e3b060"},
@@ -30,13 +38,6 @@
       {"id": "diff_bolts", "name": "Motor bolts, 8 × M3 × 8", "pn": "C-607", "color": "#7d7d7d"},
       {"id": "diff_washers", "name": "M3 washers under the motor bolts ×8", "pn": "C-613", "color": "#a7adb3"},
       {"id": "diff_pulleys", "name": "16T GT2 pulleys ×2", "pn": "C-304", "color": "#c0c4c8"}]},
-    {"name": "Fasteners", "role": "fixed", "parts": [
-      {"id": "rods", "name": "M3 × 46 all-threads", "pn": "#520-005", "color": "#7d7d7d"},
-      {"id": "trap_nuts", "name": "M3 nuts in the Nut Holders", "pn": "C-612", "color": "#7d7d7d"},
-      {"id": "locknuts", "name": "M3 locknuts on the Mount Top", "pn": "C-612", "color": "#7d7d7d"},
-      {"id": "endcap_screws", "name": "M3 × 10 screws, Mount to End Cap", "pn": "C-609", "color": "#7d7d7d"},
-      {"id": "endcap_nuts", "name": "M3 nuts in the End Cap", "pn": "C-612", "color": "#7d7d7d"},
-      {"id": "hub_screws", "name": "Hub screws, 6 × M2 × 16", "color": "#6f7782"}]},
     {"name": "Input", "role": "turns with the motor", "parts": [
       {"id": "coupler", "name": "Wave Gen Coupler", "pn": "#630-004", "color": "#e3b060"},
       {"id": "grub_screw", "name": "Coupler's grub screw, M3 × 4", "pn": "C-618", "color": "#6f7782"},
@@ -45,15 +46,12 @@
       {"id": "flexspline", "name": "Flexspline", "pn": "C-201", "color": "#8f969c"},
       {"id": "wave_gen", "name": "Wave generator", "pn": "C-201", "color": "#b58ac9"},
       {"id": "circular_spline", "name": "Circular spline", "pn": "C-201", "color": "#2a9d8f"}]},
-    {"name": "Output", "role": "turns", "parts": [
+    {"name": "Output", "role": "turns on three 6810s (50 × 65 × 7): the gear on the Frame's two, the circular spline in the Mount Top's", "parts": [
       {"id": "stator", "name": "Stator Holder", "pn": "#511-002", "color": "#c65f4f"},
       {"id": "gear", "name": "External Gear", "pn": "#510-001", "color": "#4f86c6"},
+      {"id": "bearing_top", "name": "Top, in Mount Top", "pn": "6810", "color": "#dcdcdc"},
       {"id": "spline_screws", "name": "Circular spline screws, 6 × M3 × 12", "pn": "C-610", "color": "#7d7d7d"},
-      {"id": "spline_nuts", "name": "M3 nuts in the Stator Holder ×6", "pn": "C-612", "color": "#8a929b"}]},
-    {"name": "Bearings", "role": "6810, 50 × 65 × 7", "parts": [
-      {"id": "bearing_lower", "name": "Lower, on End Cap land", "pn": "6810", "color": "#dcdcdc"},
-      {"id": "bearing_upper", "name": "Upper, on Attach land", "pn": "6810", "color": "#dcdcdc"},
-      {"id": "bearing_top", "name": "Top, in Mount Top", "pn": "6810", "color": "#dcdcdc"}]}
+      {"id": "spline_nuts", "name": "M3 nuts in the Stator Holder ×6", "pn": "C-612", "color": "#8a929b"}]}
   ],
   "presets": [
     {"label": "Top bearing", "at": [26, 0], "part": "bearing_top", "span": 28},
@@ -110,8 +108,9 @@
        {"text": "Attach motor screw into the motor", "value": "{attach_screw_in_motor}"},
        {"text": "Circular spline screw's tip beyond its nut", "value": "{spline_screw_past_nut}"}]},
     {"heading": "The angle and rotate motors",
-     "text": "Each hangs under the Mount's lower plate P2, its face on P2's underside and its body in P1's pocket, square to the Mount's axes. Four M3 × 8 on M3 washers come down through P3 onto G2's counterbore floors and into the motor. A 16T pulley on each shaft turns between P2 and P3, its band on a belt lane of the Arm Body's belt directors, carried along the spacer's axis; which motor drives which lane is not fixed, and the +y motor is drawn on the upper.",
+     "text": "Each hangs under the Mount's lower plate P2, its face on P2's underside and its body in P1's pocket, square to the Mount's axes. Four M3 × 8 on M3 washers come down through P3 onto G2's counterbore floors and into the motor. A 16T pulley on each shaft turns between P2 and P3, its band on a belt lane of the Arm Body's belt directors, carried along the spacer's axis; which motor drives which lane is not fixed, and the +y motor is drawn on the upper. J3's two belts run on between the motors' bodies, which the revised Mount sets further out than the reference's to clear them (520-001_ExGearMount.scad, THE MOTORS MOVED OUT).",
      "rows": [
+       {"text": "J3's belts' backs off the motors' inner faces", "value": "{belts_off_motors}"},
        {"text": "Motor bolt into the motor", "value": "{diff_bolt_in_motor}"},
        {"text": "+y pulley's band above its motor's face", "value": "{diff_lane_upper}"},
        {"text": "-y pulley's band above its motor's face", "value": "{diff_lane_lower}"},

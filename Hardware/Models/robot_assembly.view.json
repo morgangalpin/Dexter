@@ -1,87 +1,22 @@
 {
   "scad": "robot_assembly.scad",
   "title": "Whole robot",
-  "subtitle": "robot_assembly.scad · L1 {l1_built} mm · L2 tube {l2_tube_len} mm, L3 tube {l3_tube_len} mm · drawn straight · orthographic",
+  "subtitle": "robot_assembly.scad · L1 {l1_built} mm, the arm {arm_rise} mm above the CAD chain · J4 at {j4_pose}° · drawn straight · orthographic",
   "from": [1, 0, 0],
   "groups": [
-    {"name": "Base stack", "role": "fixed, carries J1", "parts": [
-      {"id": "base_mount", "name": "Base Mount Bottom", "pn": "#110-001", "color": "#7f8a96"},
-      {"id": "base_clamp", "name": "Base Clamp", "pn": "#100-001", "color": "#9aa7b4"},
-      {"id": "stator_holder", "name": "Base Stator Holder, revised", "pn": "#110-002", "color": "#b0b8c2"},
-      {"id": "base_long", "name": "Base Long", "pn": "#120-001", "color": "#8795a3"}]},
-    {"name": "Main Pivot", "role": "turns on J1, carries J2", "parts": [
-      {"id": "main_pivot", "name": "Main Pivot, revised", "pn": "#300-001", "color": "#d4ad6b"}]},
-    {"name": "Arm Body", "role": "turns on J2", "parts": [
-      {"id": "arm_body", "name": "Arm Body, revised", "pn": "#200-001", "color": "#5c8fd6"},
-      {"id": "l2_collar", "name": "L2 Tube Collar", "pn": "#200-007", "color": "#e3b060"},
-      {"id": "spacer_collar", "name": "Spacer Tube Collar", "pn": "#200-008", "color": "#e3b060"},
-      {"id": "collar_fasteners", "name": "Collar screws: 8 × M2 × 20 into the N2 nuts, 4 × M3 × 10 with nuts across the slits", "color": "#6f7782"},
-      {"id": "spacer_tube", "name": "External Gear spacer tube, 1 in CF square × 68", "pn": "#520-006", "color": "#202020"}]},
-    {"name": "L2 tube", "role": "clamped at the Arm Body, set to span by SpanGauge_L2", "parts": [
-      {"id": "l2_tube", "name": "L2 tube, 1 in CF square", "pn": "#200-005", "color": "#202020"}]},
-    {"name": "End Arm, L2 side", "role": "fixed to L2, carries J3", "parts": [
-      {"id": "ai_a", "name": "Axis Intersection Half, lower", "pn": "#410-001", "color": "#9aa7b4"},
-      {"id": "ai_b", "name": "Axis Intersection Half, upper", "pn": "#410-001", "color": "#8795a3"},
-      {"id": "shim", "name": "6807 Shim, under half A's 6807", "pn": "#410-007", "color": "#e0d8c0"},
-      {"id": "elbow_collar", "name": "L2 Elbow Collar", "pn": "#410-008", "color": "#c7a76b"},
-      {"id": "ai_bolts", "name": "Face bolts, 4 × M3 × 40 with nuts", "color": "#6f7782"},
-      {"id": "elbow_collar_fasteners", "name": "Elbow collar screws, 2 × M3 × 10 with nuts", "color": "#6f7782"}]},
-    {"name": "End Arm Hub", "role": "turns on J3", "parts": [
-      {"id": "hub", "name": "End Arm Hub", "pn": "#420-001", "color": "#d4ad6b"},
-      {"id": "cap", "name": "End Arm Hub Cap", "pn": "#420-002", "color": "#c98a3a"},
-      {"id": "belt_pulley", "name": "New Belt Pulley", "pn": "#410-002", "color": "#2f6db5"},
-      {"id": "code_disk", "name": "End Arm Code Disk", "pn": "#410-003", "color": "#5c8fd6"},
-      {"id": "l3_clamp_fasteners", "name": "L3 clamp bolts, 2 × M3 × 30 with washers and nuts (config revised)", "color": "#6f7782"},
-      {"id": "tie_rods", "name": "Tie rods, 4 × M3 all-thread × 95.0", "pn": "#410-006", "color": "#707070"},
-      {"id": "rod_nuts", "name": "Tie rod nuts in the Cap, washers and thin nuts at the code disk", "color": "#6f7782"}]},
-    {"name": "End Arm, inner channel", "role": "turns on its own bearings", "parts": [
-      {"id": "int_inner", "name": "Internal Inner Pulley", "pn": "#421-002", "color": "#7fb069"},
-      {"id": "ext_inner", "name": "External Inner Pulley", "pn": "#430-002", "color": "#6a9d58"}]},
-    {"name": "End Arm, outer channel", "role": "turns on its own bearings", "parts": [
-      {"id": "int_outer", "name": "Internal Outer Pulley", "pn": "#421-001", "color": "#e0a458"},
-      {"id": "ext_outer", "name": "External Outer Pulley", "pn": "#430-001", "color": "#d08c3a"},
-      {"id": "spacer_a", "name": "Pulley Spacer, internal", "pn": "#421-006", "color": "#e8c87a"},
-      {"id": "spacer_b", "name": "Pulley Spacer, external", "pn": "#421-006", "color": "#e8c87a"},
-      {"id": "stainless_tube", "name": "Stainless tube, 8 × 6 × 113", "pn": "C-507", "color": "#b8bcc0"},
-      {"id": "outer_set_screws", "name": "Outer pulleys' set screws, 3 × M3 × 6 and 3 × M3 × 4 cup point with nuts", "color": "#6f7782"}]},
-    {"name": "L3 tube", "role": "bolted through the End Arm Hub's brackets and through Diff Body A's spigot", "parts": [
+    {"name": "Tool Interface Body", "role": "on the Split Gear Top's strakes, carries the tool interface", "parts": [
+      {"id": "tool-ti_body", "name": "Tool Interface Body", "pn": "#900-001", "color": "#7d8794"},
+      {"id": "tool-ti_bolts", "name": "Lobe bolts, 3 × M3 × 10 with nuts, through the strakes", "color": "#8a8f94"}]},
+    {"name": "Structural stock", "role": "the links' CF tubes", "parts": [
+      {"id": "l2_tube", "name": "L2 tube, 1 in CF square", "pn": "#200-005", "color": "#202020"},
       {"id": "l3_tube", "name": "L3 tube, 0.75 in CF square", "pn": "#420-003", "color": "#202020"}]},
-    {"name": "Differential, body", "role": "Body A static, the wrist frame; Body B the carrier, turns on J4", "parts": [
-      {"id": "730-001", "name": "Diff Body A", "pn": "#730-001", "color": "#9aa3ad"},
-      {"id": "l3_bolts", "name": "L3 tube bolts, 2 × M2 × 25 through the spigot, washers and nuts", "color": "#6f7782"},
-      {"id": "824", "name": "Photointerrupter Shroud (Angle), J4's reader on Body A", "pn": "#824", "color": "#4d525c"},
-      {"id": "angle_shroud_screws", "name": "Shroud hold-down screws, 2 × M2 × 10 with nuts", "color": "#6f7782"},
-      {"id": "730-002", "name": "Diff Body B", "pn": "#730-002", "color": "#b8bdc7"},
-      {"id": "730-004-A", "name": "Diff Cover, half A", "pn": "#730-004", "color": "#c9ced8"},
-      {"id": "730-004-B", "name": "Diff Cover, half B (J5 reader)", "pn": "#730-004", "color": "#c9ced8"},
-      {"id": "diff_cover_screws", "name": "Cover screws, 4 × M2 × 8 into nuts in Body B", "color": "#6f7782"}]},
-    {"name": "Differential, input A", "role": "the CF rod and its bevel", "parts": [
-      {"id": "720-002", "name": "Diff Gear Axle", "pn": "#720-002", "color": "#e07b39"},
-      {"id": "720-003", "name": "Diff End Pulley", "pn": "#720-003", "color": "#d4ad6b"},
-      {"id": "cf_rod", "name": "CF rod, pinned both ends", "pn": "C-506", "color": "#29292e"},
-      {"id": "brg_shaft", "name": "Rod bearings, two MR128 in the shaft's end seats", "color": "#8c99a8"},
-      {"id": "pulley_pin_screws", "name": "End Pulley's rod pins, 3 × M3 × 4 dog point with nuts", "color": "#6f7782"},
-      {"id": "axle_pin_screws", "name": "Diff Gear Axle's rod pins, 4 × M3 × 4 dog point with nuts", "color": "#6f7782"}]},
-    {"name": "Differential, input B", "role": "the hollow shaft and its bevel", "parts": [
-      {"id": "720-001", "name": "Diff Gear Shaft", "pn": "#720-001", "color": "#c99a4e"},
-      {"id": "720-004", "name": "Diff Shaft Pulley", "pn": "#720-004", "color": "#b8873f"},
-      {"id": "720-008", "name": "Diff Shaft Cap", "pn": "#720-008", "color": "#a87a35"},
-      {"id": "brg_body_a", "name": "J4 pivot in Body A, 6703 and 6705", "color": "#8c99a8"},
-      {"id": "brg_tunnel", "name": "Body B's tunnel, two 6703", "color": "#8c99a8"},
-      {"id": "shaft_pulley_screw", "name": "Shaft pulley lock, M2 × 10 cone-point set screw, nut", "color": "#6f7782"}]},
-    {"name": "Differential, output", "role": "the split bevel, turns on J5", "parts": [
-      {"id": "710-001", "name": "Split Gear Top", "pn": "#710-001", "color": "#d9b77a"},
-      {"id": "710-002", "name": "Split Gear Bottom", "pn": "#710-002", "color": "#c4a265"},
-      {"id": "710-004", "name": "Rotate Code Disk", "pn": "#710-004", "color": "#4d525c"},
-      {"id": "710-003", "name": "Diff Keeper", "pn": "#710-003", "color": "#a7adb8"},
-      {"id": "strakes", "name": "CF strakes, three", "pn": "#710-005", "color": "#29292e"},
-      {"id": "brg_column", "name": "J5 bearing, 6703 on Body B's column", "color": "#8c99a8"},
-      {"id": "brg_split", "name": "6703 between the Split Gear's halves", "color": "#8c99a8"},
-      {"id": "brg_split_tube", "name": "Split Gear's two MR128, on Body B's Ø8 tube", "color": "#8c99a8"},
-      {"id": "thrust_stack", "name": "Needle thrust stack, on Body B's Ø8 tube", "color": "#7d8794"},
-      {"id": "split_lock_screws", "name": "Split lock, 4 × M3 × 5 cone-point set screws, thin nuts", "color": "#6f7782"},
-      {"id": "strake_pinch_screws", "name": "Strake pinches, 3 × M2 × 4 set screws, nuts, through the code disk's tabs", "color": "#6f7782"},
-      {"id": "keeper_screw", "name": "Keeper collar screw, M2 × 8 with nut", "color": "#6f7782"}]},
+    {"name": "Belts", "role": "on their pitch lines, teeth not drawn; routes and lengths in the notes", "parts": [
+      {"id": "belt_j3_lower", "name": "J3 belt, lower: External Gear to New Belt Pulley", "pn": "C-303", "color": "#2b2b2b"},
+      {"id": "belt_j3_upper", "name": "J3 belt, upper: External Gear to New Belt Pulley", "pn": "C-303", "color": "#2b2b2b"},
+      {"id": "belt_stage1_upper", "name": "Stage 1, upper: motor to External Outer Pulley, past director B", "pn": "C-302", "color": "#2b2b2b"},
+      {"id": "belt_stage1_lower", "name": "Stage 1, lower: motor to External Inner Pulley, past directors A, C and D", "pn": "C-302", "color": "#2b2b2b"},
+      {"id": "belt_stage2_lower", "name": "Stage 2, lower: Internal Outer Pulley to the Diff Shaft Pulley", "pn": "C-301", "color": "#2b2b2b"},
+      {"id": "belt_stage2_upper", "name": "Stage 2, upper: Internal Inner Pulley to the Diff End Pulley", "pn": "C-301", "color": "#2b2b2b"}]},
     {"name": "Reference", "role": "not parts: the joint stations and the CAD cover boxes", "parts": [
       {"id": "frame", "name": "Joint stations and axes", "color": "#e6bf33"},
       {"id": "env_l3_skin", "name": "Forearm skin envelope", "color": "#7389b3", "shown": false},
@@ -91,31 +26,53 @@
       {"id": "env_gripper", "name": "Gripper cover envelope", "color": "#7389b3", "shown": false}]}
   ],
   "labels": [
-    {"at": [0, 188.2, 89.75], "text": "Spacer tube #520-006 in Arm Body #200-001's second Q1 socket, facing the base, near face on the floor, under Spacer Tube Collar #200-008"},
-    {"at": [0, 274.2, 89.75], "text": "L2 tube #200-005 in Arm Body #200-001's Q1 socket, near face on the floor at y {l2_tube_y0}"},
-    {"at": [0, 528.7, 89.75], "text": "L2 tube #200-005 in Axis Intersection Half #410-001's channel, far face at y {l2_tube_y1}"},
-    {"at": [0, 606.8, 36], "text": "L3 tube #420-003 on End Arm Hub #420-001's spigot, {l3_lap} mm lap, near face on the counterbore at y {l3_tube_y0}"},
-    {"at": [0, 834.3, 36], "text": "L3 tube #420-003 on Diff Body A #730-001's spigot, {l3_far_lap} mm lap, far face at y {l3_tube_y1}"}
+    {"at": [0, 192.5, 89.75], "text": "Spacer tube #520-006 in Arm Body #200-001's second Q1 socket, facing the base, near face on the floor, under Spacer Tube Collar #200-008"},
+    {"at": [0, 278.5, 89.75], "text": "L2 tube #200-005 in Arm Body #200-001's Q1 socket, near face on the floor at y {l2_tube_y0}"},
+    {"at": [0, 533.0, 89.75], "text": "L2 tube #200-005 in Axis Intersection Half #410-001's channel, far face at y {l2_tube_y1}"},
+    {"at": [0, 611.1, 36], "text": "L3 tube #420-003 on End Arm Hub #420-001's spigot, {l3_lap} mm lap, near face on the counterbore at y {l3_tube_y0}"},
+    {"at": [0, 838.6, 36], "text": "L3 tube #420-003 on Diff Body A #730-001's spigot, {l3_far_lap} mm lap, far face at y {l3_tube_y1}"}
   ],
   "presets": [
-    {"label": "Whole robot", "at": [0, 470, 40], "span": 1000, "from": [1, -0.6, 0.5]},
-    {"label": "Arm Body sockets", "at": [0, 231, 75], "span": 120},
-    {"label": "L2 at the Arm Body", "at": [0, 274, 89.75], "span": 60},
-    {"label": "L2 at the Axis Intersection", "at": [0, 529, 89.75], "span": 60},
-    {"label": "L3 at the End Arm Hub", "at": [0, 607, 36], "span": 60},
-    {"label": "L3 at Diff Body A", "at": [0, 834, 36], "span": 60}
+    {"label": "Whole robot", "at": [0, 475, 60], "span": 1000, "from": [1, -0.6, 0.5]},
+    {"label": "Shoulder: J2, the External Gear stack and the motors", "at": [0, 200, 90], "span": 260, "from": [1, -0.6, 0.6]},
+    {"label": "Elbow: the J3 pulleys", "at": [0, 575, 90], "span": 180, "from": [1, -0.4, 0.6]},
+    {"label": "Wrist: the differential, Tool Interface and gripper", "at": [20, 900, 20], "span": 200, "from": [1, -0.5, 0.6]},
+    {"label": "Belts from above", "at": [0, 400, 100], "span": 700, "from": [0, 0, 1]},
+    {"label": "Arm Body sockets", "at": [0, 235.5, 75], "span": 120},
+    {"label": "L2 at the Arm Body", "at": [0, 278.5, 89.75], "span": 60},
+    {"label": "Board stack on L2", "at": [0, 400.7, 110], "span": 220, "from": [1, -0.5, 0.7]},
+    {"label": "L2 at the Axis Intersection", "at": [0, 533.0, 89.75], "span": 60},
+    {"label": "L3 at the End Arm Hub", "at": [0, 611.1, 36], "span": 60},
+    {"label": "L3 at Diff Body A", "at": [0, 838.6, 36], "span": 60}
   ],
   "notes": [
-    {"heading": "Tube joint labels", "emphasis": true,
+    {"heading": "Belt lengths", "emphasis": true,
+     "text": "Each belt's length on the route drawn, against its length in specs/007.1 § 3: C-303's cut length, which adds the laced link's eyes and takes off its gap; C-302's welded loops, which the Ex Gear Mount's jacks tension; and C-301's former cut length. The stage 1 routes past the directors are this model's reading, which no record states. C-301 is flagged: no laced link fits its free run, and how it is closed is open (specs/009 DC-12). C-303's link is centred in the straight run between the Arm Body's pillars and the New Belt Pulley's flanges, not at mid-span, which would carry it past the pillars.",
+     "rows": [
+       {"text": "C-303, J3 lower", "value": "{belt_j3_lower_len} of {belt_j3_lower_cut} mm"},
+       {"text": "C-303, J3 upper", "value": "{belt_j3_upper_len} of {belt_j3_upper_cut} mm"},
+       {"text": "C-303's link at J3's mid-travel, its centre short of J3", "value": "{c303_link_from_j3} mm"},
+       {"text": "C-303's link, least room to the pillars or the flanges over J3's travel", "value": "{c303_link_margin} mm"},
+       {"text": "C-302, stage 1 upper", "value": "{belt_stage1_upper_len} of {belt_stage1_upper_cut} mm"},
+       {"text": "C-302, stage 1 lower", "value": "{belt_stage1_lower_len} of {belt_stage1_lower_cut} mm"},
+       {"text": "C-301, stage 2 lower", "value": "{belt_stage2_lower_len} of {belt_stage2_lower_cut} mm", "warn": true},
+       {"text": "C-301, stage 2 upper", "value": "{belt_stage2_upper_len} of {belt_stage2_upper_cut} mm", "warn": true}]},
+    {"heading": "Tube joint labels",
      "text": "Each label marks one end of a CF tube on its axis, midway along the length the tube shares with the part it is joined to, and names that part and its feature. Show the labels from the side panel, then cut on X: the tube presets look square onto that cut, so the tube shows in section inside the socket or channel, or over the spigot. Positions along the arm are y, in mm from the base mount's foot."},
+    {"heading": "Where the groups come from",
+     "text": "Each group's parts are its own assembly's, drawn by it and placed on the group below by a feature they share (robot_assembly.scad § WHAT PLACES WHAT); their names and colours are that group's view's. A part two groups both draw appears once, in the group it is seated in."},
     {"heading": "Not placed",
      "text": "These have no mating feature measured in this model yet, so the assembly leaves them out rather than drawing them at a guess (robot_assembly.scad § UNPLACED):",
      "items": [
-       "The External Gear stack, with Ex Gear Mount #520-001's K1 channel that spacer tube #520-006 enters",
-       "The J1, J2 and J3 drives and motor end caps, the J2 motor among them; of these, only the Base Stator Holder is drawn",
-       "The harness, PCB Bracket #800-006 on the L2 tube included",
-       "The code disks #100-002 and #300-002",
-       "The tool interface and the grippers"]},
+       "The harness's plugs, shrouds and wire entries; its board stack on the L2 tube is drawn",
+       "Calibration Arrows #200-006",
+       "The Roll Body's 4 × M2 × 16 bolts: #911-001 has no holes over the Tool Interface Body's M1 nuts"]},
+    {"heading": "The board stack on L2", "emphasis": true,
+     "text": "The Motor Control Board, the MicroZed, the PCB Brackets and the Fan Bracket with its fan and its two screws stand on the L2 tube where specs/008.10 step 7 puts them (800-Harness/harness_assembly.scad): the board's driver end toward J2, centred on the tube's exposed span between the Arm Body's box face and the Axis Intersection halves' end face.",
+     "rows": [
+       {"text": "C-303's link, across the arm, to the PCB Brackets", "value": "{c303_link_to_pcb_brackets} mm"},
+       {"text": "C-303's link, across the arm, to the Fan Bracket's screw heads", "value": "{c303_link_to_fan_screws} mm"},
+       {"text": "The J3 belts' top edge, under the board's back", "value": "{c303_to_board} mm"}]},
     {"heading": "Reference",
      "text": "The cover envelopes are boxes from the CAD bodies' measured extents and open hidden; the joint stations are spheres on each joint's axis."}
   ]

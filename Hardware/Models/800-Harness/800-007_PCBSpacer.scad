@@ -38,6 +38,8 @@ OUTER_D = 7.000;   // S1
 BORE_D  = 3.500;   // B1
 HEIGHT  = 8.200;
 
+function pcb_spacer_h() = HEIGHT;   // the boards' gap, for harness_assembly.scad
+
 module pcb_spacer() difference() {
     cylinder(d = OUTER_D, h = HEIGHT);
     translate([0, 0, -1]) cylinder(d = BORE_D, h = HEIGHT + 2);

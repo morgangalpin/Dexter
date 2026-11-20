@@ -118,7 +118,8 @@ KEY_STROKE    = 60;
 
 // The collar's frame in the Arm Body's: s = 1 at the +Y socket, -1 at the -Y; the collar's +Y on the
 // part's +Z. The socket's floor is at z = tube_collar_floor_z() in it.
-module tube_collar_frame(s) multmatrix([[-s, 0, 0, 0], [0, 0, s, s * BOX_FACE], [0, 1, 0, SOCKET_Z], [0, 0, 0, 1]]) children();
+function tube_collar_matrix(s) = [[-s, 0, 0, 0], [0, 0, s, s * BOX_FACE], [0, 1, 0, SOCKET_Z], [0, 0, 0, 1]];
+module tube_collar_frame(s) multmatrix(tube_collar_matrix(s)) children();
 function tube_collar_floor_z() = SOCKET_FLOOR - BOX_FACE;
 function tube_collar_tube()    = C504;
 // For the span gauges (950-Tooling/SpanGauge_*.scad): the box face's distance from J2, the flange's

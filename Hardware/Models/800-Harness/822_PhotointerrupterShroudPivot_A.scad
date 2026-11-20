@@ -10,6 +10,11 @@
 //   config = "revised"  — the T-1 package's bore and flange seat opened by the
 //                         press clearance; see FITS.
 //
+// The robot does not print this part: the Arm Body's encoder flap F1 is the
+// same body, and #822 B carries the tongue in its revised config
+// (822_PhotointerrupterShroudPivot_B.scad, THE FLAP). This file stays the
+// reference's recreation.
+//
 // FRAME. The reference's own. The code disk's axis is z, through the origin;
 // the disk runs in the slot between this part's tongue (z 0 .. 2.5) and #822 B
 // (z 2.5 and up), inside r 48.5. The part is an annular sector between the
@@ -43,8 +48,8 @@
 // beam bores are cut once through every layer (../photo_shroud.scad,
 // beam_bore); N1 is cut along z. K2's centre is derived from K1 (tangent to the
 // K1 circle and to the inner wall) and checked against the measured centre.
-// The sector, K1, the beam axes and N1 are shroud_pivot.scad's, which #822 B
-// shares.
+// The sector, T1's radius and z span, K1, the beam axes and N1 are
+// shroud_pivot.scad's, which #822 B shares.
 //
 // FITS (../print_fit.scad): the T-1 package's body (../photo_shroud.scad,
 // T1_BODY_D) is drawn line to line in the reference, tighter than the press
@@ -69,9 +74,7 @@ layer = "part"; // [part, body, tongue]
 $fn = 144;
 LAP     = 0.005;
 R_BODY  = 36.5;                          // P1's inner wall
-R_TONGUE = 48.5;                         // T1's inner wall
 BODY_Z  = [-6.0, 0.0];
-TONGUE_Z = [0.0, 2.5];
 CBORE_D = 4.0;                           // the counterbore round the T-1 flange
 
 K2_C    = circle_meet(K1_C, R_BODY + K_R, 2 * K_R);   // K2's centre
@@ -85,10 +88,6 @@ function body_path() = let(
         arc_pts([0, 0], R_BODY, ANG[1], a2, 120),
         arc_pts(K2_C, K_R, a2 - 180, ang(K1_C - K2_C), 24),
         arc_pts(K1_C, K_R, ang(t12 - K1_C), ang(K_EDGE - K1_C), 36));
-
-// A plain annular sector between the radial edges.
-function ring_path(ri) = concat(
-    arc_pts([0, 0], R_OUT, ANG[0], ANG[1], 180), arc_pts([0, 0], ri, ANG[1], ANG[0], 180));
 
 // A layer's section (2D x, y).
 module layer_2d(kind) polygon(kind == "body" ? body_path() : ring_path(R_TONGUE));

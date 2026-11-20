@@ -262,17 +262,19 @@ Parts: [007.5](007-Bill-of-Materials.md#0075-arm-body).
       ([`belt_director.scad`](../Hardware/Models/200-ArmBody/belt_director.scad) owns the thread and why
       it holds).
 8. Idler: press an MR85 into each end of the Belt Director Pulley until its outer race seats on the rib
-   between the two seats. Put the M2 × 20 mm bolt through the Idler Plug from its head.
-9. Hold the pulley in the D column's gap with an Idler Spacer on each side of it, against each plate's
-   inner face over its hole, and push the Idler Plug in from the upper plate: through that plate, the upper
-   spacer, both bearings, the lower spacer and the lower plate, until its head seats on the upper plate.
-   The spacers locate the bearings' inner races, so the pulley cannot drift along the plug and turns
-   clear of both plates ([`210-006_IdlerSpacer.scad`](../Hardware/Models/200-ArmBody/210-006_IdlerSpacer.scad)
+   between the two seats.
+9. Hold the pulley in the D column's gap with an Idler Spacer on each side of it, the upper one against
+   the upper plate's inner face over its hole and the lower one over the lower plate's threaded hole, and
+   push the Idler Plug in from under the lower plate, tube first: through the threaded hole, the lower
+   spacer, both bearings and the upper spacer, into the upper plate's hole, until its thread meets the
+   lower plate's. The spacers locate the bearings' inner races, so the pulley cannot drift along the plug
+   and turns clear of both plates ([`210-006_IdlerSpacer.scad`](../Hardware/Models/200-ArmBody/210-006_IdlerSpacer.scad)
    owns the end play).
-10. Under the lower plate, place the M3 washer across the plug's end and the plate, then the M2 washer, then
-    the M2 nut, and tighten with a 1.5 mm hex key in the bolt's head against a 4 mm nut driver
-    ([004.1](004.1-Joints.md#arm-body-and-end-arm) row 13a owns the joint). No glue. To service, undo the nut and draw the plug out from above; the spacers and the pulley then
-    come out of the gap.
+10. Screw the plug up into the lower plate with a small flat screwdriver in its head's slot, from below,
+    until the head seats on the plate's underside, and tighten it there to the next click of its detent
+    ([004.1](004.1-Joints.md#arm-body-and-end-arm) row 13a owns the joint). No glue. To service, unscrew
+    the plug past the clicks and draw it out from below; the spacers and the pulley then come out of the
+    gap.
 
 **Service.** The J2 Motor Band's set screws ([008.4](#0084-main-pivot) step 8) are reached through the Arm
 Body's windows.
@@ -460,10 +462,10 @@ to its span and clamps the collar.
 
 1. Press an M3 nut into each of Axis Intersection half B's four face-bolt traps from its outer face, past the
    crush ribs, until it stops on the trap's floor.
-2. Press a 6807 into half B's pocket. Lay a 0.3 mm 6807 Shim (#410-007) on half A's pocket floor and press
-   the other 6807 onto it.
+2. Press a 6808 into half B's pocket. Lay a 0.3 mm Bearing Shim (#410-007) on half A's pocket floor and
+   press the other 6808 onto it.
 3. Press the two 45 mm strakes (#410-004) into half A's blind block slots until they bottom.
-4. Set the New Belt Pulley's journal into half A's 6807. Slide the L2 Elbow Collar (#410-008) onto the L2
+4. Set the New Belt Pulley's journal into half A's 6808. Slide the L2 Elbow Collar (#410-008) onto the L2
    tube's end, flange toward the end, with an M3 nut pressed into each of its far ear's traps and its two
    M3 × 10 screws started, loose. Lay the tube in half A's channel with the collar's flange in the groove.
 5. Lower half B over the pulley, the strakes and the tube onto half A. Fit 4 × M3 × 40 socket-head screws
@@ -475,19 +477,19 @@ to its span and clamps the collar.
 8. Align the End Arm Hub's 4 back holes with the 4 pegs on the New Belt Pulley and push together.
 9. Press an M3 nut into each of the Internal Outer Pulley's three traps from its top face, past the crush
    ribs, and start an M3 × 6 cup-point set screw into each from the rim, short of the bore. Slide the pulley
-   onto the 113 mm stainless tube (#421-003), traps toward the tube's long end, and lock it 3.1 mm from the
+   onto the stainless tube (#421-003), traps toward the tube's long end, and lock it 3.1 mm from the
    end; tighten the set screws incrementally and evenly.
 10. Press one MR128 into the Internal Inner Pulley's pocket and another into the End Arm Hub Cap. Both
     pockets are closed off later: the pulley's by step 11, the Cap's by step 17
     ([DC-17](009-Design-Completion.md#end-arm-bearing-order)).
 11. Slide a Pulley Spacer onto the tube against the Internal Outer Pulley, then the Internal Inner Pulley,
     its MR128 onto the tube, against the spacer.
-12. Push the three 80.6 mm strakes (#421-004) into the Internal Inner Pulley's slots from its far end until
-    each stops on the spacer's flange.
+12. Push the three strakes (#421-004) into the Internal Inner Pulley's slots from its journal's end until
+    each stops on its slot's blind end; about 3.85 mm of each stands past the journal's end.
 13. Feed the tube and pulleys through the End Arm Hub into the 6703s as far as they go.
 14. Place the End Arm Code Disk on the New Belt Pulley's end, raised side in.
 15. Press an M3 nut into each of the End Arm Hub Cap's four traps from its plain face, past the crush ribs,
-    until it stops on the trap's floor. Run a 95 mm M3 all-thread rod (#410-006) into each nut from the
+    until it stops on the trap's floor. Run a 95.5 mm M3 all-thread rod (#410-006) into each nut from the
     Cap's pocket face, with removable threadlocker, until its end is flush with the plain face.
 16. Press an M3 nut into each of the External Outer Pulley's three traps from the web's underside, past the
     crush ribs. Its rim is whole, so each M3 × 4 cup-point set screw goes in from the bore: push the short
@@ -498,12 +500,13 @@ to its span and clamps the collar.
     its point is just clear of the bore.
 17. Offer the Cap to the hub's open end, its flat to the opening's, feeding the four rods up through the
     hub's rod holes, the pulley and the code disk. Add an M3 washer and a thin M3 nut on each rod at the code
-    disk, and tighten them evenly until the Cap seats on the hub. A standard M3 nut stands too tall: the
-    External Inner Pulley turns 0.55 mm over the thin one.
+    disk, and tighten them evenly until the Cap seats on the hub. The External Inner Pulley turns 1.90 mm
+    over each thin nut.
 18. Press an MR128 into the External Inner Pulley's pocket from its hub face until it stops on the floor.
     Slide the pulley onto the tube, its slots over the strakes' ends, until it stops on the Internal Inner
-    Pulley's journal.
-19. Add the second Pulley Spacer, which traps the strakes' upper ends, then the External Outer Pulley.
+    Pulley's journal. Its blind slots now trap the strakes against the Internal Inner Pulley's, with
+    0.4 mm of end play.
+19. Add the second Pulley Spacer, then the External Outer Pulley.
 20. Tighten the External Outer Pulley's 3 set screws with the same key through the web's windows, its short
     leg down each hole and its long arm out past the web's underside, pressing the pulley toward the spacer
     while tightening evenly. The tube's end stands just past the pulley's far face, and nothing goes
@@ -591,36 +594,80 @@ and their travel.
    out. Build back from step 3.
 
 ## 008.9 Belts
-Parts: GT2 belts/pulleys from [007.7](007-Bill-of-Materials.md#0077-end-arm-hub) and
-[007.8](007-Bill-of-Materials.md#0078-external-gear). Belt lengths are derived rather
-than measured ([007.1 § 3](007.1-Parts-Catalog.md#3-belts-and-pulleys)), and the driven pulleys are
-printed from `config="revised"` ([DC-12](009-Design-Completion.md#wrist-pulley-rework)).
+Parts: GT2 belts and pulleys from [007.7](007-Bill-of-Materials.md#0077-end-arm-hub),
+[007.8](007-Bill-of-Materials.md#0078-external-gear) and
+[007.9](007-Bill-of-Materials.md#0079-external-gear-mount--differential-motors): C-302's two welded loops,
+and C-303 cut and laced with the [loop joint](007.1-Parts-Catalog.md#the-loop-joint), each to the length
+in [007.1 § Cut lengths](007.1-Parts-Catalog.md#cut-lengths). The driven pulleys are printed from
+`config="revised"` ([DC-12](009-Design-Completion.md#wrist-pulley-rework)). The method is the original
+build's ([Dexter HD — Belts (Part 9/11)](https://www.youtube.com/watch?v=864rJwj5mkg)). C-301's two belts
+go on once how they are closed is decided (DC-12).
 
 ⚠️ **Count the pulley teeth before fitting the belts** and check them against the specified train in
 [004 § Wrist](004-Mechanical-Architecture.md#wrist-and-differential-j4j5). Parts carrying the previous
 version's counts — what `config="previous"` builds — scale every commanded wrist angle by 2.4. Verify J4/J5 resolution empirically after
 calibration regardless.
 
-1. Slide the 2 16T × 5 mm GT2 pulleys onto the external motors.
-2. Before tightening the set screws, confirm the belts line up with the belt directors above.
-3. Tighten one set screw against the flat of each motor shaft.
-4. Fit the two 1320 mm belts to the External Gear's bands, the two 1140 mm belts to the External pulleys and
-   the two 940 mm belts to the differential inputs. Confirm each against its measured centre distance before
-   committing. The jacks move the Mount on the spacer, and the first four belts' centre distance, 2 mm
-   either way from the nominal span (4 mm of belt), so a belt further off than that is not tensionable;
-   nothing adjusts the 940 mm belts.
-5. **Tension.** One place of the Mount on the spacer tensions J3's two belts and J4/J5's two stage-1 belts
-   together ([DC-22](009-Design-Completion.md#fastened-joints)). The jacks carry the belts' pull in
-   compression; the Mount's collar's clamp carries none of it. Tension J3's belts first: they carry the
-   larger load.
-   1. Loosen the two jam nuts on the Mount's collar's lugs ([008.8](#0088-external-gear) step 19) and the
-      collar's two M3 × 10 clamp screws. Its flange stays bolted to the column.
-   2. Turn both jacks out equally, a quarter turn each in turn, until J3's two belts are taut, keeping the
-      two collars' ends between 6 and 10 mm apart: the jacks' travel.
-   3. Lock each jam nut on its lug's face, holding the jack's head with a second 5.5 mm spanner, then
-      tighten the two clamp screws.
-   4. Check J4/J5's two 1140 mm belts at this setting. If either is slack or over-tight while J3's are right,
-      record it against DC-22; do not move the Mount for them.
+The jacks under the Ex Gear Mount tension C-302's loops, which nothing else adjusts, so they go on first;
+C-303's lacing then takes up whatever centre distance the jacks leave
+([007.1 § Where the joint runs](007.1-Parts-Catalog.md#where-the-joint-runs) owns the tension and the
+link's place).
+
+1. **Slack.** Loosen the two jam nuts on the Mount's collar's lugs ([008.8](#0088-external-gear) step 19)
+   and the collar's two M3 × 10 clamp screws; its flange stays bolted to the column. Turn both jacks in
+   equally and push the Mount toward the Arm Body until the two collars' ends are 6 mm apart, the inner
+   end of the jacks' travel.
+2. **The upper loop (517T)**, on the External Outer Pulley, director B and the motor on column B's side:
+   1. Unscrew director B's Cap and draw the director out ([008.5](#0085-arm-body) step 7c in reverse).
+   2. Lower the loop over the stainless tube's free end at J3 onto the External Outer Pulley's band.
+   3. Lay it along the arm in the upper lane, its back to where B's shank stands, and push director B
+      back through inside the loop; screw its Cap back on.
+   4. A 16T pulley cannot be slid onto its motor's shaft in place: the shaft's tip stands closer under the
+      Mount's top plate than the pulley is long
+      ([`exgear_assembly.scad`](../Hardware/Models/500-ExternalGear/exgear_assembly.scad) places both).
+      So take out the motor's four M3 × 8 bolts ([008.8](#0088-external-gear) step 15) and lower it out of
+      its pocket. Wrap the loop's free end, teeth in, round a 16T pulley's band, hold the pulley between
+      the Mount's plates over the shaft hole, hub down, and feed the motor's shaft back up through the
+      lower plate into its bore. Bolt the motor back as in 008.8 step 15.
+3. **The lower loop (550T)**, on the External Inner Pulley, directors A and C, D's idler and the motor on
+   column A's side. It cannot yet be fitted: its strand from C to D runs through the columns' belt slot,
+   which the posts beside C and D close, so a welded loop cannot be threaded into it
+   ([DC-3](009-Design-Completion.md#wrist-reduction-ratio)). Once that is settled, it goes on as the upper
+   does, past the External Outer Pulley onto the Inner's band, with A and C drawn out, D's pulley taken out
+   with its plug (008.5 step 10's service), and its motor out.
+4. **Align the motor pulleys.** Slide each pulley along its shaft until its belt runs straight onto it
+   from the director above it, B for the upper and A for the lower, then turn it until one set screw is
+   over the shaft's flat, and tighten that screw, then the other.
+5. **Tension C-302.** Turn both jacks out equally, a quarter turn each in turn, until both loops are taut:
+   a little flex, but neither strand can be pressed onto the other, and not so tight that it bends the
+   stainless tube at J3. Keep the two collars' ends between 6 and 10 mm apart: the jacks' travel. Lock each
+   jam nut on its lug's face, holding the jack's head with a second 5.5 mm spanner, then tighten the
+   collar's two clamp screws. The lower loop takes up its slack first; if either loop is slack or
+   over-tight where the other is right, record it against
+   [DC-22](009-Design-Completion.md#fastened-joints) and do not move the Mount for it.
+6. **Lace the two C-303 belts**, each this way:
+   1. Cut the belt to its length ([007.1 § Cut lengths](007.1-Parts-Catalog.md#cut-lengths)).
+   2. Press its teeth into the New Belt Pulley's band and turn the End Arm so that the belt goes under the
+      strakes and out the other side. Hold the belt's end tightly and turn the End Arm back, letting the
+      teeth skip over the pulley, until the End Arm stands straight and the belt's middle lies between the
+      pulley and the External Gear. Lay the belt round the External Gear's band, its strands through the
+      Arm Body's windows past the pillars and between the differential motors' bodies.
+   3. Set J3 at the centre of its travel and slide the belt round until its ends meet at the link's mark
+      on the chosen strand ([007.1 § Where the joint runs](007.1-Parts-Catalog.md#where-the-joint-runs)):
+      the same strand for both J3 belts.
+   4. Fold each end back on the belt's back into an eye, 6 teeth showing on the back. If the gap between
+      the two eyes' tips is under 20 mm, trim one end by the shortfall, in whole teeth, and fold it again.
+   5. Bind each eye at its throat with thin Kevlar (C-812): tie a loop tight there, wrap each tail about
+      three times round, and tie it off. Put a drop of cyanoacrylate (C-802) on the knot, keeping it off
+      the belt and out of the eye, and cut the tails.
+   6. Lace the eyes with thick Kevlar (C-813): pass it through both eyes three times, ending on the same
+      side of the belt as it began, and pull the two ends away from each other until squeezing the two J3
+      belts toward the L2 tube meets clear resistance. Tie a surgeon's (suture) knot, put a drop of
+      cyanoacrylate on the knot alone, and cut the ends.
+
+**Service.** A belt comes off by cutting its lacing; the bindings come off with their eyes, and nothing
+holds the belt itself. A C-303 belt is re-laced on its old eyes while they are sound (step 6.6), and
+otherwise rebuilt from a new cut length (step 6). A C-302 loop comes off as it went on, from step 1.
 
 ## 008.10 Wire Harness
 Parts: [007.10](007-Bill-of-Materials.md#00710-wire-harness). Uses the previous version's Motor Control Board
@@ -631,23 +678,37 @@ Parts: [007.10](007-Bill-of-Materials.md#00710-wire-harness). Uses the previous 
 3. Slide the microSD into the FPGA board until it locks (press again to release).
 4. Align the PCB spacers with the bolt holes; feed 4× M3 × 20 mm bolts through the FPGA board, spacers, and
    out the back of the Motor Control Board.
-5. Slide an M3 nut into the bottom PCB bracket's arm trap and start an M3 × 5 flat-point set screw in it.
+5. **Fan.** Press the fan into the Fan Bracket's square aperture from the plate's face away from the
+   bosses, until its frame stops on the four corner pads. The fan blows onto the board: its outlet face,
+   the one whose struts carry the motor and toward which the airflow arrow on its frame points, goes on
+   the pads, toward the board. Drive a fan screw down through each pad's countersunk hole, from the
+   bosses' side, into the fan's hole until its flat head sits flush in the countersink; the screw cuts its
+   own thread in the fan.
+6. **Fan Bracket.** Stand the Fan Bracket's two bosses on the Motor Control Board's MicroZed face, on the
+   row of holes nearest the board's driver end, with the fan reaching up the board toward the MicroZed.
+   From the board's back, drive an M3 × 10 mm socket head screw up through each hole into the boss under
+   it. The screw cuts its own thread in the boss's pilot: stop when its head seats on the board, and do
+   not over-tighten. Fit these screws now, because the board's back faces the L2 tube once step 8 mounts
+   it there, and the heads cannot then be reached.
+7. Slide an M3 nut into the bottom PCB bracket's arm trap and start an M3 × 5 flat-point set screw in it.
    Lay SpanGauge_L2 on the L2 tube as in [008.1](#0081-tube-spans), on the side away from the board,
-   slide the bracket onto the tube through its open side until it meets the gauge's tab, 37.5 mm up from the
-   Arm Body joint, and tighten the set screw. This sets the top bracket position too.
-6. Hold the Motor Control Board with the brackets on the opposite side of the 1" CF tube and screw in the
+   slide the bracket onto the tube through its open side until it meets the gauge's tab, 72.0 mm up from the
+   Arm Body joint, and tighten the set screw. This sets the top bracket position too, and centres the Motor
+   Control Board on the L2 tube's exposed span, between the Arm Body's box face and the Axis Intersection
+   halves' end face. The board's driver end faces J2.
+8. Hold the Motor Control Board with the brackets on the opposite side of the 1" CF tube and screw in the
    M3 × 20 mm bolts without over-tightening (an M3 nut can back up a stripped hole).
-7. Fit exactly one opto-supply jumper — `W1` or `W2` — before any opto board is connected
+9. Fit exactly one opto-supply jumper — `W1` or `W2` — before any opto board is connected
    ([005 § Boards](005-Electronics-and-Control.md#boards)).
-8. Land each stepper and each opto board on the header its **joint name** selects, not its connector
-   number — the two orders differ, and the map is in
-   [005 § Boards](005-Electronics-and-Control.md#boards).
-9. **Power inlet.** Land the 18 AWG pair on the `KPJX-PM-4S` receptacle: red to pins 1 and 4, black to
-   pins 2 and 3 — both pins of each polarity, per [005 § Power](005-Electronics-and-Control.md#power).
-   Mount the receptacle in its cut-out — which part carries that cut-out is open
-   ([DC-14](009-Design-Completion.md#power-inlet-mounting)) — then connect the other end to `J24`: black to
-   negative (−), red to positive (+).
-10. **Tool-interface wiring:** land all six conductors as
+10. Land each stepper and each opto board on the header its **joint name** selects, not its connector
+    number — the two orders differ, and the map is in
+    [005 § Boards](005-Electronics-and-Control.md#boards).
+11. **Power inlet.** Land the 18 AWG pair on the `KPJX-PM-4S` receptacle: red to pins 1 and 4, black to
+    pins 2 and 3 — both pins of each polarity, per [005 § Power](005-Electronics-and-Control.md#power).
+    Mount the receptacle in its cut-out — which part carries that cut-out is open
+    ([DC-14](009-Design-Completion.md#power-inlet-mounting)) — then connect the other end to `J24`: black to
+    negative (−), red to positive (+).
+12. **Tool-interface wiring:** land all six conductors as
     [005 § Tool interface wiring](005-Electronics-and-Control.md#tool-interface-wiring) specifies. Confirm
     the White wire on `J24` pin 2 before first power-on — the cross-version hazard it guards against is
     specified there.

@@ -1785,7 +1785,38 @@ anything version 3 does not independently specify
   round 8: the parts `#730-004` and `#730-002`, and `diff_params.scad`, which now holds Body B's wire bore for both;
   round 9: [004.1](specs/004.1-Joints.md#differential-j4-j5) row 28c, [007.2](specs/007.2-Printed-Parts.md),
   [009 § Fastened joints](specs/009-Design-Completion.md#fastened-joints), the part `#730-004` and the
-  differential's clash check.
+  differential's clash check;
+  the reviews of 2026-11-14 to 2026-11-20: [004.1 § Joint policy](specs/004.1-Joints.md#joint-policy),
+  rows 12 and 29–29c ([§ Links L2 and L3](specs/004.1-Joints.md#links-l2-and-l3)) and 13a, 14 and 15
+  ([§ Arm Body and End Arm](specs/004.1-Joints.md#arm-body-and-end-arm)),
+  [005 § Boards](specs/005-Electronics-and-Control.md#boards),
+  [007 § 007.5](specs/007-Bill-of-Materials.md#0075-arm-body), [§ 007.7](specs/007-Bill-of-Materials.md#0077-end-arm-hub),
+  [§ 007.8](specs/007-Bill-of-Materials.md#0078-external-gear), [§ 007.10](specs/007-Bill-of-Materials.md#00710-wire-harness),
+  [§ Aggregate](specs/007-Bill-of-Materials.md#aggregate-hardware-quantities-whole-robot) and
+  [§ Sourcing notes](specs/007-Bill-of-Materials.md#sourcing-notes),
+  [007.1 §3](specs/007.1-Parts-Catalog.md#3-belts-and-pulleys) (its cut lengths, belt stock, loop joint and
+  the joint's run, all new), [§4](specs/007.1-Parts-Catalog.md#4-bearings),
+  [§5](specs/007.1-Parts-Catalog.md#5-structural-composites-and-metal-stock), [§6](specs/007.1-Parts-Catalog.md#6-fasteners),
+  [§7](specs/007.1-Parts-Catalog.md#7-electronics-and-wiring) and [§8](specs/007.1-Parts-Catalog.md#8-consumables-and-tooling),
+  [007.2](specs/007.2-Printed-Parts.md), [008.5](specs/008-Assembly.md#0085-arm-body) steps 8–10,
+  [008.7](specs/008-Assembly.md#0087-end-arm-hub) steps 2, 4, 9, 12, 15 and 17–19,
+  [008.9](specs/008-Assembly.md#0089-belts), [008.10](specs/008-Assembly.md#00810-wire-harness) steps 5–12,
+  [009 § Wrist reduction ratio](specs/009-Design-Completion.md#wrist-reduction-ratio) (reopened),
+  [§ Wrist pulley rework](specs/009-Design-Completion.md#wrist-pulley-rework),
+  [§ Performance characterization](specs/009-Design-Completion.md#performance-characterization),
+  [§ Arm Body placement](specs/009-Design-Completion.md#arm-body-placement),
+  [§ Fastened joints](specs/009-Design-Completion.md#fastened-joints) and
+  [§ Encoder reader boards](specs/009-Design-Completion.md#encoder-reader-boards) (new, DC-23),
+  [009.1 § Test 2.2](specs/009.1-Performance-Characterization-Protocol.md#test-22-belt-centre-distances),
+  [009.2](specs/009.2-Test-Build-Manifest.md), [`Hardware/Models/PART-INDEX.md`](Hardware/Models/PART-INDEX.md)
+  and [`Hardware/Models/README.md`](Hardware/Models/README.md); `encoder_tracks.scad` (new), the parts
+  `#100-002`, `#200-001`, `#200-002`, `#210-003`, `#210-004`, `#210-005`, `belt_director.scad`,
+  `arm_body_outline.scad`, `arm_body_plates.scad` (new), `#300-001`, `#300-002`, `pivot_hardware.scad`,
+  `#410-001`, `#410-002`, `#410-003`, `#410-007` (renamed Bearing Shim), `#420-001`, `#420-002`, `#421-001`,
+  `#421-002`, `#421-006`, `#430-002`, `#520-001`, `#710-004`, `#730-002`, `diff_params.scad`, `#800-005`,
+  `#800-006`, `#821` A and B with `shroud_base.scad`, `#822` B with `shroud_pivot.scad`, `photo_reader.scad`
+  (new) and `SpanGauge_L2`; the base, pivot, arm body, external gear, end arm, differential, tool,
+  gripper, harness (new) and robot assemblies; and `tour.rs`.
 - **Was:** 36 interfaces held by adhesive: 28 epoxy bonds (CF tubes in sockets, strakes in slots, motors
   in their end caps, end caps on the Main Pivot, the elbow halves, nuts in traps, pulleys on rods), 5
   cyanoacrylate and 3 hot glue. Tube lengths were set in glue rigs, and replacing a motor, bearing or link
@@ -2004,6 +2035,143 @@ anything version 3 does not independently specify
   from the tip's round over the whole arc and down the shank, almost to the housing, rather than over
   the arc alone. Its lower groove moves to the shank with its end, and the claw's tubing grows to match
   ([007.1 C-810](specs/007.1-Parts-Catalog.md#8-consumables-and-tooling)).
+
+  **The whole-robot assembly on review** (user review, 2026-11-14 to 2026-11-17): `robot_assembly.scad`
+  no longer places the parts one by one. It draws every group's assembly whole, the base, the Main Pivot,
+  the Arm Body, the External Gear stack, the End Arm, the differential, the Tool Interface Body with a
+  gripper, and the harness's board stack, each through entry points its own file now offers a parent,
+  and carries each into place by a feature it shares with the group it stands on (the file's WHAT PLACES
+  WHAT). Everything from J2 up is lifted onto the printed base stack's L1 (THE ARM'S RISE), the wrist is
+  posed so that the tool points where the CAD's does (THE POSE), and the six belts are drawn on their
+  routes, which echo their lengths and how far each band stands off its belt's plane (THE BELTS).
+  `tour.rs` composes the robot's view from the groups' views, so the robot's sidecar names only its own
+  parts, and exports the robot's parts in parallel. Drawn whole, the robot showed belts its parts could
+  not carry; the paragraphs below record what changed for them.
+
+  **The belts' clearances on review** (user review, 2026-11-14; register #13 and #13a): J3's two C-303
+  belts ran into the Arm Body's ±X pillars and passed too close to the Axis Intersection halves'
+  posts and the differential motors. The pillars' inner faces are relieved off the belts' backs, with
+  the four K1 slots, the Pivot Stator Holder's ear slots and the Stator Balancers moved out behind them
+  ([`arm_body_outline.scad`](Hardware/Models/200-ArmBody/arm_body_outline.scad)); the halves' posts are
+  relieved the same way; and the Ex Gear Mount's two motors move out along y
+  (`520-001_ExGearMount.scad` § THE MOTORS MOVED OUT). Each clearance is asserted. The stage-1 belts run
+  on two lanes between the Arm Body's plates
+  ([`arm_body_plates.scad`](Hardware/Models/200-ArmBody/arm_body_plates.scad), new), on which the motor
+  pulleys are set and, through `#430-002`'s raised counterbore floor, the External pulleys' bands. The
+  upper belt's strand crosses over column D, so the lower lane drops with its plates, B's and C's plates
+  stand back from the belts with the Belt Directors' shanks lengthened to match, and the webs' belt slot's
+  floor is lowered off the lower belt's back (`200-001_ArmBody.scad`, "The lanes", owns each move).
+  Nothing may stand on D's top, so the Idler Plug is turned over: it screws up into D's lower plate on a
+  printed thread, held by preload and a detent whose two sprung arms click into grooves under the plate,
+  and its tube ends inside the upper plate ([004.1](specs/004.1-Joints.md#arm-body-and-end-arm) row 13a;
+  [008.5](specs/008-Assembly.md#0085-arm-body) steps 8–10). Its M2 × 20 bolt, its nut and its two washers
+  leave the bill.
+
+  **The belts' closures on review** (user review, 2026-11-15): each belt's length now follows from the
+  route `robot_assembly.scad` places, not from a centre distance back-solved from the previous version's
+  belts ([007.1 § Cut lengths](specs/007.1-Parts-Catalog.md#cut-lengths)). J3's two C-303 belts are cut
+  from open-length stock and closed by the original build's laced link: each end is folded into an eye
+  and bound with thin Kevlar, and the eyes are laced with thick Kevlar, which tensions the belt
+  ([§ The loop joint](specs/007.1-Parts-Catalog.md#the-loop-joint)). The joint policy now allows a drop
+  of cyanoacrylate on the link's knots and nowhere else
+  ([004.1 § Joint policy](specs/004.1-Joints.md#joint-policy)), so C-802 returns, and the Kevlar is
+  catalogued as C-812 and C-813. A link cannot pass a pulley or a director, so it must stay inside one
+  clear straight stretch over its joint's whole travel
+  ([§ Where the joint runs](specs/007.1-Parts-Catalog.md#where-the-joint-runs)). C-303's has one, and its
+  link is centred in it rather than at mid-span. C-302's has none, so its two belts are bought as welded
+  loops, one sized to each stage-1 route and both tensioned by the Ex Gear Mount's jacks, and
+  [DC-3](specs/009-Design-Completion.md#wrist-reduction-ratio) is reopened for what those loops leave
+  open. C-301's has none either, and how it is closed is open under
+  [DC-12](specs/009-Design-Completion.md#wrist-pulley-rework). The Arm Body's belt slot is opened
+  outboard, its ceiling and the posts E1 and E2 taken away, so that the lower loop slips into it, and
+  DC-22 gains a bench check of columns C and D without them. [008.9](specs/008-Assembly.md#0089-belts)
+  is rewritten for the loops and the links;
+  [009.1 Test 2.2](specs/009.1-Performance-Characterization-Protocol.md#test-22-belt-centre-distances)
+  checks the built centre distances against the model's before the belts are cut; and
+  [009.2](specs/009.2-Test-Build-Manifest.md) holds back only C-302's loops and C-301's stock.
+
+  **Stage 2's bands on review** (user review, 2026-11-14 to 2026-11-19): the robot assembly found that
+  the 80T inputs splay both C-301 belts into the End Arm Hub's channel walls, and that each input's band
+  stands off its Internal pulley's ([DC-12](specs/009-Design-Completion.md#wrist-pulley-rework) records
+  both findings and keeps the tooth counts open). The hub's channels' outer walls now follow the splayed
+  strands (`420-001_EndArmHub.scad` § THE STRANDS). The bands are aligned at both ends: `revised` cuts the
+  differential's CF rod shorter, which brings the End Pulley's band onto the Internal Inner Pulley's
+  (`diff_params.scad`), and the Internal Outer Pulley's band drops onto the Diff Shaft Pulley's (user,
+  2026-11-18). Its slotted hub runs further up (`421-001_InternalOuterPulley.scad` § THE DROP), the
+  stainless tube is longer at its lower end
+  ([C-507](specs/007.1-Parts-Catalog.md#cut-schedule-and-stock-quantities)), and the Cap's MR128 pocket
+  and the face under the pulley drop with it into a recess (`420-002_EndArmHubCap.scad` § THE DROP).
+
+  **The Internal Outer Pulley's set screws on review** (user review, 2026-11-19; register #16): their
+  revised holes, lowered so that the nut traps' ribs stand inside the top face, broke into the tooth band
+  and opened a groove in it. They rise to stand a wall's width over the band, which THE DROP's longer hub
+  leaves room for (`421-001_InternalOuterPulley.scad`, FITS).
+
+  **The End Arm's tie rods and J3's bearings on review** (user review, 2026-11-19; register #14 and
+  #18): the four M3 tie rods passed the End Arm Hub's wall line to line, tangent to its bore, and the
+  6807 journals they run through left no room for a wall round a slip hole. J3's two 6807s become 6808s
+  ([C-402](specs/007.1-Parts-Catalog.md#4-bearings)), whose larger bore leaves the New Belt Pulley room
+  inside its journals (`410-002_NewBeltPulley.scad` § THE BEARINGS), and the rods move out to the radius
+  `420-001_EndArmHub.scad` § THE RODS owns, at slip in every part they pass and with every wall round
+  them 1 mm or more, so the guards that excused the thin walls are gone and DC-22's bench check of the
+  rods in the hub's wall is withdrawn. The Cap's nut traps and bosses and the pulley's and the code disk's
+  holes follow the rods; the halves' pockets and the shim take the 6808, and the 6807 Shim is renamed
+  Bearing Shim. The code disk's hub grows to the 6808's inner race and stands taller, so the disk clears
+  half B by more than it did (`410-003_EndArmCodeDisk.scad` § THE BEARINGS), and J3's reader is to follow
+  the disk ([DC-23](specs/009-Design-Completion.md#encoder-reader-boards)). The rods are lengthened to keep
+  their thread in their jam nuts ([008.7](specs/008-Assembly.md#0087-end-arm-hub) steps 15 and 17). The
+  End Arm Hub Cap becomes the hub's whole bottom face: it carries the bottom plate, the slot the hub's
+  foot keys in and the L3 clamp's lower bracket, and two corner bolts beside the L3 tube hold it to the
+  hub with the rods (`420-001_EndArmHub.scad` § THE CAP'S BAND, and
+  [007.2](specs/007.2-Printed-Parts.md)'s rows #420-001 and #420-002). The foot stops short enough that
+  the Cap keeps its wall between each rod's nut and the slot.
+
+  **The inner channel's strakes on review** (user review, 2026-11-19; register #15): the strake slots in
+  `#421-002` and `#430-002` left a few tenths of a millimetre to the journal and to each part's MR128
+  seat. They move in and stop blind short of each MR128, so that every wall round them is 1 mm or more
+  (`421-002_InternalInnerPulley.scad` and `430-002_ExternalInnerPulley.scad`, THE BLIND SLOTS). The
+  strakes are cut shorter and are trapped between the two pulleys' blind slot ends instead of between the
+  Pulley Spacers ([004.1](specs/004.1-Joints.md#arm-body-and-end-arm) row 15;
+  [008.7](specs/008-Assembly.md#0087-end-arm-hub) steps 12, 18 and 19). `#430-002`'s slots hold them less
+  deep, so [DC-22](specs/009-Design-Completion.md#fastened-joints) gains a bench check of their bearing
+  stress there.
+
+  **The wire harness on review** (user review, 2026-11-17 to 2026-11-18; register #29 and #29a–#29c):
+  the board stack is placed for the first time, by a new `harness_assembly.scad` that the robot
+  assembly sets on the L2 tube. The PCB Brackets move up the tube, so that the Motor Control Board is
+  centred on the tube's exposed span with its driver end toward J2, and `SpanGauge_L2`'s tab moves with
+  them ([008.10](specs/008-Assembly.md#00810-wire-harness) step 7). The Fan Bracket is placed on the
+  board and turned so that the fan blows onto it, and two M3 × 10 screws
+  ([C-609](specs/007.1-Parts-Catalog.md#6-fasteners)) hold it to the board, driven before the board goes
+  on the tube: 008.10's steps 5 (Fan) and 6 (Fan Bracket) are new, the later steps are renumbered, and
+  register rows #29a to #29c record the boards', the bracket's and the fan's joints. The PCB Bracket's
+  end face is cut back off the board beside the flats it seats on, which clears a clash of a few
+  hundredths there (`800-006_PCBBracket.scad`, SEAT).
+
+  **The encoder readers on review** (user review, 2026-11-15 to 2026-11-19; register #8b): each joint's
+  code track is written once, in `encoder_tracks.scad` (new), which the code disks and the readers both
+  read; no slit moves. `photo_reader.scad` (new) is the standard reader that every joint's is to be built
+  from, and J2's is: the Arm Body's encoder flap is its emitter side, in place of the reference's holes,
+  and `#822` B is its detector side and tongue, screwed up under the flap, so `#822` A is not printed. The
+  Pivot Code Disk's hub is lengthened to lift the disc into that reader's slot, and its four screws
+  become countersunk, flush in its flat face, on pegs moved onto its spokes in two pairs, with the Main
+  Pivot's nut slots opening to ±Y (`300-002_PivotCodeDisk.scad`, FASTENING and LIFT). J1's shroud `#821`
+  is revised and drawn in the base assembly: its plate is screwed to the Main Pivot's −Y face, its body to
+  the plate by two M2 screws in place of the nails, and its beams stand on the code track
+  (`shroud_base.scad`, MOUNT); its probes follow. The opto boards the readers wire to are opened as
+  [DC-23](specs/009-Design-Completion.md#encoder-reader-boards): their supplier, an LED plug and one
+  standard mounting. A J2 board stand was drawn on the Arm Body under this review and withdrawn.
+  [C-703](specs/007.1-Parts-Catalog.md#7-electronics-and-wiring) now says where the board's gerbers are
+  and how to order it, and 005 and 007 point to it.
+
+  **Smaller changes** (2026-11-14 to 2026-11-20): `Hardware/Models/README.md` states where a view puts
+  bearings and fasteners, in the group of the parts they touch and never in a group of their own, and
+  the base view's bearings join the groups that carry them. The group assemblies, and the parts the
+  robot assembly reads, gain the functions it needs: each group's parts and drawing module, the belts'
+  pulleys and bands, and the differential's pose and tool seat. `gt2_pulley.scad` gives a pulley's
+  pitch radius and how far a belt's back stands off its pitch line, `tube_collar.scad` gives the
+  collar's frame as a matrix, and `tool_assembly.scad` places the Tool Interface Body, which the robot
+  assembly draws. The changed groups' views, render probes and clash records follow their parts.
 - **Driver:** serviceability: a robot that is maintained has to come apart.
 - **Status:** `[TBD]` until every register row is fastened
   ([DC-22](specs/009-Design-Completion.md#fastened-joints)).

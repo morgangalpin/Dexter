@@ -102,7 +102,9 @@
 // THE DIFFERENTIAL MOTORS. The angle and rotate motors (#610-001, C-101),
 // plain steppers, hang under the Mount's lower plates, each with its face on
 // P2's underside and its body square to the Mount's axes in P1's pocket;
-// 520-001_ExGearMount.scad (THE MOTORS) owns why they sit there. Four M3 x 8
+// 520-001_ExGearMount.scad (THE MOTORS, THE MOTORS MOVED OUT) owns why they
+// sit there, and belts_off_motors is how far their inner faces stand off J3's
+// belts, which run on between them. Four M3 x 8
 // (#642-004) on M3 washers (#670-002) come down through P3 onto G2's
 // counterbore floors and into each motor's tapped holes (008.8 steps 14-15);
 // diff_bolt_in_motor is how far each reaches. A 16T pulley (#6A0-001, C-304)
@@ -169,6 +171,7 @@ use <511-002_ExGearStatorHolder.scad>
 use <520-002_ExGearMountTop.scad>
 use <520-003_ExGearNutHold.scad>
 use <../200-ArmBody/tube_collar.scad>
+use <../200-ArmBody/arm_body_plates.scad>   // arm_body_lanes()
 use <../200-ArmBody/200-008_SpacerTubeCollar.scad>
 use <../joints.scad>
 use <../print_fit.scad>
@@ -233,10 +236,10 @@ DIFF_BOLT        = 8;                          // #642-004 M3 x 8 (C-607), the d
 // it: the toothed band, a flange each side and the set screws' hub, on the Ø5 bore.
 PULLEY_TEETH     = 16;
 PULLEY           = [7.000, 13.000, 1.000, 7.000, 5.000];   // band length (the 6 mm belt and 0.5 each side), flange and hub Ø, flange thickness, hub length, bore
-// The Arm Body's stage-1 belt lanes (200-001_ArmBody.scad A..C, its frame): the lower between C's plates
-// (z 60.25..68.25), where D's idler is centred too, and the upper between B's (70.25..77.25); and its
+// The Arm Body's stage-1 belt lanes in its frame, from its plates (../200-ArmBody/arm_body_plates.scad):
+// the lower between C's plates, where D's idler is centred too, and the upper between B's; and its
 // socket's centre (Q1), where the spacer's axis runs.
-ARM_LANES        = [64.250, 73.750];
+ARM_LANES        = arm_body_lanes();
 ARM_SOCKET_Z     = 27.750;
 
 // --- Placement --------------------------------------------------------------
@@ -298,11 +301,12 @@ BOX_X    = BACK_X - SPAN;
 function in_k1(s) = tube_collar_floor_z() + SPACER_LEN - span(s);
 OFFSETS  = [-spacer_collar_travel(), 0, spacer_collar_travel()];
 // J3's belts past the spacer: each strand parallel to x (the worst case), on
-// a band's height, from its teeth's tips inside the 100T's pitch radius to
+// a band's height, from its teeth's tips inside the gear's pitch radius to
 // its back; GT2's pitch line stands 0.254 outside the teeth's tips, the
-// belt's teeth are 0.75 high and its back 0.63 thick over them.
-BELT_PITCH_R = 100 * 2 / (2 * PI);
-BELT_Y       = [BELT_PITCH_R - 0.254 - 0.75, BELT_PITCH_R - 0.254 + 0.63];
+// belt's teeth are 0.75 high, and its back stands gt2_back_over_pitch()
+// outside the pitch line.
+BELT_PITCH_R = gt2_pitch_r(gear_teeth());
+BELT_Y       = [BELT_PITCH_R - 0.254 - 0.75, BELT_PITCH_R + gt2_back_over_pitch()];
 BELT_BANDS   = [for (b = gear_bands()) b + [GEAR_C, GEAR_C]];
 // What the collar's lugs and a jack's spanner stand off J3's belts' teeth, at least. The belts' long span
 // past the spacer flaps, and their strands may converge on it, since nothing places the elbow pulley
@@ -312,6 +316,11 @@ BELT_LUG_CLEAR     = 5.000;
 BELT_SPANNER_CLEAR = 2.900;
 function belts_off_lugs()    = BELT_Y[0] - tube_collar_lug_x()[1];
 function belts_off_spanner() = BELT_Y[0] - abs(tube_collar_jack_axes()[0].x) - spacer_collar_spanner()[0];
+// What the differential motors' inner faces stand off J3's belts' backs, at least. The belts run on along
+// x past the motors, between their bodies, on the bands' heights, which the bodies span; 520-001 moves the
+// motors out for this (THE MOTORS MOVED OUT), and a change that gives it back fails.
+BELT_MOTOR_CLEAR   = 1.000;
+function belts_off_motors() = min([for (a = DIFF_AXES) abs(a.y)]) - c101_half() - BELT_Y[1];
 
 assert(abs(CS_NOM - CS_FACE) < 1e-9, "the drive does not close between its motor and its holder");
 assert(BRG_UP > MOTOR_F, "upper 6810 inner race passes below the motor face");
@@ -347,6 +356,7 @@ for (l = DIFF_LANES) {
   assert(pulley_hub(l) + PULLEY[3] <= DIFF_TIP, "a pulley's hub runs off the motor's shaft");
   assert(pulley_top(l) + RUN <= BOX[1], "a pulley comes within the running clearance of P3");
   assert(pulley_hub(l) - RUN >= DIFF_FACE + 2, "a pulley comes within the running clearance of the motor's boss");
+  assert(pulley_hub(l) + PULLEY[3] - RUN >= BOX[0], "a pulley's flange comes within the running clearance of P2");
 }
 // The spacer over the jacks' travel: its end stays in K1 past the flange nuts' slots, which it closes,
 // and short of the turning gear. The jacks, their spanners and the collar's lugs stand clear of J3's
@@ -357,6 +367,9 @@ for (s = OFFSETS) {
 }
 assert(belts_off_lugs() >= BELT_LUG_CLEAR, str("the collar's lugs stand ", belts_off_lugs(), " off J3's belts, under ", BELT_LUG_CLEAR));
 assert(belts_off_spanner() >= BELT_SPANNER_CLEAR, str("a jack's spanner stands ", belts_off_spanner(), " off J3's belts, under ", BELT_SPANNER_CLEAR));
+assert(belts_off_motors() >= BELT_MOTOR_CLEAR, str("the differential motors stand ", belts_off_motors(), " off J3's belts, under ", BELT_MOTOR_CLEAR));
+assert(let(z = [for (b = BELT_BANDS) each b]) min(z) >= DIFF_Z0 && max(z) <= DIFF_FACE,
+       "J3's belts no longer pass between the motors' bodies: belts_off_motors() measures the wrong thing");
 
 // Named, so scripts and the section viewer (exgear_assembly.view.json) read
 // them; every length is mm.
@@ -393,6 +406,8 @@ echo(diff_lane_upper = DIFF_LANES[0] - DIFF_FACE);        // the +y pulley's ban
 echo(diff_lane_lower = DIFF_LANES[1] - DIFF_FACE);        // the -y pulley's band centre over its motor's face
 echo(diff_pulley_under_p3 = BOX[1] - pulley_top(DIFF_LANES[0]));  // the upper pulley's flange under P3
 echo(diff_hub_on_shaft = DIFF_TIP - pulley_hub(DIFF_LANES[0]));    // the upper pulley's bore on the shaft
+echo(diff_hub_over_boss = pulley_hub(DIFF_LANES[1]) - DIFF_FACE - 2);           // the lower pulley's hub over the motor's boss
+echo(diff_flange_over_p2 = pulley_hub(DIFF_LANES[1]) + PULLEY[3] - BOX[0]);    // the lower pulley's flange over P2
 echo(spacer_span = SPAN);                                 // the Arm Body's box face to the column's back face
 echo(spacer_in_k1 = in_k1(span_offset));                  // the spacer's end inside K1
 echo(jack_gap = spacer_collar_gap(span_offset));          // the two collars' ends apart, where the jacks stand
@@ -400,6 +415,7 @@ echo(jack_load = jack_load());                            // each jack's share o
 echo(jack_load_worst = jack_load_worst());                // one jack's, if the jacks alone took J3's stall moment, N
 echo(belts_off_lugs = belts_off_lugs());                  // J3's belts off the collar's lugs' outer faces
 echo(belts_off_spanner = belts_off_spanner());            // J3's belts off a jack's spanner's jaw
+echo(belts_off_motors = belts_off_motors());              // J3's belts' backs off the differential motors' inner faces
 
 // --- Parts ------------------------------------------------------------------
 module mount()     color("#9aa7b4") ex_gear_mount("revised");
@@ -606,6 +622,19 @@ module draw(p) {
   if (p == "diff_washers")    diff_washers();
   if (p == "diff_pulleys")    diff_pulleys();
 }
+
+// For ../robot_assembly.scad, which sees this file's modules and functions but not its variables:
+// the parts, one of them drawn, and this frame carried into the Arm Body's -Y collar's
+// (tube_collar_frame(-1) of ../200-ArmBody/tube_collar.scad), the inverse of arm_side().
+function exgear_parts() = PARTS;
+module exgear_draw(p) draw(p);
+function exgear_on_arm_collar_matrix() = let(z = mount_tube_z())
+  [[0, 1, 0, 0], [0, 0, 1, -z], [1, 0, 0, -BOX_X], [0, 0, 0, 1]];
+module exgear_on_arm_collar() multmatrix(exgear_on_arm_collar_matrix()) children();
+// The belts' drives, for ../robot_assembly.scad's belts, each [axis (x, y), pitch radius, band's centre z]:
+// the gear's two bands, lower first, and the motors' pulleys, the +y motor's first.
+function exgear_gear_belts()  = [for (b = BELT_BANDS) [[0, 0], BELT_PITCH_R, (b[0] + b[1]) / 2]];
+function exgear_motor_belts() = [for (i = [0, 1]) [[DIFF_AXES[i].x, DIFF_AXES[i].y], gt2_pitch_r(PULLEY_TEETH), DIFF_LANES[i]]];
 
 module assembly() {
   for (p = PARTS) if (part == "all" || part == p) draw(p);

@@ -9,6 +9,12 @@
       {"id": "clamp", "name": "Base Clamp", "pn": "#100-001", "color": "#d99a45"},
       {"id": "long", "name": "Base Long", "pn": "#120-001", "color": "#b8c4cf"},
       {"id": "disc", "name": "Base Code Disc", "pn": "#100-002", "color": "#2f6db5"},
+      {"id": "shroud_body", "name": "J1 photointerrupter body, revised; turns with the Main Pivot", "pn": "#821 A", "color": "#e05a4f"},
+      {"id": "shroud_plate", "name": "J1 photointerrupter plate, revised, on the pivot's face; turns with it", "pn": "#821 B", "color": "#c0463c"},
+      {"id": "shroud_screws", "name": "Plate screws, 2 × M3 × 8, into the pivot", "color": "#6f7782"},
+      {"id": "shroud_nuts", "name": "Plate screws' M3 nuts, in the pivot's traps", "pn": "C-612", "color": "#8a929b"},
+      {"id": "shroud_body_screws", "name": "Body screws, 2 × M2 × 16, into the plate", "color": "#6f7782"},
+      {"id": "shroud_body_nuts", "name": "Body screws' M2 nuts, in the plate's traps", "pn": "C-604", "color": "#8a929b"},
       {"id": "strakes_mount", "name": "Strakes in the Mount", "pn": "C-501", "color": "#29292e"},
       {"id": "strakes_long", "name": "Strakes in the Long", "pn": "C-501", "color": "#3d3d44"},
       {"id": "long_pinch_screws", "name": "Long strake pinches, 3 × M2 × 4 set screws", "color": "#6f7782"},
@@ -16,10 +22,11 @@
       {"id": "threads", "name": "All-threads, 105 mm M3", "color": "#6f7782"},
       {"id": "holder", "name": "Base Stator Holder", "pn": "#110-002", "color": "#c65f4f"},
       {"id": "circular_spline", "name": "Circular spline", "pn": "C-201", "color": "#2a9d8f"}]},
-    {"name": "Turns on J1", "role": "hangs from the Main Pivot", "parts": [
+    {"name": "Turns on J1", "role": "hangs from the Main Pivot, on the two 6810s (50 × 65 × 7) in the Long", "parts": [
       {"id": "pivot", "name": "Main Pivot, revised", "pn": "#300-001", "color": "#d4ad6b"},
       {"id": "skirt", "name": "Pivot Skirt", "pn": "#100-003", "color": "#5b9be0"},
       {"id": "end_cap", "name": "Base Motor End Cap", "pn": "#311-001", "color": "#e0a458"},
+      {"id": "bearing_upper", "name": "Upper, on the End Cap's land", "pn": "6810", "color": "#dcdcdc"},
       {"id": "j1_cap_screws", "name": "Cap screws, 4 × M3 × 16", "pn": "C-620", "color": "#6f7782"},
       {"id": "j1_cap_nuts", "name": "Cap screws' M3 nuts, in the pivot's traps", "pn": "C-612", "color": "#8a929b"},
       {"id": "j1_strakes", "name": "J1 strakes, in the pivot and on the motor: 126 mm at 0 and 180 deg, 81 mm at 90 and 270 deg", "pn": "#300-003, #300-006", "color": "#29292e"},
@@ -30,6 +37,7 @@
       {"id": "band_screws", "name": "Band's set screws, 4 × M3 × 4", "pn": "C-618", "color": "#6f7782"},
       {"id": "band_nuts", "name": "Band's M3 nuts", "pn": "C-612", "color": "#8a929b"},
       {"id": "attach", "name": "Flex Spline Attach", "pn": "#630-005", "color": "#e3b060"},
+      {"id": "bearing_lower", "name": "Lower, on the Attach's land", "pn": "6810", "color": "#dcdcdc"},
       {"id": "hub_screws", "name": "Hub screws, 6 × M2 × 16", "color": "#6f7782"},
       {"id": "fs_cap", "name": "Flex Spline Cap", "pn": "#630-006", "color": "#c98a3a"},
       {"id": "flexspline", "name": "Flexspline", "pn": "C-201", "color": "#8f969c"}]},
@@ -37,10 +45,7 @@
       {"id": "coupler", "name": "Wave Gen Coupler", "pn": "#630-004", "color": "#e8c547"},
       {"id": "grub_screw", "name": "Coupler's grub screw, M3 × 4", "pn": "C-618", "color": "#6f7782"},
       {"id": "coupler_nut", "name": "Coupler's M3 nut", "pn": "C-612", "color": "#8a929b"},
-      {"id": "wave_gen", "name": "Wave generator", "pn": "C-201", "color": "#b58ac9"}]},
-    {"name": "Bearings", "role": "6810, 50 × 65 × 7, in the Long", "parts": [
-      {"id": "bearing_upper", "name": "Upper, on the End Cap's land", "pn": "6810", "color": "#dcdcdc"},
-      {"id": "bearing_lower", "name": "Lower, on the Attach's land", "pn": "6810", "color": "#dcdcdc"}]}
+      {"id": "wave_gen", "name": "Wave generator", "pn": "C-201", "color": "#b58ac9"}]}
   ],
   "labels": [
     {"at": [-38, 0, 100], "text": "Stator Holder flange, z {holder_flange_z}"},
@@ -71,7 +76,8 @@
     {"label": "End Cap lugs", "at": [21.15, 0, 185.6], "span": 3},
     {"label": "End Cap land", "at": [16.8, 0, 194.5], "span": 16},
     {"label": "End Cap seat", "at": [-12, 0, 187.0], "span": 3},
-    {"label": "Disc and skirt", "at": [20, 0, 208], "span": 30}
+    {"label": "Disc and skirt", "at": [20, 0, 208], "span": 30},
+    {"label": "J1 photointerrupter", "at": [-4.5, 42, 206], "span": 40, "from": [0.6, 1, 0.35]}
   ],
   "notes": [
     {"heading": "The Stator Holder is in the base stack", "emphasis": true,
@@ -113,9 +119,12 @@
      "rows": [
        {"text": "Long's strakes below its bottom face", "value": "{long_strake_below_long}"},
        {"text": "Mount's strakes above its top face", "value": "{mount_strake_above_mount}"}]},
+    {"heading": "J1's photointerrupter",
+     "text": "The shroud (#821, revised) turns with the Main Pivot and reads the fixed disc. Its plate stands on the pivot's -Y face, here +Y, in the gap the Pivot Skirt leaves beyond its round part, on two M3 × 8 screws into the nuts in that face's traps; its body stands on the plate on two M2 × 16 screws into nuts in the plate, and the disc's edge runs in the body's slot, its mid-plane z {shroud_slot_mid_z} and the disc's z {disc_mid_z}. The plate's step stands clear of the Long's strakes as they pass under it: {shroud_strake_radial} mm outside their corners' circle and {shroud_strake_axial} mm above their tops. The J1 pinch screw at +Y is behind the plate: tighten it before fitting the shroud.",
+     "focus": {"label": "Show the photointerrupter", "preset": "J1 photointerrupter", "hide": ["strakes_mount", "skirt"]}},
     {"heading": "Not drawn",
      "items": [
-       "The J1 opto block that reads the disc",
+       "J1's optical board (C-703) and the T-1 emitter and detector in the shroud",
        "Nuts, washers and screws, but for the M2 hub screws and the coupler's grub screw and nut",
        "The shaft's flat: the motor envelope's shaft is round, so the grub screw's tip stands 0.5 into it",
        "Strake depths are 008.2's: the Mount's bottomed in their slots, the Long's about 6 mm proud",

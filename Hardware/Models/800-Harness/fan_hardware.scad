@@ -42,7 +42,7 @@ module c716_fan() {
                 cylinder(d = FAN_HOLE, h = FAN_DEPTH + 2, $fn = HW_FN);
     }
     cylinder(d = FAN_HUB, h = FAN_DEPTH - 0.5, $fn = HW_FN);
-    // The struts, on the face away from the bracket, that carry the hub.
+    // The struts, on the outlet face (z = 0), that carry the hub.
     for (a = [0 : 90 : 270])
         rotate(a) translate([FAN_HUB / 4, -0.75, 0]) cube([FAN_SIDE / 2 - 0.5 - FAN_HUB / 4, 1.5, 1.5]);
     for (i = [0 : FAN_BLADES - 1])

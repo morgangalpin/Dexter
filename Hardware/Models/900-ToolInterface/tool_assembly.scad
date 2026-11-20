@@ -39,13 +39,17 @@
 //     the base (span_socket.scad's S4), its head on the base's seat; alone here, its head stands on V1's
 //     -X face. The file echoes how far each bolt ends beyond its nut through a base.
 //
-// NOT DRAWN. The Tool Interface Body (#900-001), which holds the roll XL-320's case (step 10). The case
-// would now place it: S1, x -38.04 .. -14.04 in the body's frame, is the case's 24 depth, its floor
-// (z -5) takes the case's near end and its 57 deg sides the end's chamfers, which puts the flange's
-// axis (z 4, 9 above the floor) on the case's, the roll axis. F2's R16.5 bore then stands round the
-// Roll Body's ring (Ø33) from its foot (z 3.5) to z 7.2 of this frame. The gripper and the Span
-// Driver, which a gripper's assembly places. The fasteners into the parts not drawn: the Roll Body's
-// M2 x 16 bolts (step 23).
+// THE TOOL INTERFACE BODY (#900-001), which holds the roll XL-320's case (step 10), is placed here by the
+// case but drawn only by ../robot_assembly.scad, which mounts it on the arm (TOOL_BODY_PARTS): S1, x
+// -38.04 .. -14.04 in the body's frame, is the case's 24 depth, its front face on S1's -X end, its floor
+// (z -5) takes the case's near end and its 57 deg sides the end's chamfers, which puts the flange's axis
+// (z 4, 9 above the floor) on the case's, the roll axis. F2's R16.5 bore then stands round the Roll
+// Body's ring (Ø33) from its foot (z 3.5) to z 7.2 of this frame. Its three M3 x 10 bolts come in along
+// B1 from the lobes' end faces through their nuts in N1 onto the arm's strakes in P1 (step 3).
+//
+// NOT DRAWN. The gripper and the Span Driver, which a gripper's assembly places. The Roll Body's four
+// M2 x 16 bolts (step 23) into #900-001's M1 nuts: the Roll Body (#911-001) has three holes, all H1's,
+// and none of them on M1's four.
 //
 // GEOMETRY. The printed parts are the binary mesh cache `render.rs 900-ToolInterface --meshes` builds
 // in out/asm/ (revised), so run it first. Bearings are drawn at catalogue size as three parts each
@@ -103,6 +107,23 @@ function span_servo_face() = SPAN_SERVO.x;
 // The grip frame (span_socket.scad's), in which every gripper base is drawn: #912-001's turned +90 deg
 // about Z and 1.5 lower, so that the base's socket ceiling (z 24.2) is on the column's top (z 22.7).
 module grip_frame() sm_frame() translate([0, 0, -1.5]) rotate(90) children();
+
+// The Tool Interface Body's features, in its own frame (900-001_ToolInterfaceBody.scad).
+TI_UNDER  = -11.500;                     // #900-001 H1's underside, the face it stands on
+TI_LOBES  = [0, 120, 240];               // #900-001 L1, each lobe's axis
+TI_S1     = [-38.040, -14.040];          // #900-001 S1's x span: the roll XL-320's case
+TI_AXIS   = [0, 4.000];                  // #900-001 F1's axis (y, z): the roll axis
+TI_BOLT   = [23.650, 0.171, -1.250];     // #900-001 B1: the lobe's end face, out; its line's offset and z
+TI_NUT_U  = 18.300;                      // #900-001 N1's centre, out along B1
+TI_M3     = 10;                          // the M3 x 10 socket head bolts (step 3)
+assert(abs(TI_S1[1] - TI_S1[0] - c102_case_dims()[3]) < 1e-9, "#900-001's S1 is not the roll XL-320's depth");
+
+// This frame in the body's: the case's front face on S1's -X end, its output along -X, its near end (+Y)
+// on S1's floor (-Z) and its axis on F1's.
+module tool_in_ti() multmatrix([[0, 0, -1, TI_S1[0] + ROLL_SERVO], [1, 0, 0, TI_AXIS[0]], [0, -1, 0, TI_AXIS[1]], [0, 0, 0, 1]])
+  children();
+function ti_under() = TI_UNDER;
+function ti_lobes() = TI_LOBES;
 
 // --- Parts ------------------------------------------------------------------
 module printed(id) import(str("out/asm/", id, ".stl"), convexity = 10);
@@ -179,6 +200,20 @@ PARTS = ["roll_body", "roll_driver", "span_mount", "strake", "strake_pad", "pinc
 // For a gripper's assembly, which sees this file's modules and functions but not its variables.
 function tool_parts() = PARTS;
 function tool_race_parts() = RACE_PARTS;
+
+// The Tool Interface Body and its bolts, in its own frame, for ../robot_assembly.scad: each M3 x 10's head
+// on its lobe's end face, its shank in along B1, and its nut centred in N1.
+module ti_body()  color("#7d8794") printed("900-001");
+module ti_bolts() for (a = TI_LOBES) rotate(a) translate([0, TI_BOLT[1], TI_BOLT[2]]) rotate([0, 90, 0]) {
+  color("#8a8f94") translate([0, 0, TI_BOLT[0]]) screw("M3", TI_M3);
+  color("#b0b4b8") translate([0, 0, TI_NUT_U - fastener_nut_h("M3") / 2]) nut("M3");
+}
+TOOL_BODY_PARTS = ["ti_body", "ti_bolts"];
+function tool_body_parts() = TOOL_BODY_PARTS;
+module tool_body_draw(p) {
+  if (p == "ti_body")  ti_body();
+  if (p == "ti_bolts") ti_bolts();
+}
 
 // One part; `span` turns the span servo's output on from SPAN_TURN, deg, as a gripper turns its driver, and
 // `seated` stands the span bolts' heads on a gripper's base's seat.
