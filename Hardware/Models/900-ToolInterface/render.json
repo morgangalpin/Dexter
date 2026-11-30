@@ -16,14 +16,17 @@
      "scad": "900-001_ToolInterfaceBody.scad", "out": "out/revised/900-001.stl"},
     {"kind": "fits", "id": "fits-900-001", "part": "900-001 (revised)",
      "stl": "out/revised/900-001.stl", "after": ["render-900-001"],
-     "note": "The revised #900-001's print fits: the M3 bolt in the 0 deg lobe's B1 beyond its nut slot, on its top; the M3 nut in N1's side-slot trap on its outer face and its +Y flat, seated on B1; the M2 bolt in the +Y side M1 hole and the M2 nut on its trap's lower flat, which has no crush rib; the XL-320's +Y side in S1, clear of the W1 holes.",
+     "note": "The revised #900-001's print fits: the M3 bolt in the 0 deg lobe's B1 beyond its nut slot, on its top; the M3 nut in N1's side-slot trap on its outer face and its +Y flat, seated on B1; the M2 bolt in the +Y side M1 hole and the M2 nut on its trap's lower flat, which has no crush rib; the XL-320's +Y side in S1, clear of the W1 holes, and its front face off F1 beside the window, below the axis; the Roll Body's Ø33 ring in F2's bore, 45 deg below its +Y side, clear of the notches, and its block's +X side in F2's opening.",
      "probes": [
        {"label": "B1 bolt hole", "at": [21.5, 0.171, 0.25], "toward": [0.0, 0.0, -1.0], "fit": "slip"},
        {"label": "N1 nut's outer face, the nut on the trap's inner face", "at": [19.425, 0.171, -3.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
        {"label": "N1 nut's flat, seated on B1", "at": [18.3, 2.921, -1.25], "toward": [0.0, -1.0, 0.0], "fit": "slip"},
-       {"label": "M1 bolt hole", "at": [-41.0, 16.25, 4.0], "toward": [0.0, -1.0, 0.0], "fit": "slip"},
-       {"label": "M1 nut trap's lower flat, without a rib", "at": [-39.3, 15.25, 2.0], "toward": [0.0, 0.0, 1.0], "fit": "slip"},
-       {"label": "S1 servo's side", "at": [-26.0, 12.0, 10.0], "toward": [0.0, -1.0, 0.0], "fit": "press"}
+       {"label": "M1 bolt hole", "at": [-41.0, 15.161, 5.99], "toward": [0.0, -1.0, 0.0], "fit": "slip"},
+       {"label": "M1 nut trap's lower flat, without a rib", "at": [-39.3, 14.161, 3.99], "toward": [0.0, 0.0, 1.0], "fit": "slip"},
+       {"label": "S1 servo's side", "at": [-26.0, 12.0, 10.0], "toward": [0.0, -1.0, 0.0], "fit": "press"},
+       {"label": "S1 servo's front face, off F1", "at": [-38.04, 9.5, -1.5], "toward": [1.0, 0.0, 0.0], "fit": "slip"},
+       {"label": "F2 bore on the Roll Body's ring", "at": [-43.74, 11.667, -7.667], "toward": [0.0, -0.70711, 0.70711], "fit": "slip"},
+       {"label": "F2 opening on the Roll Body's block", "at": [-43.74, 12.5, 17.0], "toward": [0.0, -1.0, 0.0], "fit": "slip"}
      ]},
     {"kind": "probes", "id": "probes-900-001-a1", "part": "900-001 (revised)",
      "stl": "out/revised/900-001.stl", "after": ["render-900-001"],
@@ -37,6 +40,17 @@
        {"label": "A1 wall toward S1's face", "at": [-13.3, 7.7, -1.0], "solid": true},
        {"label": "A1 tunnel's top", "at": [-11.0, 7.7, 3.5], "solid": true},
        {"label": "A1 tunnel's foot", "at": [-11.0, 7.7, -5.5], "solid": true}
+     ]},
+    {"kind": "probes", "id": "probes-900-001-m1", "part": "900-001 (revised)",
+     "stl": "out/revised/900-001.stl", "after": ["render-900-001"],
+     "note": "M1's traps sunk to 1 mm short of F1's -X face, at the +Y side trap and the +Y lower trap, each on a flat without a rib: the skin solid, the trap open past the floor; and F1's -X face, which the Roll Body's M1 seats bear on, at x -41.74.",
+     "items": [
+       {"label": "M1 side trap's skin", "at": [-40.9, 14.161, 4.39], "solid": true},
+       {"label": "M1 side trap past its floor", "at": [-40.6, 14.161, 4.39], "solid": false},
+       {"label": "M1 lower trap's skin", "at": [-40.9, 3.315, -9.16], "solid": true},
+       {"label": "M1 lower trap past its floor", "at": [-40.6, 3.315, -9.16], "solid": false},
+       {"label": "F1's -X face under a seat, inside", "at": [-41.738, 12.56, 5.99], "solid": true},
+       {"label": "F1's -X face under a seat, outside", "at": [-41.742, 12.56, 5.99], "solid": false}
      ]},
     {"kind": "outline", "id": "outline-911-001-B1", "part": "911-001", "config": "previous",
      "scad": "911-001_RollBody.scad", "out": "out/2d/911-001-B1.svg", "layer": "B1",
@@ -54,8 +68,17 @@
        {"label": "S1 upper seat", "at": [11.5, 0.0, 14.5], "toward": [-1.0, 0.0, 0.0], "fit": "press"},
        {"label": "H1 bolt hole", "at": [1.0, -24.0, 6.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
        {"label": "H1 counterbore", "at": [1.9, -24.0, 15.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
+       {"label": "M1 bolt hole at 70 deg", "at": [5.891, 13.438, 6.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
        {"label": "F1 rim on the servo's tab end", "at": [0.0, -27.0, -1.0], "toward": [0.0, 1.0, 0.0], "fit": "press"},
        {"label": "F1 rim on the servo's side", "at": [10.5, -20.0, -1.0], "toward": [-1.0, 0.0, 0.0], "fit": "press"}
+     ]},
+    {"kind": "probes", "id": "probes-911-001-m1", "part": "911-001 (revised)",
+     "stl": "out/revised/911-001.stl", "after": ["render-911-001"],
+     "note": "The M1 seat under R1 at the 70 deg hole: material in its ring round the hole down to z 3.2, open below it, and open under R1 just beyond the seat's edge.",
+     "items": [
+       {"label": "M1 seat at 70 deg", "at": [6.541, 13.438, 3.25], "solid": true},
+       {"label": "Below the M1 seat", "at": [6.541, 13.438, 3.15], "solid": false},
+       {"label": "Under R1 beyond the seat's edge", "at": [7.391, 13.438, 3.35], "solid": false}
      ]},
     {"kind": "outline", "id": "outline-911-002-L1", "part": "911-002", "config": "previous",
      "scad": "911-002_RollDriver.scad", "out": "out/2d/911-002-L1.svg", "layer": "L1",
@@ -154,10 +177,10 @@
      "scad": "912-004_StrakePad.scad", "out": "out/revised/912-004.stl",
      "note": "#912-004 is new in CR-3A21 and has no reference; its pocket in #912-001 is checked by fits-912-001."},
     {"kind": "counts", "id": "counts-revised", "after": ["render-911-001", "render-912-002"],
-     "note": "Patterns the dist gate would pass with one feature missing: the Roll Body's seven W1 windows, read as the seven arcs of ring between them at their axis' height, and the Span Driver's 20-tooth B1 spline bore, on the section across Y mid-layer.",
+     "note": "Patterns the dist gate would pass with one feature missing: the Roll Body's seven W1 windows, read as the seven arcs of ring between them at their axis' height inside the M1 holes, and the Span Driver's 20-tooth B1 spline bore, on the section across Y mid-layer.",
      "items": [
        {"label": "911-001 7 W1 windows (revised)", "stl": "out/revised/911-001.stl",
-        "args": ["--band", "12,16", "--slice-at", "10", "--center", "0,0"], "key": "radius_peaks", "expect": 7},
+        "args": ["--band", "11.0,13.0", "--slice-at", "10", "--center", "0,0"], "key": "radius_peaks", "expect": 7},
        {"label": "912-002 20-tooth B1 (revised)", "stl": "out/revised/912-002.stl",
         "args": ["--axis", "y", "--band", "2.3,2.75", "--slice-at", "3.5", "--center", "0,0"], "key": "radius_peaks", "expect": 20}
      ]}

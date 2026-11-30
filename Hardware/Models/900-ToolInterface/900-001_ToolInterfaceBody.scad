@@ -60,7 +60,20 @@
 // socket closes the slot's mouth. M1's traps take joints.scad's crush ribs on every other flat, stopping
 // at their lead-ins, so the M2 nuts stay in while the roll stack goes on.
 // S1 takes an XL-320 (C-102), a bought part: its section is ../c102_servo.scad's outline and pads,
-// grown by FIT_PRESS. D1 and P1 take nothing the catalog sizes, so they stay as drawn.
+// grown by FIT_PRESS, its ledge's lead-in below the pads, and its length the case's 24 with FIT_SLIP at
+// F1, the case's back on S1's +X end. The slip is a relief in F1's face the case's outline wide, not the
+// pads': they stop 3 short of the front face, and the side M1 traps keep their 1 mm wall to it. F2's bore and its opening take the Roll Body's (#911-001) Ø33 ring
+// and 25-wide block at FIT_SLIP. The roll stack turns through F1's window and past S1's floor end: the
+// window opens to the lower 6703's inner ring and 2 x FIT_RUN, and the reference's R9.5 runs on 2 x
+// FIT_RUN into S1 (the horn relief), so S1's floor ends that far from the horn's rim. D1 and P1 take
+// nothing the catalog sizes, so they stay as drawn.
+//
+// M1 in the STEP has no mate in the Roll Body: its four holes stand at r 15.25 and 14.5 about the roll
+// axis, in the Ø33 ring's wall, where an M2 clearance hole leaves 0.1 and 0.85 to the ring's outside and
+// the side pair cut into W1's windows. Revised, the holes and their traps stand where #911-001's own M1
+// holes are, between its windows (911-001_RollBody.scad § THE M1 BOLTS; m2_holes()), and the traps'
+// floors are sunk to 1 mm short of F1's far face (x -40.74), so that the M2 x 16 bolts take the whole
+// nut (m2_trap_floor()).
 //
 // WIRE EXIT (revised, CR-3A21, specs/004.1 row 33). The sleeved bundle leaves S1 through T1 and the
 // bore's mouth, and a small zip tie (C-806) round it and behind A1's skin holds it to T1's +Y wall so
@@ -72,6 +85,7 @@
 
 include <../joints.scad>
 use <../c102_servo.scad>
+use <911-001_RollBody.scad>     // M1's holes (revised)
 
 /* [Configuration] */
 // Parameter set: revised (the default) or previous (reference)
@@ -157,15 +171,23 @@ module flange_2d() intersection() {
     translate([-BIG, -BIG]) square([2 * BIG, BIG + FLANGE[3]]);
 }
 
-module window_2d() translate(FLANGE[0]) { circle(r = WINDOW); translate([-WINDOW, 0]) square([2 * WINDOW, BIG]); }
+// F1's window. The roll stack turns through it: the roll servo's horn (Ø17.8, ../c102_servo.scad) and the
+// lower 6703's inner race, whose face stands 0.3 off F1's -X face. Revised opens it to ROLL_RACE_R, the
+// race's inner ring (tool_assembly.scad's ring model, B6703_RACES), and twice the running clearance.
+ROLL_RACE_R = 9.400;
+function window_r(cfg) = cfg == "revised" ? ROLL_RACE_R + 2 * fit_clearances(cfg)[2] : WINDOW;
+module window_2d(cfg) let(r = window_r(cfg)) translate(FLANGE[0]) { circle(r = r); translate([-r, 0]) square([2 * r, BIG]); }
 
 // F2's bore about the flange axis: R16.5, open above between |y| 12.5, a notch at each side out to R18
 // between faces n.(|y|, |z|) = 14.85, and one below out to R17.5 between n.(|y|, -z) = 14.66; the
-// notches' outer corners R1.
-module bayonet_2d() let(b = BAYONET, s = b[2], d = b[3]) translate(FLANGE[0])
-    offset(r = b[4], $fn = 96) offset(delta = -b[4]) union() {
-        circle(r = b[0]);
-        translate([-b[1], 0]) square([2 * b[1], BIG]);
+// notches' outer corners R1. Revised, the bore and its opening take the Roll Body's ring and block
+// (ROLL_RING) at the slip fit.
+ROLL_RING = [33.000, 12.500];   // #911-001 R1's diameter and B1's half-width, which F2's bore and opening take
+module bayonet_2d(cfg) let(b = BAYONET, s = b[2], d = b[3], c = fit_clearances(cfg)[0],
+        r = cfg == "revised" ? fit_bore(ROLL_RING[0], c) / 2 : b[0], w = cfg == "revised" ? ROLL_RING[1] + c : b[1])
+    translate(FLANGE[0]) offset(r = b[4], $fn = 96) offset(delta = -b[4]) union() {
+        circle(r = r);
+        translate([-w, 0]) square([2 * w, BIG]);
         intersection() {
             circle(r = s[0]);
             polygon([[0, -4.1], [(s[1] - 4.1 * s[3]) / s[2], -4.1], [s[1] / s[2], 0],
@@ -190,10 +212,12 @@ module ear_2d() hull() {
     translate([RING_X[1], FLANGE[3] - LAP]) square(LAP);
 }
 
-module flange() {
-    along_x(PLATE_X[0] - LAP, PLATE_X[1]) difference() { flange_2d(); window_2d(); }
+// F2 laps into F1, not F1 into F2, so that F1's -X face inside F2's bore, where the Roll Body's M1
+// seats bear, stands at PLATE_X[0].
+module flange(cfg) {
+    along_x(PLATE_X[0], PLATE_X[1]) difference() { flange_2d(); window_2d(cfg); }
     intersection() {
-        along_x(RING_X[0], RING_X[1]) difference() { flange_2d(); bayonet_2d(); }
+        along_x(RING_X[0], RING_X[1] + LAP) difference() { flange_2d(); bayonet_2d(cfg); }
         along_y() ear_2d();
     }
 }
@@ -216,18 +240,33 @@ module servo_pocket_2d(c) offset(delta = c) polygon(concat(
 function reverse(v) = [for (i = [len(v) - 1 : -1 : 0]) v[i]];
 
 // Revised, from the servo itself (../c102_servo.scad): its axis on the flange's and its near end down,
-// so its (x, y) is this section's (y, FLANGE's z - z). Its outline, and above the ledge where its
-// pads' near edges stand, the pads' width with the reference's lead-in chamfer onto them.
+// so its (x, y) is this section's (y, FLANGE's z - z). Its outline, and from its pads' near edges up, the
+// pads' width, with the reference's lead-in chamfer onto it below them: the reference's ledge stood at
+// the pads' near edges, so its chamfer ran into their corners.
 LEAD_IN = [0.428, 0.659];   // the chamfer from the ledge's outer corner up to the pads' width: in, up
-module servo_section_2d() let(w = c102_case_dims()[0] + c102_pads()[0], ledge = FLANGE[0].y - c102_pads()[1][0][1]) union() {
+module servo_section_2d() let(w = c102_case_dims()[0] + c102_pads()[0], ledge = FLANGE[0].y - c102_pads()[1][0][1] - LEAD_IN[1]) union() {
     translate([0, FLANGE[0].y]) mirror([0, 1]) c102_outline_2d();
     polygon([[w - LEAD_IN[0], ledge], [w, ledge + LEAD_IN[1]], [w, BIG], [-w, BIG], [-w, ledge + LEAD_IN[1]],
              [LEAD_IN[0] - w, ledge]]);
 }
 
-module servo_pocket(cfg) let(c = fit_clearances(cfg)[1]) along_x(CHANNEL[0][0], BACK)
-    if (cfg == "revised") offset(delta = c) servo_section_2d();
-    else servo_pocket_2d(c);
+// S1. Revised, the case's 24 depth with the slip fit at its front face, so that the Roll Body's bosses
+// (tool_assembly.scad) hold its back on S1's +X end and F1 stands clear of its front; and the window's
+// reference R9.5 run 2 x FIT_RUN on into S1, so that S1's floor ends that far from the horn's rim, which
+// turns in the plane of the case's front face. At R9.5 it leaves the channel's underside its 1 mm.
+// The slip is the front relief: the case's outline at FIT_SLIP, FIT_SLIP into F1.
+module servo_pocket(cfg) let(c = fit_clearances(cfg), rev = cfg == "revised", x = CHANNEL[0][0]) {
+    along_x(x, BACK)
+        if (rev) offset(delta = c[1]) servo_section_2d();
+        else servo_pocket_2d(c[1]);
+    if (rev) along_x(x - c[0], x + LAP) translate([0, FLANGE[0].y]) mirror([0, 1]) c102_outline_2d(c[0]);
+}
+// The side M1 traps' vertices toward S1 stand JOINT_MIN_WALL off the front relief.
+assert(min([for (h = m2_holes("revised")) if (m2_side(h)) abs(h[0].x)]) - hex_r(M2[2] + 2 * FIT_SLIP)
+       - c102_case_dims()[0] - FIT_SLIP >= JOINT_MIN_WALL, "S1's front relief leaves the side M1 traps too thin a wall");
+module horn_relief(cfg) let(d = 2 * fit_clearances(cfg)[2]) along_x(CHANNEL[0][0] - 1, CHANNEL[0][0] + d)
+    translate(FLANGE[0]) circle(r = WINDOW);
+assert(FLANGE[0].y - WINDOW - UNDER >= JOINT_MIN_WALL, "S1's horn relief leaves the channel's underside too thin");
 
 // T1: the bore slot, and its gable truncated under the rim.
 SLOT = [5.500, 7.000, 12.500, 11.898];
@@ -326,18 +365,37 @@ module rim_round() let(ws = rim_walls()) for (i = [0 : 3]) let(w = ws[i], v = ws
 M2_HOLES = [[[15.250, 4.000], 0], [[-15.250, 4.000], 0], [[6.000, -9.201], 24.150], [[-6.000, -9.201], -24.150]];
 M2       = [2.100, 2.000, 4.000, 0.500, -40.040, -37.091];   // reference Ø, M2 nominal, nut AF, lead-in, trap x
 
+// Each M1 hole's (y, z) and its trap's turn. Revised, #911-001's M1 (its THE M1 BOLTS), whose (x, y)
+// is this frame's (y, F1's axis z - z): the side traps keep a vertex toward S1, the lower traps a flat
+// facing out from the axis, as the STEP turns them.
+function m2_holes(cfg) = cfg == "revised"
+    ? [for (i = [0 : 3]) let(p = m1_holes()[i], a = m1_angles()[i])
+        [[p.x, FLANGE[0].y - p.y], abs(cos(a)) > 0.9 ? 0 : 90 - a]]
+    : M2_HOLES;
+function m2_side(h) = abs(h[0].x) > 10;
+function f1_x() = PLATE_X;   // F1's x span: the Roll Body's M1 seats bear on its -X face
+
+// Each trap's floor, the face its nut bears on: the STEP's; revised, sunk to JOINT_MIN_WALL short of F1's
+// far face, so that an M2 x 16 from the Roll Body's ring takes the whole nut (specs/004.1 row 32b).
+function m2_trap_floor(cfg) = cfg == "revised" ? PLATE_X[0] + JOINT_MIN_WALL : M2[4];
+
+// The four M2 nuts, each on its trap's floor, notched where the trap's crush ribs bed in: for
+// tool_assembly.scad, which draws them with the Roll Body's M1 bolts.
+module m2_nuts(cfg = "revised") for (h = m2_holes(cfg))
+    translate([m2_trap_floor(cfg), 0, 0]) rotate([90, 0, 90]) translate(h[0]) rotate(h[1]) nut("M2", ribbed = true);
+
 function hex_r(af) = af / sqrt(3);
 
 module hex_2d(af, a) rotate(a) circle(r = hex_r(af), $fn = 6);
 
 module m2_traps(cfg) let(c = fit_clearances(cfg)[0], rev = cfg == "revised",
-        d = rev ? fit_bore(M2[1], c) : M2[0], af = rev ? M2[2] + 2 * c : M2[2]) for (h = M2_HOLES)
-        let(side = abs(h[0].x) > 10) {
-    along_x(RING_X[1] - 1, M2[4] + LAP) translate(h[0]) circle(d = d, $fn = 96);
+        d = rev ? fit_bore(M2[1], c) : M2[0], af = rev ? M2[2] + 2 * c : M2[2]) for (h = m2_holes(cfg))
+        let(side = m2_side(h)) {
+    along_x(RING_X[1] - 1, m2_trap_floor(cfg) + LAP) translate(h[0]) circle(d = d, $fn = 96);
     // The side traps run on into the channel's walls, and their lead-ins skip the two edges that
     // run into them; the lower traps' lead-ins stop at the channel's underside.
     // revised: joints.scad's crush ribs on every other flat, which the lead-in below runs past
-    along_x(M2[4], side ? M2[5] : PLATE_X[1]) translate(h[0]) rotate(h[1]) difference() {
+    along_x(m2_trap_floor(cfg), side ? M2[5] : PLATE_X[1]) translate(h[0]) rotate(h[1]) difference() {
         hex_2d(af, 0);
         if (rev) joint_ribs_2d("M2");
     }
@@ -396,9 +454,10 @@ module tool_interface_body(cfg = config) difference() {
         hub();
         channel();
         tongue();
-        flange();
+        flange(cfg);
     }
     servo_pocket(cfg);
+    if (cfg == "revised") horn_relief(cfg);
     bore_slot();
     bore();
     wall_holes();

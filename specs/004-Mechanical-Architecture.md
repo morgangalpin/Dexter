@@ -324,7 +324,7 @@ spigot is what orients the differential in the arm; the transform and everything
 
 **Body A is inside the forearm skin, inside no wrist cover body, and a mating feature outranks a cover
 extent.** The skin holds it with 6.5335 mm to spare on its tightest face. The three wrist boxes all end at
-or below z = 18.000 while this axis runs at z = 36.000, and the skin begins on that same plane, so over the
+or below z = 18.000 while this axis runs at z = 35.5335, and the skin begins on that same plane, so over the
 wrist the two read as the halves of one shell split there. The spigot places the part, and what the wrist
 boxes measure on their own is either a revision the printed differential does not match — as the Main
 Pivot's and the Arm Body's already are — or a cover the measured set is missing.
@@ -360,11 +360,14 @@ and a shell mirror-symmetric about z = 11.000 over z ∈ [2, 20].
 Arm Hub presents at the near end. The hub's measures 386.068 mm² in section over a 12.700 × 15.304 mm bore
 of 131.7158 mm²; Body A's measures 386.245 mm² over the same bore, 131.7156 mm², the two bores agreeing to
 two parts in a million. That bore is the belt passage both ends of an L3 span carry, and the six conductors
-REQ-IF-4 routes to the gripper take the through-bore in the table above instead. The tube runs along world
-y at (x = 0, z = 36.000) and Body A's spigot axis lands on (x = 0, z = 35.5335) — coaxial to 0.4665 mm,
-the residual between the differential's own stack and the kinematic frame
-([C-505](007.1-Parts-Catalog.md#c-505--braided-carbon-fibre-square-tube-075)). **The reading that this arm
-is the tool mount is withdrawn**, and with it the claim that no link lands on Body A.
+REQ-IF-4 routes to the gripper take the through-bore in the table above instead. Body A's spigot axis lands
+on (x = 0, z = 35.5335) along world y. The CAD stands the hub's plug 0.4665 mm higher, at z = 36.000, which
+is the residual between the differential's own stack and the kinematic frame. A straight tube cannot fit both
+ends, so the revised hub lowers its plug, its counterbore and its clamp by that much onto Body A's axis, and
+[C-505](007.1-Parts-Catalog.md#c-505--braided-carbon-fibre-square-tube-075) runs coaxial with both spigots at
+z = 35.5335. Body A and the differential do not move, so neither the belts nor the J4–J5 crossing does
+(user review, 2026-11-23; `420-001_EndArmHub.scad` § THE L3 AXIS). **The reading that this arm is the tool
+mount is withdrawn**, and with it the claim that no link lands on Body A.
 
 ### End Arm Hub (J3–J4 region)
 

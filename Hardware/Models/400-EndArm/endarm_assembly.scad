@@ -153,10 +153,12 @@ ROD_NUT_Z   = CAP_Z + nut_trap_depth("M3");   // each rod's nut's face on its tr
 assert(ROD[2] + ROD[3] <= ROD_TOP + 1e-9 && ROD[2] + ROD[3] >= ROD_TOP - fastener_nut_h("M3", thin = true) / 2,
        "the rod's top does not stand in its thin jam nut");
 
-L3_TUBE     = [22.000, 20.070, 28.500, -25.000, 40.000];   // C-505: OD, ID, butt x, axis z, stub length
+L3_TUBE     = [22.000, 20.070, 28.500, l3_axis_z(), 40.000];   // C-505: OD, ID, butt x, axis z (420-001 § THE L3 AXIS), stub length
 // C-504's elbow end stops 1.0 short of the halves' blind end (x -37.5): its datum is the Arm Body's
 // socket floor (specs/004.1 row 9), and this end slides in the channel under the collar.
-L2_TUBE     = [28.750, 26.213, -38.500, 29.000, 40.000];   // C-504: OD, ID, end x, axis z, stub length
+// Its axis is the halves' C1, cut about the Arm Body's socket's axis (410-001 § L2 AXIS).
+L2_AXIS_Z   = AI_Z[0] + tube_axis_z();
+L2_TUBE     = [28.750, 26.213, -38.500, L2_AXIS_Z, 40.000];   // C-504: OD, ID, end x, axis z, stub length
 
 // --- Frames -----------------------------------------------------------------------------------
 module flip() rotate([180, 0, 0]) children();
@@ -171,7 +173,7 @@ module ext_inner_frame() translate([0, 0, EXT_INNER_Z]) flip() children();
 module ext_outer_frame() translate([0, 0, EXT_OUTER_Z]) flip() children();
 // The L2 collar's frame (410-008's): its z = 0 on the halves' groove's inner face, its +Z out along
 // -X, its +Y (the ears) up toward half B.
-module collar_frame() multmatrix([[0, 0, -1, groove_y()[1]], [-1, 0, 0, 0], [0, 1, 0, AI_Z[0] + seat_z()], [0, 0, 0, 1]])
+module collar_frame() multmatrix([[0, 0, -1, groove_y()[1]], [-1, 0, 0, 0], [0, 1, 0, L2_AXIS_Z], [0, 0, 0, 1]])
     children();
 
 // --- Parts ------------------------------------------------------------------------------------
@@ -385,6 +387,13 @@ module draw(p) {
 
 // For ../robot_assembly.scad, which sees this file's modules and functions but not its variables.
 function endarm_parts() = PARTS;
+function endarm_l2_axis_z() = L2_AXIS_Z;   // the L2 tube's axis, z, for ../robot_assembly.scad's check
+// The parts that turn with J3, for ../robot_assembly.scad's pose: the hub and its cap, the New Belt Pulley and
+// the code disk on it, the rods and the L3 clamp's hardware, and the bearings whose outer races the hub and
+// cap seat. The Axis Intersection Halves and what they hold stay with L2; the pulley stacks are round about J3.
+function endarm_l3_parts() = ["hub", "cap", "belt_pulley", "code_disk", "rods", "rod_nuts", "l3_clamp_fasteners",
+                              "cap_bolts", "l3_tube", "b6703_hub", "b6703_lower_a", "b6703_lower_b", "b6703_upper",
+                              "mr128_cap"];
 // The belts' pulleys on J3, for ../robot_assembly.scad's belts, each [teeth, its band's centre z here]: the New
 // Belt Pulley's two bands, J3's; the External Inner and Outer Pulleys', stage 1's; and the Internal Outer
 // and Inner Pulleys' (420-001's l3_belt_lanes()), stage 2's. A part turned end for end runs its own z down.

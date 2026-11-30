@@ -69,7 +69,7 @@ CABLE_TURN   = 45 + 90 * round((H2_TURN - 45) / 90);      // the channel nearest
 // --- Frames -----------------------------------------------------------------
 // Each cap's own frame carried onto the pivot: the top face on the pivot's face, the cap beyond it.
 module j1_cap_frame() translate([0, 0, -CAP_TOP]) rotate(BASE_TURN) children();
-module j2_cap_frame() translate([J2_END_X + CAP_TOP, 0, J2_Z]) rotate([CABLE_TURN, 0, 0]) rotate([0, -90, 0]) children();
+module j2_cap_frame() multmatrix(pivot_j2_cap_m()) children();
 module disk_frame()   translate([X_FACE + HUB_HEIGHT, 0, J2_Z]) rotate([0, -90, 0]) rotate(ph_disk()[0]) children();
 
 echo(cable_turn = CABLE_TURN, h2_turn = round(H2_TURN * 10) / 10);
@@ -167,6 +167,11 @@ module draw(p) {
 function pivot_parts() = PARTS;
 function pivot_j2_z() = J2_Z;   // the J2 axis above the pivot's base face
 function pivot_j2_end_x() = J2_END_X;   // the J2 drum's end face, which the J2 cap's top face meets
+// The J2 cap's own frame in this one (j2_cap_frame()): its top face on the J2 end face, turned CABLE_TURN about
+// J2, its own z out along -x. The parts that bolt to the cap are carried by it.
+function pivot_j2_cap_m() = let(c = cos(CABLE_TURN), s = sin(CABLE_TURN))
+  [[1, 0, 0, J2_END_X + CAP_TOP], [0, c, -s, 0], [0, s, c, J2_Z], [0, 0, 0, 1]] *
+  [[0, 0, -1, 0], [0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1]];
 module pivot_draw(p) draw(p);
 
 for (p = PARTS) if (part == "all" || part == p) draw(p);

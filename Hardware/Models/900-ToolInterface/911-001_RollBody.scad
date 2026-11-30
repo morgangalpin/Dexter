@@ -36,14 +36,26 @@
 //     H1  bolt holes ×3        Ø2.0 at (0, -24) and (±6, -24), through; counterbored Ø4.0 from
 //                              z 13.5
 //
+// THE M1 BOLTS, revised only (specs/004.1 row 32b). Four M2 bolts hold the ring to #900-001's flange plate
+// F1, through holes along the roll axis in R1's wall into the nuts in F1's M1 traps (008.11 step 23). The
+// reference has no holes there, and #900-001's STEP stands them at r 15.25 and 14.5, where they cut W1's
+// windows and leave 0.1 of R1 outside them. Revised, all four stand on one circle, M1, between the
+// windows: the lower pair (toward +Y) midway between W1's, at 70 and 110 deg; the side pair 2 deg short of
+// midway, at 352 and 188 deg, so that #900-001's side traps keep their 1 mm to the servo's front relief.
+// Every wall round them is 1 or more (m1_walls()). #900-001 takes the holes' places from m1_holes().
+// R1's foot stands 0.3 off F1, so each hole has a seat under it, 0.3 deep (M1_SEAT), that bears on F1;
+// each is the hole's diameter and JOINT_MIN_WALL round it, Ø4.3. The heads sit on R1's top face with no
+// washer (row 32b).
+//
 // FITS (revised). S1 takes the 6703s (C-404, 17 x 23 x 4), pressed: fit_bore(23, FIT_PRESS) = Ø23.1.
 // H1 takes the M2 x 20 bolts of specs/008.11 step 22, through the servo's tab into their nuts (an M2 x 12
 // ends short of the tab), and its counterbores their heads (Ø3.8): fit_bore(2, FIT_SLIP) = Ø2.3 and
 // fit_bore(3.8, FIT_SLIP) = Ø4.1. F1 takes the roll XL-320's tab end, a bought part: its inside is
-// ../c102_servo.scad's outline grown by FIT_PRESS, and H1 and P1 stand under its tab holes. W1, E1 and
-// P1's diameter keep the reference's sizes.
+// ../c102_servo.scad's outline grown by FIT_PRESS, and H1 and P1 stand under its tab holes. B1's edge
+// below R1, and F1's with it, stands FIT_SLIP off #900-001's top face, which the reference's lay on line
+// to line. W1, E1 and P1's diameter keep the reference's sizes.
 
-include <../print_fit.scad>
+include <../joints.scad>        // print_fit.scad's fits, and JOINT_MIN_WALL
 use <../c102_servo.scad>
 use <../100-Base/window_round.scad>
 
@@ -65,7 +77,9 @@ SHOULDER  = 20.000;                    // S2
 WINDOW    = [2.000, 10.000, 1.000];    // W1: radius, axis height, edge round
 WINDOW_AT = [10, 50, 90, 130, 170, 210, 330];
 
-BLOCK     = [12.500, -23.743, -16.000];      // B1: half-width, where its chamfers start, its edge below R1
+// B1: half-width, where its chamfers start, its edge below R1. Revised stands that edge, and F1's with
+// it, the slip fit off #900-001's top face (z 20, 16 above the roll axis), which it lay on line to line.
+BLOCK     = [12.500, -23.743, config == "revised" ? -16.000 - FIT_SLIP : -16.000];
 BLOCK_CNR = [[6.917, -25.004], 4.000];       // B1's end corners, mirrored in x
 SLOT      = [6.965, 2.880, -17.250];         // E1: semi-axes across (x) and along (y), centre y
 SLOT_R    = 1.500;                           // E1's edge rounds
@@ -74,6 +88,8 @@ EDGE_R    = 1.500;                           // B1's edge rounds onto E1 below t
 RIM       = [2.000, -2.000];                 // F1: wall, bottom z
 BOSS      = [5.000, -0.500];                 // P1: diameter, bottom z
 HOLES     = [[0, -24], [-6, -24], [6, -24]]; // H1
+M1        = [14.300, [352, 188, 70, 110]];   // revised: M1's circle radius and its holes' angles (THE M1 BOLTS)
+M1_SEAT   = 0.300;                           // revised: the seats' depth under R1, its foot's gap to #900-001's F1
 BOLT_D    = 2.000;                           // M2
 HEAD_D    = 3.800;                           // M2 socket head
 CBORE     = [4.000, 13.500];                 // H1's counterbore: the reference's diameter, floor z
@@ -105,6 +121,28 @@ module rim_2d(cfg) difference() {
 
 // H1 and P1 stand under the servo's tab holes.
 function holes(cfg) = cfg == "revised" ? c102_tab_holes() : HOLES;
+
+// M1, in this frame's (x, y): the Tool Interface Body takes its traps' places from here.
+function m1_holes() = [for (a = M1[1]) M1[0] * [cos(a), sin(a)]];
+function m1_angles() = M1[1];
+function m1_ring_z() = [RING.y, RING.z];   // the ring's faces the bolts pass between: the F1 side, the head side
+function m1_hole_d() = fit_bore(BOLT_D, FIT_SLIP);
+function m1_seat() = [m1_hole_d() + 2 * JOINT_MIN_WALL, M1_SEAT];   // each seat's diameter and depth under R1
+assert(M1[0] + m1_seat()[0] / 2 < RING.x, "an M1 seat stands out of R1's outside");
+
+// The seats under R1's foot, which bear on #900-001's F1 (tool_assembly.scad places them on it).
+module m1_seats() for (h = m1_holes()) translate([h.x, h.y, RING.y - M1_SEAT])
+    cylinder(d = m1_seat()[0], h = M1_SEAT + LAP, $fn = 72);
+
+// Each M1 hole's walls: to R1's outside, to S1's bore, and to the nearest W1 window's bore (the lines'
+// distance, r sin of the angle between them; W1's R1 edge rounds lie within 1 of R1's faces, outside it).
+module m1_walls() let(h = m1_hole_d() / 2, r = M1[0], seat = fit_bore(SEAT.x, FIT_PRESS) / 2) {
+    assert(RING.x - r - h >= JOINT_MIN_WALL - 1e-9, "M1 leaves R1's outside under 1");
+    assert(r - h - seat >= JOINT_MIN_WALL, "M1 leaves S1's bore under 1");
+    assert(r + h <= RING.x - WINDOW.z, "M1 reaches into W1's outer edge round");
+    for (a = M1[1]) let(d = min([for (w = WINDOW_AT) let(t = abs((a - w + 540) % 360 - 180)) t < 90 ? r * sin(t) : r]))
+        assert(d - WINDOW.x - h >= JOINT_MIN_WALL, str("M1 at ", a, " deg is under 1 from a W1 window"));
+}
 
 // --- solids -----------------------------------------------------------------------------------------
 
@@ -193,14 +231,18 @@ module corner_domes() let(psi = corner_psi(), c = slot_ball(psi), p = slot_pt(ps
         translate([c.x, c.y, r]) sphere(r = r, $fn = 72);
     }
 
-module bolt_holes(cfg) let(c = fit_clearances(cfg)) for (h = holes(cfg)) translate([h.x, h.y, 0]) {
-    translate([0, 0, RIM.y - 1]) cylinder(d = fit_bore(BOLT_D, c[0]), h = RING.z - RIM.y + 2, $fn = 48);
-    translate([0, 0, CBORE.y]) cylinder(d = cfg == "previous" ? CBORE.x : fit_bore(HEAD_D, c[0]), h = RING.z - CBORE.y + 1, $fn = 72);
+module bolt_holes(cfg) let(c = fit_clearances(cfg)) {
+    for (h = holes(cfg)) translate([h.x, h.y, 0]) {
+        translate([0, 0, RIM.y - 1]) cylinder(d = fit_bore(BOLT_D, c[0]), h = RING.z - RIM.y + 2, $fn = 48);
+        translate([0, 0, CBORE.y]) cylinder(d = cfg == "previous" ? CBORE.x : fit_bore(HEAD_D, c[0]), h = RING.z - CBORE.y + 1, $fn = 72);
+    }
+    if (cfg == "revised") { m1_walls(); for (h = m1_holes()) translate([h.x, h.y, RING.y - 1])
+        cylinder(d = m1_hole_d(), h = RING.z - RING.y + 2, $fn = 48); }
 }
 
 module roll_body(cfg = config) union() {
     difference() {
-        union() { ring_body(); block_body(cfg); }
+        union() { ring_body(); block_body(cfg); if (cfg == "revised") m1_seats(); }
         bore(cfg);
         windows();
         slot();

@@ -379,6 +379,8 @@ function diff_belts() = let(e = end_pulley_belt_z()) [
 // 24), stand on diff_tool_keys().
 module diff_tool_seat() j4() in_split() up(SPLIT_BASE_Z) yrot(180) children();
 function diff_tool_keys() = [for (a = STRAKE_ANG) (540 - a) % 360];
+// The strakes' outer faces, from the seat's axis, which the body's pinch bolts bear on.
+function diff_strake_face_r() = strake_face_r();
 
 // ---------------------------------------------------------------------------
 // Frames. Each turns a part's own coordinates into this one, so every

@@ -194,6 +194,9 @@ STRAKE_TOP = 8.000;
 function strake_rc()  = STRAKE_RC;
 function strake_ang() = STRAKE_ANG;
 function strake_top() = STRAKE_TOP;
+// A strake's outer face, from the axis, as diff_assembly.scad seats it (centred on STRAKE_RC): what the
+// Tool Interface Body's pinch bolts bear on (../900-ToolInterface/tool_assembly.scad's ti_bolts).
+function strake_face_r() = STRAKE_RC + STRIP[1] / 2;
 
 // STRAKE PINCH ("revised", 004.1 row 24). The strakes key the Tool Interface
 // Body (#900-001), so they carry J5's torque and the tool's pull, and nothing

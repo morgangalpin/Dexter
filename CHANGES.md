@@ -2164,6 +2164,32 @@ anything version 3 does not independently specify
   [C-703](specs/007.1-Parts-Catalog.md#7-electronics-and-wiring) now says where the board's gerbers are
   and how to order it, and 005 and 007 point to it.
 
+  **The whole robot's clash check on review** (user review, 2026-11-21): the robot is now checked whole,
+  in two poses, by `Hardware/Models/robot-clash.rs` (new), which builds its manifest from the groups'
+  own and reports the joins between groups and the parts a pose turns past each other; its header owns
+  how. `robot_assembly.scad` gains the poses (THE POSE): `straight`, and `curled`, J2 to J4 at half
+  their travel. J2's drive is now carried on the Main Pivot's cap, J2's motor is the Arm Body's with its
+  coupler, and the L2 tube is drawn with the Arm Body's section from its socket's floor. Rather than
+  take exceptions, the findings were fixed in the parts: the Main Pivot's countersinks sit square to
+  their cones and its strakes and the Flex Spline Attach's notches are relieved (DC-16's interferences
+  close); the Axis Intersection Half's L2 socket drops onto the tube's axis; the External Gear's
+  revised band carries J3's C-303 belts; the Tool Interface Body's fits, servo pocket and pinch bolts
+  are redrawn, and its M1 traps keep a 1 mm wall to S1; and the PCB Bracket's opening follows the L2
+  tube's corners (`800-006_PCBBracket.scad`, REVISED). Body A's spigot sat 0.4665 mm below the L3
+  tube's axis. The revised End Arm Hub now lowers its plug, counterbore and clamp by that much onto
+  Body A's axis, so the tube runs on both spigots and nothing in the differential moves
+  ([004](specs/004-Mechanical-Architecture.md#differential-interface); `420-001_EndArmHub.scad` § THE
+  L3 AXIS). The Cap's lower bracket K2 is left 1.38 thick and its edges are rounded 1.0. The Roll Body
+  now has the four M1 bolt holes its STEP mate assumed. They stand on one circle between its side-wall
+  windows, and the Tool Interface Body's M1 holes and nut traps move to match (`911-001_RollBody.scad`
+  § THE M1 BOLTS; [004.1](specs/004.1-Joints.md) row 32b). Four 0.3 mm seats under the ring bear on the
+  body's flange plate, and the traps are sunk to 1 mm short of the plate's far face, so that step 23's
+  M2 × 16 socket head bolts take the whole nut. The step now fits no washers, which would leave the heads
+  too close under the Span Mount ([008.11](specs/008-Assembly.md#00811-tool-interface--gripper) step 23).
+  The tool assembly draws the bolts and their nuts. [007.1](specs/007.1-Parts-Catalog.md) C-504 now gives
+  the Arm Body's L2 socket floor as the model has it, 37.516 mm from J2 (11.017 deep), so the L2 chain is
+  339.016 mm.
+
   **Smaller changes** (2026-11-14 to 2026-11-20): `Hardware/Models/README.md` states where a view puts
   bearings and fasteners, in the group of the parts they touch and never in a group of their own, and
   the base view's bearings join the groups that carry them. The group assemblies, and the parts the

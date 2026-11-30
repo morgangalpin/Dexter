@@ -150,17 +150,20 @@ module bolt_hole(size, l, head = "socket", cbore_depth = 0, teardrop = false) {
         joint_prism(-cbore_depth, JOINT_EPS) joint_hole_2d(fastener_cbore_d(size, head), teardrop);
 }
 
-// A countersunk head's seat, from the face at z = 0: the head's top `sink` under the face, its rim and
-// 90 deg cone grown `fit` radially (so the cone's faces stand fit x cos 45 off the head's), the cone run
-// on down to the clearance hole's radius. csk_hole() adds the clearance hole, l deep. screw(..., "csk")
-// drawn at z = -sink sits in it. csk_seat_r() is the seat's radius `depth` below the face, for a part's
-// wall checks; csk_seat_depth() is where its cone meets the clearance hole.
+// A countersunk head's seat, from the face at z = 0: the head's top `sink` under the face, and the head
+// grown `fit` square to every face: its rim `fit` radially, its 90 deg cone `fit` along the cone's
+// normal, which is fit x sqrt 2 radially, so the seat's cone starts csk_seat_top() under the face,
+// fit x (sqrt 2 - 1) below the rim's foot, and runs on down to the clearance hole's radius. csk_hole()
+// adds the clearance hole, l deep. screw(..., "csk") drawn at z = -sink sits in it. csk_seat_r() is
+// the seat's radius `depth` below the face, for a part's wall checks; csk_seat_depth() is where its
+// cone meets the clearance hole.
+function csk_seat_top(size, fit = FIT_SLIP, sink = 0) = sink + fastener_csk_rim(size) + fit * (sqrt(2) - 1);
 function csk_seat_r(size, fit = FIT_SLIP, sink = 0, depth = 0) =
-    let(r = fastener_csk(size)[0] / 2 + fit, top = sink + fastener_csk_rim(size))
+    let(r = fastener_csk(size)[0] / 2 + fit, top = csk_seat_top(size, fit, sink))
     depth <= top ? r : max(r - (depth - top), fastener_clear_d(size) / 2);
 function csk_seat_depth(size, fit = FIT_SLIP, sink = 0) =
-    sink + fastener_csk_rim(size) + fastener_csk(size)[0] / 2 + fit - fastener_clear_d(size) / 2;
-module csk_seat(size, fit = FIT_SLIP, sink = 0) let(r = csk_seat_r(size, fit), top = sink + fastener_csk_rim(size), tip = csk_seat_depth(size, fit, sink)) {
+    csk_seat_top(size, fit, sink) + fastener_csk(size)[0] / 2 + fit - fastener_clear_d(size) / 2;
+module csk_seat(size, fit = FIT_SLIP, sink = 0) let(r = csk_seat_r(size, fit), top = csk_seat_top(size, fit, sink), tip = csk_seat_depth(size, fit, sink)) {
     joint_prism(-top, JOINT_EPS) circle(r = r);
     translate([0, 0, -tip]) cylinder(h = tip - top + JOINT_LAP, r1 = fastener_clear_d(size) / 2, r2 = r);
 }

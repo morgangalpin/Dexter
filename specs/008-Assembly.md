@@ -798,7 +798,12 @@ Parts: [007.11](007-Bill-of-Materials.md#00711-tool-interface--gripper).
 21. Gently push the Roll Driver into the motor, rocking the Span Mount to confirm engagement.
 22. Drive 2 M2 × 20 mm bolts through the Roll Body's end holes and the roll motor's tab into M2 nuts
     (leave the center empty). An M2 × 12 mm ends short of the tab.
-23. Thread 4 M2 × 16 mm bolts through the remaining holes with M2 washers.
+23. Press an M2 nut into each of the Tool Interface Body's four M1 traps in its flange plate, past the
+    trap's crush ribs: the side pair in through the plate's flat sides, the lower pair from behind the
+    plate. Then drive 4 M2 × 16 mm socket head bolts ([C-602](007.1-Parts-Catalog.md#6-fasteners)) down
+    through the four holes in the Roll Body's ring, between its windows, into the nuts, until the ring's
+    four seats bear on the plate. No washers: the Span Mount turns over the heads
+    ([004.1](004.1-Joints.md) row 32b).
 24. On the Span Motor (#1), remove the center screw and its plastic driver.
 25. Align the motor driver with the Span Mount hole and push into the 2 nubs at the Span Mount base.
 26. Fasten for now with 2 M2 × 12 mm bolts (right of the Span Mount), M2 washers, and M2 nuts. Step 46, or the

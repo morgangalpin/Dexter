@@ -154,9 +154,10 @@
      "scad": "800-006_PCBBracket.scad", "out": "out/revised/800-006.stl"},
     {"kind": "fits", "id": "fits-800-006", "part": "800-006 (revised)",
      "stl": "out/revised/800-006.stl", "after": ["render-800-006"],
-     "note": "The revised #800-006's opening W1 on the 28.75 L2 tube (C-504) at the slip clearance, on its three faces. The H1 pilots and the pinch are probed separately.",
+     "note": "The revised #800-006's opening W1 on the 28.75 L2 tube (C-504) at the slip clearance, on its three faces and round the tube's R1 corner (tube_collar.scad's C504). The H1 pilots and the pinch are probed separately.",
      "probes": [
        {"label": "W1 -X face", "at": [-14.375, 0.0, 4.0], "toward": [1.0, 0.0, 0.0], "fit": "slip"},
+       {"label": "W1 -X -Y corner, on the tube's R1", "at": [-14.082, -14.082, 4.0], "toward": [0.7071, 0.7071, 0.0], "fit": "slip"},
        {"label": "W1 +Y arm", "at": [0.0, 14.375, 4.0], "toward": [0.0, -1.0, 0.0], "fit": "slip"},
        {"label": "W1 -Y arm", "at": [-5.0, -14.375, 4.0], "toward": [0.0, 1.0, 0.0], "fit": "slip"}
      ]},

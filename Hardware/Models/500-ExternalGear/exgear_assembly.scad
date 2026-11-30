@@ -634,6 +634,7 @@ module exgear_on_arm_collar() multmatrix(exgear_on_arm_collar_matrix()) children
 // The belts' drives, for ../robot_assembly.scad's belts, each [axis (x, y), pitch radius, band's centre z]:
 // the gear's two bands, lower first, and the motors' pulleys, the +y motor's first.
 function exgear_gear_belts()  = [for (b = BELT_BANDS) [[0, 0], BELT_PITCH_R, (b[0] + b[1]) / 2]];
+function exgear_gear_bands()  = BELT_BANDS;   // the same two bands' [bottom, top] z, for the belts' check
 function exgear_motor_belts() = [for (i = [0, 1]) [[DIFF_AXES[i].x, DIFF_AXES[i].y], gt2_pitch_r(PULLEY_TEETH), DIFF_LANES[i]]];
 
 module assembly() {

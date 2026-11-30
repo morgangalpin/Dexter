@@ -32,10 +32,6 @@
   "engaged": [["disk_screws", "disk_nuts"], ["j1_cap_screws", "j1_cap_nuts"], ["j2_cap_screws", "j2_cap_nuts"], ["j1_pinch_screws", "j1_pinch_nuts"],
               ["j1_band_screws", "j1_band_nuts"], ["j2_band_screws", "j2_band_nuts"]],
   "exceptions": [
-    {"pair": ["bearing_j1_inner", "j1_strakes"], "at": [0, 0, -7], "radius": 30,
-     "reason": "DC-16 (open): the strakes lie on the motor's flats (r 21.15), 0.15 outside the cap notches' and S1's floors, so their outer corners stand 0.14 into the 6810's Ø50 bore; the reference stack has the same; drawn as built until the strakes' edges are chamfered or the item closes otherwise"},
-    {"pair": ["bearing_j2_inner", "j2_strakes"], "at": [58.5, 0, 37.5], "radius": 30,
-     "reason": "DC-16 (open), as bearing_j1_inner x j1_strakes, on J2's 6810"},
     {"pair": ["pivot", "code_disk"], "at": [35.5, 0, 11], "radius": 16,
      "reason": "the hub's top is a seat on the Main Pivot's +X face, line to line; at the body's bottom the face's R2 edge round (B4) falls away from it, so the gap opens from nothing through the slip clearance across the round"}
   ]

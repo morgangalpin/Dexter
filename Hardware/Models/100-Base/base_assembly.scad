@@ -384,6 +384,14 @@ module draw(p) {
 function base_parts() = PARTS;
 function base_long_top() = LONG_TOP_Z;   // the Long's top face, where the Main Pivot's base stands
 function base_pivot_turn() = PIVOT_TURN;   // the Main Pivot about J1, from its own frame
+// The parts that turn with J1, for ../robot_assembly.scad's pose: the Main Pivot and its skirt, J1's drive
+// from the End Cap to the flexspline's hub, the strakes, band and hardware that hold it, and J1's reader on
+// the pivot. The rest stand on the mount; the 6810s are round about J1 and are left with it.
+function base_j1_parts() = ["pivot", "skirt", "end_cap", "motor", "coupler", "grub_screw", "coupler_nut", "attach",
+                            "hub_screws", "fs_cap", "flexspline", "wave_gen", "j1_strakes", "j1_cap_screws",
+                            "j1_cap_nuts", "j1_pinch_screws", "j1_pinch_nuts", "band", "band_screws", "band_nuts",
+                            "shroud_body", "shroud_plate", "shroud_screws", "shroud_nuts", "shroud_body_screws",
+                            "shroud_body_nuts"];
 module base_draw(p) draw(p);
 
 module assembly() {

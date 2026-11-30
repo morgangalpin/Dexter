@@ -33,7 +33,10 @@
        {"label": "B3 open at the running clearance off the inner race", "at": [20.0, 27.65, 0.0], "solid": false},
        {"label": "B3 wall within 0.3 of it", "at": [20.0, 27.95, 0.0], "solid": true},
        {"label": "socket wall just outside Ø65 above the bearing, between two slots (22.5 deg)", "at": [34.0, 30.053, 12.449], "solid": true},
-       {"label": "socket open just inside Ø65", "at": [34.0, 29.998, 12.426], "solid": false}
+       {"label": "socket open just inside Ø65", "at": [34.0, 29.998, 12.426], "solid": false},
+       {"label": "THE J3 BELTS: open past the lower belt's edge, where the reference's F1 stood", "at": [2.1, 0.0, 32.1], "solid": false},
+       {"label": "THE J3 BELTS: open past the upper belt's edge, where the reference's F1 stood", "at": [5.15, 0.0, 32.1], "solid": false},
+       {"label": "THE J3 BELTS: F1's ridge, the New Belt Pulley's middle flange", "at": [3.742, 0.0, 33.4], "solid": true}
      ]},
     {"kind": "counts", "id": "counts-510-001", "after": ["render-510-001"],
      "note": "The revised #510-001's teeth, counted on the section through each band: the dist gate would pass a ring a tooth short.",

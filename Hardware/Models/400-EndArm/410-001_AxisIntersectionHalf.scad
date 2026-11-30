@@ -136,6 +136,15 @@
 //                                   review; 008.7)
 //
 // Every wall these leave is asserted at JOINT_MIN_WALL or more.
+//
+// L2 AXIS, revised only. The L2 tube runs straight from the Arm Body's socket
+// to C1, so C1 must be coaxial with that socket, whose centre stands L2_DROP
+// below this face's height where J3's belts and the L3 tube put the hub
+// (../robot_assembly.scad asserts the two coaxial). The reference split the
+// channel on the seated face; revised, C1, K1 and K2 are cut about the tube's
+// axis instead, L2_DROP toward half A's outer face, so half A's channel floor
+// is that much deeper and half B's that much shallower. The seated face, the
+// bolts and the strakes stay where they are.
 
 include <../joints.scad>
 use <../200-ArmBody/tube_collar.scad>
@@ -189,6 +198,7 @@ SHIM_ROOM     = 0.300;                // B2: half A's R2 floor this much deeper
 MOUTH_T       = 3.000;                // K1: deep from the end face
 GROOVE        = [17.500, 2.150, 3.000];   // K2: the collar flange's half-width, corner R, thickness
 BELT_GAP      = 1.000;                // P2: the J3 belts' backs to the posts' inner faces
+L2_DROP       = 0.250;                // C1, K1, K2: the L2 tube's axis below the seated face (L2 AXIS)
 
 FITS = fit_clearances(config);
 function revised()  = config == "revised";
@@ -216,10 +226,15 @@ function pocket_floor_z() = POCKET[1];   // the shim's seat in half A is this le
 function pocket_d_revised() = fit_bore(j3_bearing("revised")[1], FIT_PRESS);   // R2 as revised draws it, whatever `config` a user of this file sees
 function block_strakes() = [SLOT[0], SLOT_A_REV, STRAKE, STRAKE_L, SLOT_FLOOR];
 function end_y()      = END_Y;
-function seat_z()     = TOP;            // the seated face, the L2 tube's axis
-// C2's end face, for SpanGauge_L2's far end: its half-width, and its depth below the seated face at
-// that full width (its chamfers start below).
-function end_face()   = [END[0], TOP - 2 * END[1]];
+function seat_z()     = TOP;            // the seated face
+// The L2 tube's axis (L2 AXIS): in half A's frame, and in this half's own frame, half B's being turned
+// end for end so that it stands as far above its seated face.
+function l2_drop()     = config == "revised" ? L2_DROP : 0;
+function tube_axis_z() = TOP - l2_drop();
+function own_axis_z()  = half() == "B" ? TOP + l2_drop() : tube_axis_z();
+// C2's end face, for SpanGauge_L2's far end: its half-width, and its depth from the tube's axis at that
+// full width (its chamfers start beyond), on half A's side, the nearer.
+function end_face()   = [END[0], tube_axis_z() - 2 * END[1]];
 // K1, K2: the mouth's section (the collar sleeve's outside at FIT_SLIP) and the groove's span in y.
 function sleeve_half() = tube_collar_sleeve_half();
 function mouth_half() = sleeve_half() + FIT_SLIP;
@@ -237,7 +252,7 @@ function flank_dist(p) = let(t = RING[0] * [cos(TANGENT_A), -sin(TANGENT_A)], n 
     -((p - t) * n);
 // The section's distance inside C2's rounded square at a corner: the groove's or mouth's corner
 // centre against the 45 deg chamfer x - z = END[0] - 2 * END[1].
-function chamfer_wall(h, r) = let(c = [h - r, TOP - h + r]) (END[0] - END[1] - (c.x - c.y)) / sqrt(2) - r;
+function chamfer_wall(h, r) = let(c = [h - r, own_axis_z() - h + r]) (END[0] - END[1] - (c.x - c.y)) / sqrt(2) - r;
 
 module joint_walls() let(hr = joint_hex_r(nut_trap_af(BOLT)), af = nut_trap_af(BOLT), cl = fastener_clear_d(BOLT) / 2,
                          m = sleeve_half() + FIT_SLIP, g = GROOVE[0] + FIT_SLIP, gr = GROOVE[1] + FIT_SLIP) {
@@ -269,7 +284,7 @@ module joint_walls() let(hr = joint_hex_r(nut_trap_af(BOLT)), af = nut_trap_af(B
         echo(ai_pocket_walls_r1_s1_b1 = w, ai_lip_off_inner_land = lip);
     }
     // K1, K2 inside C2: the sides, the underside and the chamfers
-    assert(END[0] - g >= JOINT_MIN_WALL && TOP - g - END[1] >= JOINT_MIN_WALL, "K2 is under 1 from C2's sides or underside");
+    assert(END[0] - g >= JOINT_MIN_WALL && own_axis_z() - g - END[1] >= JOINT_MIN_WALL, "K2 is under 1 from C2's sides or underside");
     assert(chamfer_wall(g, gr) >= JOINT_MIN_WALL, "K2's corner is under 1 from C2's chamfer");
     assert(chamfer_wall(m, sleeve_corner() + FIT_SLIP) >= JOINT_MIN_WALL, "K1's corner is under 1 from C2's chamfer");
     assert(g - m >= JOINT_MIN_WALL, "K2 leaves under 1 of ledge round K1");
@@ -352,12 +367,12 @@ module slot_cutters() let(s = slot(), z0 = revised() ? SLOT_FLOOR : -1)
 module cutters() {
     translate([0, 0, -1]) cylinder(d = lip_d(), h = pocket_floor() + 1 + LAP);
     translate([0, 0, pocket_floor()]) cylinder(d = pocket_d(), h = TOP);
-    translate([-CHANNEL[0] / 2, END_Y - 1, CHANNEL[1]]) cube([CHANNEL[0], CHANNEL[2] - END_Y + 1, TOP]);
+    translate([-CHANNEL[0] / 2, END_Y - 1, CHANNEL[1] + own_axis_z() - TOP]) cube([CHANNEL[0], CHANNEL[2] - END_Y + 1, TOP]);
     slot_cutters();
 }
 
-// The section of K1 or K2 in XZ about the tube's axis (z TOP), half h, corners r, along y from y0 to y1.
-module collar_cut(h, r, y0, y1) translate([0, y1, TOP]) rotate([90, 0, 0]) linear_extrude(y1 - y0)
+// The section of K1 or K2 in XZ about the tube's axis, half h, corners r, along y from y0 to y1.
+module collar_cut(h, r, y0, y1) translate([0, y1, own_axis_z()]) rotate([90, 0, 0]) linear_extrude(y1 - y0)
     offset(r = r) offset(delta = -r) square(2 * h, center = true);
 
 // B1, K1 and K2.

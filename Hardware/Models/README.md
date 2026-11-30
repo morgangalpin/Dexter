@@ -24,6 +24,10 @@ configuration, the part as printed ([007.2](../../specs/007.2-Printed-Parts.md#p
   clearances from `print_fit.scad` and the parts from `<assembly>.clash.json`; the rules are
   `openscad-tools/specs/003-CLI.md` § The clash manifest, and the `assembly-clearance` skill is the
   procedure.
+- **[robot-clash.rs](robot-clash.rs)** — the same check over the whole robot, in one of
+  `robot_assembly.scad`'s poses (`--pose straight` or `curled`): it builds the robot's manifest from the
+  groups' own, and reports the pairs no group's check holds, the joins between groups and the parts a
+  pose turns past each other. Its header says how.
 - **[PART-INDEX.md](PART-INDEX.md)** — every part in
   [007.2](../../specs/007.2-Printed-Parts.md#printed-parts) with its file, grouped as the directories are.
 - **[MANIFEST.csv](MANIFEST.csv)** — every model and model-source file (meshes, CAD, `.scad`, and the

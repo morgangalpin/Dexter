@@ -205,7 +205,7 @@ module tube(od, id, h) difference() { cylinder(d = od, h = h); translate([0, 0, 
 module bearing(b, z0) translate([0, 0, z0]) tube(b[1], b[0], b[2]);
 
 // J2's drive, each part in its own frame carried onto the arm body.
-module j2_cap()     color("#c98a3a") translate([0, 0, CAP_Z]) rotate([180, 0, 0])
+module j2_cap()     color("#c98a3a") multmatrix(armbody_cap_m())
                       import("../300-Pivot/out/asm/312-001.stl", convexity = 8);
 module motor()      color("#50565c") translate([0, 0, MOTOR_REAR]) c101_motor_envelope(MOTOR_LEN);
 module attach()     color("#e3b060") translate([0, 0, ATTACH_Z]) flex_spline_attach("revised", 0);
@@ -276,7 +276,7 @@ module tube_stub(len) let(t = tube_collar_tube()) translate([0, 0, tube_collar_f
   offset(r = t[1]) square(t[0] - 2 * t[1], center = true);
   square(C504_ID, center = true);
 }
-module l2_tube()       color("#202020") tube_collar_frame(1) tube_stub(L2_STUB);
+module l2_tube(len = L2_STUB) color("#202020") tube_collar_frame(1) tube_stub(len);
 module spacer_tube()   color("#202020") tube_collar_frame(-1) tube_stub(SPACER_LEN);
 module l2_collar()     color("#e3b060") tube_collar_frame(1) printed("200-007");
 module spacer_collar() color("#e3b060") tube_collar_frame(-1) printed("200-008");
@@ -342,11 +342,21 @@ module draw(p) {
 // For ../robot_assembly.scad, which sees this file's modules and functions but not its variables.
 function armbody_parts() = PARTS;
 function armbody_cap_face_z() = BRG_SEAT[0];   // the L1 6810's lower face, flush with the J2 cap's top face
+// The J2 cap's own frame in this one: turned over, its top face up at CAP_Z.
+function armbody_cap_m() = [[1, 0, 0, 0], [0, -1, 0, 0], [0, 0, -1, CAP_Z], [0, 0, 0, 1]];
+// J2's drive from the cap to the flexspline's hub, which bolts to the Main Pivot's J2 end and so turns with
+// J1, not with this body. ../robot_assembly.scad carries these by the pivot's cap rather than by this frame,
+// which leaves their turn about J2 free.
+function armbody_cap_parts() = ["j2_cap", "motor", "coupler", "grub_screw", "coupler_nut", "attach", "hub_screws",
+                                "fs_cap", "flexspline", "wave_gen"];
 // The belt directors' columns, for ../robot_assembly.scad's belts: each column's axis (x, y) and the radius
 // the belt bears on, A, B and C their shanks (belt_director.scad's S1) and D its 26T idler's pitch circle.
 function armbody_directors() = [[COL_A, belt_director_r()], [COL_B, belt_director_r()], [COL_C, belt_director_r()],
                                 [COL_D, gt2_pitch_r(idler_teeth())]];
 module armbody_draw(p) draw(p);
+// The L2 tube, len long, in its socket: ../robot_assembly.scad draws the whole span with the section
+// this file's stub has.
+module armbody_l2_tube(len) l2_tube(len);
 
 for (p = PARTS) if (part == "all" || part == p) draw(p);
 for (p = concat(RACE_PARTS, PROBES)) if (part == p) draw(p);

@@ -97,10 +97,11 @@
 // what fixes it there and what putting it anywhere else costs.
 //
 // WHAT THE LANDING THEN MEASURES, none of it fitted. Body A's spigot axis lands
-// on (x = 0, z = 35.5335) along y, against the C-505 tube's own
-// (x = 0, z = 36.000): coaxial to 0.4665 mm, which is the size of the residuals
-// these measured parts already carry. The spigot is 21.000 mm long, against the
-// L3_LAP that C-505 laps the hub's plug by.
+// on (x = 0, z = 35.5335) along y. The CAD's hub plug stands 0.4665 mm higher,
+// the residual these measured parts carry, and the revised hub is lowered onto
+// Body A's axis (specs/004 § Differential interface), so C-505 runs on both.
+// The spigot is 21.000 mm long, against the L3_LAP that C-505 laps the hub's
+// plug by.
 //
 // FOUR READINGS ARE WITHDRAWN, and all four were one mistake: they sent the
 // differential frame's -x onto this frame's +x, on the reading that Body A's
@@ -117,11 +118,30 @@
 // at the hub and 14.000 mm here, and nothing is drawn for the span because
 // nothing is missing from it.
 //
-// THE POSE. The arm is drawn straight, J1 and J2 as their assemblies draw
-// them. The wrist stands at J4 = J4_POSE, which diff_assembly.scad takes as
-// $j4_ang: at 90 deg it puts J5 along +x and the Tool Interface's roll axis up
+// THE POSE. `pose` picks one of POSES. "straight" is the CAD's: J1..J3 at
+// zero, the arm straight, and the wrist at J4 = 90, which diff_assembly.scad
+// takes as $j4_ang: it puts J5 along +x and the Tool Interface's roll axis up
 // the arm, which is where the CAD's Link6 frame (TOOL_STN) and its gripper
-// cover (ENV_GRIPPER) have them. The Tool Interface Body's lobes take the
+// cover (ENV_GRIPPER) have them. "curled" stands J2..J4 at half their travel
+// (specs/003 § Joint travel limits), each bending the arm toward +x, the side
+// the tool faces, so the arm curls up on itself. J1 stays at zero: it turns the
+// whole arm about the base's axis and moves nothing past anything but J1's own
+// parts past the mount, and turned, it would stand every seat in the arm
+// oblique to the frame the clash check samples in. J5 and the tool's own joints
+// stay as their assemblies draw them. J1 is still posed through pose_m(), so a
+// pose can turn it.
+//
+// Every placement below is solved in the straight arm. The pose then carries
+// each part by the rigid body it moves with (part_body()): the mount, J1's
+// (the Main Pivot and what turns with it), J2's (the upper arm) or J3's (the
+// forearm and the wrist, whose own joints the differential poses). The groups
+// that span a joint name the parts on its far side (base_j1_parts(),
+// armbody_cap_parts(), endarm_l3_parts()); robot-clash.rs holds those lists
+// to the sides their clash manifests give the same parts. J2's drive from its
+// cap to the flexspline's hub bolts to the pivot, so it is carried by the
+// pivot's cap (cap_m()), which also sets its turn about J2.
+//
+// The Tool Interface Body's lobes take the
 // Top's strakes in three ways; TI_CLOCK takes the one that puts its channel,
 // and the roll axis with it, on the seat's -y, which J4_POSE turns up the arm.
 // The gripper is `gripper`'s, in its own assembly's pose.
@@ -132,8 +152,9 @@
 // its Arm Body lane, which its motor pulley and directors share, and the upper
 // C-301 on the Internal Inner Pulley's band, which the CF rod's cut sets the
 // End Pulley's to (700-Differential/diff_params.scad), so a band off the lane
-// shows where it is; every other belt runs at the mean of the bands' heights
-// it runs between. The echoes give each belt's length against the
+// shows where it is. Each C-303 runs on the New Belt Pulley's band, whose
+// flanges hold it, inside the External Gear's wider band (asserted below); the
+// lower C-301 runs at the mean of the bands' heights it runs between. The echoes give each belt's length against the
 // catalogue's (specs/007.1 § 3) and how far each band stands off its plane.
 //
 //   - C-303 ×2, J3's: the External Gear's two bands to the New Belt Pulley's.
@@ -204,11 +225,24 @@ gripper = "parallel";   // [parallel, claw2, claw4]
 part = "all";
 
 /* [Pose] */
-// The wrist's pitch, deg: see THE POSE.
-J4_POSE = 90;   // [-90:1:90]
+// The arm's pose: see THE POSE.
+pose = "straight";   // [straight, curled]
 
 /* [Hidden] */
 $fn = 64;
+
+// Each joint's travel from centre, J1..J4, deg (specs/003 § Joint travel limits).
+J_LIMIT = [190.0, 97.2, 158.3, 108.3];
+// J1..J4 in each pose, deg (THE POSE). "curled" takes half of J2..J4's travel to the nearest POSE_STEP, the
+// facet angle of the coarsest round part turning about a joint (C-201's flange, at 144), so that two
+// round parts on either side of a joint keep their facets in step as the group's own check sees them.
+POSE_STEP = 360 / 144;
+function half(travel) = POSE_STEP * round(travel / 2 / POSE_STEP);
+POSES = [["straight", [0, 0, 0, 90]],
+         ["curled",   [0, -half(J_LIMIT[1]), -half(J_LIMIT[2]), half(J_LIMIT[3])]]];
+assert(len(search([pose], POSES)) == 1 && search([pose], POSES) != [[]], str("no such pose: ", pose));
+JOINTS  = POSES[search([pose], POSES)[0]][1];
+J4_POSE = JOINTS[3];
 $j4_ang = J4_POSE;
 $claw_fingers = gripper == "claw4" ? 4 : 2;
 
@@ -348,9 +382,9 @@ function arm_m()    = move([0, J2_STN.y, ARM_Z]);
 function exgear_m() = arm_m() * tube_collar_matrix(-1) * exgear_on_arm_collar_matrix();
 // The End Arm Hub's own frame carries the End Arm group. Its x is this frame's
 // y and its z is this frame's z, so the mapping is a quarter turn about z;
-// placed so, its own x = 0 lands on the J3 station and its spigot axis, at its
-// own z = -25.000, on z = 36.000, which is where specs/004 § Differential
-// interface independently puts the L3 tube.
+// placed so, its own x = 0 lands on the J3 station and its reference spigot
+// axis, at its own z = -25.000, on z = 36.000, the CAD's L3 tube. The revised
+// spigot stands lower, on Diff Body A's axis (420-001 § THE L3 AXIS).
 END_ARM_Z = 61.000;   // the hub's z = 0, in this frame
 function end_arm_m() = move([0, J3_STN.y, END_ARM_Z]) * zrot(90);
 // The differential: its centre carried to the origin, turned, and set down on
@@ -360,6 +394,35 @@ function diff_m() = move(WRIST_C) * wrist_matrix() * move(-diff_centre());
 // Arm Body's box face, its y toward the clamp ears), turned so that the
 // harness frame's +x, the board's side, is the collar's +y.
 function harness_m() = arm_m() * tube_collar_matrix(1) * zrot(90);
+
+// J2's drive from its cap to the flexspline's hub, carried from the Arm Body's frame onto the Main Pivot's
+// cap (THE POSE). It must still stand on J2, its cap's face where arm_m() puts it.
+function cap_m() = pivot_m() * pivot_j2_cap_m() * matrix_inverse(armbody_cap_m());
+assert(norm(apply(cap_m(), [0, 0, 0]) - apply(arm_m(), [0, 0, 0])) < 1e-6
+       && norm(apply(cap_m(), [0, 0, 1]) - apply(cap_m(), [0, 0, 0]) - [0, 0, 1]) < 1e-9,
+       "the Main Pivot's J2 cap no longer carries J2's drive onto the J2 axis");
+
+// The pose (THE POSE): each rigid body's matrix, from the straight arm to the posed one. J1 turns about
+// this frame's y through the origin, J2 and J3 about z through their stations, each carrying the next.
+BODIES = ["ground", "j1", "j2", "j3"];
+function joint_m(p, axis, a) = move(p) * rot(a, v = axis) * move(-p);
+function pose_m(body) =
+    body == "ground" ? ident(4) :
+    body == "j1"     ? joint_m(J1_STN, BACK, JOINTS[0]) :
+    body == "j2"     ? pose_m("j1") * joint_m(J2_STN, UP, JOINTS[1]) :
+                       pose_m("j2") * joint_m(J3_STN, UP, JOINTS[2]);
+// A bearing's race, by its bearing: "b_inner" is b's.
+function bare(id) = let(n = len(id))
+    ends_with(id, "_inner") ? substr(id, 0, n - 6) : ends_with(id, "_outer") ? substr(id, 0, n - 6) :
+    ends_with(id, "_shield") ? substr(id, 0, n - 7) : id;
+function on_list(id, list) = in_list(id, list) || in_list(bare(id), list);
+// The body a group's part moves with.
+function part_body(slug, id) =
+    slug == "base"    ? (on_list(id, base_j1_parts()) ? "j1" : "ground") :
+    slug == "pivot"   ? "j1" :
+    slug == "armbody" ? (on_list(id, armbody_cap_parts()) ? "j1" : "j2") :
+    slug == "endarm"  ? (on_list(id, endarm_l3_parts()) ? "j3" : "j2") :
+    in_list(slug, ["exgear", "harness"]) ? "j2" : "j3";
 
 module in_base()     multmatrix(base_m()) children();
 module in_pivot()    multmatrix(pivot_m()) children();
@@ -385,13 +448,14 @@ assert([for (a = ti_lobes()) if (!in_list(posmod(a + TI_CLOCK, 360), diff_tool_k
 // The Main Pivot is the pivot assembly's.
 BASE_SKIP   = ["pivot"];
 // J1's drive is the base's, which closes it; J2's lower 6810 the Arm Body's,
-// which seats it.
+// which seats it, and J2's motor the Arm Body's, whose coupler is pressed on
+// its shaft (the Arm Body's clash manifest holds that fit).
 PIVOT_SKIP  = ["j1_cap", "j1_motor", "bearing_j1", "j1_strakes", "j1_cap_screws", "j1_cap_nuts",
                "j1_band", "j1_band_screws", "j1_band_nuts", "j1_pinch_screws", "j1_pinch_nuts",
-               "bearing_j2"];
-// J2's cap and motor are the pivot's, whose J2 end they bolt to; the L2 tube is
-// drawn whole below.
-ARMBODY_SKIP = ["j2_cap", "motor", "l2_tube"];
+               "bearing_j2", "j2_motor"];
+// J2's cap is the pivot's, whose J2 end it bolts to; the L2 tube is drawn
+// whole below.
+ARMBODY_SKIP = ["j2_cap", "l2_tube"];
 // The L2 and L3 tubes are drawn whole below.
 ENDARM_SKIP = ["l2_tube", "l3_tube"];
 // The spacer tube is the Arm Body's, the same 68 mm in the same socket.
@@ -415,16 +479,16 @@ SUBS = [["base",    base_parts(),      BASE_SKIP],
 function sub_ids(s) = [for (id = s[1]) if (!in_list(id, s[2])) str(s[0], "-", id)];
 SUB_PARTS = [for (s = SUBS) each sub_ids(s)];
 
-// One group's part, in its place.
-module place(slug, id) {
+// One group's part, in its place in the pose.
+module place(slug, id) multmatrix(pose_m(part_body(slug, id))) {
     if (slug == "base")    in_base() base_draw(id);
     if (slug == "pivot")   in_pivot() pivot_draw(id);
-    if (slug == "armbody") in_arm_body() armbody_draw(id);
+    if (slug == "armbody") multmatrix(on_list(id, armbody_cap_parts()) ? cap_m() : arm_m()) armbody_draw(id);
     if (slug == "endarm")  in_end_arm() endarm_draw(id);
     if (slug == "exgear")  in_exgear() exgear_draw(id);
     if (slug == "diff")    in_diff() diff_draw(id);
     if (slug == "harness") in_harness() harness_draw(id);
-    if (slug == "tool" && in_list(id, tool_body_parts())) in_ti() tool_body_draw(id);
+    if (slug == "tool" && in_list(id, tool_body_parts())) in_ti() tool_body_draw(id, diff_strake_face_r());
     else if (slug == "tool" || slug == GRIPPER_SUB[0]) gripped(id);
 }
 
@@ -441,7 +505,8 @@ module place_groups() for (s = SUBS) for (id = s[1])
 //
 // C-504, the L2 tube: 1.032 inch inside, .050 inch wall, so 28.75 mm outside.
 // Its near face bottoms in the Arm Body's 29.000 x 29.000 socket, whose floor
-// stands 37.513 mm from the J2 axis, the length datum, and it is cut 263.0 mm:
+// stands 37.516 mm from the J2 axis (tube_collar.scad's SOCKET_FLOOR), the
+// length datum, and it is cut 263.0 mm:
 // 1.0 short of the Axis Intersection Half's blind channel at 37.500 mm from the
 // J3 axis, the end that slides, so the span is set by SpanGauge_L2 and the
 // collars clamp it there (specs/004.1 rows 9 and 10, CR-3A21). The same stock,
@@ -454,17 +519,18 @@ module place_groups() for (s = SUBS) for (id = s[1])
 // spigot to the span SpanGauge_L3 sets, 1.0 short of the spigot's step, and the
 // tube is drilled through the spigot's two holes and bolted there (rows 18 and 21).
 // ---------------------------------------------------------------------------
-L2_TUBE_OD  = 28.75;
-L2_TUBE_ID  = 26.21;
 L2_TUBE_LEN = 263.0;
-L2_TUBE_Y0  = J2_STN.y + 37.513;        // the Arm Body socket floor
-L2_TUBE_Z   = 89.750;                   // the socket's own centre, measured
+// The Arm Body's socket floor, on its axis: the tube's near face, and the section's centre. The Arm
+// Body's assembly draws the tube (armbody_l2_tube()), so its section is that file's.
+L2_TUBE_AT  = apply(arm_m() * tube_collar_matrix(1), [0, 0, tube_collar_floor_z()]);
+L2_TUBE_Y0  = L2_TUBE_AT.y;
+L2_TUBE_Z   = L2_TUBE_AT.z;
 
 L3_TUBE_OD  = 22.00;
 L3_TUBE_ID  = 20.07;
 L3_TUBE_LEN = 242.0;
 L3_TUBE_Y0  = J3_STN.y + 28.500;        // the End Arm Hub counterbore floor
-L3_TUBE_Z   = 36.000;                   // the hub's spigot axis, measured
+L3_TUBE_Z   = apply(end_arm_m(), [0, 0, l3_axis_z()]).z;   // the hub's spigot axis (420-001 § THE L3 AXIS)
 
 L3_TUBE_Y1  = L3_TUBE_Y0 + L3_TUBE_LEN;
 L3_GAP      = J4_STN.y - L3_TUBE_Y1;    // 37.000: the 36.000 stop to stop, and C-505's 1.0 allowance
@@ -504,11 +570,10 @@ module square_tube(od, id, len) {
 
 module place_stock() {
     color(CARBON_C) {
-        // C-504, the L2 span.
-        if (drawn("l2_tube")) translate([0, L2_TUBE_Y0, L2_TUBE_Z]) xrot(-90)
-            square_tube(L2_TUBE_OD, L2_TUBE_ID, L2_TUBE_LEN);
+        // C-504, the L2 span, with the Arm Body's stub's section, which its socket is checked against.
+        if (drawn("l2_tube")) multmatrix(pose_m(own_body("l2_tube"))) in_arm_body() armbody_l2_tube(L2_TUBE_LEN);
         // C-505, the L3 span, drilled through the End Arm Hub's bolt holes and Body A's.
-        if (drawn("l3_tube")) difference() {
+        if (drawn("l3_tube")) multmatrix(pose_m(own_body("l3_tube"))) difference() {
             translate([0, L3_TUBE_Y0, L3_TUBE_Z]) xrot(-90) square_tube(L3_TUBE_OD, L3_TUBE_ID, L3_TUBE_LEN);
             if (l3_clamp_drawn()) in_end_arm() l3_tube_holes();
             in_diff() diff_l3_tube_holes();
@@ -538,8 +603,11 @@ function belt_made(i) = let(l = belt_cut(i), m = BELT_MADE[BELTS[i][1]])
     m == "loop"  ? str("a welded loop of ", l, " mm (", l / 2, "T)") :
     m == "laced" ? str("cut to ", l, " mm and laced") :
                    str("cut to ", l, " mm; how it is closed is open (DC-12)");
-// The belt's land, where its teeth stand on a pulley's tips, inside its pitch line.
-BELT_LAND = 0.254;
+// The belt's land, inside its pitch line: on a pulley's tips (gt2_pulley.scad's pitch line distance),
+// drawn BELT_SLIP off them, as a part stretched line to line over another is, so that neither's facets
+// read as overlap where the belt is engaged with the pulley.
+BELT_SLIP = 0.02;
+BELT_LAND = gt2_pitch_r(1) - gt2_tip_d(1) / 2 - BELT_SLIP;
 
 function xy(p) = [p.x, p.y];
 function in_frame(m, p) = apply(m, p);
@@ -554,7 +622,9 @@ function belt_arcs(cs) = let(k = len(cs), s = [for (i = [0 : k - 1]) strand(cs[i
     [for (i = [0 : k - 1]) let(c = cs[i], p = s[(i + k - 1) % k][1] - c[0], q = s[i][0] - c[0],
                                 a = atan2(p.y, p.x))
         [c, a, arc_sweep(c, a, atan2(q.y, q.x)), s[i]]];
-function belt_path(cs, n = 36) = [for (r = belt_arcs(cs)) for (j = [0 : n])
+// Each arc at the facets $fn gives a whole circle, so its chords stand no deeper inside the pitch line
+// than a pulley's own.
+function belt_path(cs) = [for (r = belt_arcs(cs)) let(n = max(1, ceil(abs(r[2]) * $fn / 360))) for (j = [0 : n])
     r[0][0] + r[0][1] * [cos(r[1] + r[2] * j / n), sin(r[1] + r[2] * j / n)]];
 function belt_length(cs) = sum([for (r = belt_arcs(cs)) r[0][1] * abs(r[2]) * PI / 180 + norm(r[3][1] - r[3][0])]);
 
@@ -590,16 +660,44 @@ BELTS = let(ga = lowest(GEAR_BELTS), gb = highest(GEAR_BELTS), na = lowest(NBP_B
             mu = highest(MOTOR_BELTS), ml = lowest(MOTOR_BELTS), eu = highest(EXT_BELTS), el = lowest(EXT_BELTS),
             ia = lowest(INT_BELTS), ib = highest(INT_BELTS), da = lowest(DIFF_BELTS), db = highest(DIFF_BELTS),
             a = DIRECTORS[0], b = DIRECTORS[1], c = DIRECTORS[2], d = DIRECTORS[3]) [
-    ["belt_j3_lower", 0, [wrap(ga, 1), wrap(na, 1)], [ga, na]],
-    ["belt_j3_upper", 0, [wrap(gb, 1), wrap(nb, 1)], [gb, nb]],
+    ["belt_j3_lower", 0, [wrap(ga, 1), wrap(na, 1)], [ga, na], na[2]],
+    ["belt_j3_upper", 0, [wrap(gb, 1), wrap(nb, 1)], [gb, nb], nb[2]],
     ["belt_stage1_upper", 1, [wrap(mu, 1), wrap(eu, 1), [b[0], b[1], -1]], [mu, eu], mu[2]],
     ["belt_stage1_lower", 1, [wrap(ml, 1), [a[0], a[1], -1], [c[0], c[1], -1], [d[0], d[1], 1], wrap(el, 1)], [ml, el], ml[2]],
     ["belt_stage2_lower", 2, [wrap(ia, 1), wrap(da, 1)], [ia, da]],
     ["belt_stage2_upper", 2, [wrap(ib, 1), wrap(db, 1)], [ib, db], ib[2]]];
 BELT_PARTS = [for (b = BELTS) b[0]];
+// Each C-303 runs on the New Belt Pulley's band, and must stand inside the External Gear's wider one
+// (510-001 THE J3 BELTS), the lower belt in the lower band.
+GEAR_BANDS = let(g = [for (b = exgear_gear_bands()) let(z = [in_frame(exgear_m(), [0, 0, b[0]]).z,
+                                                             in_frame(exgear_m(), [0, 0, b[1]]).z])
+                      [min(z), max(z)]])
+    g[0][0] < g[1][0] ? g : [g[1], g[0]];
+for (i = [0, 1]) let(z = belt_z(BELTS[i]), g = GEAR_BANDS[i])
+    assert(min(z - BELT_W[0] / 2 - g[0], g[1] - z - BELT_W[0] / 2) >= 0.25 - 1e-3,
+           str(BELTS[i][0], " is not inside the External Gear's band (510-001 THE J3 BELTS)"));
+// The End Arm's L2 channel is on the Arm Body's socket's axis (410-001 § L2 AXIS).
+assert(abs(apply(end_arm_m(), [0, 0, endarm_l2_axis_z()]).z - L2_TUBE_Z) < 1e-6,
+       "the End Arm's L2 channel is off the Arm Body's socket's axis (410-001 § L2 AXIS)");
+// The parts each belt runs on, its teeth or its back, as the routes above take them: what robot-clash.rs
+// lets it touch. Each list of two pulleys is in the order its group's belt list gives their bands.
+function upper_of(bands, ids) = ids[bands[0][2] > bands[1][2] ? 0 : 1];
+function lower_of(bands, ids) = ids[bands[0][2] > bands[1][2] ? 1 : 0];
+EXT_IDS  = ["endarm-ext_inner", "endarm-ext_outer"];
+INT_IDS  = ["endarm-int_outer", "endarm-int_inner"];
+DIFF_IDS = ["diff-720-003", "diff-720-004"];
+BELT_ON = [["belt_j3_lower", ["exgear-gear", "endarm-belt_pulley"]],
+           ["belt_j3_upper", ["exgear-gear", "endarm-belt_pulley"]],
+           ["belt_stage1_upper", ["exgear-diff_pulleys", upper_of(EXT_BELTS, EXT_IDS), "armbody-directors"]],
+           ["belt_stage1_lower", ["exgear-diff_pulleys", lower_of(EXT_BELTS, EXT_IDS), "armbody-directors",
+                                  "armbody-pulley"]],
+           ["belt_stage2_lower", [lower_of(INT_BELTS, INT_IDS), lower_of(DIFF_BELTS, DIFF_IDS)]],
+           ["belt_stage2_upper", [upper_of(INT_BELTS, INT_IDS), upper_of(DIFF_BELTS, DIFF_IDS)]]];
+assert([for (b = BELT_ON) b[0]] == BELT_PARTS, "BELT_ON names a belt BELTS does not, or misses one");
 function belt_z(b) = len(b) > 4 ? b[4] : (b[3][0][2] + b[3][1][2]) / 2;
 
-module place_belts() for (b = BELTS) if (drawn(b[0])) color(BELT_C) belt(b[2], belt_z(b), BELT_W[b[1]]);
+module place_belts() for (b = BELTS) if (drawn(b[0]))
+    multmatrix(pose_m(own_body(b[0]))) color(BELT_C) belt(b[2], belt_z(b), BELT_W[b[1]]);
 
 // ---------------------------------------------------------------------------
 // THE LACED LINKS (specs/007.1 § 3 The loop joint, Where the joint runs). A
@@ -622,7 +720,7 @@ LINK_HOLE  = 2.2;            // the eye's hole: three passes of the thick lacing
 LINK_WRAP  = 0.6;            // the thin binding's two layers over the eye's throat
 LINK_GAP   = [20, 30, 40];   // the eyes' tips apart: least before a trim, nominal, most
 LINK_CLEAR = 1.000;          // a belt to a part it runs past, preferred
-J3_LIMIT   = 158.3;          // deg either way (specs/003 § Joint travel limits)
+J3_LIMIT   = J_LIMIT[2];     // deg either way
 function gt2_p()       = 2 * PI * gt2_pitch_r(1);
 function gt2_pld()     = gt2_pitch_r(1) - gt2_tip_d(1) / 2;                  // pitch line over the land
 function gt2_tooth_h() = (gt2_tip_d(1) - gt2_root_d(gt2_tip_d(1))) / 2;
@@ -702,11 +800,13 @@ module place_frame() {
     if (drawn("frame")) {
         station(BASE_STN, BACK);
         station(J1_STN, BACK);
-        station(J2_STN, UP);
-        station(J3_STN, UP);
-        station(J4_STN, wrist_vec([0, 0, 1]));
-        station(J5_STN, wrist_vec(zrot(J4_POSE, p = [1, 0, 0])));
-        station(TOOL_STN, RIGHT);
+        multmatrix(pose_m("j1")) station(J2_STN, UP);
+        multmatrix(pose_m("j2")) station(J3_STN, UP);
+        multmatrix(pose_m("j3")) {
+            station(J4_STN, wrist_vec([0, 0, 1]));
+            station(J5_STN, wrist_vec(zrot(J4_POSE, p = [1, 0, 0])));
+            station(TOOL_STN, RIGHT);
+        }
     }
 }
 
@@ -715,13 +815,10 @@ module envelope(e) {
         cube([e[1].x - e[0].x, e[1].y - e[0].y, e[1].z - e[0].z]);
 }
 
-module place_envelopes() {
-    if (drawn("env_diff_cover")) envelope(ENV_DIFF_COVER);
-    if (drawn("env_diff_cap"))   envelope(ENV_DIFF_CAP);
-    if (drawn("env_gripper"))    envelope(ENV_GRIPPER);
-    if (drawn("env_l3_skin"))    envelope(ENV_L3_SKIN);
-    if (drawn("env_j3_cover"))   envelope(ENV_J3_COVER);
-}
+module place_envelopes() for (e = [["env_diff_cover", ENV_DIFF_COVER], ["env_diff_cap", ENV_DIFF_CAP],
+                                   ["env_gripper", ENV_GRIPPER], ["env_l3_skin", ENV_L3_SKIN],
+                                   ["env_j3_cover", ENV_J3_COVER]])
+    if (drawn(e[0])) multmatrix(pose_m(own_body(e[0]))) envelope(e[1]);
 
 // ---------------------------------------------------------------------------
 // The arm. Each id in PARTS names one part as the section viewer lists it:
@@ -740,13 +837,31 @@ function shown(id) =
 
 function drawn(id) = part == "all" ? shown(id) : part == id;
 
+// The body each of this file's own parts moves with (THE POSE): C-505 and the J3 cover's envelope span J3
+// on opposite sides, C-301 runs from J3's Internal pulleys to the differential on the forearm, and C-303
+// and C-302 run on the upper arm to pulleys round J3.
+function own_body(id) =
+    in_list(id, ["l2_tube", "env_j3_cover"]) ? "j2" :
+    in_list(id, BELT_PARTS) ? (BELTS[search([id], BELTS)[0]][1] == 2 ? "j3" : "j2") :
+    "j3";
+
+// A group's part that PARTS does not list, "<slug>-<id>": a bearing's race, which the groups draw by `part`
+// alone and robot-clash.rs exports.
+SLUGS = [for (s = SUBS) s[0]];
+function split_id(id) = let(i = search("-", id)) i == [] ? undef : [substr(id, 0, i[0]), substr(id, i[0] + 1)];
+function group_race(id) = let(s = split_id(id)) !is_undef(s) && in_list(s[0], SLUGS) && !in_list(id, PARTS) ? s : undef;
+
 module arm() {
-    assert(in_list(part, concat(["all"], PARTS)), str("no such part: ", part));
-    place_groups();
-    place_stock();
-    place_belts();
-    place_frame();
-    place_envelopes();
+    race = group_race(part);
+    assert(!is_undef(race) || in_list(part, concat(["all"], PARTS)), str("no such part: ", part));
+    if (!is_undef(race)) place(race[0], race[1]);
+    else {
+        place_groups();
+        place_stock();
+        place_belts();
+        place_frame();
+        place_envelopes();
+    }
 }
 
 arm();
@@ -761,7 +876,7 @@ UNPLACED = [
    "harness parts placed by 008.10 against parts now drawn, but not yet placed: plugs in the Main Pivot's H1; shrouds on each joint's code disk (J1's #821 on the Main Pivot's face, J2's #822 B under the Arm Body's flap, J4's on Body A and J5's in the Diff Cover #730-004 are drawn); wire entry's mate open (DC-14)"],
   ["#200-006 Calibration Arrows", "no spec or part says where on the arm they stand"],
   ["The Roll Body's 4 x M2 x 16 bolts (008.11 step 23)",
-   "into #900-001's M1 nuts, but the Roll Body (#911-001) has no holes on M1's four"],
+   "M1's four have no room in #911-001's Ø33 ring (900-001_ToolInterfaceBody.scad's JOINTS)"],
   ["C-302's route past the belt directors",
    "drawn as this file reads the directors (THE BELTS); no record states which side of each director the strands pass"],
   ["950-Tooling", "build fixtures, not parts of the robot"],
@@ -788,6 +903,21 @@ for (i = [0 : len(BELTS) - 1]) let(b = BELTS[i]) echo(str("belt ", b[0], " (", [
 // robot_assembly.view.json's.
 echo(parts = PARTS);
 
+// What robot-clash.rs reads (THE POSE): the pose; each group's parts that another group draws; the body
+// each part moves with; and each group's frame on each body it has parts on, which carries the group's own
+// clash exceptions into this frame. The tool interface and the gripper have parts on one body alone.
+echo(pose = pose, joints = JOINTS);
+echo(skips = [for (s = SUBS) [s[0], s[2]]]);
+echo(belts_on = BELT_ON);
+echo(bodies = concat([for (s = SUBS) for (id = s[1]) if (!in_list(id, s[2])) [str(s[0], "-", id), part_body(s[0], id)]],
+                     [for (id = concat(STOCK_PARTS, BELT_PARTS)) [id, own_body(id)]]));
+echo(frames = [["base", "ground", base_m()], ["base", "j1", pose_m("j1") * base_m()],
+               ["pivot", "j1", pose_m("j1") * pivot_m()],
+               ["armbody", "j1", pose_m("j1") * cap_m()], ["armbody", "j2", pose_m("j2") * arm_m()],
+               ["endarm", "j2", pose_m("j2") * end_arm_m()], ["endarm", "j3", pose_m("j3") * end_arm_m()],
+               ["exgear", "j2", pose_m("j2") * exgear_m()], ["harness", "j2", pose_m("j2") * harness_m()],
+               ["diff", "j3", pose_m("j3") * diff_m()]]);
+
 // The values the section viewer quotes (robot_assembly.view.json).
 echo(l1_built = L1_BUILT);
 echo(arm_rise = ARM_RISE);
@@ -801,6 +931,7 @@ echo(l3_tube_y1 = L3_TUBE_Y1);
 echo(l3_lap = L3_LAP);
 echo(l3_far_lap = L3_FAR_LAP);
 echo(l3_gap = L3_GAP);
+echo(ti_head_proud = ti_head_proud(diff_strake_face_r()));   // the pinch bolts' heads off their lobes
 function belt_len(i) = round(belt_length(BELTS[i][2]) * 10) / 10;
 echo(belt_j3_lower_len = belt_len(0));
 echo(belt_j3_upper_len = belt_len(1));
@@ -867,10 +998,10 @@ assert(norm(apply(harness_m(), [0, 0, 0]) - [0, J2_STN.y + tube_collar_box_face(
 assert(WRIST_C.x == J4_STN.x && WRIST_C.y == J4_STN.y && WRIST_C.z == J5_STN.z,
        "the J4/J5 crossing sits on the J4 axis at the J4 station, dropped to the J5 station's z");
 // The landing is fixed by Body A's spigot being the L3 tube's far end, so the
-// two have to stay coaxial. They measure 0.4665 mm apart, which is a residual;
-// a window ten times that passes it and fires on anything that is not one.
-assert(abs(ARM_AXIS.z - L3_TUBE_Z) < 5.0 && abs(ARM_AXIS.x) < 0.001,
-       "Body A's spigot has left the L3 tube's axis — WRIST_BASIS is what places it");
+// two have to stay coaxial: the hub's spigot is lowered onto Body A's
+// (420-001 § THE L3 AXIS), and the tube runs on both.
+assert(abs(ARM_AXIS.z - L3_TUBE_Z) < 1e-6 && abs(ARM_AXIS.x) < 0.001,
+       "Body A's spigot and the End Arm Hub's are not coaxial (420-001 § THE L3 AXIS)");
 // And the spigot must point back down the arm and stand inside the tube: its
 // tip is the near face along y, and the tube's far face has to reach over it
 // rather than stop short. A lap that went to zero would mean the joint had come

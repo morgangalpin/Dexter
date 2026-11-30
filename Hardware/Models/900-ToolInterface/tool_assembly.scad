@@ -39,17 +39,20 @@
 //     the base (span_socket.scad's S4), its head on the base's seat; alone here, its head stands on V1's
 //     -X face. The file echoes how far each bolt ends beyond its nut through a base.
 //
-// THE TOOL INTERFACE BODY (#900-001), which holds the roll XL-320's case (step 10), is placed here by the
-// case but drawn only by ../robot_assembly.scad, which mounts it on the arm (TOOL_BODY_PARTS): S1, x
-// -38.04 .. -14.04 in the body's frame, is the case's 24 depth, its front face on S1's -X end, its floor
-// (z -5) takes the case's near end and its 57 deg sides the end's chamfers, which puts the flange's axis
-// (z 4, 9 above the floor) on the case's, the roll axis. F2's R16.5 bore then stands round the Roll
-// Body's ring (Ø33) from its foot (z 3.5) to z 7.2 of this frame. Its three M3 x 10 bolts come in along
-// B1 from the lobes' end faces through their nuts in N1 onto the arm's strakes in P1 (step 3).
+// THE TOOL INTERFACE BODY (#900-001), which holds the roll XL-320's case (step 10), is placed by the
+// case (TOOL_BODY_PARTS): ../robot_assembly.scad mounts it on the arm and draws this frame in it
+// (tool_in_ti()), and this file draws it in this frame (ti_in_tool()) for its own clash check only, so a
+// gripper's assembly does not. S1, x -38.04 .. -14.04 in the body's frame, is the case's 24 depth, its
+// front face on S1's -X end (revised stands F1 FIT_SLIP off it), its floor (z -5) takes the case's near
+// end and its 57 deg sides the end's chamfers, which puts the flange's axis (z 4, 9 above the floor) on
+// the case's, the roll axis. F2's bore then stands round the Roll Body's ring (Ø33) from its foot (z 3.5)
+// to z 7.2 of this frame. Its three M3 x 10 bolts come in along B1 from the lobes' end faces through
+// their nuts in N1 onto the arm's strakes in P1 (step 3). The Roll Body's four seats under its ring bear
+// on F1's -X face, and its four M2 x 16 socket head bolts stand in M1, each head on the ring's top with no
+// washer, into an M2 nut on its trap's floor in F1 (step 23; 911-001_RollBody.scad § THE M1 BOLTS). The
+// file echoes how far each ends past its nut and how far its head stands under the Span Mount.
 //
-// NOT DRAWN. The gripper and the Span Driver, which a gripper's assembly places. The Roll Body's four
-// M2 x 16 bolts (step 23) into #900-001's M1 nuts: the Roll Body (#911-001) has three holes, all H1's,
-// and none of them on M1's four.
+// NOT DRAWN. The gripper and the Span Driver, which a gripper's assembly places.
 //
 // GEOMETRY. The printed parts are the binary mesh cache `render.rs 900-ToolInterface --meshes` builds
 // in out/asm/ (revised), so run it first. Bearings are drawn at catalogue size as three parts each
@@ -64,6 +67,8 @@ use <../c102_servo.scad>
 use <span_socket.scad>
 use <911-002_RollDriver.scad>    // roll_bolt, roll_bolt_l, roll_head_top
 use <912-001_SpanMount.scad>     // trap_floor, pinch_hardware
+use <911-001_RollBody.scad>      // m1_holes, m1_ring_z, m1_seat
+use <900-001_ToolInterfaceBody.scad>   // m2_nuts, m2_trap_floor, f1_x
 
 part = "all";   // "all", or one name from PARTS or RACE_PARTS for per-part export
 ROLL = 0;       // roll angle, deg
@@ -119,9 +124,13 @@ TI_M3     = 10;                          // the M3 x 10 socket head bolts (step 
 assert(abs(TI_S1[1] - TI_S1[0] - c102_case_dims()[3]) < 1e-9, "#900-001's S1 is not the roll XL-320's depth");
 
 // This frame in the body's: the case's front face on S1's -X end, its output along -X, its near end (+Y)
-// on S1's floor (-Z) and its axis on F1's.
-module tool_in_ti() multmatrix([[0, 0, -1, TI_S1[0] + ROLL_SERVO], [1, 0, 0, TI_AXIS[0]], [0, -1, 0, TI_AXIS[1]], [0, 0, 0, 1]])
-  children();
+// on S1's floor (-Z) and its axis on F1's. ti_in_tool() is its inverse: the body in this frame, for this
+// file's own clash check.
+function ti_tool_m() = [[0, 0, -1, TI_S1[0] + ROLL_SERVO], [1, 0, 0, TI_AXIS[0]], [0, -1, 0, TI_AXIS[1]], [0, 0, 0, 1]];
+function rigid_inverse(m) = let(r = [for (i = [0 : 2]) [for (j = [0 : 2]) m[j][i]]], t = -r * [m[0][3], m[1][3], m[2][3]])
+  [[r[0][0], r[0][1], r[0][2], t[0]], [r[1][0], r[1][1], r[1][2], t[1]], [r[2][0], r[2][1], r[2][2], t[2]], [0, 0, 0, 1]];
+module tool_in_ti() multmatrix(ti_tool_m()) children();
+module ti_in_tool() multmatrix(rigid_inverse(ti_tool_m())) children();
 function ti_under() = TI_UNDER;
 function ti_lobes() = TI_LOBES;
 
@@ -201,18 +210,39 @@ PARTS = ["roll_body", "roll_driver", "span_mount", "strake", "strake_pad", "pinc
 function tool_parts() = PARTS;
 function tool_race_parts() = RACE_PARTS;
 
-// The Tool Interface Body and its bolts, in its own frame, for ../robot_assembly.scad: each M3 x 10's head
-// on its lobe's end face, its shank in along B1, and its nut centred in N1.
+// The Tool Interface Body and its bolts, in its own frame, for ../robot_assembly.scad: each M3 x 10 in
+// along B1 through its nut, the nut on N1's outer face, where the bolt's thrust on the strake pulls it
+// (N1 is centred on TI_NUT_U and nut_trap_depth() long). On the arm its point bears on the Split Gear Top's strake in
+// P1, whose outer face stands `strake` from the hub's axis (the differential's diff_strake_face_r()), so
+// its head stands ti_head_proud(strake) off the lobe's end face. Without a strake, as this file's own
+// check draws it, the bolt is home, its head on the end face: the furthest along B1 it can go.
+function ti_head_u(strake) = is_undef(strake) ? TI_BOLT[0] : strake + TI_M3;   // the head's underside, out along B1
+function ti_head_proud(strake) = ti_head_u(strake) - TI_BOLT[0];
 module ti_body()  color("#7d8794") printed("900-001");
-module ti_bolts() for (a = TI_LOBES) rotate(a) translate([0, TI_BOLT[1], TI_BOLT[2]]) rotate([0, 90, 0]) {
-  color("#8a8f94") translate([0, 0, TI_BOLT[0]]) screw("M3", TI_M3);
-  color("#b0b4b8") translate([0, 0, TI_NUT_U - fastener_nut_h("M3") / 2]) nut("M3");
+module ti_bolts(strake) {
+  assert(ti_head_proud(strake) >= 0, "an M3 x 10 home on its lobe's end face reaches past the strake's face");
+  for (a = TI_LOBES) rotate(a) translate([0, TI_BOLT[1], TI_BOLT[2]]) rotate([0, 90, 0]) {
+    color("#8a8f94") translate([0, 0, ti_head_u(strake)]) screw("M3", TI_M3);
+    color("#b0b4b8") translate([0, 0, TI_NUT_U + nut_trap_depth("M3") / 2 - fastener_nut_h("M3")]) nut("M3");
+  }
 }
-TOOL_BODY_PARTS = ["ti_body", "ti_bolts"];
+// The Roll Body's M1 bolts (step 23), in the body's frame with their nuts: each head on the ring's top,
+// each nut on its trap's floor in F1. The ring's seats bear on F1's -X face.
+M1_BOLT = 16;                            // M2 x 16 socket head (ISO 4762), no washer (specs/004.1 row 32b)
+function ti_x(z) = TI_S1[0] + ROLL_SERVO - z;   // this frame's z on the roll axis, as the body's x
+assert(abs(ti_x(m1_ring_z()[0] - m1_seat()[1]) - f1_x()[0]) < 1e-6, "the Roll Body's M1 seats are not on F1's -X face");
+function m1_past_nut() = ti_x(m1_ring_z()[1] - M1_BOLT) - (m2_trap_floor("revised") + fastener_nut_h("M2"));
+assert(m1_past_nut() >= 0, "an M1 bolt ends inside its nut");
+module m1_fasteners() color("#8a8f94") {
+  tool_in_ti() for (h = m1_holes()) translate([h.x, h.y, m1_ring_z()[1]]) screw("M2", M1_BOLT);
+  m2_nuts();
+}
+TOOL_BODY_PARTS = ["ti_body", "ti_bolts", "m1_fasteners"];
 function tool_body_parts() = TOOL_BODY_PARTS;
-module tool_body_draw(p) {
+module tool_body_draw(p, strake) {
   if (p == "ti_body")  ti_body();
-  if (p == "ti_bolts") ti_bolts();
+  if (p == "ti_bolts") ti_bolts(strake);
+  if (p == "m1_fasteners") m1_fasteners();
 }
 
 // One part; `span` turns the span servo's output on from SPAN_TURN, deg, as a gripper turns its driver, and
@@ -241,7 +271,12 @@ echo(roll_bolt_past_nut = (ROLL_BOLT[1] + ROLL_BOLT[0] - RD_DROP) - (SM_RISE + K
 echo(horn_under_flange = RD_FLANGE - RD_DROP - HORN_TOP);                // the horn's face, under F1's underside
 echo(horn_under_roll_heads = (ROLL_BOLT[1] - RD_DROP) - HORN_TOP);
 echo(rb_bolt_past_nut = (ROLL_SERVO + TAB_NUT_Z - fastener_nut_h("M2")) - (RB_CBORE - RB_BOLT));   // an M2 x 20 in H1
-echo(span_bolt_past_nut = (TAB_NUT_Z - fastener_washer_h("M2") - fastener_nut_h("M2")) - (span_head_z(true) - M2X12));   // through a base
+echo(m1_bolt_past_nut = m1_past_nut());
+echo(m1_head_under_span_mount = SM_RISE - (m1_ring_z()[1] + fastener_head_h("M2")));   // #912-001's body from its z 0
+echo(span_bolt_past_nut =(TAB_NUT_Z - fastener_washer_h("M2") - fastener_nut_h("M2")) - (span_head_z(true) - M2X12));   // through a base
 
 for (p = PARTS) if (part == "all" || part == p) tool_draw(p);
 for (p = RACE_PARTS) if (part == p) tool_draw(p);
+// The Tool Interface Body and its bolts, drawn here only, in this frame, so that this file's clash check
+// holds them; a gripper's assembly does not draw them (tool_parts() leaves them out).
+for (p = TOOL_BODY_PARTS) if (part == "all" || part == p) ti_in_tool() tool_body_draw(p);

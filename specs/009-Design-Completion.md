@@ -42,7 +42,7 @@ committed but does not yet reproduce its reference geometry.
 | DC-13 | [Base height and L1](#base-height-and-l1) | P2 | Kinematic accuracy | — | `[Specified]` ✔ closed |
 | DC-14 | [Power inlet mounting](#power-inlet-mounting) | P2 | Harness assembly | A mounting home for the panel receptacle | `[Provisional]` |
 | DC-15 | [Arm Body placement](#arm-body-placement) | P2 | Arm Body fits, assembly review | Every part's placement in the Arm Body | `[Provisional]` |
-| DC-16 | [Main Pivot placement](#main-pivot-placement) | P2 | Main Pivot fits, assembly review | The Pivot cap's turn, and the strakes' corners in the 6810 bores and the Flex Spline Attach | `[Provisional]` |
+| DC-16 | [Main Pivot placement](#main-pivot-placement) | P2 | Main Pivot fits, assembly review | The Pivot cap's turn | `[Provisional]` |
 | DC-17 | [End Arm bearing order](#end-arm-bearing-order) | P2 | End Arm Hub assembly | — | `[Specified]` ✔ closed |
 | DC-18 | [Wave Gen Coupler stub](#wave-gen-coupler-stub) | P2 | J1–J3 drives | — | superseded by [DC-19](#strain-wave-drive-spacing) |
 | DC-19 | [Strain-wave drive spacing](#strain-wave-drive-spacing) | P2 | J1–J3 drives | — | `[Specified]` ✔ closed |
@@ -646,8 +646,7 @@ those values; and the fits the part headers still defer (the Calibration Arrows'
 ## Main Pivot placement
 **DC-16 · P2 · Requirement: REQ-STR-5 · Specified in [008.4](008-Assembly.md#0084-main-pivot)**
 
-**Open:** where two of the Main Pivot's parts stand about their axes, and two interferences in its motor
-stacks. [008.4](008-Assembly.md#0084-main-pivot) says what goes onto what but fixes no turn about J2 and no
+**Open:** where two of the Main Pivot's parts stand about their axes. [008.4](008-Assembly.md#0084-main-pivot) says what goes onto what but fixes no turn about J2 and no
 part's position along it, and the model set has no assembly for the pivot from CAD to confirm one against.
 The seats along each axis follow from the parts' own faces, so
 [`pivot_assembly.scad`](../Hardware/Models/300-Pivot/pivot_assembly.scad) places each part by a feature it
@@ -668,20 +667,18 @@ owns the turn). Its slits carry no index
 ([`300-002_PivotCodeDisk.scad`](../Hardware/Models/300-Pivot/300-002_PivotCodeDisk.scad)), so the turn
 moves nothing [006](006-Firmware-and-Calibration.md) calibrates.
 
-Two interferences, both in the reference stack, are drawn as exceptions in
-[`pivot_assembly.clash.json`](../Hardware/Models/300-Pivot/pivot_assembly.clash.json) and
-[`base_assembly.clash.json`](../Hardware/Models/100-Base/base_assembly.clash.json):
+**Closed:** two interferences the reference stack carried, which the clash checks held as exceptions until
+the parts were changed:
 
 - the strakes' outer corners. Both joints' strakes lie on the motor's flats, 0.15 mm outside the floors of
-  the cap notches and the pivot's slots, so their outer corners stand 0.14 mm into each 6810's Ø50 bore.
-  Chamfering the strakes' outer edges at least 0.6 mm × 45° (`#300-003`, `#300-004` and `#300-006`,
-  [007.4](007-Bill-of-Materials.md#0074-main-pivot)) closes it, as does a measured motor body under 42.0 mm;
-- the Flex Spline Attach's (`#630-005`) notch fillets, which stand 0.06 mm into the J1 strakes' lower ends.
-  An R0.3 fillet, as on the Motor End Caps' notches, clears them.
+  the cap notches and the pivot's slots, so their square outer corners stood 0.14 mm into each 6810's Ø50
+  bore. The strakes' outer long edges are chamfered (`#300-003`, `#300-004` and `#300-006`,
+  [007.4](007-Bill-of-Materials.md#0074-main-pivot)), which leaves them 0.09 mm inside the bore;
+- the Flex Spline Attach's (`#630-005`) notch fillets, which stood 0.06 mm into the J1 and J2 strakes'
+  ends. Its revised notch floors are rounded R0.3, as the Motor End Caps' are, 0.09 mm off the strakes.
 
 **Definition of done:** the Pivot cap's turn stated in [008.4](008-Assembly.md#0084-main-pivot) by the
-feature it is located from, and the model's inference replaced by that value; both interferences closed
-and their clash exceptions removed. `[Provisional]`.
+feature it is located from, and the model's inference replaced by that value. `[Provisional]`.
 
 ## End Arm bearing order
 **DC-17 · P2 · Requirement: buildability · Specified in [008.7](008-Assembly.md#0087-end-arm-hub)** — ✔ **closed by decision**

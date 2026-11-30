@@ -6,7 +6,8 @@
   "groups": [
     {"name": "Tool Interface Body", "role": "on the Split Gear Top's strakes, carries the tool interface", "parts": [
       {"id": "tool-ti_body", "name": "Tool Interface Body", "pn": "#900-001", "color": "#7d8794"},
-      {"id": "tool-ti_bolts", "name": "Lobe bolts, 3 × M3 × 10 with nuts, through the strakes", "color": "#8a8f94"}]},
+      {"id": "tool-ti_bolts", "name": "Lobe bolts, 3 × M3 × 10 with nuts, through the strakes", "color": "#8a8f94"},
+      {"id": "tool-m1_fasteners", "name": "Roll Body bolts, 4 × M2 × 16 through its ring into nuts in the flange plate", "pn": "M2 × 16, M2 nut", "color": "#8a8f94"}]},
     {"name": "Structural stock", "role": "the links' CF tubes", "parts": [
       {"id": "l2_tube", "name": "L2 tube, 1 in CF square", "pn": "#200-005", "color": "#202020"},
       {"id": "l3_tube", "name": "L3 tube, 0.75 in CF square", "pn": "#420-003", "color": "#202020"}]},

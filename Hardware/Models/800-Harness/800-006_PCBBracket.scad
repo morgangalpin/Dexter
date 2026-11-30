@@ -46,7 +46,8 @@
 //                                         own thread (specs/004.1 § Joint policy)
 //
 // REVISED (specs/004.1 row 29). The reference's 28 x 28 opening cannot take
-// the 28.75 tube. Revised draws W1 at the tube's side and the slip clearance,
+// the 28.75 tube. Revised draws W1 as the tube's outline (../200-ArmBody/
+// tube_collar.scad's C504, its side and corner) grown by the slip clearance,
 // open on +x as before, and grows the ring round it so each arm's wall is
 // RING_WALL, which a nut trap between two 1.0 walls needs. The bracket is
 // slid on from the side, through its open end, against the L2 span gauge's
@@ -69,6 +70,7 @@
 // (seat_2d()).
 
 include <../joints.scad>
+use <../200-ArmBody/tube_collar.scad>
 
 /* [Configuration] */
 // Parameter set: revised (the default) or previous (reference)
@@ -84,7 +86,7 @@ HOLE_D   = fit_pin(3.0, fit_clearances(config)[3]);  // H1, the M3 bolt's pilot
 HOLE_Y   = 24.75;
 HOLE_Z   = 4.0;
 HOLE_X   = [9, 20];              // the cutter's span, past both faces of the blocks
-C504     = 28.75;                // the L2 tube's side
+C504     = tube_collar_tube();   // the L2 tube: side, corner radius
 RING_WALL = 4.60;                // revised: each arm's wall round W1
 RING_END = 19.0;                 // revised: the arms' +x end, the blocks' end
 PINCH_X  = 8.0;                  // revised: K1's axis, along x
@@ -123,7 +125,8 @@ function profile_points() = [for (a = ARCS) each arc(a[0], a[1], a[2], a[3])];
 module profile_2d() polygon(profile_points());
 
 // Revised: W1's half-width at the slip clearance, and the ring's outer half-width.
-function opening_half() = fit_bore(C504, FIT_SLIP) / 2;
+function opening_half() = fit_bore(C504[0], FIT_SLIP) / 2;
+function opening_r()    = C504[1] + opening_half() - C504[0] / 2;   // the tube's corner, grown alike
 function ring_half()    = opening_half() + RING_WALL;
 function bracket_height() = HEIGHT;   // along the tube
 function bracket_end()    = RING_END; // the blocks' +x face, which the board's back bears on
@@ -139,7 +142,7 @@ module ring_2d() difference() {
             offset(r = 2) offset(delta = -2) square([RING_END + ring_half(), 2 * ring_half()]);
     }
     translate([-opening_half(), -opening_half()])
-        offset(r = 2) offset(delta = -2) square([RING_END + opening_half() + 10, 2 * opening_half()]);
+        offset(r = opening_r()) offset(delta = -opening_r()) square([RING_END + opening_half() + 10, 2 * opening_half()]);
 }
 
 // SEAT: the flats of ring_2d() at RING_END, found by a SEAT_SLICE-thin slice there and stretched back
