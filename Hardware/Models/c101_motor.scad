@@ -15,6 +15,13 @@ function c101_len() = 48.000;
 function c101_half() = 21.150;
 function c101_corner_r() = 25.400;
 
+// The section of every strake that lies on the body's flats (J1, J2 and J3):
+// C-510, .125" x .325" (007.1), radial x tangential. It is square-edged: on a
+// flat, its outer corners stand at c101_strake_corner_r(), inside the Ø50
+// bore of a 6810 it passes through.
+function c101_strake() = [3.175, 8.255];
+function c101_strake_corner_r() = norm([c101_half() + c101_strake()[0], c101_strake()[1] / 2]);
+
 // The mounting face's four tapped M3 holes, on the 31.000 square, and their size: drawn at the screws'
 // own Ø3.0, so a screw meets its hole line to line, and 4.5 deep, the common NEMA 17 drawing's depth,
 // until the delivered motor is measured (specs/009 DC-22).

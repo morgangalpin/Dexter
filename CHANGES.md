@@ -2186,9 +2186,20 @@ anything version 3 does not independently specify
   body's flange plate, and the traps are sunk to 1 mm short of the plate's far face, so that step 23's
   M2 × 16 socket head bolts take the whole nut. The step now fits no washers, which would leave the heads
   too close under the Span Mount ([008.11](specs/008-Assembly.md#00811-tool-interface--gripper) step 23).
-  The tool assembly draws the bolts and their nuts. [007.1](specs/007.1-Parts-Catalog.md) C-504 now gives
+  The tool assembly draws the bolts and their nuts. The two side traps ran 0.95 mm into the servo pocket
+  S1's front, where S1 was cut the pads' width and they broke 0.37 mm through its wall. The pads start
+  3 mm behind the servo's front face, so S1's front is now cut to the case's outline, which leaves each
+  trap 1.1 mm of wall (`900-001_ToolInterfaceBody.scad`, user, 2026-12-09). [007.1](specs/007.1-Parts-Catalog.md) C-504 now gives
   the Arm Body's L2 socket floor as the model has it, 37.516 mm from J2 (11.017 deep), so the L2 chain is
-  339.016 mm.
+  339.016 mm. The eleven strakes on the J1, J2 and J3 motors' flats (`#300-003`, `#300-004`, `#300-006`,
+  `#511-003`) are cut from a new, narrower strip,
+  [C-510](specs/007.1-Parts-Catalog.md#c-510--carbon-fibre-strip-125--325), in place of C-501 with
+  chamfered edges, so they need no work but cutting to length (user, 2026-11-29). The base's strakes stay
+  on C-501. The Main Pivot's S1 and S2 slots and the three Ex Gear Mount S1 slots that take strakes
+  narrow to the new strip at press, and the Mount's fourth slot, under the End Cap's wire notch, which
+  takes no strake, is filled (user, 2026-11-30). Under each of the Ex Gear Motor End Cap's three strake bridges, two cheeks key its strake at press
+  before it is pinched, so it enters the Mount's slot ([008.8](specs/008-Assembly.md#0088-external-gear)
+  step 4). The models take the strip's section from `c101_motor.scad` alone.
 
   **Smaller changes** (2026-11-14 to 2026-11-20): `Hardware/Models/README.md` states where a view puts
   bearings and fasteners, in the group of the parts they touch and never in a group of their own, and

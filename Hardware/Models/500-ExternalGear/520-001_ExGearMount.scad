@@ -110,9 +110,12 @@
 //     P1's pockets, on the motor's 42.3 body (c101_motor.scad)    press
 //         (the reference's 42.0 stood 0.15 into it on each side)
 //     K1, on #520-006 (C-504, tube_collar.scad's section)         press
-//     S1, on a C-501 strake as it lies on the motor's flat        press
+//     S1, on a C-510 strake as it lies on the motor's flat        press
 //         (#511-001's: the reference's slot is centred 0.08 nearer the
-//         axis, so its outer wall stood 0.02 into the strake)
+//         axis, so its outer wall stood 0.02 into the strake; and it is
+//         cut for the wider C-501, so the revised slot narrows). The
+//         slot on 0 deg, under the End Cap's wire notch, takes no strake
+//         (the wires go down through H1), so the revised floor fills it.
 //
 // Drawn wider than their class already, so kept: G1 in P2 (Ø23 over the
 // pilot's Ø22), M1's counterbores, N1's height (4.0 over the holder's 3.5),
@@ -282,10 +285,14 @@ module floor_outline_2d() {
     }
 }
 
-// S1: in revised, the strake on the motor's flat (#511-001's) at press.
-function slot_rw() = prev() ? [SLOT[2], SLOT[1], SLOT[0]]
+// S1: in revised, the strake on the motor's flat (#511-001's) at press. The
+// End Cap is turned over onto the bosses, so its strake at angle b stands in
+// the slot at -b; the slot on 0 deg, under its wire notch, takes no strake
+// and is filled.
+function strake_slot_at(a) = len([for (b = end_cap_strake_angles()) if (b == (360 - a) % 360) b]) > 0;
+function slot_rw(a) = prev() ? [SLOT[2], SLOT[1], SLOT[0]]
     : let(s = end_cap_strake(), c = press()) [end_cap_strake_r() - s[0] - c, s[0] + 2 * c, s[1] + 2 * c];
-module slots_2d() let(s = slot_rw()) for (a = [0 : 90 : 270]) rotate(a)
+module slots_2d() for (a = [0 : 90 : 270]) if (prev() || strake_slot_at(a)) let(s = slot_rw(a)) rotate(a)
     translate([s[0], -s[2] / 2]) square([s[1], s[2]]);
 
 module floor_lower_2d() difference() {

@@ -111,9 +111,9 @@ J2 shoulder structure ([004](004-Mechanical-Architecture.md#main-pivot-j2-and-ar
 | — | M2 × 25 mm countersunk screws | Off the shelf | 4 | **Were M2 × 12 socket head.** Pivot Code Disk to the Main Pivot, heads flush in its flat face ([008.4](008-Assembly.md#0084-main-pivot) step 5; [C-642](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M2 × 16 mm socket head screws | Off the shelf | 2 | J1's shroud `#821`, body to plate, in place of its nails ([008.4](008-Assembly.md#0084-main-pivot) step 19; [C-602](007.1-Parts-Catalog.md#6-fasteners)) |
 | #660-001 | M2 nuts | Off the shelf | **6** | **Was 4.** 4 in the Main Pivot's +X face, for the code disk's screws; 2 in `#821`'s plate, for its body's screws |
-| #300-003 | 126 × 12.6 × 3.2 mm CF strake | Fabricate | 2 | Cut from [C-501](007.1-Parts-Catalog.md#c-501--carbon-fibre-strip-125--500) — .125″ × .500″ stock. Unchanged in length; the strakes set no link length. L1 is set by the base stack in [004 § Base mounting plate](004-Mechanical-Architecture.md#base-mounting-plate). Both outer long edges chamfered 1.0 × 45°, clear of the 6810 bores ([DC-16](009-Design-Completion.md#main-pivot-placement)) |
-| #300-006 | 81 × 12.6 × 3.2 mm CF strake | Fabricate | 2 | Cut from [C-501](007.1-Parts-Catalog.md#c-501--carbon-fibre-strip-125--500) — .125″ × .500″ stock. The J1 strakes in the two slots that stop short of the J2 strakes ([008.4](008-Assembly.md#0084-main-pivot) step 1). Outer long edges chamfered as #300-003's |
-| #300-004 | 146 × 12.6 × 3.2 mm CF strake | Fabricate | 4 | Cut from [C-501](007.1-Parts-Catalog.md#c-501--carbon-fibre-strip-125--500) — .125″ × .500″ stock. Outer long edges chamfered as #300-003's |
+| #300-003 | 126 × 8.3 × 3.2 mm CF strake | Fabricate | 2 | Cut from [C-510](007.1-Parts-Catalog.md#c-510--carbon-fibre-strip-125--325) — .125″ × .325″ stock. **Was cut from C-501 and chamfered**; the narrower strip clears the 6810 bores square ([DC-16](009-Design-Completion.md#main-pivot-placement)). Unchanged in length; the strakes set no link length. L1 is set by the base stack in [004 § Base mounting plate](004-Mechanical-Architecture.md#base-mounting-plate) |
+| #300-006 | 81 × 8.3 × 3.2 mm CF strake | Fabricate | 2 | Cut from [C-510](007.1-Parts-Catalog.md#c-510--carbon-fibre-strip-125--325) — .125″ × .325″ stock. The J1 strakes in the two slots that stop short of the J2 strakes ([008.4](008-Assembly.md#0084-main-pivot) step 1) |
+| #300-004 | 146 × 8.3 × 3.2 mm CF strake | Fabricate | 4 | Cut from [C-510](007.1-Parts-Catalog.md#c-510--carbon-fibre-strip-125--325) — .125″ × .325″ stock |
 | #300-005 | Motor Band | 3D print | 2 | One round each motor, pressing its strakes onto the motor's flats |
 | — | M3 × 16 mm socket head screws | Off the shelf | 8 | Four per Motor End Cap, into the Main Pivot ([C-620](007.1-Parts-Catalog.md#6-fasteners)) |
 | #642-006 | M3 × 4 mm set screw (grub, cup point) | Off the shelf | 8 | Four per Motor Band ([C-618](007.1-Parts-Catalog.md#6-fasteners)) |
@@ -274,7 +274,7 @@ Builds the **3rd strain-wave drive (J3 elbow)** plus the external gear housing.
 | #510-002 | 9 mm GT2 belt, cut and laced into a loop | Fabricate | 2 | J3, 100T ↔ 100T ([C-303](007.1-Parts-Catalog.md#3-belts-and-pulleys)). Was 132 cm as a welded loop. Cut length and laced link in [007.1 § Cut lengths](007.1-Parts-Catalog.md#cut-lengths) |
 | #511-001 | Ex Gear Motor End Cap | 3D print | 1 | |
 | #511-002 | Ex Gear Stator Holder | 3D print | 1 | |
-| #511-003 | 73 × 12.6 × 3.2 mm CF strake | Fabricate | 3 | Cut from [C-501](007.1-Parts-Catalog.md#c-501--carbon-fibre-strip-125--500) — .125″ × .500″ stock. All four long edges chamfered 0.8 × 45°: the inner ones clear the Flex Spline Attach's notch fillets, the outer ones the 6810 bores |
+| #511-003 | 73 × 8.3 × 3.2 mm CF strake | Fabricate | 3 | Cut from [C-510](007.1-Parts-Catalog.md#c-510--carbon-fibre-strip-125--325) — .125″ × .325″ stock. **Was cut from C-501 and chamfered on all four long edges**; the narrower strip clears the 6810 bores and the Flex Spline Attach's notch fillets square |
 | #610-001 | NEMA-17 stepper | Off the shelf | 1 | |
 | #620-006 | 6810 bearing | Off the shelf | 2 | |
 | #630-001/2/3 | **Flex Spline / Wave Generator / Stator Gear** | Special order | 1 each | Part of the strain-wave component set — [C-201](007.1-Parts-Catalog.md#c-201--521-strain-wave-component-set) |
@@ -504,8 +504,9 @@ Full product specifications and supplier links for every item are in
 not merely where from.
 
 - **CF strakes/tubes** — the legacy `pID=###` DragonPlate references in earlier revisions are dead links.
-  The three strip cross-sections are now resolved to current stock:
+  The four strip cross-sections are now resolved to current stock:
   **.125″ × .500″** ([C-501](007.1-Parts-Catalog.md#c-501--carbon-fibre-strip-125--500)),
+  **.125″ × .325″** ([C-510](007.1-Parts-Catalog.md#c-510--carbon-fibre-strip-125--325)),
   **.092″ × .220″** ([C-502](007.1-Parts-Catalog.md#c-502--carbon-fibre-strip-092--220)), and
   **.057″ × .177″** ([C-503](007.1-Parts-Catalog.md#c-503--carbon-fibre-strip-057--177)).
   **The metric dimensions in the tables above are nominal descriptions of imperial pultrusions** — actual

@@ -19,8 +19,7 @@ PH_NUT_SEAT  = [4.800, 3.300];            // #300-001 T1's and T2's bearing face
 PH_PINCH_Z   = 6.000;                     // #300-001 PINCH_Z
 PH_PINCH_NUT = [29.749, 28.354, 29.674, 29.749];  // #300-001 P1's nuts' bearing faces, r, at 0, 90, 180, 270 deg
 PH_PINCH_L   = 6.000;                     // P1's set screw, C-606
-PH_STRAKE    = [3.175, 12.700];           // C-501, radial x tangential: #300-001's STRAKE
-PH_STRAKE_CHAMFER = 1.000;                // the outer long edges' 45 deg chamfer (DC-16): off a 6810's Ø50 bore
+PH_6810_BORE = 50.000;                    // the bore of each 6810 the strakes pass through (C-401)
 PH_J1_STRAKE = [[60.000, 126.000], [15.000, 81.000]];  // #300-001 s1_top() at 0/180 and at 90/270 deg (S3);
                                           // #300-003's and #300-006's lengths
 PH_J2_STRAKE = [79.448, 146.000];         // #300-001 S2's end, J2_END_X - J2_SLOT_X; #300-004's length
@@ -46,13 +45,12 @@ module ph_j2_frame() translate([PH_J2[1], 0, PH_J2[0]]) rotate([0, -90, 0]) chil
 module ph_end(end) if (end == "j1") children(); else ph_j2_frame() rotate(45) children();
 
 // One end's four strakes on the motor's flats, from the slots' ends out: J1's at 90 and 270 deg are
-// the short ones. Square, a strake's outer corners stand 0.14 into the 6810's Ø50 bore it passes
-// through, so both outer long edges are chamfered PH_STRAKE_CHAMFER x 45 deg along the whole length.
+// the short ones. Each is c101_strake()'s square section, whose outer corners stand inside the Ø50
+// bore of each 6810 it passes through.
+assert(c101_strake_corner_r() < PH_6810_BORE / 2, "the strakes' corners reach the 6810s' bores");
 function ph_strake(end, a) = end == "j1" ? PH_J1_STRAKE[a % 180 == 0 ? 0 : 1] : PH_J2_STRAKE;
-function ph_strake_section() = let (t = PH_STRAKE[0], w = PH_STRAKE[1] / 2, c = PH_STRAKE_CHAMFER)
-    [[0, -w], [t - c, -w], [t, -w + c], [t, w - c], [t - c, w], [0, w]];
-module pivot_strakes(end) ph_end(end) for (a = [0 : 90 : 270]) let (s = ph_strake(end, a)) rotate(a)
-    translate([c101_half(), 0, s[0] - s[1]]) linear_extrude(s[1]) polygon(ph_strake_section());
+module pivot_strakes(end) ph_end(end) for (a = [0 : 90 : 270]) let (s = ph_strake(end, a), t = c101_strake()) rotate(a)
+    translate([c101_half(), -t[1] / 2, s[0] - s[1]]) cube([t[0], t[1], s[1]]);
 
 // One end's four cap-screw nuts, each on its trap's bearing face under its hole, cap_nut_seat() in
 // from the end's face.
@@ -62,7 +60,7 @@ module cap_nuts(end) ph_end(end) for (a = [45 : 90 : 315]) rotate(a)
 
 // J1's strake pinches: each set screw from its strake's face out, and its nut on the trap's outer face.
 module pinch_screws() for (k = [0 : 3]) rotate(90 * k)
-    translate([c101_half() + PH_STRAKE[0] + PH_PINCH_L, 0, PH_PINCH_Z]) rotate([0, 90, 0]) screw("M3", PH_PINCH_L, head = "none");
+    translate([c101_half() + c101_strake()[0] + PH_PINCH_L, 0, PH_PINCH_Z]) rotate([0, 90, 0]) screw("M3", PH_PINCH_L, head = "none");
 module pinch_nuts() for (k = [0 : 3]) rotate(90 * k)
     translate([PH_PINCH_NUT[k], 0, PH_PINCH_Z]) rotate([0, -90, 0]) nut("M3");
 

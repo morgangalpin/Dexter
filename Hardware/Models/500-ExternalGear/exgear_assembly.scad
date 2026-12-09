@@ -30,7 +30,7 @@
 //      face 23.500 mm beyond that. The Wave Gen Coupler (#630-004, revised)
 //      on the motor's shaft, its stub in the wave generator's bore.
 //
-//      The motor's three strakes (#511-003, C-501) lie on its flats in the
+//      The motor's three strakes (#511-003, C-510) lie on its flats in the
 //      End Cap's notches at 90, 180 and 270 deg, from the floor's underside
 //      up through the Mount's S1 slots, the cap and the lower 6810's bore to
 //      the Attach's notches; the End Cap's three lock screws press them onto
@@ -225,8 +225,7 @@ CBORE_FLOOR      = mount_cbore_floor();        // #520-001 M1 counterbores' floo
 SHAFT_LEN        = 24.000;                     // C-101 shaft beyond the mounting face (007.1)
 M2_SCREW         = [2.000, 3.800, 2.000, 16.000];  // the hub screws: shank Ø, head Ø, head height, length under the head
 RUN              = fit_clearances("revised")[2];   // the running clearance
-STRAKE_L         = 73.000;                     // #511-003: C-501 cut to length (007.8)
-STRAKE_CHAMFER   = 0.800;                      // its long edges, 45 deg: the outer clear of the 6810s' Ø50 bores, the inner of the Attach's notch fillets
+STRAKE_L         = 73.000;                     // #511-003: C-510 cut to length (007.8)
 SPACER_LEN       = 68.000;                     // #520-006: C-504 cut to length (007.8)
 C504_ID          = 26.213;                     // C-504 (007.1): 1.032 in inside
 ATTACH_SCREW     = 12;                         // #642-003 M3 x 12 (C-610), the Attach's motor screws
@@ -341,8 +340,7 @@ assert(mount_boss_reach() > B6810[0] / 2 + 1, "the floor bosses do not reach und
 assert(mount_boss_reach() < 54.5 / 2, "the floor bosses reach past the lower 6810's inner race");   // its outside, as bearing_race() draws it
 assert(gear_cone_r(BRIDGE_TOP - GEAR_C) - end_cap_bridge_r() >= RUN, "the End Cap's strake bridges come within the running clearance of the gear's cone");
 assert(STRAKE_L <= HOLDER_END - RUN, "the strakes reach the turning Stator Holder");
-assert(let(s = end_cap_strake(), r = end_cap_strake_r()) norm([r, s[1] / 2 - STRAKE_CHAMFER]) < B6810[0] / 2,
-       "the strakes' chamfered corners reach the 6810s' bores");
+assert(c101_strake_corner_r() < B6810[0] / 2, "the strakes' corners reach the 6810s' bores");
 // The drive's screws reach their threads: the Attach's into the motor, the spline's through their nuts,
 // the hub screws through the Cap's.
 assert(let(r = MOTOR_F - (ATTACH_HEAD - ATTACH_SCREW)) r > 0 && r <= c101_tap()[1], "an Attach motor screw misses the motor's tapped hole or bottoms in it");
@@ -453,13 +451,12 @@ module endcap_screws() color("#7d7d7d") for (a = SCREW_AXES) translate([a.x, a.y
 module endcap_nuts() color("#7d7d7d") for (a = SCREW_AXES)
   translate([a.x, a.y, ENDCAP_NUT_Z]) rotate(atan2(a.y, a.x) + 30) hex_nut(M3_NUT[1]);
 
-// The strakes on the motor's flats in the End Cap's notches, all four long edges
-// chamfered, from the floor's underside; and the End Cap's lock screws, each
-// with its nut on its trap's outer face, its point on its strake.
+// The strakes on the motor's flats in the End Cap's notches, square-edged,
+// from the floor's underside; and the End Cap's lock screws, each with its
+// nut on its trap's outer face, its point on its strake.
 module each_strake() for (a = end_cap_strake_angles()) rotate(a) children();
-module strakes() color("#303030") let(s = end_cap_strake(), r = end_cap_strake_r(), c = STRAKE_CHAMFER)
-  each_strake() linear_extrude(STRAKE_L) polygon([[r - s[0], c - s[1] / 2], [r - s[0] + c, -s[1] / 2], [r - c, -s[1] / 2], [r, c - s[1] / 2],
-                                                  [r, s[1] / 2 - c], [r - c, s[1] / 2], [r - s[0] + c, s[1] / 2], [r - s[0], s[1] / 2 - c]]);
+module strakes() color("#303030") let(s = end_cap_strake(), r = end_cap_strake_r())
+  each_strake() translate([r - s[0], -s[1] / 2, 0]) cube([s[0], s[1], STRAKE_L]);
 module pinch_screws() color("#7d7d7d") let(z = end_cap_pinch_size(), r = end_cap_strake_r())
   each_strake() translate([0, 0, PINCH_W]) {
     translate([r, 0, 0]) rotate([0, 90, 0]) joint_prism(0, 4) circle(d = fastener_d(z), $fn = 24);   // M2 x 4 (C-623)

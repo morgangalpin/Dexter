@@ -61,8 +61,9 @@
 // at their lead-ins, so the M2 nuts stay in while the roll stack goes on.
 // S1 takes an XL-320 (C-102), a bought part: its section is ../c102_servo.scad's outline and pads,
 // grown by FIT_PRESS, its ledge's lead-in below the pads, and its length the case's 24 with FIT_SLIP at
-// F1, the case's back on S1's +X end. The slip is a relief in F1's face the case's outline wide, not the
-// pads': they stop 3 short of the front face, and the side M1 traps keep their 1 mm wall to it. F2's bore and its opening take the Roll Body's (#911-001) Ø33 ring
+// F1, the case's back on S1's +X end. The pads stop 3 short of the case's front face, so S1's front, to
+// FIT_SLIP short of them, is the case's outline alone, and so is the slip's relief in F1's face: the side
+// M1 traps, which run past F1 into S1's front, keep their 1 mm wall to it. F2's bore and its opening take the Roll Body's (#911-001) Ø33 ring
 // and 25-wide block at FIT_SLIP. The roll stack turns through F1's window and past S1's floor end: the
 // window opens to the lower 6703's inner ring and 2 x FIT_RUN, and the reference's R9.5 runs on 2 x
 // FIT_RUN into S1 (the horn relief), so S1's floor ends that far from the horn's rim. D1 and P1 take
@@ -243,8 +244,10 @@ function reverse(v) = [for (i = [len(v) - 1 : -1 : 0]) v[i]];
 // so its (x, y) is this section's (y, FLANGE's z - z). Its outline, and from its pads' near edges up, the
 // pads' width, with the reference's lead-in chamfer onto it below them: the reference's ledge stood at
 // the pads' near edges, so its chamfer ran into their corners.
+// With w the case's half-width (S1's front), the chamfer lies inside the outline and the section is the
+// outline and the opening above it.
 LEAD_IN = [0.428, 0.659];   // the chamfer from the ledge's outer corner up to the pads' width: in, up
-module servo_section_2d() let(w = c102_case_dims()[0] + c102_pads()[0], ledge = FLANGE[0].y - c102_pads()[1][0][1] - LEAD_IN[1]) union() {
+module servo_section_2d(w = c102_case_dims()[0] + c102_pads()[0]) let(ledge = FLANGE[0].y - c102_pads()[1][0][1] - LEAD_IN[1]) union() {
     translate([0, FLANGE[0].y]) mirror([0, 1]) c102_outline_2d();
     polygon([[w - LEAD_IN[0], ledge], [w, ledge + LEAD_IN[1]], [w, BIG], [-w, BIG], [-w, ledge + LEAD_IN[1]],
              [LEAD_IN[0] - w, ledge]]);
@@ -254,16 +257,22 @@ module servo_section_2d() let(w = c102_case_dims()[0] + c102_pads()[0], ledge = 
 // (tool_assembly.scad) hold its back on S1's +X end and F1 stands clear of its front; and the window's
 // reference R9.5 run 2 x FIT_RUN on into S1, so that S1's floor ends that far from the horn's rim, which
 // turns in the plane of the case's front face. At R9.5 it leaves the channel's underside its 1 mm.
-// The slip is the front relief: the case's outline at FIT_SLIP, FIT_SLIP into F1.
+// The slip is the front relief: the case's outline at FIT_SLIP, FIT_SLIP into F1. S1's front, from the
+// case's front face to FIT_SLIP short of the pads, is the case's outline (servo_section_2d at its width).
+function s1_front(c) = min([for (z = c102_pads()[2]) -z[1]]) - c[0];
 module servo_pocket(cfg) let(c = fit_clearances(cfg), rev = cfg == "revised", x = CHANNEL[0][0]) {
-    along_x(x, BACK)
-        if (rev) offset(delta = c[1]) servo_section_2d();
-        else servo_pocket_2d(c[1]);
-    if (rev) along_x(x - c[0], x + LAP) translate([0, FLANGE[0].y]) mirror([0, 1]) c102_outline_2d(c[0]);
+    if (rev) {
+        along_x(x, x + s1_front(c) + LAP) offset(delta = c[1]) servo_section_2d(c102_case_dims()[0]);
+        along_x(x + s1_front(c), BACK) offset(delta = c[1]) servo_section_2d();
+        along_x(x - c[0], x + LAP) translate([0, FLANGE[0].y]) mirror([0, 1]) c102_outline_2d(c[0]);
+    } else along_x(x, BACK) servo_pocket_2d(c[1]);
 }
-// The side M1 traps' vertices toward S1 stand JOINT_MIN_WALL off the front relief.
+// The side M1 traps' vertices toward S1 stand JOINT_MIN_WALL off the front relief and S1's front, and
+// their ends JOINT_MIN_WALL short of the pads' width.
 assert(min([for (h = m2_holes("revised")) if (m2_side(h)) abs(h[0].x)]) - hex_r(M2[2] + 2 * FIT_SLIP)
-       - c102_case_dims()[0] - FIT_SLIP >= JOINT_MIN_WALL, "S1's front relief leaves the side M1 traps too thin a wall");
+       - c102_case_dims()[0] - FIT_SLIP >= JOINT_MIN_WALL, "S1's front leaves the side M1 traps too thin a wall");
+assert(CHANNEL[0][0] + s1_front(fit_clearances("revised")) - M2[5] >= JOINT_MIN_WALL,
+       "the side M1 traps run on too near S1's pads");
 module horn_relief(cfg) let(d = 2 * fit_clearances(cfg)[2]) along_x(CHANNEL[0][0] - 1, CHANNEL[0][0] + d)
     translate(FLANGE[0]) circle(r = WINDOW);
 assert(FLANGE[0].y - WINDOW - UNDER >= JOINT_MIN_WALL, "S1's horn relief leaves the channel's underside too thin");

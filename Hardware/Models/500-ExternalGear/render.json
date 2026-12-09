@@ -84,7 +84,7 @@
        {"label": "K1 on the spacer tube, its floor", "at": [-60.0, 0.0, 26.88], "toward": [0.0, 0.0, 1.0], "fit": "press"},
        {"label": "S1 on a strake lying on the motor's flat, its outer face", "at": [0.0, 24.321, 2.5], "toward": [0.0, -1.0, 0.0], "fit": "press"},
        {"label": "S1 on the strake's inner face", "at": [0.0, 21.146, 2.5], "toward": [0.0, 1.0, 0.0], "fit": "press"},
-       {"label": "S1 on the strake's edge", "at": [6.35, 22.7, 2.5], "toward": [-1.0, 0.0, 0.0], "fit": "press"},
+       {"label": "S1 on the strake's edge", "at": [4.1275, 22.7, 2.5], "toward": [-1.0, 0.0, 0.0], "fit": "press"},
        {"label": "a flange screw's hole on its M2", "at": [-65.0, 11.0, 22.505], "toward": [0.0, -1.0, 0.0], "fit": "slip"},
        {"label": "a flange screw's nut trap, on the nut's flat", "at": [-56.5, 12.0, 22.505], "toward": [0.0, -1.0, 0.0], "fit": "slip"}
      ]},
@@ -181,13 +181,15 @@
      "probes": [{"label": "channel's side rounded into the bore", "at": [9.56, 6.06, 0.0], "offset": 0.9, "solid": false}],
      "note": "The revised End Cap: its seat where the part says it is, read in the motor square clear of the bore, the channel and the nut traps. The seat faces the motor, which lies below it in the part's frame. The revised channel's sides are rounded into the bore: a point 0.06 inside the sharp edge, 0.9 above the seat, lies outside the round."},
     {"kind": "fits", "id": "fits-511-001", "part": "511-001 (revised)", "stl": "out/revised/511-001.stl", "after": ["face-511-001"],
-     "note": "The 6810's 50 mm bore over the land, the motor's 42.292 square on a lug, the M3 screw and nut at the motor hole on 45 deg (centre 15.5, 15.5), and the strake pinch in the notch on 90 deg: the bridge on the strake, and the M2 lock screw's hole and nut.",
+     "note": "The 6810's 50 mm bore over the land, the motor's 42.292 square on a lug, the M3 screw and nut at the motor hole on 45 deg (centre 15.5, 15.5), and the strake pinch in the notch on 90 deg: the bridge on the strake, a key cheek on the strake's edge and off the motor's flat, and the M2 lock screw's hole and nut.",
      "probes": [
        {"label": "land in the 6810", "at": [21.6506, 12.5, 3.0], "toward": [0.866025, 0.5, 0.0], "fit": "press"},
        {"label": "lug on the motor", "at": [10.0, 21.146, -5.0], "toward": [0.0, -1.0, 0.0], "fit": "press"},
        {"label": "M3 hole", "at": [16.5607, 16.5607, 4.0], "toward": [-0.7071, -0.7071, 0.0], "fit": "slip"},
        {"label": "M3 nut trap", "at": [17.4445, 17.4445, 0.0], "toward": [-0.7071, -0.7071, 0.0], "fit": "slip"},
        {"label": "a strake bridge on its strake's outer face", "at": [3.0, 24.321, -2.0], "toward": [0.0, -1.0, 0.0], "fit": "slip"},
+       {"label": "a key cheek on its strake's edge", "at": [4.1275, 22.7, -6.0], "toward": [-1.0, 0.0, 0.0], "fit": "press"},
+       {"label": "a key cheek off the motor's flat", "at": [5.5, 21.15, -6.0], "toward": [0.0, -1.0, 0.0], "fit": "slip"},
        {"label": "a lock screw's hole on its M2", "at": [1.0, 24.9, -4.2], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
        {"label": "a lock screw's nut trap, on the nut's flat", "at": [2.0, 26.3, -4.2], "toward": [-1.0, 0.0, 0.0], "fit": "slip"}
      ]},

@@ -85,9 +85,11 @@
 //                                            pad at each boss behind the
 //                                            collar, which is a seat:
 //                                            side_apothem(), skirt_pads()
-//     S1, S2 on the C-501 strip              press: strake_slot(); S1 at 180°
-//                                            opens across its width, which
-//                                            the reference draws line to line
+//     S1, S2 on the C-510 strip              press: strake_slot(); radially,
+//                                            S1 at 180° opens, which the
+//                                            reference draws line to line;
+//                                            across, every slot narrows from
+//                                            the reference's C-501 width
 //     H6 traps on the M3 nut                 slip: trap_af(), 5.8 for 5.6
 //     H6, H7 holes on the M3 screw           slip: SIDE_D's 0.25 a side is
 //                                            already more, so it stays
@@ -145,6 +147,7 @@ include <../joints.scad>
 use <../100-Base/100-002_BaseCodeDisc.scad>
 use <../100-Base/100-003_PivotSkirt.scad>
 use <pivot_hardware.scad>
+use <../c101_motor.scad>
 use <300-002_PivotCodeDisk.scad>
 
 /* [Configuration] */
@@ -190,7 +193,7 @@ J2_WINDOW = [3.300, 6.700];            // E2, from the J2 end face
 // S1, S2 strake slots
 SLOT      = [22.797, 3.601, 13.000];   // centre radius, radial, tangential
 SLOT_TIGHT = [22.797, 3.302, 12.700];  // S1 at 180°
-STRAKE    = [3.175, 12.700];           // the strip S1 and S2 take: C-501, .125" x .500" (007.1)
+STRAKE    = c101_strake();             // the strip S1 and S2 take in the revised config
 J1_SLOT_TOP = 60.000;
 S1_SHORT_TOP = 15.000;                 // revised S1 at 90 and 270 deg, under S2's strakes (S3)
 J2_SLOT_X = -24.448;
@@ -236,9 +239,10 @@ function drum_d() = J1_DRUM_D - 2 * (APOTHEM - $side);
 
 // S1/S2's [centre radius, radial, tangential] for slot s, and H6's traps across
 // flats. The revised config opens each to its mate's press or slip fit where
-// the reference draws it tighter; a wider one keeps its size.
+// the reference draws it tighter; a wider one keeps its size. Across, a slot
+// takes the narrower C-510 strip at press, so it narrows.
 function strake_slot(s, cfg) = cfg == "previous" ? s
-    : [s[0], max(s[1], fit_bore(STRAKE[0], fit_clearances(cfg)[1])), max(s[2], fit_bore(STRAKE[1], fit_clearances(cfg)[1]))];
+    : [s[0], max(s[1], fit_bore(STRAKE[0], fit_clearances(cfg)[1])), fit_bore(STRAKE[1], fit_clearances(cfg)[1])];
 function trap_af(cfg) = cfg == "previous" ? TRAP_AF : max(TRAP_AF, fit_bore(M3_NUT_AF, fit_clearances(cfg)[0]));
 
 // --- 2D outlines -------------------------------------------------------------

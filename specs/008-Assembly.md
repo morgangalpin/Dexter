@@ -568,8 +568,8 @@ go; the joints are rows 12, 12a and 20 of [004.1](004.1-Joints.md).
    and start an M2 × 4 flat-point set screw in each from the bridge's outer face, short of the notch.
 3. Feed the motor wires through the End Cap's wire notch, and set the motor on the seat between the lugs,
    its wires toward that notch.
-4. Slide a strake (#511-003, chamfered edges as cut) along the motor's flat in each of the other three
-   notches, up into the Flex Spline Attach's notch, until its lower end stands 6.0 mm past the End Cap's
+4. Slide a strake (#511-003) along the motor's flat in each of the other three notches, between the two
+   cheeks under its bridge, which key it on the notch's centre line, and up into the Flex Spline Attach's notch, until its lower end stands 6.0 mm past the End Cap's
    mounting face (the face that goes on the Mount's bosses).
 5. Hold each strake on its flat and tighten its set screw. The three strakes now hold the motor in the cap
    and key it there; this is the last time the set screws can be reached until the gear comes off.

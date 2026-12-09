@@ -672,10 +672,12 @@ the parts were changed:
 
 - the strakes' outer corners. Both joints' strakes lie on the motor's flats, 0.15 mm outside the floors of
   the cap notches and the pivot's slots, so their square outer corners stood 0.14 mm into each 6810's Ø50
-  bore. The strakes' outer long edges are chamfered (`#300-003`, `#300-004` and `#300-006`,
-  [007.4](007-Bill-of-Materials.md#0074-main-pivot)), which leaves them 0.09 mm inside the bore;
+  bore. The strakes were first chamfered on their outer long edges. They are now cut from the narrower
+  [C-510](007.1-Parts-Catalog.md#c-510--carbon-fibre-strip-125--325), whose square corners stand inside
+  the bore, so they need no chamfer;
 - the Flex Spline Attach's (`#630-005`) notch fillets, which stood 0.06 mm into the J1 and J2 strakes'
-  ends. Its revised notch floors are rounded R0.3, as the Motor End Caps' are, 0.09 mm off the strakes.
+  ends. Its revised notch floors are rounded R0.3, as the Motor End Caps' are, and the narrower C-510
+  strakes stand clear of the fillets by more than 2 mm.
 
 **Definition of done:** the Pivot cap's turn stated in [008.4](008-Assembly.md#0084-main-pivot) by the
 feature it is located from, and the model's inference replaced by that value. `[Provisional]`.

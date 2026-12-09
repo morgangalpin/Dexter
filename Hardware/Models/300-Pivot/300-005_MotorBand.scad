@@ -39,7 +39,7 @@ use <../c101_motor.scad>
 /* [Hidden] */
 $fn = 144;
 
-STRAKE  = [3.175, 12.700];   // C-501 (007.1), radial x tangential: #300-001's STRAKE
+STRAKE  = c101_strake();     // radial x tangential: the strip on the motor's flats
 B3_D    = 60.000;            // #120-001 B3, the bore the J1 band turns in
 HEIGHT  = 10.000;
 STATION = 22.000;            // the mid-plane from the motor's rear face

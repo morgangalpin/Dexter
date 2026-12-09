@@ -65,6 +65,7 @@
 //     lugs, on the motor's 42.3 body       press: they centre the motor
 //     motor holes, on M3                   slip, over Ø3.0
 //     their nut traps, on the M3 nut       slip
+//     key cheeks, on a strake's edges      press (see THE STRAKE PINCH)
 //
 // The Ø22.5 bore over the motor's Ø22 boss already clears by more and keeps
 // its size. The deeper pocket is the motor's pocket (../end_cap_channel.scad),
@@ -74,7 +75,7 @@
 // meets them sharp.
 //
 // THE STRAKE PINCH, revised only (specs/004.1 rows 20 and 12a). The motor's
-// three strakes (#511-003, C-501) lie on its flats in the notches at 90, 180
+// three strakes (#511-003, C-510) lie on its flats in the notches at 90, 180
 // and 270 deg; the +x notch is the wires'. Across each of those notches,
 // outside its strake, a bridge joins the two lugs from the ring's face to the
 // lugs' end, and carries a lock screw (../joints.scad thread_lock_screw()):
@@ -87,11 +88,18 @@
 // is what sets their outer radius (exgear_assembly.scad asserts it). The
 // bridge's face on the ring's level carries the lower 6810's inner race on
 // round the notch; its outer edge there is chamfered 45 deg from BRIDGE_LIP,
-// past the race, so it prints top face down with a short overhang.
+// past the race, so it prints top face down with a short overhang. The
+// notch is cut for the reference's wider C-501 strip, so under each bridge
+// two cheeks narrow it to the strake's edges at press, as the Mount's S1
+// slot takes them: they key the strake on the notch's centre line before
+// it is pinched, so it goes into S1 when the Mount goes on.
 //
 //     bridge                flat inner face FIT_SLIP off the strake's face,
 //                           outer face R BRIDGE_R, BRIDGE_HALF either side
 //                           of the notch's centre line     -7.2 .. 0
+//     key cheeks            strake_key_half() to the notch's sides, from
+//                           FIT_SLIP off the motor's flat to the bridge
+//                                                          -7.2 .. 0
 //     lock screw            on the notch's centre line     z PINCH_Z
 
 include <../joints.scad>
@@ -136,7 +144,7 @@ LEAD_IN       = [6.000, 8.000, 6.000];   // Ø at its floor, Ø at the top, floo
 M3_D          = 3.000;     // the motor screws' nominal diameter
 
 // The strake pinch, revised only (see the header).
-STRAKE        = [3.175, 12.700];   // C-501 (007.1), radial x tangential
+STRAKE        = c101_strake();     // radial x tangential: the strip on the motor's flats
 STRAKE_ANGLES = [90, 180, 270];    // the notches the strakes lie in
 PINCH_SIZE    = "M2";
 BRIDGE_R      = 28.250;    // the bridge's outer face
@@ -343,10 +351,17 @@ module cuts(s, cfg) {
 // --- The strake pinch (revised) ----------------------------------------------
 // A bridge in plan, in its notch's frame (the notch on +x): inside R BRIDGE_R,
 // BRIDGE_HALF either side, from a flat inner face FIT_SLIP off the strake's
-// flat outer face.
-module strake_bridge_2d() intersection() {
-    circle(r = BRIDGE_R);
-    translate([end_cap_bridge_in(), -BRIDGE_HALF]) square([BRIDGE_R, 2 * BRIDGE_HALF]);
+// flat outer face; and the key's two cheeks under it, which narrow the notch
+// to the strake's edges at press, from FIT_SLIP off the motor's flat out to
+// the bridge, and run into the lugs and the ring past their corner rounds.
+function strake_key_half() = STRAKE[1] / 2 + press("revised");
+module strake_bridge_2d() {
+    intersection() {
+        circle(r = BRIDGE_R);
+        translate([end_cap_bridge_in(), -BRIDGE_HALF]) square([BRIDGE_R, 2 * BRIDGE_HALF]);
+    }
+    for (m = [0, 1]) mirror([0, m]) translate([c101_half() + FIT_SLIP, strake_key_half()])
+        square([end_cap_bridge_in() - c101_half() - FIT_SLIP + epsilon, NOTCH[0] + LUG_EDGE - strake_key_half()]);
 }
 
 // The bridges from the lugs' end to the ring's face, the outer edge there
@@ -368,6 +383,7 @@ assert((BRIDGE_LIP - pinch_nut_r()[1] - (PINCH_Z + pinch_hex_r())) / sqrt(2) >= 
        "the pinch nut leaves under 1 inside the bridge's chamfer");
 assert(PINCH_Z - pinch_hex_r() > LUG_Z, "the pinch nut runs past the lugs' end");
 assert(BRIDGE_HALF - NOTCH[0] >= 2, "the bridge stands under 2 on each lug");
+assert(NOTCH[0] - strake_key_half() >= JOINT_MIN_WALL, "the key's cheeks stand under 1 wide");
 assert(sqrt(BRIDGE_R * BRIDGE_R - BRIDGE_HALF * BRIDGE_HALF) - end_cap_bridge_in() >= JOINT_MIN_WALL,
        "the bridge leaves under 1 at its ends");
 
