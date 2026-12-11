@@ -25,9 +25,12 @@
 // inner face bears on the recess floor, the step drops into a Ø38 pilot
 // deep enough that it never lands, and six M3 x 12 socket-head screws pass
 // down through the flange into M3 nuts held in hex pockets opened from the
-// holder's back face. The nut stands clear of the pilot's floor, so the web
-// between them is SEAT_WEB: beside the pocket's flats the pilot's wall is
-// all but gone.
+// holder's back face. Each pocket's inner flat stands just outside the
+// pilot's wall (0.05 at the fits), and its top SEAT_WEB below the pilot's
+// floor, so the two voids pass edge to edge, 0.21 apart: a gap between two
+// edges, not a wall. Nothing loads it. The nut pulls on the pocket's top,
+// outside the pilot, and that load goes up through the holder beside the
+// pilot to the recess floor the flange bears on.
 //
 // FITS (print_fit.scad), per side:
 //
@@ -76,7 +79,7 @@ WG_SCREW_IN   = 2.500;
 PILOT_DEPTH   = 2.200;              // below the floor; the step is 2.000 long
 BOLT_HOLE_D   = 3.400;              // M3 clearance
 NUT           = [5.500, 2.400];     // M3 hex: across flats, thickness
-SEAT_WEB      = 0.200;              // pilot floor to nut
+SEAT_WEB      = 0.200;              // pilot floor to nut pocket's top
 SCREW_LEN     = 12.000;             // M3 x 12, under the head
 
 function drive_span() = DRIVE_SPAN;

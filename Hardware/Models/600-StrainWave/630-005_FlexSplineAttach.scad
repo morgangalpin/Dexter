@@ -70,7 +70,8 @@
 //
 //     centre bore                  the coupler's grip,
 //                                  Ø13.0                  2 .. top + 2.2
-//     access hole, on +Y           Ø3.0 (M3), out through
+//     access hole, on +Y           the grub screw's Ø
+//                                  (wgc_grub_d(), M2 2.0), out through
 //                                  the +Y notch; axis on
 //                                  the coupler's grub
 //                                  screw, z 9.4
@@ -90,7 +91,7 @@
 //                                          on the flexspline's axis
 //     nubs, in the hub                     press
 //     hub screw holes and head pockets     slip
-//     access hole, on the M3 grub screw    slip
+//     access hole, on the grub screw       slip
 //     centre bore, round the coupler       run
 //     notches' floor fillets, off the      press: STRAKE_FILLET (land_2d)
 //     strake on the motor's flat
@@ -166,7 +167,6 @@ CBORE_RISE    = 1.000;             // revised: the counterbore floors raised wit
 HEAD_RAISE    = 1.000;             // the head seat raised, for an M2 x 16
 HUB_CLEAR     = 0.200;             // nub tops under the hub's inner face
 M2            = [2.000, 3.800];    // screw and head diameters
-M3            = 3.000;             // the coupler's grub screw
 
 function attach_motor_face() = MOTOR_FACE;
 function attach_hub_face(cfg = config, drop = hub_drop) = cfg == "previous" ? HUB_FACE : HUB_FACE + SPACING - drop;
@@ -348,7 +348,7 @@ function coupler_bore_d(cfg) = fit_bore(wgc_grip("revised")[0], run(cfg));
 module coupler_cuts(cfg, top) {
     translate([0, 0, PILOT[1] - epsilon]) cylinder(d = coupler_bore_d(cfg), h = top - PILOT[1] + 2 * epsilon);
     translate([0, 0, coupler_z(wgc_screw_z("revised"))]) rotate([-90, 0, 0])
-        cylinder(d = fit_bore(M3, slip(cfg)), h = LUG_R + 1, $fn = 48);
+        cylinder(d = fit_bore(wgc_grub_d(), slip(cfg)), h = LUG_R + 1, $fn = 48);
 }
 
 module cuts(cfg, top) {

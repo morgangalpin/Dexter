@@ -140,7 +140,8 @@
 // L2 AXIS, revised only. The L2 tube runs straight from the Arm Body's socket
 // to C1, so C1 must be coaxial with that socket, whose centre stands L2_DROP
 // below this face's height where J3's belts and the L3 tube put the hub
-// (../robot_assembly.scad asserts the two coaxial). The reference split the
+// (../robot_assembly.scad asserts that height in either config, and so that the
+// revised channel is coaxial with the socket). The reference split the
 // channel on the seated face; revised, C1, K1 and K2 are cut about the tube's
 // axis instead, L2_DROP toward half A's outer face, so half A's channel floor
 // is that much deeper and half B's that much shallower. The seated face, the
@@ -229,8 +230,11 @@ function end_y()      = END_Y;
 function seat_z()     = TOP;            // the seated face
 // The L2 tube's axis (L2 AXIS): in half A's frame, and in this half's own frame, half B's being turned
 // end for end so that it stands as far above its seated face.
-function l2_drop()     = config == "revised" ? L2_DROP : 0;
-function tube_axis_z() = TOP - l2_drop();
+// The socket's axis stands L2_DROP below the seated face in either config: the reference's channel,
+// cut on the seated face, stands that much above it, and the revised one is cut about it.
+function socket_axis_z() = TOP - L2_DROP;
+function tube_axis_z() = revised() ? socket_axis_z() : TOP;
+function l2_drop()     = TOP - tube_axis_z();
 function own_axis_z()  = half() == "B" ? TOP + l2_drop() : tube_axis_z();
 // C2's end face, for SpanGauge_L2's far end: its half-width, and its depth from the tube's axis at that
 // full width (its chamfers start beyond), on half A's side, the nearer.

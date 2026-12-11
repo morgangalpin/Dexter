@@ -210,7 +210,7 @@ channels go back toward the reference's. Two findings bear on that:
   the CF rod from 96 to 91 mm (the 90.98 mm the move needs, rounded to the millimetre) does that without
   changing the pulley's place on the rod or the rod's drilling
   ([`diff_params.scad`](../Hardware/Models/700-Differential/diff_params.scad) `ROD_CUT_REVISED`) and
-  leaves the bands 0.021 mm apart. The pulley then stands 2.088 mm off Body A and 0.688 mm off the
+  leaves the bands 0.021 mm apart. The pulley then stands 2.338 mm off Body A and 0.938 mm off the
   shaft's rear MR128. The Diff Shaft Pulley `#720-004` band stands 0.817 mm from the Internal Outer Pulley `#421-001` band, and Body
   A's chamber allows only 0.351 mm of that move with the running fit kept. The End Arm takes it instead
   (user, 2026-11-18): the Internal Outer Pulley's band stands lower by its drop, on a stainless tube
@@ -745,8 +745,9 @@ motor's Ø50.8 corners reach the lower 6810's Ø50 bore, so its Stator Holder se
 a boss inside the Mount Top's 6810 ([`exgear_assembly.scad`](../Hardware/Models/500-ExternalGear/exgear_assembly.scad)
 owns J3's figures), and the reviewer chose the same split for J1 and J2. Three consequences follow:
 
-- **The screw is an M3 × 4 grub screw.** A bolt's head on the grip would sweep through the six M2 hub
-  screws on Ø17 as the shaft turns.
+- **The screw is an M2 × 4 grub screw.** A bolt's head on the grip would sweep through the six M2 hub
+  screws on Ø17 as the shaft turns. It was an M3 until the walls round its nut pocket were measured
+  (0.05 at the thinnest); the M2's smaller nut keeps 1 mm, as the coupler's header records.
 - **The coupler goes on the shaft before the Attach goes on the motor** ([008.3](008-Assembly.md#0083-harmonic-drive-motors)):
   its grip cannot pass the hub's bore. It passes inside the M2 screws' heads as the Attach goes on.
 - **J2's holder floor does not move toward the opening.** With C-201 in place of the reference's drive,
@@ -981,10 +982,11 @@ CR-3A20, Diff Body B in Body A, the Split Gear's halves and the Roll Driver in t
   the rod's end bears on the Diff Cover's roof, which turns with J4 against the rod's input-A turn. That
   lift opens the bevel backlash by about 0.26 mm and takes about 0.35 mm off the 4.1 mm working depth, and
   the Split Gear's wedge, set with the axle down on its boss
-  ([008.6](008-Assembly.md#0086-differential) step 22), does not take it up. Past the roof, the axle's flat
-  back meets the cover at 3.0 mm, and the End Pulley's top face meets the rear MR128 at 5.69 mm, where the
-  teeth barely overlap and would skip. The rod's friction in the MR128s' inner rings may hold it, but
-  nothing designs that. Open: whether the cover's roof is accepted as the rod's thrust face, or a stop is
+  ([008.6](008-Assembly.md#0086-differential) step 22), does not take it up. Past the roof, the End
+  Pulley's top face meets the rear MR128 once the rod has risen through the pulley's gap to it
+  ([DC-12](#wrist-pulley-rework) band alignment), before the axle's flat back would meet the cover at
+  3.0 mm, and rubs that bearing's outer race, which turns with Input B. The rod's friction in the MR128s'
+  inner rings may hold it, but nothing designs that. Open: whether the cover's roof is accepted as the rod's thrust face, or a stop is
   added at either end;
 - a bench check that the Diff Keeper's clamp does not crush Diff Body B's 0.95 mm tube wall before it
   holds the thrust stack's 150–180 N (#28);

@@ -2201,6 +2201,27 @@ anything version 3 does not independently specify
   before it is pinched, so it enters the Mount's slot ([008.8](specs/008-Assembly.md#0088-external-gear)
   step 4). The models take the strip's section from `c101_motor.scad` alone.
 
+  **Nut traps and thin walls** (2026-12-09 to 2026-12-10): every hex trap now turns a flat, not a corner,
+  to the nearest wall it could break into, except a side slot, whose sides take the flats (user,
+  2026-12-09). The clamp ears' nuts on the L2 Tube Collar and the L2 Elbow Collar turn flat-up (1.00 →
+  1.45 mm under the ear's top), and the Tool Interface Body's side M1 traps turn 30° to face S1 (1.03 →
+  1.36 mm). `clamp_ears_cut()` now checks every wall round an ear's nut whatever its turn, so the joints demo's
+  flanged clamp lengthens from 16 to 20 mm to hold its two screws, and the demo's countersink probe
+  measures the cone's clearance along its normal. The Diff End
+  Pulley takes the Diff Shaft Pulley's rim from one shared module: 8.0 mm tall (was 10.25), with a 6.5 mm
+  band for the 6 mm belt, on the same belt centreline; its rod pins move to 11.5 mm from the rod's tip,
+  and the drill jig follows ([008](specs/008-Assembly.md) step 16). A census of the remaining traps found
+  four walls under 1 mm, now closed: the Ex Gear Motor End Cap's four M3 traps move in from the motor's
+  31.0 mm square to 29.0, since the screws meet only the Ex Gear Mount's printed holes, whose holes and
+  bosses follow (0.07 → 1.48 mm to the ring under the 6810); the Wave Gen Coupler's grub screw becomes
+  M2, so its nut pocket moves in clear of the foot, grip and roof (an M3 nut there would cut into the
+  shaft); the Flex Spline Cap's traps move 0.15 mm outward (0.85 → 1.00 mm to the bore); and the Spacer
+  Tube Collar takes one centred M3 clamp screw instead of two, whose nuts stood 0.05 mm apart. The Base
+  Clamp's B2 trap and B3 counterbore open out through its wall, where the reference left a thin lip that
+  carried nothing (user, 2026-12-10). The `robot-previous` render passes again: its two axis checks now
+  measure against the axis the revised parts are cut about, since previous keeps the reference's
+  offsets.
+
   **Smaller changes** (2026-11-14 to 2026-11-20): `Hardware/Models/README.md` states where a view puts
   bearings and fasteners, in the group of the parts they touch and never in a group of their own, and
   the base view's bearings join the groups that carry them. The group assemblies, and the parts the

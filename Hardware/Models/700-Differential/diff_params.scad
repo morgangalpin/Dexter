@@ -121,7 +121,7 @@ CF_ROD_ID   = 6;            // #720-006 CF rod bore; the tool conductors' path
 ROD_END_L   = 0;
 ROD_CUT_REVISED = 91;
 CF_ROD_LEN  = (config == "previous" ? 96 : ROD_CUT_REVISED) + ROD_END_L;
-PULLEY_FROM_TIP = 6.000;           // the End Pulley's bottom face from the rod's tip (008.6 step 16)
+// PULLEY_FROM_TIP is stated with the pulleys' rim (THE END PULLEY'S STATION, below).
 // ROD PINS ("revised", 004.1 rows 26, 27). The End Pulley and the Diff Gear
 // Axle each hold the rod with M3 dog-point set screws (ISO 4028) whose dogs
 // sit in holes drilled through the rod's wall: 3 in the pulley, 4 in the axle.
@@ -130,9 +130,9 @@ PULLEY_FROM_TIP = 6.000;           // the End Pulley's bottom face from the rod'
 // to the part's face. The dog is no longer than the rod's 1 mm wall, so the
 // Ø6 conductor path stays open. Both parts' holes are round, so the pins fix
 // each part on the rod along it as well as in torque: the axle at ROD_END_L
-// from its end, the pulley PULLEY_FROM_TIP from the other, the stations
-// 008.6 glued them at. The axle's boss on the front MR128 stops the rod
-// moving toward C. Nothing holds it from moving away, as nothing did in
+// from its end, where 008.6 glued it, and the pulley PULLEY_FROM_TIP from the
+// other, its belt where 008.6 glued it. The axle's boss on the front MR128
+// stops the rod moving toward C. Nothing holds it from moving away, as nothing did in
 // "previous": the axle's back face meets the floor of the Diff Cover's wire
 // gallery first, which stands RUN over it (730-004). The pins' strength against the stall torque is a
 // DC-22 bench check (009 § Fastened joints).
@@ -142,9 +142,12 @@ ROD_PIN_HOLE_D = fit_bore(fastener_set_point_d(ROD_PIN_SIZE, "dog"), PRESS);   /
 assert(config == "previous" || fastener_set_dog_z(ROD_PIN_SIZE) <= (CF_ROD_D - CF_ROD_ID) / 2,
        "the rod pin's dog reaches into the rod's bore");
 // The pins' stations, each in its part's own frame: the height above the
-// face the traps open on, and the angles. The axle's sit in the gaps between
+// face the traps open on, and the angles. The pulley's stands midway between
+// its two bounds on the rim's height: its nut's corner (screw_nut_slot_top())
+// inside the bottom face, and the trap's closed end JOINT_MIN_WALL under the
+// top face (720-003's pin_top_wall()). The axle's sit in the gaps between
 // its teeth, which lie half a pitch off the tooth on its +x (720-002).
-ROD_PIN_PULLEY_Z   = 5.0;
+ROD_PIN_PULLEY_Z   = 3.5;
 ROD_PIN_PULLEY_ANG = [60, 180, 300];
 ROD_PIN_AXLE_Z     = 4.5;
 ROD_PIN_AXLE_ANG   = [for (k = [0 : 3]) 9 + 90 * k];
@@ -377,6 +380,34 @@ module band_spline_2d() {
 
 // The input pulleys' tooth section, 720-003 and 720-004.
 module pulley_teeth_2d() { gt2_teeth_2d(PULLEY_TEETH, PULLEY_TIP_D); }
+
+// THE INPUT PULLEYS' RIM ("revised", DC-12). #720-003 and #720-004 carry the
+// same 6 mm GT2 belt (C-301), so both draw this one rim and are the same along
+// Z: a flange, the tooth band, a flange. Its height is #720-004's span on the
+// shaft's band, and each part cuts its own bore through it.
+PULLEY_FLANGE_H    = 0.75;     // each flange; leaves a 6.5 mm belt band
+PULLEY_FLANGE_OVER = 0.5;      // the flanges' radius over the tooth tip
+PULLEY_FLANGE_R    = PULLEY_TIP_D / 2 + PULLEY_FLANGE_OVER;
+PULLEY_RIM_H       = SHAFT_RING_Z[1] - SHAFT_RING_Z[0];   // 8.0, each part's whole height
+// The belt band, from the rim's bottom face.
+function pulley_band_z() = [PULLEY_FLANGE_H, PULLEY_RIM_H - PULLEY_FLANGE_H];
+// The rim, solid to the axis, its bottom face on z = 0.
+module pulley_rim() {
+    cyl(r = PULLEY_FLANGE_R, h = PULLEY_FLANGE_H, anchor = BOTTOM);
+    up(PULLEY_FLANGE_H - epsilon)
+        linear_extrude(PULLEY_RIM_H - 2 * PULLEY_FLANGE_H + 2 * epsilon)
+            pulley_teeth_2d();
+    up(PULLEY_RIM_H - PULLEY_FLANGE_H) cyl(r = PULLEY_FLANGE_R, h = PULLEY_FLANGE_H, anchor = BOTTOM);
+}
+
+// THE END PULLEY'S STATION: its bottom face from the rod's tip. "previous"
+// stands it 6.0 up the rod, where 008.6 step 16 glues it, and the middle of its
+// belt band (720-003's BELT_Z) then lies PULLEY_BELT_FROM_TIP up. "revised"
+// keeps the belt on that line, which ROD_CUT_REVISED sets on the Internal Inner
+// Pulley's, and centres the rim on it, so the bottom face stands half the rim's
+// height below it. 720-003 asserts the line in both configurations.
+PULLEY_BELT_FROM_TIP = 12.000;
+PULLEY_FROM_TIP = config == "previous" ? 6.000 : PULLEY_BELT_FROM_TIP - PULLEY_RIM_H / 2;   // 8.0 in "revised"
 
 // ---------------------------------------------------------------------------
 // Diff Body B's two axes, in Body B's own frame. The J4 tunnel runs along X at

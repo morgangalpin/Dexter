@@ -42,6 +42,14 @@
 // by the press clearance, which clears the spigot by more than slip. The wall, S1 and B1–B3 move with
 // it, unchanged. R2 is drawn circumscribing its circle, so no facet comes inside the clearance; closing
 // it onto the corners takes about 0.3 of S1's 1.000.
+//
+// RUN-OUTS, revised only. B2's outer flat and B3's outer side leave R1 at a shallow angle, a little way
+// past the face each starts from, so the reference left a lip between each and R1: 0.35 thick at B2's
+// floor and 0.08 at B3's, thinning to nothing about 1.9 and 0.4 further out. Neither lip carries
+// anything: the nut and the head bear on the floors at NUT_FROM and HEAD_FROM, the other flats stop the
+// nut turning, and nothing mates R1 there. Revised opens each cutter outward through R1 from its floor,
+// over the flat's length at B2 (so its slanted faces stay whole) and B3's full width, which takes the
+// lips away; the opening's faces meet R1 square.
 
 include <BOSL2/std.scad>
 include <../print_fit.scad>
@@ -83,6 +91,8 @@ BOLT_X = (BORE_R + OUTER_R) / 2;
 BOLT_Z = RING[2] / 2;
 // Far enough along Y for B2 and B3 to clear R1.
 BOLT_REACH = OUTER_R + 1;
+// How far outward from the bolt axis B2 and B3 are opened through R1 (RUN-OUTS); none in previous.
+RUN_OUT = config == "previous" ? 0 : OUTER_R + 1 - BOLT_X;
 
 echo(bolt_axis_x = BOLT_X);
 echo(bolt_axis_z = BOLT_Z);
@@ -94,11 +104,24 @@ module bolt_cyl(d, y0, y1) {
         ycyl(d = d, l = y1 - y0, anchor = CENTER);
 }
 
-// B2: a hexagonal prism on the bolt axis from y0 to y1, corners on ±Z.
-module nut_prism(af, y0, y1) {
+// A prism on the bolt axis from y0 to y1, of the 2D section children() in the X–Z plane (+X outward),
+// opened outward by RUN_OUT over a band `open` high about the axis (RUN-OUTS).
+module bolt_prism(y0, y1, open) {
     translate([BOLT_X, y0, BOLT_Z])
-        xrot(-90) linear_extrude(y1 - y0) zrot(90) hexagon(id = af);
+        xrot(-90) linear_extrude(y1 - y0) {
+            children();
+            if (RUN_OUT > 0) rect([RUN_OUT, open], anchor = LEFT);
+        }
 }
+
+// B2: a hexagonal prism, corners on ±Z, opened over its outer flat's length; the band stands epsilon
+// past the flat's ends, so it meets the slanted faces rather than leaving a sliver at the corners.
+module nut_prism(af, y0, y1)
+    bolt_prism(y0, y1, af / sqrt(3) + 2 * epsilon) zrot(90) hexagon(id = af);
+
+// B3: a round counterbore, opened over its full width.
+module head_bore(d, y0, y1)
+    bolt_prism(y0, y1, d) circle(d = d);
 
 module split_slot() {
     translate([BORE_R - 1, -SPLIT_W / 2, -1])
@@ -111,7 +134,7 @@ module base_clamp() {
         split_slot();
         bolt_cyl(fit_bore(BOLT_D, SLIP), -BOLT_REACH, BOLT_REACH);
         nut_prism(fit_bore(NUT_AF, SLIP), NUT_FROM, BOLT_REACH);
-        bolt_cyl(fit_bore(HEAD_D, SLIP), -BOLT_REACH, HEAD_FROM);
+        head_bore(fit_bore(HEAD_D, SLIP), -BOLT_REACH, HEAD_FROM);
     }
 }
 

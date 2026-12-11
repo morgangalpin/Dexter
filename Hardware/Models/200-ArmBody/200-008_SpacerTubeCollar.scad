@@ -25,6 +25,12 @@
 // the flange and the sleeve grips toward its free end. That costs nothing there: the clamp holds the
 // collar's place on the tube, not the belts' pull.
 //
+// THE CLAMP takes one M3 x 10 (CLAMP_BOLTS), centred on the ears' length past the flange, its nut turned
+// flats up (tube_collar.scad's default is two). Two M3 nuts in this collar's length stood 0.05 apart and
+// 0.03 off its end; one leaves 1.45 over its nut and 2.50 to either end (user, 2026-12-10). The collar
+// cannot be longer: its length is what the jacks' spanners leave (SIZES). One screw halves the clamp's
+// force, which only holds the collar's place on the tube; the jacks carry the belts' pull.
+//
 // SIZES. Both collars are this part, so their ends stand GAP between them, SPACER_SPAN less two collars,
 // and the jacks move the Mount TRAVEL either way about the nominal span (specs/008.9). At the narrowest
 // gap a jaw SPANNER[2] thick fits on the head and another on the jam nut together, so the jam nut can be
@@ -61,12 +67,14 @@ J3_REACTION = 16.7;                   // N·m: J3's drive output at motor stall 
 // Bearing on a printed face: about three quarters of Onyx's 40 MPa tensile strength (Markforged), a face
 // in compression across the layers being stronger than the part in tension along them.
 BEARING_ALLOW = 30;                   // MPa
+CLAMP_BOLTS = 1;                      // M3 x 10 across the slit (THE CLAMP)
 
 function gap_min() = 2 * SPANNER[2];
 function gap_nom() = gap_min() + TRAVEL;
 SPACER_COLLAR_LEN = (tube_collar_spacer_span() - gap_nom()) / 2;
 
 function spacer_collar_len() = SPACER_COLLAR_LEN;
+function spacer_collar_bolts() = CLAMP_BOLTS;
 function spacer_collar_travel() = TRAVEL;
 function spacer_collar_spanner() = SPANNER;
 // The gap between the two collars' ends with the Mount `offset` off its nominal span.
@@ -102,7 +110,7 @@ let(s = tube_collar_jack_size(), n = fastener_nut_h(s), g0 = gap_min(), g1 = gap
     assert(nut_stress() <= BEARING_ALLOW, str("a jack's nut bears ", nut_stress(), " MPa on its lug"));
 }
 
-module spacer_tube_collar() tube_collar(SPACER_COLLAR_LEN, lugs = true);
+module spacer_tube_collar() tube_collar(SPACER_COLLAR_LEN, lugs = true, bolts = CLAMP_BOLTS);
 
 // The jacks, in the frame of the collar whose nuts they thread (the Mount's), its facing collar `gap`
 // beyond its end: part "jacks", each head on that collar's face; "nuts", each captured nut drawn against

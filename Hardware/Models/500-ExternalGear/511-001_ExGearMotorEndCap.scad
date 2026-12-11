@@ -13,7 +13,8 @@
 //                         deepened to TRAP_REV, so the M3 x 10 screws from
 //                         the Mount pass their nuts and stop short of the
 //                         motor. What sets seat_raise is recorded in
-//                         exgear_assembly.scad.
+//                         exgear_assembly.scad. The screws move in from
+//                         the motor's square (THE SCREWS MOVED IN, below).
 //
 // FRAME. The reference's own: the axis on +Z, the seat at z = -2.200 (the face
 // the motor's rear bears on), the land from z = 0 to the top face at 7.000,
@@ -73,6 +74,17 @@
 // channel's sides are rounded into the bore, as its ceiling is, from the
 // ceiling down to the seat (end_cap_channel.scad, round_sides). The reference
 // meets them sharp.
+//
+// THE SCREWS MOVED IN, revised only. The reference puts the four screws on the
+// NEMA 17 motor's 31.0 square, where each nut trap's outer flat, which faces
+// the land's outside, leaves 0.07 at its corners under the 6810's inner race.
+// The screws reach only the Mount (they stop short of the motor), so they move
+// in along the diagonals to the SCREW_PITCH_REV square. There the trap's
+// corners stand JOINT_MIN_WALL or more inside the land, and so does the
+// lead-in's floor; and the lead-in's top edge stays on the face, inside the
+// land's chamfer, so the boss it stands on meets no edge below the face
+// (all asserted). The Mount's M1 holes and bosses move with them: it reads
+// the axes from here.
 //
 // THE STRAKE PINCH, revised only (specs/004.1 rows 20 and 12a). The motor's
 // three strakes (#511-003, C-510) lie on its flats in the notches at 90, 180
@@ -136,6 +148,7 @@ BORE_ROUND    = 1.000;
 CHANNEL       = [5.980, 2.000, 1.000];   // half-width at mid-height, height above the seat, round radius
 SLOT          = [1.500, 18.146];   // wire slot half-width, floor radius
 MOTOR_PITCH   = 31.000;
+SCREW_PITCH_REV = 29.000;  // revised: the screws' square, moved in (see the header)
 MOTOR_HOLE_D  = 3.200;
 NUT           = [5.500, 3.000];    // across flats, depth above the seat
 TRAP_REV      = 4.000;             // revised traps' depth above the seat
@@ -176,6 +189,19 @@ function end_cap_trap_floor(cfg = config, raise = seat_raise) = end_cap_seat(cfg
 // The press clearance moves the land in and the lugs out; `c` below is it.
 function slip(cfg) = fit_clearances(cfg)[0];
 function press(cfg) = fit_clearances(cfg)[1];
+
+// The screws: their square, and their axes in the cap's plan, for the Mount's
+// M1 holes and bosses (see THE SCREWS MOVED IN).
+function screw_pitch(cfg) = cfg == "previous" ? MOTOR_PITCH : SCREW_PITCH_REV;
+function end_cap_screw_axes(cfg = config) = [for (x = [-1, 1], y = [-1, 1]) [x, y] * screw_pitch(cfg) / 2];
+// A nut trap's across-flats, and the land left outside its outer flat's
+// corners, under the 6810's inner race; and outside a lead-in's floor edge.
+function trap_af(cfg) = fit_bore(NUT[0], slip(cfg));
+function trap_land_wall(cfg = config) = let(r = screw_pitch(cfg) / sqrt(2), af = trap_af(cfg))
+    LAND_R - press(cfg) - norm([r + af / 2, af / (2 * sqrt(3))]);
+function lead_in_land_wall(cfg = config) = LAND_R - press(cfg) - screw_pitch(cfg) / sqrt(2) - LEAD_IN[0] / 2;
+// The face left between a lead-in's top edge and the land's chamfer.
+function lead_in_face_left(cfg = config) = LAND_R - press(cfg) - LAND_CHAMFER - screw_pitch(cfg) / sqrt(2) - LEAD_IN[1] / 2;
 
 // --- 2D outlines -----------------------------------------------------------
 module convex_round(r) offset(r = r) offset(delta = -r) children();
@@ -319,8 +345,8 @@ module mouth_chamfer(c, land_r) {
 
 module slot_2d()translate([SLOT[1], -SLOT[0]]) square([RING_R, 2 * SLOT[0]]);
 
-module motor_holes()
-    for (a = [45 : 90 : 315]) rotate(a) translate([MOTOR_PITCH / sqrt(2), 0]) children();
+module motor_holes(cfg = config)
+    for (a = [45 : 90 : 315]) rotate(a) translate([screw_pitch(cfg) / sqrt(2), 0]) children();
 
 module cuts(s, cfg) {
     c = press(cfg);
@@ -338,9 +364,9 @@ module cuts(s, cfg) {
     top_chamfer(NOTCH_CHAMFER) slot_2d();
     rotate_extrude() polygon([[land_r - LAND_CHAMFER - epsilon, TOP + epsilon], [land_r + 1, TOP + epsilon],
                               [land_r + 1, TOP - LAND_CHAMFER - 1 - 2 * epsilon]]);
-    motor_holes() {
+    motor_holes(cfg) {
         translate([0, 0, SEAT - 1]) cylinder(d = hole_d, h = TOP - SEAT + 2, $fn = 48);
-        translate([0, 0, s - epsilon]) rotate(-30) cylinder(r = fit_bore(NUT[0], slip(cfg)) / sqrt(3), h = trap_depth(cfg) + epsilon, $fn = 6);
+        translate([0, 0, s - epsilon]) rotate(-30) cylinder(r = trap_af(cfg) / sqrt(3), h = trap_depth(cfg) + epsilon, $fn = 6);
         translate([0, 0, LEAD_IN[2]]) cylinder(d1 = LEAD_IN[0], d2 = LEAD_IN[1] + 2 * epsilon, h = TOP - LEAD_IN[2] + epsilon, $fn = 96);
     }
     if (s > SEAT)   // the deeper pocket: the motor's, up to the raised seat
@@ -393,6 +419,9 @@ assert(sqrt(BRIDGE_R * BRIDGE_R - BRIDGE_HALF * BRIDGE_HALF) - end_cap_bridge_in
 module ex_gear_motor_end_cap(cfg = config, raise = seat_raise) {
     s = end_cap_seat(cfg, raise);
     assert(s + trap_depth(cfg) < LEAD_IN[2], "nut traps would reach the lead-ins");
+    assert(cfg == "previous" || trap_land_wall(cfg) >= JOINT_MIN_WALL, "a nut trap's corners leave under 1 inside the land");
+    assert(cfg == "previous" || lead_in_land_wall(cfg) >= JOINT_MIN_WALL, "a lead-in's floor leaves under 1 inside the land");
+    assert(cfg == "previous" || lead_in_face_left(cfg) > 0, "a lead-in breaks into the land's chamfer under the boss");
     union() {
         difference() { body(s, press(cfg)); cuts(s, cfg); }
         root_fillets(s, cfg);
@@ -402,3 +431,4 @@ module ex_gear_motor_end_cap(cfg = config, raise = seat_raise) {
 
 ex_gear_motor_end_cap();
 echo(end_cap_seat = end_cap_seat());
+echo(trap_land_wall = trap_land_wall(), lead_in_land_wall = lead_in_land_wall(), lead_in_face_left = lead_in_face_left());

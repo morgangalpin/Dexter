@@ -139,8 +139,12 @@
 //     asserts the clearance). E1's inner face moves out with them, to the
 //     outer G2 holes' edge, so a washer still drops through P3 past the wall
 //     onto its counterbore floor. The outline does not change.
-//   - THE BOSSES' TOPS grow to BOSS_TOP_REV, so the lower 6810's inner race
-//     rests on them; in the reference they stop short of its bore.
+//   - M1 AND THE BOSSES MOVE IN with the End Cap's screws, which leave the
+//     motor's 31.0 square (#511-001's THE SCREWS MOVED IN owns the move;
+//     end_cap_screw_axes() places them here).
+//   - THE BOSSES' TOPS grow to reach BOSS_REACH_REV about the axis, so the
+//     lower 6810's inner race rests on them; in the reference they stop short
+//     of its bore. Where the top outgrows the base, the base grows to it.
 //   - TWO SEAMS CLOSED, so the mesh is a solid a renderer takes (render.rs
 //     --meshes, pinch). The underside's Minkowski flank stood exactly on the
 //     column's side, y +-20, and touched it along an edge: its slab is
@@ -178,7 +182,6 @@ TONGUE   = [[-18.537, 33.529], [-44.904, 19.467]];   // tangent point, back corn
 CENTRE_D = 22.000;
 CHANNEL_W = 12.800;
 SLOT     = [12.800, 3.300, 21.000];   // length, width, inner radius
-MOTOR_SCREWS = [for (x = [-15.5, 15.5], y = [-15.5, 15.5]) [x, y]];
 CBORE_D  = 6.990;
 SCREW_D  = 3.196;
 BOSS     = [5.000, 3.000, 4.000, 6.000];   // base r, top r, z0, z1
@@ -214,7 +217,7 @@ HOLDER_W = 8.000;             // the Nut Holder's width
 // Revised only (see the header).
 TUBE_Z      = (CHANNEL[1] + CHANNEL[2]) / 2;   // K1's and the tube's axis, 41.255
 FLANGE_DEPTH = 18.000;        // the collar's flange screws' holes, from the back face
-BOSS_TOP_REV = 4.600;         // the bosses' top radius: reaches r 26.52 about the axis
+BOSS_REACH_REV = 26.520;      // the bosses' tops reach this far about the axis
 BLEND_INSET = 0.050;          // the plate blend's pieces, inside the bore
 MOTOR_OUT   = 1.000;          // the motors' axes, out along y from the reference's
 
@@ -232,7 +235,11 @@ function access_d() = prev() ? M3_D[1] : fit_bore(fastener_washer_od("M3"), slip
 // G2 holes' edge (see the header).
 function motor_c() = MOTOR_C + [0, prev() ? 0 : MOTOR_OUT];
 function m3_pos() = [for (p = M3_POS) p + motor_c() - MOTOR_C];
-function wall_in() = prev() ? WALL_IN : max(WALL_IN, max([for (p = m3_pos()) p.y]) + access_d() / 2);
+// M1's axes, the End Cap's screws', and the bosses round them (see the header).
+function screw_axes() = end_cap_screw_axes($mount_cfg);
+function boss_top_r() = prev() ? BOSS[1] : BOSS_REACH_REV - norm(screw_axes()[0]);
+function boss_base_r() = max(BOSS[0], boss_top_r());
+function wall_in() =prev() ? WALL_IN : max(WALL_IN, max([for (p = m3_pos()) p.y]) + access_d() / 2);
 // P1's pocket round each motor's body: its back wall's x and its sides' |y|.
 function pocket_half() = c101_half() + press();
 function pocket_x() = prev() ? POCKET_X : motor_c().x - pocket_half();
@@ -250,10 +257,10 @@ function mount_floor_top() = FLOOR_Z[2];
 function mount_boss_top() = BOSS[3];
 function mount_nut_slot_z() = NUT_SLOT[3];
 function mount_rod_axes() = [[ROD_C.x, ROD_C.y], [ROD_C.x, -ROD_C.y]];
-function mount_screw_axes() = MOTOR_SCREWS;
+function mount_screw_axes(cfg = "revised") = end_cap_screw_axes(cfg);
 function mount_cbore_floor() = FLOOR_Z[1];
 // The lower 6810 stands on the bosses' tops: their reach about the axis.
-function mount_boss_reach(cfg = "revised") = norm(MOTOR_SCREWS[0]) + (cfg == "previous" ? BOSS[1] : BOSS_TOP_REV);
+function mount_boss_reach(cfg = "revised") = let($mount_cfg = cfg) norm(screw_axes()[0]) + boss_top_r();
 // For the assembly: the back face's x, the tube's axis z, and the collar's
 // flange screws' axes as [y, z] (tube_collar.scad's holes, the collar turned
 // as the header says).
@@ -300,14 +307,14 @@ module floor_lower_2d() difference() {
     circle(d = CENTRE_D);
     translate([-80, -CHANNEL_W / 2]) square([80, CHANNEL_W]);
     slots_2d();
-    for (p = MOTOR_SCREWS) translate(p) circle(d = CBORE_D, $fn = 96);
+    for (p = screw_axes()) translate(p) circle(d = CBORE_D, $fn = 96);
 }
 
 module floor_upper_2d() difference() {
     floor_outline_2d();
     circle(d = CENTRE_D);
     slots_2d();
-    for (p = MOTOR_SCREWS) translate(p) circle(d = screw_d(), $fn = 96);
+    for (p = screw_axes()) translate(p) circle(d = screw_d(), $fn = 96);
 }
 
 // The half-space in front of the slope, x + z >= SLOPE_K, as a prism, its edge
@@ -328,8 +335,8 @@ module floor_part() {
     }
 }
 
-module bosses() for (p = MOTOR_SCREWS) translate(p) difference() {
-    translate([0, 0, BOSS[2] - LAP]) cylinder(r1 = BOSS[0], r2 = prev() ? BOSS[1] : BOSS_TOP_REV, h = BOSS[3] - BOSS[2] + LAP, $fn = 96);
+module bosses() for (p = screw_axes()) translate(p) difference() {
+    translate([0, 0, BOSS[2] - LAP]) cylinder(r1 = boss_base_r(), r2 = boss_top_r(), h = BOSS[3] - BOSS[2] + LAP, $fn = 96);
     translate([0, 0, BOSS[2] - 1]) cylinder(d = screw_d(), h = 4, $fn = 96);
 }
 

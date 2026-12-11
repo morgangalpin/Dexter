@@ -46,8 +46,22 @@
 // draw the slip clearance per side over the M2 sizes above, and the centre
 // bore the running clearance over the coupler's body. The land bears on a
 // face and takes none.
+//
+// TRAP WALLS. Centred on its screw, a revised trap's inner flat stood 0.85
+// from the centre bore. The screw circle is C-201's and the bore the coupler's
+// running clearance, so the trap is what changes: its inner flat lies on the
+// nut's own flat, with the nut on its screw, and the nut bears on it line to
+// line by design (4c option A, user, 2026-12-10). Every other flat stands at
+// least the slip off the nut on its screw. The trap is the slip hexagon about
+// the screw, hulled with a copy trap_off() outward, and cut back to the nut's
+// inner flat (trap_2d()): its two side flats beside the inner flat stand the
+// full slip off, the outer three 0.225 and 0.3. A flat faces the bore, the
+// nearest wall, and another faces the body's outside. Both walls are asserted
+// at JOINT_MIN_WALL below and echoed as cap_trap_walls: to the bore at the
+// inner flat's middle, and to the outside at the outer flat's corners. The
+// nut sizes are ../joints.scad's.
 
-include <../print_fit.scad>
+include <../joints.scad>   // and ../print_fit.scad through it
 use <c201_spline_seat.scad>
 use <630-004_WaveGenCoupler.scad>
 use <630-005_FlexSplineAttach.scad>
@@ -63,7 +77,8 @@ epsilon = 0.01;
 FACE        = 4.000;             // bears on the hub
 BORE_D      = 5.500;
 HOLE_D      = 2.000;
-NUT         = [4.000, 1.600];    // M2 hex: across flats, thickness
+CAP_SCREW   = "M2";              // the hub screws and their nuts, ../joints.scad's size
+NUT         = [fastener_nut_af(CAP_SCREW), fastener_nut_h(CAP_SCREW)];   // hex: across flats, thickness
 SCREW_LEN   = 16.000;            // M2 x 16, under the head (revised; the reference's was an M2 x 12)
 // previous
 BODY        = [23.000, 2.000];   // diameter, top of the straight
@@ -104,6 +119,24 @@ function bore_d(cfg) = cfg == "previous" ? BORE_D : fit_bore(wgc_body("revised")
 // A hexagon with one pair of flats facing the axis, when placed on +X.
 module nut_trap_2d(c) rotate(30) circle(d = fit_bore(NUT[0], c) / cos(30), $fn = 6);
 
+// How far the trap reaches outward of the slip hexagon about its screw, along
+// the radial: revised, the slip, so that cut back to the nut's inner flat it
+// still opens the slip on the outer side.
+function trap_off(cfg) = cfg == "previous" ? 0 : slip(cfg);
+
+// The trap about a screw on +X, its inner flat on -X: the slip hexagon hulled
+// with a copy trap_off() outward, cut back to the nut's inner flat. Previous,
+// with no slip, is the nut's own hexagon.
+module trap_2d(cfg) intersection() {
+    hull() { nut_trap_2d(slip(cfg)); translate([trap_off(cfg), 0]) nut_trap_2d(slip(cfg)); }
+    translate([-NUT[0] / 2, -NUT[0]]) square([2 * NUT[0], 2 * NUT[0]]);
+}
+
+// The revised trap's walls: to the centre bore at its inner flat's middle, and
+// to the body's outside at its outer flat's corners.
+function trap_walls(cfg) = let(r = fs_holes()[1] / 2, af = fit_bore(NUT[0], slip(cfg)), out = r + trap_off(cfg) + af / 2)
+    [r - NUT[0] / 2 - bore_d(cfg) / 2, BODY_REV[0] / 2 - norm([out, joint_hex_r(af) / 2])];
+
 module flex_spline_cap(cfg = config) {
     top = cfg == "previous" ? FACE + NUB[1] : FACE;
     difference() {
@@ -113,12 +146,16 @@ module flex_spline_cap(cfg = config) {
         }
         holes(cfg) {
             translate([0, 0, -epsilon]) cylinder(d = fit_bore(HOLE_D, slip(cfg)), h = top + 2 * epsilon, $fn = 48);
-            translate([0, 0, -epsilon]) linear_extrude(cap_trap(cfg) + epsilon) nut_trap_2d(slip(cfg));
+            translate([0, 0, -epsilon]) linear_extrude(cap_trap(cfg) + epsilon) trap_2d(cfg);
         }
     }
 }
 
 assert(screw_path("revised") <= SCREW_LEN, "an M2 x 16 does not pass through its nut");
+assert(trap_walls("revised")[0] >= JOINT_MIN_WALL - 1e-9, str("the nut traps' wall to the centre bore is ", trap_walls("revised")[0]));
+assert(trap_walls("revised")[1] >= JOINT_MIN_WALL, str("the nut traps' wall to the outside is ", trap_walls("revised")[1]));
+assert(BODY_REV[1] - TRAP_REV >= JOINT_MIN_WALL, "the nut traps' roof is too thin");
 
 flex_spline_cap();
 echo(cap_screw_spare = SCREW_LEN - screw_path(config));
+if (config != "previous") echo(cap_trap_walls = trap_walls(config));

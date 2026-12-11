@@ -95,9 +95,9 @@ Builds the **base (J1)** and **pivot (J2)** motor assemblies — 2 of the 3 stra
 | #641-002 | M2 × 16 mm bolts | Off the shelf | 6 | Flex spline hub, through the Attach and the Cap |
 | #641-003 | M2 × 20 mm bolts | Off the shelf | 4 | |
 | #642-003 | M3 × 12 mm socket head screws | Off the shelf | 10 | 4 Attach, 6 circular spline |
-| #642-006 | M3 × 4 mm set screw (grub, cup point) | Off the shelf | 1 | Wave Gen Coupler, on the shaft's flat |
-| #660-001 | M2 nuts | Off the shelf | 10 | |
-| #660-002 | M3 nuts | Off the shelf | 7 | 6 circular spline, in the Stator Holder; 1 Wave Gen Coupler |
+| — | M2 × 4 mm set screw (grub, cup point) | Off the shelf | 1 | Wave Gen Coupler, on the shaft's flat ([C-627](007.1-Parts-Catalog.md#6-fasteners)). **Was M3 × 4**; M2 leaves 1 mm round the coupler's nut pocket |
+| #660-001 | M2 nuts | Off the shelf | 11 | **Was 10.** 10, and 1 Wave Gen Coupler |
+| #660-002 | M3 nuts | Off the shelf | 6 | **Was 7.** 6 circular spline, in the Stator Holder |
 | #670-001 | M2 washers | Off the shelf | 4 | |
 | #670-003 | #6 washers | Off the shelf | 4 | |
 
@@ -149,8 +149,8 @@ L2 span (J2→J3) plus belt-director sub-unit. The L2 tube length is specific to
 | #641-003 | M2 × 20 mm bolt | Off the shelf | **6** | Through the Tube Collars' flanges, 3 each ([C-603](007.1-Parts-Catalog.md#6-fasteners)) |
 | #660-001 | M2 nut | Off the shelf | **8** | **Was 6.** 6 in the Arm Body's N2 pockets, for the collars' flange bolts; 2 in J2's reader cap `#822` B, for its screws |
 | — | M2 × 14 mm socket head screws | Off the shelf | 2 | J2's reader cap `#822` B, down through the encoder flap ([008.5](008-Assembly.md#0085-arm-body) step 11; [C-643](007.1-Parts-Catalog.md#6-fasteners)) |
-| — | M3 × 10 mm bolts | Off the shelf | 4 | Two across each Tube Collar's slit ([C-609](007.1-Parts-Catalog.md#6-fasteners)) |
-| #660-002 | M3 nuts | Off the shelf | 4 | In the collars' far ears |
+| — | M3 × 10 mm bolts | Off the shelf | **3** | **Was 4.** Two across the L2 Tube Collar's slit, one across the Spacer Tube Collar's ([C-609](007.1-Parts-Catalog.md#6-fasteners)) |
+| #660-002 | M3 nuts | Off the shelf | **3** | **Was 4.** In the collars' far ears |
 
 The belt directors sit in the J4/J5 drive path and are **idlers**: `#210-002` measures as a **26T GT2**
 toothed pulley (tip Ø 15.92, root Ø 14.61 — the same ≈0.13 mm under-standard tip as every other printed
@@ -285,10 +285,10 @@ Builds the **3rd strain-wave drive (J3 elbow)** plus the external gear housing.
 | #641-003 | M2 × 20 mm bolts | Off the shelf | 4 | |
 | — | M3 × 10 mm bolts | Off the shelf | 4 | Up through the Mount's floor into the End Cap's nuts ([008.8](008-Assembly.md#0088-external-gear) steps 1 and 8) |
 | #642-003 | M3 × 12 mm socket head screws | Off the shelf | 10 | 4 Attach, 6 circular spline |
-| #642-006 | M3 × 4 mm set screw (grub, cup point) | Off the shelf | 1 | Wave Gen Coupler, on the shaft's flat |
+| — | M2 × 4 mm set screw (grub, cup point) | Off the shelf | 1 | Wave Gen Coupler, on the shaft's flat ([C-627](007.1-Parts-Catalog.md#6-fasteners)). **Was M3 × 4**, as in [7.3](#0073-harmonic-drive-motors) |
 | — | M2 × 4 mm set screw (grub, flat point) | Off the shelf | 3 | The strakes' pinch in the End Cap's bridges ([C-623](007.1-Parts-Catalog.md#6-fasteners)) |
-| #660-001 | M2 nuts | Off the shelf | 13 | **Was 10.** 10, and one in each End Cap bridge |
-| #660-002 | M3 nuts | Off the shelf | 13 | 4 End Cap, 2 all-thread, 6 circular spline, 1 Wave Gen Coupler |
+| #660-001 | M2 nuts | Off the shelf | 14 | **Was 10.** 10, one in each End Cap bridge, and 1 Wave Gen Coupler |
+| #660-002 | M3 nuts | Off the shelf | 12 | **Was 13.** 4 End Cap, 2 all-thread, 6 circular spline |
 | #670-001 | M2 washers | Off the shelf | 4 | |
 
 Consumables: for the two J3 belts' laced links, thin Kevlar thread to bind their eyes, thick Kevlar cord to
@@ -314,9 +314,9 @@ Mounts the two plain **J4/J5 (angle + rotate) steppers** that drive the differen
 | #642-003 | M3 × 12 mm socket head screws | Off the shelf | 4 | |
 | #641-003 | M2 × 20 mm bolts | Off the shelf | 3 | The Mount's Spacer Tube Collar's flange screws, into the column ([C-603](007.1-Parts-Catalog.md#6-fasteners)) |
 | #660-001 | M2 nuts | Off the shelf | 3 | In the column's flange-screw traps |
-| — | M3 × 10 mm bolts | Off the shelf | 2 | Across the Mount's Spacer Tube Collar's slit ([C-609](007.1-Parts-Catalog.md#6-fasteners)) |
+| — | M3 × 10 mm bolts | Off the shelf | **1** | **Was 2.** Across the Mount's Spacer Tube Collar's slit ([C-609](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M3 × 16 mm hex head screws, fully threaded | Off the shelf | 2 | The jacks, in the Mount's collar's lugs ([C-636](007.1-Parts-Catalog.md#6-fasteners)) |
-| #660-002 | M3 nuts | Off the shelf | 10 | **Was 4.** 4, and for the Mount's Spacer Tube Collar 2 clamp nuts, 2 jack nuts and 2 jam nuts |
+| #660-002 | M3 nuts | Off the shelf | 9 | **Was 4.** 4, and for the Mount's Spacer Tube Collar 1 clamp nut, 2 jack nuts and 2 jam nuts |
 | #670-003 | #6 washers | Off the shelf | 2 | |
 | #610-001 | NEMA-17 stepper (angle + rotate) | Off the shelf | 2 | Plain steppers, no strain-wave drive |
 | #642-004 | M3 × 8 mm bolts | Off the shelf | 8 | |
@@ -446,8 +446,8 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 
 | Part | Total | Catalog |
 |---|---|---|
-| M2 nuts | 79 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 nuts | 106 | [C-612](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 nuts | 82 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 nuts | 101 | [C-612](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 thin nuts | 9 | [C-624](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 washers | 18 | [C-605](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 8 mm bolts | 1 | [C-634](007.1-Parts-Catalog.md#6-fasteners) |
@@ -462,16 +462,16 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | M2 × 25 mm countersunk screws | 4 | [C-642](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 4 mm socket-head screws | 6 | [C-641](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 4 mm set screws, flat point | 7 | [C-623](007.1-Parts-Catalog.md#6-fasteners) |
-| M2 × 4 mm set screws, cup point | 3 | [C-627](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 × 4 mm set screws, cup point | 6 | [C-627](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 10 mm set screws, cone point | 1 | [C-633](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 × 4 mm set screws, cup point | 14 | [C-618](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 4 mm set screws, cup point | 11 | [C-618](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 4 mm set screws, dog point | 7 | [C-638](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 5 mm set screws, flat point | 2 | [C-629](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 5 mm set screws, cone point | 4 | [C-637](007.1-Parts-Catalog.md#6-fasteners) |
 | Fan screws, Ø5 × 10 mm self-tapping | 4 | [C-619](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 6 mm set screws | 10 | [C-606](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 8 mm bolts | 13 | [C-607](007.1-Parts-Catalog.md#6-fasteners) |
-| M3 × 10 mm bolts | 17 | [C-609](007.1-Parts-Catalog.md#6-fasteners) |
+| M3 × 10 mm bolts | 15 | [C-609](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 12 mm socket head screws | 34 | [C-610](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 16 mm bolts | 9 | [C-620](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 16 mm hex head screws, fully threaded | 2 | [C-636](007.1-Parts-Catalog.md#6-fasteners) |

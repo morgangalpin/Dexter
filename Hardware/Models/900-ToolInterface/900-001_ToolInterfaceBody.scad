@@ -63,7 +63,8 @@
 // grown by FIT_PRESS, its ledge's lead-in below the pads, and its length the case's 24 with FIT_SLIP at
 // F1, the case's back on S1's +X end. The pads stop 3 short of the case's front face, so S1's front, to
 // FIT_SLIP short of them, is the case's outline alone, and so is the slip's relief in F1's face: the side
-// M1 traps, which run past F1 into S1's front, keep their 1 mm wall to it. F2's bore and its opening take the Roll Body's (#911-001) Ø33 ring
+// M1 traps, which run past F1 into S1's front, each turned a flat toward it (the STEP turns a vertex),
+// keep their 1 mm wall to it (m1_side_wall()). F2's bore and its opening take the Roll Body's (#911-001) Ø33 ring
 // and 25-wide block at FIT_SLIP. The roll stack turns through F1's window and past S1's floor end: the
 // window opens to the lower 6703's inner ring and 2 x FIT_RUN, and the reference's R9.5 runs on 2 x
 // FIT_RUN into S1 (the horn relief), so S1's floor ends that far from the horn's rim. D1 and P1 take
@@ -267,10 +268,11 @@ module servo_pocket(cfg) let(c = fit_clearances(cfg), rev = cfg == "revised", x 
         along_x(x - c[0], x + LAP) translate([0, FLANGE[0].y]) mirror([0, 1]) c102_outline_2d(c[0]);
     } else along_x(x, BACK) servo_pocket_2d(c[1]);
 }
-// The side M1 traps' vertices toward S1 stand JOINT_MIN_WALL off the front relief and S1's front, and
+// The side M1 traps' flats toward S1 stand JOINT_MIN_WALL off the front relief and S1's front, and
 // their ends JOINT_MIN_WALL short of the pads' width.
-assert(min([for (h = m2_holes("revised")) if (m2_side(h)) abs(h[0].x)]) - hex_r(M2[2] + 2 * FIT_SLIP)
-       - c102_case_dims()[0] - FIT_SLIP >= JOINT_MIN_WALL, "S1's front leaves the side M1 traps too thin a wall");
+function m1_side_wall() = min([for (h = m2_holes("revised")) if (m2_side(h)) abs(h[0].x)]) - (M2[2] + 2 * FIT_SLIP) / 2
+    - c102_case_dims()[0] - FIT_SLIP;
+assert(m1_side_wall() >= JOINT_MIN_WALL, str("S1's front leaves the side M1 traps ", m1_side_wall(), " of wall"));
 assert(CHANNEL[0][0] + s1_front(fit_clearances("revised")) - M2[5] >= JOINT_MIN_WALL,
        "the side M1 traps run on too near S1's pads");
 module horn_relief(cfg) let(d = 2 * fit_clearances(cfg)[2]) along_x(CHANNEL[0][0] - 1, CHANNEL[0][0] + d)
@@ -375,11 +377,13 @@ M2_HOLES = [[[15.250, 4.000], 0], [[-15.250, 4.000], 0], [[6.000, -9.201], 24.15
 M2       = [2.100, 2.000, 4.000, 0.500, -40.040, -37.091];   // reference Ø, M2 nominal, nut AF, lead-in, trap x
 
 // Each M1 hole's (y, z) and its trap's turn. Revised, #911-001's M1 (its THE M1 BOLTS), whose (x, y)
-// is this frame's (y, F1's axis z - z): the side traps keep a vertex toward S1, the lower traps a flat
-// facing out from the axis, as the STEP turns them.
+// is this frame's (y, F1's axis z - z): each trap turns a flat toward the nearest wall it could break
+// into, the side traps' toward S1 (the STEP turns a vertex there; the side traps turn 30 deg from it,
+// the -Y one mirroring the +Y one, so each keeps its crush rib on its outer flat), the lower traps' out
+// from the axis, as the STEP turns them.
 function m2_holes(cfg) = cfg == "revised"
     ? [for (i = [0 : 3]) let(p = m1_holes()[i], a = m1_angles()[i])
-        [[p.x, FLANGE[0].y - p.y], abs(cos(a)) > 0.9 ? 0 : 90 - a]]
+        [[p.x, FLANGE[0].y - p.y], abs(cos(a)) > 0.9 ? 30 * sign(p.x) : 90 - a]]
     : M2_HOLES;
 function m2_side(h) = abs(h[0].x) > 10;
 function f1_x() = PLATE_X;   // F1's x span: the Roll Body's M1 seats bear on its -X face
@@ -401,8 +405,9 @@ module m2_traps(cfg) let(c = fit_clearances(cfg)[0], rev = cfg == "revised",
         d = rev ? fit_bore(M2[1], c) : M2[0], af = rev ? M2[2] + 2 * c : M2[2]) for (h = m2_holes(cfg))
         let(side = m2_side(h)) {
     along_x(RING_X[1] - 1, m2_trap_floor(cfg) + LAP) translate(h[0]) circle(d = d, $fn = 96);
-    // The side traps run on into the channel's walls, and their lead-ins skip the two edges that
-    // run into them; the lower traps' lead-ins stop at the channel's underside.
+    // The side traps run on into the channel's walls, and their lead-ins skip the edges that face S1
+    // and run into them: the two beside a vertex toward S1, or a flat toward it and its two neighbours.
+    // The lower traps' lead-ins stop at the channel's underside.
     // revised: joints.scad's crush ribs on every other flat, which the lead-in below runs past
     along_x(m2_trap_floor(cfg), side ? M2[5] : PLATE_X[1]) translate(h[0]) rotate(h[1]) difference() {
         hex_2d(af, 0);
@@ -410,13 +415,19 @@ module m2_traps(cfg) let(c = fit_clearances(cfg)[0], rev = cfg == "revised",
     }
     if (side) intersection() {
         lead_in(h, af);
-        along_x(-BIG, BIG) translate(h[0]) scale([sign(h[0].x), 1]) let(r = hex_r(af), t = 10)
-            polygon([[-r, 0], [-r + t / sqrt(3), t], [t, t], [t, -t], [-r + t / sqrt(3), -t]]);
+        along_x(-BIG, BIG) translate(h[0]) scale([sign(h[0].x), 1]) s1_edges_keep(af, h[1] * sign(h[0].x));
     } else difference() {
         lead_in(h, af);
         translate([-BIG, -CHANNEL[1], UNDER]) cube([2 * BIG, 2 * CHANNEL[1], BIG]);
     }
 }
+
+// Where a side trap's lead-in may cut, in the trap's frame with S1 on -u: inside each edge of the hex
+// (turned a) that faces S1, so that the lead-in skips those edges. An edge's outward normal stands at
+// a + 30 + 60 k deg; it faces S1 when the normal points into -u.
+module s1_edges_keep(af, a, t = 10)
+    intersection_for(n = [for (k = [0 : 5]) let(n = a + 30 + 60 * k) if (cos(n) < -1e-6) n])
+        rotate(n) translate([af / 2 - 2 * t, -t]) square(2 * t);
 
 module lead_in(h, af) hull() {
     along_x(PLATE_X[1] - M2[3], PLATE_X[1] - M2[3] + LAP) translate(h[0]) hex_2d(af, h[1]);

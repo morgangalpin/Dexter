@@ -387,7 +387,7 @@ module draw(p) {
 
 // For ../robot_assembly.scad, which sees this file's modules and functions but not its variables.
 function endarm_parts() = PARTS;
-function endarm_l2_axis_z() = L2_AXIS_Z;   // the L2 tube's axis, z, for ../robot_assembly.scad's check
+function endarm_l2_socket_z() = AI_Z[0] + socket_axis_z();   // the Arm Body's socket's axis, z, for ../robot_assembly.scad's check
 // The parts that turn with J3, for ../robot_assembly.scad's pose: the hub and its cap, the New Belt Pulley and
 // the code disk on it, the rods and the L3 clamp's hardware, and the bearings whose outer races the hub and
 // cap seat. The Axis Intersection Halves and what they hold stay with L2; the pulley stacks are round about J3.

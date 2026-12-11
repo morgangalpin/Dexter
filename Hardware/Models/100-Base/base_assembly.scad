@@ -42,7 +42,7 @@
 //   - The motor's rear on the cap's seat, CAP_SEAT, its face MOTOR_LEN below.
 //   - The Wave Gen Coupler (#630-004, revised) on the shaft, its bottom
 //     face wgc_above_motor() below the motor face, where the 008.3 step 10
-//     tool sets it; its M3 x 4 grub screw and nut where the coupler's source
+//     tool sets it; its M2 x 4 grub screw and nut where the coupler's source
 //     draws them (wgc_grub_screw(), wgc_nut()).
 //   - The Flex Spline Attach (#630-005, revised, no hub drop) on the motor
 //     face, its land in the lower 6810 on the Long's shoulder; the
@@ -247,7 +247,7 @@ module motor()   color("#50565c") translate([0, 0, MOTOR_REAR]) rotate([180, 0, 
 module attach()  color("#e3b060") translate([0, 0, ATTACH_Z]) rotate([180, 0, 0]) flex_spline_attach("revised", 0);
 module fs_cap()  color("#c98a3a") translate([0, 0, HUB_F - fs_hub()[1] - cap_face()]) flex_spline_cap("revised");
 module coupler() color("#e8c547") translate([0, 0, COUPLER_Z]) rotate([180, 0, 0]) wave_gen_coupler("revised");
-// The coupler's M3 x 4 grub screw and its nut, in the coupler's frame.
+// The coupler's M2 x 4 grub screw and its nut, in the coupler's frame.
 module grub_screw()  color("#6f7782") translate([0, 0, COUPLER_Z]) rotate([180, 0, 0]) wgc_grub_screw();
 module coupler_nut() color("#8a929b") translate([0, 0, COUPLER_Z]) rotate([180, 0, 0]) wgc_nut();
 // The six M2 hub screws, in the Attach's frame: each head under its seat,

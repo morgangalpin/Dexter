@@ -294,7 +294,8 @@ module code_disk_frame()
     if (config == "previous") up(CODE_DISK_FACE - 3.000) children();
     else up(CODE_DISK_FACE) yrot(180) children();
 // SPLIT_BASE_Z, 710-001's base face, is in diff_params.scad (CODE DISK).
-PULLEY_REF_Z0 = 17.500;  // 720-003's Z0, undone when its mesh is imported
+// 720-003's base in its reference frame, end_pulley_z0(), is undone when its
+// mesh is imported.
 
 // The rod runs from the Diff Gear Axle's outer face down through the shaft,
 // its end flush with the axle's flat back: in "previous" 008.6 epoxies it there;
@@ -319,13 +320,13 @@ ROD_BOT = ROD_TOP - CF_ROD_LEN;
 //
 // Each part states its own extent for the configuration in force. Body A takes
 // no transform here, so its extent is its placed one; the End Pulley's is
-// stated in its reference frame, PULLEY_REF_Z0 above its module's base, and is
+// stated in its reference frame, end_pulley_z0() above its module's base, and is
 // then placed off the rod's far end, so only this file can say where it ends up.
 // ---------------------------------------------------------------------------
 function diff_body_a_box() = body_a_box();
 
 function diff_end_pulley_box() =
-    let (dz = ROD_BOT + PULLEY_FROM_TIP - PULLEY_REF_Z0,
+    let (dz = ROD_BOT + PULLEY_FROM_TIP - end_pulley_z0(),
          b  = end_pulley_box_ref())
     [b[0] + [0, 0, dz], b[1] + [0, 0, dz]];
 
@@ -369,7 +370,7 @@ module diff_draw(p) draw(p);
 // belts, each [teeth, band's centre z]: the End Pulley's (#720-003) on the
 // rod, then the Shaft Pulley's (#720-004) ring on the shaft.
 function diff_belts() = let(e = end_pulley_belt_z()) [
-    [PULLEY_TEETH, ROD_BOT + PULLEY_FROM_TIP - PULLEY_REF_Z0 + (e[0] + e[1]) / 2],
+    [PULLEY_TEETH, ROD_BOT + PULLEY_FROM_TIP - end_pulley_z0() + (e[0] + e[1]) / 2],
     [PULLEY_TEETH, SHAFT_Z0 - (SHAFT_RING_Z[0] + SHAFT_RING_Z[1]) / 2]];
 
 // The tool seat, for a parent that mounts the Tool Interface Body (#900-001) on
@@ -422,7 +423,7 @@ module in_axle() {
 // Three meshes are not in their module's frame. render.rs --verify exports each
 // file's own top-level call and three of those carry a placement: 720-001 is
 // exported in the reference's Y-up orientation, 720-003 in the reference's
-// z, PULLEY_REF_Z0 above its module's base, and 720-004 based at z = 0 for
+// z, end_pulley_z0() above its module's base, and 720-004 based at z = 0 for
 // printing, SHAFT_RING_Z[0] below its module's frame. Undoing each here is what lets
 // every placement above be written once and mean the same thing either way.
 // ---------------------------------------------------------------------------
@@ -431,7 +432,7 @@ module part(id) {
         if (id == "720-001")
             xrot(90) import("out/asm/720-001.stl", convexity = 10);
         else if (id == "720-003")
-            down(PULLEY_REF_Z0) import("out/asm/720-003.stl", convexity = 10);
+            down(end_pulley_z0()) import("out/asm/720-003.stl", convexity = 10);
         else if (id == "720-004")
             up(SHAFT_RING_Z[0]) import("out/asm/720-004.stl", convexity = 10);
         else if (id == "824")    // 800-Harness's cache: render.rs 800-Harness --meshes

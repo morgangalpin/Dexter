@@ -40,8 +40,8 @@
       {"id": "diff_pulleys", "name": "16T GT2 pulleys ×2", "pn": "C-304", "color": "#c0c4c8"}]},
     {"name": "Input", "role": "turns with the motor", "parts": [
       {"id": "coupler", "name": "Wave Gen Coupler", "pn": "#630-004", "color": "#e3b060"},
-      {"id": "grub_screw", "name": "Coupler's grub screw, M3 × 4", "pn": "C-618", "color": "#6f7782"},
-      {"id": "coupler_nut", "name": "Coupler's M3 nut", "pn": "C-612", "color": "#8a929b"}]},
+      {"id": "grub_screw", "name": "Coupler's grub screw, M2 × 4", "pn": "C-627", "color": "#6f7782"},
+      {"id": "coupler_nut", "name": "Coupler's M2 nut", "pn": "C-604", "color": "#8a929b"}]},
     {"name": "Strain-wave set", "role": "C-201, HanZhen XB1-AS-C-32(14)-52", "parts": [
       {"id": "flexspline", "name": "Flexspline", "pn": "C-201", "color": "#8f969c"},
       {"id": "wave_gen", "name": "Wave generator", "pn": "C-201", "color": "#b58ac9"},

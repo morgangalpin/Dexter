@@ -271,7 +271,7 @@
      ]},
     {"kind": "render", "id": "render-200-008", "config": "revised",
      "scad": "200-008_SpacerTubeCollar.scad", "out": "out/revised/200-008.stl",
-     "note": "The Spacer Tube Collar: tube_collar.scad's collar, 14.5 long, with the jack lugs. Its walls, the lugs' walls and bearing, and the jacks' reach and load are asserted in the source."},
+     "note": "The Spacer Tube Collar: tube_collar.scad's collar, 14.5 long, with the jack lugs and one M3 clamp screw, centred. Its walls (the clamp nut's 1.45 over it and 2.50 to the ends), the lugs' walls and bearing, and the jacks' reach and load are asserted in the source."},
     {"kind": "fits", "id": "fits-200-008", "part": "200-008 (revised)", "stl": "out/revised/200-008.stl", "after": ["render-200-008"],
      "note": "As fits-200-007, on the shorter collar; and in the +X lug, an M3 jack in its hole in front of the trap and an M3 nut's flat in the trap (slip).",
      "probes": [

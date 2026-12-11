@@ -334,15 +334,31 @@ module insert_boss(size, h, wall = 1.2) let(od = fastener_insert_od(size)) {
 // Clamp ears either side of a slit `gap` wide on x = 0, standing on +Y from y = y0 to y0 + clamp_ear_h(),
 // z in [0, len], with n bolts across them along -X: the head on the +X ear's face, the nut trapped in
 // the -X ear's. The part = difference() { union() { body; clamp_ears() } clamp_ears_cut() }.
+// Each nut's trap turns a flat toward the nearer of the walls it could break into: the ear's top face,
+// clamp_ear_bolt_y() above the bolt, or, along z, the ear's end and the next trap's, clamp_ear_room_z()
+// from it. clamp_ear_nut_turn() is the turn about the bolt's axis: 0 puts the flats on ±Y and the
+// vertices on ±Z, 90 the reverse. The ear's height is set for a vertex toward its top face, JOINT_MIN_WALL
+// off it, so that the ear holds either turn: where the bolts stand too close along z for the vertices,
+// the nut takes that turn; turned flats up, the ear and the bolt stay where they are and the nut gains
+// joint_hex_r(af) - af / 2 of wall. clamp_ear_nut_walls() is the nut's wall [over it, along z], the
+// latter to the ear's end (the wall to the next trap is twice it); clamp_ears_cut() asserts both, for
+// either turn. Where the along-z wall fails, the ear is too short for n bolts: take fewer.
 function clamp_ear_t(size) = nut_trap_depth(size) + JOINT_MIN_WALL + 0.5;
 function clamp_ear_bolt_y(size) = joint_hex_r(nut_trap_af(size)) + JOINT_MIN_WALL;
 function clamp_ear_h(size) = 2 * clamp_ear_bolt_y(size);
 function clamp_ear_zs(len, n) = [for (i = [0 : n - 1]) len * (i + 0.5) / n];
+function clamp_ear_room_z(len, n) = len / (2 * n);
+function clamp_ear_nut_turn(size, len, n) = clamp_ear_room_z(len, n) >= clamp_ear_bolt_y(size) ? 0 : 90;
+function clamp_ear_nut_walls(size, len, n) =
+    let(af = nut_trap_af(size), r = joint_hex_r(af), flats_y = clamp_ear_nut_turn(size, len, n) == 0)
+    [clamp_ear_bolt_y(size) - (flats_y ? af / 2 : r), clamp_ear_room_z(len, n) - (flats_y ? r : af / 2)];
 module clamp_ears(size, gap, n, len, y0 = 0) let(w = gap / 2 + clamp_ear_t(size))
     translate([-w, y0 - JOINT_LAP, 0]) cube([2 * w, clamp_ear_h(size) + JOINT_LAP, len]);
-module clamp_ears_cut(size, gap, n, len, y0 = 0, slit_from = 0) let(t = clamp_ear_t(size), x = gap / 2 + t, y = y0 + clamp_ear_bolt_y(size)) {
+module clamp_ears_cut(size, gap, n, len, y0 = 0, slit_from = 0)
+    let(t = clamp_ear_t(size), x = gap / 2 + t, y = y0 + clamp_ear_bolt_y(size), turn = clamp_ear_nut_turn(size, len, n), w = clamp_ear_nut_walls(size, len, n)) {
+    assert(min(w) >= JOINT_MIN_WALL - 1e-9, str("the clamp ears' nuts leave ", w, " of wall [over, along z]"));
     translate([-gap / 2, slit_from, -JOINT_EPS]) cube([gap, y0 + clamp_ear_h(size) - slit_from + JOINT_EPS, len + 2 * JOINT_EPS]);
-    for (z = clamp_ear_zs(len, n)) translate([x, y, z]) rotate([0, 90, 0]) rotate(90)
+    for (z = clamp_ear_zs(len, n)) translate([x, y, z]) rotate([0, 90, 0]) rotate(turn)
         bolted_joint(size, 2 * x - nut_trap_depth(size), 0);
 }
 
@@ -395,6 +411,9 @@ function flanged_tube_clamp_ear_y(section, wall, size = "M3", fit = FIT_PRESS) =
     flanged_tube_clamp_sleeve_half(section, wall, fit) - JOINT_MIN_WALL + clamp_ear_bolt_y(size);
 function flanged_tube_clamp_ear_zs(len, n = 2, flange_t = 3) =
     [for (z = clamp_ear_zs(len - flange_t + JOINT_LAP, n)) flange_t - JOINT_LAP + z];
+// The ear nuts' turn and walls (clamp_ears_cut()), on the ears' length past the flange.
+function flanged_tube_clamp_nut_turn(len, size = "M3", n = 2, flange_t = 3) = clamp_ear_nut_turn(size, len - flange_t + JOINT_LAP, n);
+function flanged_tube_clamp_nut_walls(len, size = "M3", n = 2, flange_t = 3) = clamp_ear_nut_walls(size, len - flange_t + JOINT_LAP, n);
 // The wall between a flange hole at p and the bore: the bore's rounded square or circle at fit, less the
 // hole's clearance radius.
 function flanged_tube_clamp_hole_wall(section, p, hole_size = "M2", fit = FIT_PRESS) =
@@ -424,7 +443,7 @@ module flanged_tube_clamp(section, len, wall, gap, size = "M3", n = 2, flange_t 
 // Its screws and nuts, for an assembly's clash check: a hole_size x hole_l socket head screw on the
 // flange's front face at each hole, and its nut's bearing face at z = nut_z in the mate (undef for an
 // insert, which the mate draws), turned nut_turn about its axis; and the n size x clamp_l screws and
-// nuts across the ears.
+// nuts across the ears, each nut turned as its trap.
 module flanged_tube_clamp_hardware(section, len, wall, gap, size = "M3", n = 2, flange_t = 3, holes = [], hole_size = "M2", fit = FIT_PRESS,
                                    hole_l = 20, clamp_l = 10, nut_z = undef, nut_turn = 0) {
     assert(is_undef(nut_z) || hole_l >= flange_t - nut_z + fastener_nut_h(hole_size),
@@ -435,7 +454,7 @@ module flanged_tube_clamp_hardware(section, len, wall, gap, size = "M3", n = 2, 
     }
     let(y0 = clamp_section_y(section) + fit + wall - JOINT_MIN_WALL, x = gap / 2 + clamp_ear_t(size),
         y = y0 + clamp_ear_bolt_y(size), l = len - flange_t + JOINT_LAP)
-        for (z = clamp_ear_zs(l, n)) translate([x, y, flange_t - JOINT_LAP + z]) rotate([0, 90, 0]) rotate(90)
+        for (z = clamp_ear_zs(l, n)) translate([x, y, flange_t - JOINT_LAP + z]) rotate([0, 90, 0]) rotate(clamp_ear_nut_turn(size, l, n))
             bolted_joint_hardware(size, 2 * x - nut_trap_depth(size), clamp_l);
 }
 

@@ -73,8 +73,8 @@ be re-gauged on the finished arm.
    spacer, flange first and clamp ears toward the Arm Body's top, until each flange sits on the box's
    face. Screw three M2 × 20 screws through each flange and the box's M1 holes into the N2 nuts, with a
    1.5 mm hex key.
-4. Hold each tube on its floor and tighten the collar's two M3 × 10 screws across its slit, each into an
-   M3 nut pressed into the far ear's trap.
+4. Hold each tube on its floor and tighten the collar's M3 × 10 screws across its slit (two on the L2 Tube
+   Collar, one on the Spacer Tube Collar), each into an M3 nut pressed into the far ear's trap.
 5. Lay SpanGauge_L2 beside the L2 tube, level with its axis, its near end on the L2 Tube Collar's flange.
    Slide the Axis Intersection, built on the tube's end in [008.7](#0087-end-arm-hub) steps 1–6, along the
    tube until the halves' end face meets the gauge's far end, beside the L2 Elbow Collar's sleeve and clear
@@ -146,8 +146,8 @@ Flex Spline Attach, measure its motor's body length, set it as `MOTOR_LEN` in
       down on the hub and its holes over the nubs.
    c. Drive 6× M2 × 16 mm screws ([C-602](007.1-Parts-Catalog.md#6-fasteners)) up through the Attach's head pockets, the nubs and the hub into the nuts,
       cross-pattern, until snug.
-7. Press an M3 nut up the Wave Gen Coupler's nut pocket from its open end, and start an M3 × 4 mm grub
-   screw ([C-618](007.1-Parts-Catalog.md#6-fasteners)) through the coupler's side hole into the nut, short of the bore.
+7. Press an M2 nut ([C-604](007.1-Parts-Catalog.md#6-fasteners)) up the Wave Gen Coupler's nut pocket from its open end, and start an M2 × 4 mm grub
+   screw ([C-627](007.1-Parts-Catalog.md#6-fasteners)) through the coupler's side hole into the nut, short of the bore.
 8. Ream the Wave Gen Coupler's shaft bore and lubricate it.
 9. Slide the coupler onto the motor shaft, stub outward, its grub screw over the shaft's flat. It goes on
    before the Flex Spline Attach: its grip is wider than the flex spline hub's bore
@@ -396,12 +396,12 @@ wrist, which does not match `AxisCal` ([DC-12](009-Design-Completion.md#wrist-pu
     of the pairs, dog toward the bore, into the Diff End Pulley's (`#720-003`) traps from its bottom face,
     and the other four into the Diff Gear Axle's (`#720-002`) traps from its flat back, past the traps'
     crush ribs. Pin the End Pulley on the bench. Slide it onto the pulley's end, its bottom face toward the
-    tip, until that face is about 6 mm from the tip. Put a small drop of medium-strength threadlocker
+    tip, until that face is about 8 mm from the tip. Put a small drop of medium-strength threadlocker
     (Loctite 243) on each of its three screws' threads through its window, keeping it off the print. Turn
     one screw in through its window with a 1.5 mm L-key, the short arm in the screw and the long arm out
     through the pulley's bottom face, about two turns, until its dog meets the rod. Turn and slide the
     pulley on the rod until the dog drops into a hole, and snug the screw. Snug the other two the same way;
-    their holes now line up, and the pulley's bottom face stands 6 mm from the tip.
+    their holes now line up, and the pulley's bottom face stands 8 mm from the tip.
 17. Confirm the bearings are seated: the shaft's 6703s and MR128s on their shoulders and floors, and the
     cap snug.
 18. Feed the rod, its axle's end first and the End Pulley last, through the Diff Gear Shaft from Diff
@@ -616,7 +616,7 @@ and their travel.
     the nominal span.
 19. Holding the Mount on the gauge, turn both jacks until their heads meet the Arm Body's collar's lugs.
     Lock each jam nut on its lug's face with a 5.5 mm spanner, holding the jack's head with another, then
-    tighten the collar's two M3 × 10 screws across its slit, each into its nut, and take the gauge out.
+    tighten the collar's M3 × 10 screw across its slit into its nut, and take the gauge out.
 
 **Service: J3 motor replacement.** The spacer joint is not touched and nothing is cut.
 1. Loosen the two locknut pairs and lift the Mount Top off; lift the Stator Holder and circular spline off
@@ -649,7 +649,7 @@ C-303's lacing then takes up whatever centre distance the jacks leave
 link's place).
 
 1. **Slack.** Loosen the two jam nuts on the Mount's collar's lugs ([008.8](#0088-external-gear) step 19)
-   and the collar's two M3 × 10 clamp screws; its flange stays bolted to the column. Turn both jacks in
+   and the collar's M3 × 10 clamp screw; its flange stays bolted to the column. Turn both jacks in
    equally and push the Mount toward the Arm Body until the two collars' ends are 6 mm apart, the inner
    end of the jacks' travel.
 2. **The upper loop (517T)**, on the External Outer Pulley, director B and the motor on column B's side:

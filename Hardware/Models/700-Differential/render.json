@@ -225,23 +225,23 @@
     {"kind": "fits", "id": "fits-720-003", "part": "720-003 (revised)", "stl": "out/revised/720-003.stl", "after": ["render-revised-720-003"],
      "probes": [
        {"label": "CF rod bore, between the pins", "at": [4.0, 0.0, 22.0], "toward": [-1.0, 0.0, 0.0], "fit": "press"},
-       {"label": "rod pin at 60 deg: the nut's flat in its slot", "at": [5.5315, 4.0809, 22.5], "toward": [-0.86603, 0.5, 0.0], "fit": "slip"}
+       {"label": "rod pin at 60 deg: the nut's flat in its slot", "at": [5.5315, 4.0809, 23.0], "toward": [-0.86603, 0.5, 0.0], "fit": "slip"}
      ]},
     {"kind": "probes", "id": "probes-720-003-pins", "part": "720-003 (revised)", "stl": "out/revised/720-003.stl", "after": ["render-revised-720-003"],
-     "note": "The rod pins (diff_params.scad, ROD PINS) at z 22.5 (part-local 5.0) on 60, 180 and 300 deg, their traps open to the bottom face, each with a window through the web outboard of it for an L-key's short arm; the outline, the Ø10 boss under the web included, is the measured one. Probed on the 60 deg pin.",
+     "note": "The rim is #720-004's (diff_params.scad, pulley_rim()), solid from the bore out, at z 19.5 to 27.5 in the reference frame. The rod pins (diff_params.scad, ROD PINS) at z 23.0 (part-local 3.5) on 60, 180 and 300 deg, their traps open to the bottom face, each with a window through the part outboard of it for an L-key's short arm, the long arm out through the bottom face. Probed on the 60 deg pin.",
      "items": [
-       {"label": "the nut's trap open down to the web's underside (r 6.3, z 18.7)", "at": [3.15, 5.4560, 18.7], "solid": false},
-       {"label": "the boss below the screw's hole (r 4.6, z 17.7): the screw rides in with its nut, outboard of it", "at": [2.3, 3.9837, 17.7], "solid": true},
-       {"label": "the boss between two traps (0 deg, r 4.5, z 17.7)", "at": [4.5, 0.0, 17.7], "solid": true},
-       {"label": "the trap's closed end above the nut (z 26.5)", "at": [3.15, 5.4560, 26.5], "solid": true},
-       {"label": "the inner wall beside the screw's hole (r 4.55, 2.0 off its axis)", "at": [0.5429, 4.9404, 22.5], "solid": true},
-       {"label": "the screw's slot outboard of the nut (r 8.0)", "at": [4.0, 6.9282, 22.5], "solid": false},
-       {"label": "the nut's backing wall beside the screw's slot (r 8.1, 2.3 off)", "at": [2.0581, 8.1648, 22.5], "solid": true},
-       {"label": "the window at r 15", "at": [7.5, 12.9904, 22.5], "solid": false},
-       {"label": "the window at r 21.5, by the bottom face, where the key's elbow lies", "at": [10.75, 18.6195, 18.0], "solid": false},
-       {"label": "the belt band's wall past the window (r 23.5)", "at": [11.75, 20.3516, 22.5], "solid": true},
-       {"label": "the web's underside at 0 deg (r 7, z 18.6)", "at": [7.0, 0.0, 18.6], "solid": true},
-       {"label": "open under the web, outside the Ø10 boss, at 90 deg (r 7, z 18.4)", "at": [0.0, 7.0, 18.4], "solid": false}
+       {"label": "the nut's trap open down to the bottom face (r 6.3, z 19.7)", "at": [3.15, 5.4560, 19.7], "solid": false},
+       {"label": "the inner wall below the screw's hole (r 4.6, z 20.0): the screw rides in with its nut, outboard of it", "at": [2.3, 3.9837, 20.0], "solid": true},
+       {"label": "the wall between two traps (0 deg, r 4.5, z 20.0)", "at": [4.5, 0.0, 20.0], "solid": true},
+       {"label": "the trap's closed end above the nut (z 26.9)", "at": [3.15, 5.4560, 26.9], "solid": true},
+       {"label": "the inner wall beside the screw's hole (r 4.55, 2.0 off its axis)", "at": [0.5429, 4.9404, 23.0], "solid": true},
+       {"label": "the screw's slot outboard of the nut (r 8.0)", "at": [4.0, 6.9282, 23.0], "solid": false},
+       {"label": "the nut's backing wall beside the screw's slot (r 8.1, 2.3 off)", "at": [2.0581, 8.1648, 23.0], "solid": true},
+       {"label": "the window at r 15", "at": [7.5, 12.9904, 23.0], "solid": false},
+       {"label": "the window at r 21.5, through the bottom flange, where the key's elbow lies", "at": [10.75, 18.6195, 19.7], "solid": false},
+       {"label": "the belt band's wall past the window (r 23.5)", "at": [11.75, 20.3516, 23.0], "solid": true},
+       {"label": "the bottom face at 0 deg (r 7, z 19.6)", "at": [7.0, 0.0, 19.6], "solid": true},
+       {"label": "nothing below the bottom face at 90 deg (r 7, z 19.4)", "at": [0.0, 7.0, 19.4], "solid": false}
      ]},
     {"kind": "fits", "id": "fits-720-004", "part": "720-004 (revised)", "stl": "out/revised/720-004.stl", "after": ["render-revised-720-004"],
      "note": "The spline bore over the shaft's 40T band (slip, a printed mate), mid-band on a tooth land: the grooves lie on 0 deg + k * 9 deg, so 94.5 deg is mid-land at the tip radius 12.485, a quarter turn off the lock screw's hole at 4.5 deg.",

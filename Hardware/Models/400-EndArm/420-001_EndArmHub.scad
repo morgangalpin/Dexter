@@ -123,7 +123,8 @@
 // carries the differential and its belts, so the hub gives way: T1, T2, T3, F1's underside and the clamp
 // all stand L3_DROP lower, everything keyed to TUBE. The upper belt runs beside K1, and the lower beside
 // the tube, so neither moves. K2 under the tube keeps 1.38 to the bottom face. ../robot_assembly.scad
-// asserts the two spigots coaxial.
+// asserts that Body A's spigot lands on l3_body_a_axis_z() in either config, the axis the revised T1
+// stands on.
 //
 // CLAMP (revised only; specs/004.1 row 18). The counterbore's floor at x 28.5
 // is L3's length datum and does not move. Two brackets stand out of the front
@@ -339,6 +340,8 @@ function l3_clamp_low_z() = clamp_head_z() - fastener_head_h(CLAMP_SCREW);
 function l3_bracket_half_w() = bracket_hw();   // both brackets', K2's in the hub's bottom plate's band
 function l3_belt_lanes()  = [BELT_Y, BELT_Z];
 function l3_axis_z()      = TUBE[0];   // the L3 tube's axis (THE L3 AXIS)
+// Diff Body A's spigot axis, in either config: the revised T1 is on it, the reference's L3_DROP above it.
+function l3_body_a_axis_z() = TUBE_REF[0] - L3_DROP;
 function l3_spigot_lap()  = spigot_tip() - TUBE[1];
 module l3_tube_holes() for (x = CLAMP_X) translate([x, 0, TUBE[0]]) cylinder(d = TUBE_DRILL, h = TUBE[2] + 2, center = true);
 module l3_clamp_hardware() for (x = CLAMP_X) translate([x, 0, 0]) {

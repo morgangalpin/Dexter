@@ -56,6 +56,9 @@ module flange_2d() let(g = groove()) offset(r = g[1]) offset(delta = -g[1]) squa
 module neck_2d() offset(r = WALL) clamp_section_2d(C504, FIT_PRESS);
 
 module elbow_collar() {
+    // the clamp nuts' turn (joints.scad's clamp_ears_cut()) and their walls, over them and along z
+    echo(clamp_nut_turn = flanged_tube_clamp_nut_turn(collar_len(), "M3", BOLTS, neck()),
+         clamp_nut_walls = flanged_tube_clamp_nut_walls(collar_len(), "M3", BOLTS, neck()));
     flanged_tube_clamp(C504, collar_len(), WALL, GAP, "M3", BOLTS, neck(), [], fit = FIT_PRESS, slit_y = 40) neck_2d();
     difference() {
         joint_prism(0, groove()[2]) flange_2d();

@@ -220,7 +220,7 @@ TRAP_FLOOR       = 1.200;                      // #520-003/-004 nut trap's floor
 ROD              = [3.000, 46.000];            // #520-005 M3 all-thread: Ø, length
 M3_NUT           = [5.500, 2.400];             // C-612 M3 nut: across flats, thickness
 SCREW            = [3.000, 10.000, 5.500, 3.000];  // M3 x 10 DIN 912: Ø, length under the head, head Ø, head height
-SCREW_AXES       = mount_screw_axes();         // #520-001 M1, on the End Cap's 31.0 square
+SCREW_AXES       = mount_screw_axes();         // #520-001 M1, on the End Cap's screws
 CBORE_FLOOR      = mount_cbore_floor();        // #520-001 M1 counterbores' floor, the heads' seat
 SHAFT_LEN        = 24.000;                     // C-101 shaft beyond the mounting face (007.1)
 M2_SCREW         = [2.000, 3.800, 2.000, 16.000];  // the hub screws: shank Ø, head Ø, head height, length under the head
@@ -476,7 +476,7 @@ module spacer() color("#202020") arm_side() let(t = tube_collar_tube())
     square(C504_ID, center = true);
   }
 module spacer_collar() color("#e3b060") collar_side() spacer_tube_collar($fn = 96);
-module collar_hw(p)    color("#7d7d7d") collar_side() tube_collar_hardware(spacer_collar_len(), p, $fn = 24);
+module collar_hw(p)    color("#7d7d7d") collar_side() tube_collar_hardware(spacer_collar_len(), p, spacer_collar_bolts(), $fn = 24);
 module jack_hw(p)      color("#7d7d7d") collar_side() spacer_collar_jacks(spacer_collar_gap(span_offset), p);
 
 // --- Probes: not parts of the robot. `part` draws them for the clash check; "all" does not ------------
@@ -485,7 +485,7 @@ module jack_hw(p)      color("#7d7d7d") collar_side() spacer_collar_jacks(spacer
 // ear) and the jacks' spanners (spacer_collar_spanners(): one on each head, one on each jam nut, the
 // handles up, swung either way). Every gap a tool leaves is checked at the fastener's clearance.
 module tools() color("#c0392b") collar_side() {
-  tube_collar_keys(spacer_collar_len());
+  tube_collar_keys(spacer_collar_len(), spacer_collar_bolts());
   spacer_collar_spanners(spacer_collar_gap(span_offset));
 }
 // J3's two belts' four strands past the spacer, each on its band's height (BELT_Y, BELT_BANDS), from the
@@ -495,7 +495,7 @@ module belt_lanes() color("#3a3a3a") for (s = [-1, 1], b = BELT_BANDS)
 PROBES = ["tools", "belt_lanes"];   // `part` only, not in PARTS
 
 module coupler() color("#e3b060") translate([0, 0, COUPLER_Z]) wave_gen_coupler("revised");
-// The coupler's M3 x 4 grub screw and its nut, in the coupler's frame.
+// The coupler's M2 x 4 grub screw and its nut, in the coupler's frame.
 module grub_screw()  color("#6f7782") translate([0, 0, COUPLER_Z]) wgc_grub_screw();
 module coupler_nut() color("#8a929b") translate([0, 0, COUPLER_Z]) wgc_nut();
 // The six M2 hub screws, in the Attach's frame: each head under its seat,

@@ -19,7 +19,7 @@
 //              310  nut_trap M3 at the thin nut's depth, over an M3 hole: block 10 x 10 x 6
 //              330  thread_lock_screw M3 at z 5, slot down (dir -Z): ring r 4 .. 9 x 10
 //              360  drift_notch ×3 to Ø24 in a shoulder Ø20 under a Ø26 seat: disc r 16 x 8, shoulder face z 4
-//              400  flanged_tube_clamp 12 x 12 R1 x 16, wall 2, gap 1, 2 M3; flange 30 x 30 x 3 with 4 M2
+//              400  flanged_tube_clamp 12 x 12 R1 x 20, wall 2, gap 1, 2 M3; flange 30 x 30 x 3 with 4 M2
 //              440  strake_pinch C-502 (face 10) with a pad 4 wide, its slot through, and its pad in place
 //              480  strake_band on a 20 square body turned to r 14, 2.337 strakes, r 19 x 10, M3 x 5
 //              520  screw_nut_slot M3 x 4 at z 5, slot up (+Z) 5: ring r 4.05 .. 12 x 10, the screw on +X
@@ -116,7 +116,7 @@ module demo_drift() translate([360, 0, 0]) difference() {
     translate([0, 0, 4]) cylinder(d = 26, h = 4 + JOINT_EPS);
     translate([0, 0, 4]) drift_notch(20, 24, 3, 4);
 }
-DEMO_FLANGED = [[12, 1], 16, 2, 1];              // section, len, wall, gap
+DEMO_FLANGED = [[12, 1], 20, 2, 1];              // section, len, wall, gap: 2 M3 need 20 for 1 mm along z
 DEMO_FLANGE_HOLES = [for (x = [-11, 11], y = [-11, 11]) [x, y]];
 module demo_flanged() translate([400, 0, 0])
     flanged_tube_clamp(DEMO_FLANGED[0], DEMO_FLANGED[1], DEMO_FLANGED[2], DEMO_FLANGED[3], holes = DEMO_FLANGE_HOLES)

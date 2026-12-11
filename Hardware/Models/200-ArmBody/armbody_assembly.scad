@@ -50,9 +50,9 @@
 //     socket and the Ex Gear spacer (its whole 68 mm) in the -Y socket, each with its near face on
 //     the socket's floor, the length datum. Each tube's collar (#200-007, #200-008) stands with its
 //     flange's back face on the box's front face, turned so its slit and clamp ears are on +Z; its
-//     three M2 screws reach through M1 into nuts on the N2 pockets' outer ends, and its two
-//     M3 screws cross the slit (tube_collar.scad owns both). #200-008's jack lugs take the heads of
-//     the Ex Gear Mount's collar's jacks, which ../500-ExternalGear/exgear_assembly.scad draws.
+//     three M2 screws reach through M1 into nuts on the N2 pockets' outer ends, and its M3
+//     screws (two on #200-007, one on #200-008) cross the slit (tube_collar.scad owns both).
+//     #200-008's jack lugs take the heads of the Ex Gear Mount's collar's jacks, which ../500-ExternalGear/exgear_assembly.scad draws.
 //   - J2's photointerrupter reader: #822 B, its cap, hung under the encoder flap F1 by its two M2 screws
 //     and their nuts, where its source puts them (shroud_pivot_b_on_flap(), 822_PhotointerrupterShroudPivot_B.scad
 //     THE FLAP). The flap is the reader's body, so the cap turns with the Arm Body, about the code disk.
@@ -210,7 +210,7 @@ module j2_cap()     color("#c98a3a") multmatrix(armbody_cap_m())
 module motor()      color("#50565c") translate([0, 0, MOTOR_REAR]) c101_motor_envelope(MOTOR_LEN);
 module attach()     color("#e3b060") translate([0, 0, ATTACH_Z]) flex_spline_attach("revised", 0);
 module coupler()    color("#e8c547") translate([0, 0, COUPLER_Z]) wave_gen_coupler("revised");
-module grub_screw() color("#6f7782") translate([0, 0, COUPLER_Z]) wgc_grub_screw();   // the coupler's M3 x 4 grub screw
+module grub_screw() color("#6f7782") translate([0, 0, COUPLER_Z]) wgc_grub_screw();   // the coupler's M2 x 4 grub screw
 module coupler_nut() color("#8a929b") translate([0, 0, COUPLER_Z]) wgc_nut();        // and its nut
 module fs_cap()     color("#c98a3a") translate([0, 0, HUB_F + fs_hub()[1] + cap_face()]) rotate([180, 0, 0])
                       flex_spline_cap("revised");
@@ -282,7 +282,7 @@ module l2_collar()     color("#e3b060") tube_collar_frame(1) printed("200-007");
 module spacer_collar() color("#e3b060") tube_collar_frame(-1) printed("200-008");
 module collar_fasteners() color("#6f7782") {
   tube_collar_frame(1) tube_collar_hardware(l2_collar_len());
-  tube_collar_frame(-1) tube_collar_hardware(spacer_collar_len());
+  tube_collar_frame(-1) tube_collar_hardware(spacer_collar_len(), bolts = spacer_collar_bolts());
 }
 // J2's reader: #822 B under the flap, its screws and their nuts.
 module reader()        color("#3a3f44") shroud_pivot_b_on_flap() shroud_pivot_b();
@@ -291,7 +291,7 @@ module reader_nuts()   color("#8a929b") shroud_pivot_b_on_flap() shroud_pivot_b_
 // Not parts of the robot: the keys on both collars' screws (a probe, `part` only).
 module keys() color("#c0392b") {
   tube_collar_frame(1) tube_collar_keys(l2_collar_len());
-  tube_collar_frame(-1) tube_collar_keys(spacer_collar_len());
+  tube_collar_frame(-1) tube_collar_keys(spacer_collar_len(), spacer_collar_bolts());
 }
 PROBES = ["keys"];
 

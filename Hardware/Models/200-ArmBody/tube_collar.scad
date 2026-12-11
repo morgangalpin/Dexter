@@ -7,9 +7,11 @@
 // THE JOINT. The tube bottoms on its datum (the Arm Body's socket floor; specs/004.1 § Joint policy). The
 // collar slides on the tube, its flange flush on the mating face, and is held to it by three M2 socket
 // head screws through FLANGE_HOLES into M2 nuts the mating part captures: the box's N2 traps (from its
-// bore) or the column's side-slot traps (from K1). Its sleeve is slit on top; two M3 screws across the
-// slit, through clamp ears, close it on the tube. Undoing the two M3 screws frees the tube; the flange
-// stays on.
+// bore) or the column's side-slot traps (from K1). Its sleeve is slit on top; M3 screws across the slit,
+// through clamp ears, close it on the tube: BOLTS of them, unless the collar asks for another count (the
+// `bolts` argument). #200-007 takes two; #200-008, too short for two traps with 1 mm walls between them
+// and to its ends, takes one, centred (200-008_SpacerTubeCollar.scad). Undoing them frees the tube; the
+// flange stays on.
 //
 // THE FLANGE'S SCREWS. One above the tube and two below, all at |x| FLANGE_HOLE_X. Above the tube only the
 // -X side is free: the clamp screws' heads are on the +X ear, and their key comes in along -X across the
@@ -70,7 +72,7 @@ include <../joints.scad>
 C504          = [28.750, 1.000];      // the tube: side, assumed corner radius
 WALL          = 1.600;                // the sleeve's wall round the bore
 GAP           = 1.000;                // the slit
-BOLTS         = 2;                    // M3 screws across the slit
+BOLTS         = 2;                    // M3 screws across the slit, by default
 FLANGE_T      = 2.800;                // thin enough that #200-008's first clamp head clears it (tube_collar())
 FLANGE_INSET  = 0.300;                // the flange's edge inside the box face's
 FLANGE_ROUND  = 1.500;                // its corners
@@ -137,14 +139,14 @@ function tube_collar_flange_screw_l() = FLANGE_SCREW_L;
 function tube_collar_flange_nut()   = FLANGE_NUT;
 function tube_collar_spacer_span()  = SPACER_SPAN;
 // For #200-008 and the assemblies: the jacks' axes in this frame ([x, y], +X first), their size, the
-// lugs' front-wall depth, extent and the clamp's ear screws' axis y and z's.
+// lugs' front-wall depth, extent and the clamp's ear screws' axis y and z's (for `bolts` screws).
 function tube_collar_jack_axes() = [[JACK_X, JACK_Y[0]], [-JACK_X, JACK_Y[1]]];
 function tube_collar_jack_size() = JACK_SIZE;
 function tube_collar_lug_front() = LUG_FRONT;
 function tube_collar_lug_x()     = [lug_in(), LUG_OUT];
 function tube_collar_lug_y()     = lug_y();
 function tube_collar_ear_y()     = flanged_tube_clamp_ear_y(C504, WALL, "M3", FIT_PRESS);
-function tube_collar_ear_zs(len) = flanged_tube_clamp_ear_zs(len, BOLTS, FLANGE_T);
+function tube_collar_ear_zs(len, bolts = BOLTS) = flanged_tube_clamp_ear_zs(len, bolts, FLANGE_T);
 
 // The flange's half-height at x (the box face's cones, less the inset), and its half-width.
 function flange_half_h(x) = (BOX_CONE[1] - SOCKET_Z) - norm([BOX_FACE, x]) - FLANGE_INSET;
@@ -246,14 +248,18 @@ module lug_cut(len, y) translate([JACK_X, y, 0]) {
     translate([0, 0, len - LUG_FRONT]) nut_trap(JACK_SIZE, side_slot = LUG_OUT - JACK_X + JOINT_EPS);
 }
 
-// The collar, len long overall, with the jack lugs if lugs; the slit is cut to y 40, past the flange's edge.
-module tube_collar(len, lugs = false) {
+// The collar, len long overall, with the jack lugs if lugs and `bolts` clamp screws; the slit is cut to
+// y 40, past the flange's edge.
+module tube_collar(len, lugs = false, bolts = BOLTS) {
     // the clamp screws' heads, on the +X ear, stand a slip clearance off the flange's front face
-    assert(tube_collar_ear_zs(len)[0] - fastener_head_d("M3") / 2 - FLANGE_T >= FIT_SLIP,
+    assert(tube_collar_ear_zs(len, bolts)[0] - fastener_head_d("M3") / 2 - FLANGE_T >= FIT_SLIP,
            str("a ", len, " collar's first clamp head stands under ", FIT_SLIP, " off its flange"));
+    // the clamp nuts' turn (joints.scad's clamp_ears_cut()) and their walls, over them and along z
+    echo(clamp_nut_turn = flanged_tube_clamp_nut_turn(len, "M3", bolts, FLANGE_T),
+         clamp_nut_walls = flanged_tube_clamp_nut_walls(len, "M3", bolts, FLANGE_T));
     difference() {
         union() {
-            flanged_tube_clamp(C504, len, WALL, GAP, "M3", BOLTS, FLANGE_T, FLANGE_HOLES, FLANGE_SCREW, FIT_PRESS, slit_y = 40) flange_2d();
+            flanged_tube_clamp(C504, len, WALL, GAP, "M3", bolts, FLANGE_T, FLANGE_HOLES, FLANGE_SCREW, FIT_PRESS, slit_y = 40) flange_2d();
             if (lugs) for (m = [0, 1]) mirror([m, 0, 0]) joint_prism(0, len) { lug_2d(); lug_fillets_2d(); }
         }
         if (lugs) {
@@ -265,8 +271,8 @@ module tube_collar(len, lugs = false) {
 
 // The collar's screws and nuts, for an assembly's clash check: part "flange", the three M2 screws on the
 // flange, their nuts FLANGE_NUT into the mating part, turned so the hex's corners lie on ±Y as both
-// parts' traps have them; part "clamp", the two M3 screws and nuts across the ears; or "all".
-module tube_collar_hardware(len, part = "all") {
+// parts' traps have them; part "clamp", the `bolts` M3 screws and nuts across the ears; or "all".
+module tube_collar_hardware(len, part = "all", bolts = BOLTS) {
     assert(FLANGE_SCREW_L >= FLANGE_T + FLANGE_NUT + fastener_nut_h(FLANGE_SCREW),
            str("an ", FLANGE_SCREW, " x ", FLANGE_SCREW_L, " does not reach through its nut"));
     if (part == "all" || part == "flange") for (h = FLANGE_HOLES) translate([h.x, h.y, 0]) {
@@ -274,7 +280,7 @@ module tube_collar_hardware(len, part = "all") {
         translate([0, 0, -FLANGE_NUT]) mirror([0, 0, 1]) rotate(90) nut(FLANGE_SCREW);
     }
     if (part == "all" || part == "clamp")
-        flanged_tube_clamp_hardware(C504, len, WALL, GAP, "M3", BOLTS, FLANGE_T, [], FLANGE_SCREW, FIT_PRESS, clamp_l = CLAMP_SCREW_L);
+        flanged_tube_clamp_hardware(C504, len, WALL, GAP, "M3", bolts, FLANGE_T, [], FLANGE_SCREW, FIT_PRESS, clamp_l = CLAMP_SCREW_L);
 }
 
 // The keys that turn the collar's screws, for an assembly's clash check (not parts of the robot): k's
@@ -286,10 +292,10 @@ module key_sweep(k, a0, stroke) let(w = key_r(k)) {
 }
 // On each flange screw, the arm swept KEY_STROKE about the direction away from the tube's axis; on each
 // clamp screw, the leg along -X into the head on the +X ear, the arm from +Y toward +Z.
-module tube_collar_keys(len) {
+module tube_collar_keys(len, bolts = BOLTS) {
     for (h = FLANGE_HOLES) translate([h.x, h.y, FLANGE_T + fastener_head_h(FLANGE_SCREW)])
         key_sweep(KEY_M2, atan2(h.y, h.x) - KEY_STROKE / 2, KEY_STROKE);
-    for (z = tube_collar_ear_zs(len)) translate([clamp_head_x(), tube_collar_ear_y(), z])
+    for (z = tube_collar_ear_zs(len, bolts)) translate([clamp_head_x(), tube_collar_ear_y(), z])
         multmatrix([[0, 0, 1, 0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]]) key_sweep(KEY_M3, 0, KEY_STROKE);
 }
 

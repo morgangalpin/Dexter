@@ -9,7 +9,9 @@
 // shaft is then driven through it (specs/008 § 008.6). Its bore is the female
 // of the shaft's band, so the band keys it like a spline and carries the
 // torque. The band's master tooth (diff_params.scad, SHAFT LOCK) lets the
-// ring go on at one angle only, either end up.
+// ring go on at one angle only, either end up. Its rim, the flanges and the
+// 80T tooth band, is diff_params.scad's pulley_rim(), which #720-003 draws too:
+// the two carry the same belt.
 //
 // One radial M2 x 10 cone-point set screw (ISO 4027) holds it along the band
 // (004.1 row 25). The screw runs in from outside, through an opening in the
@@ -29,13 +31,10 @@ assert(config == "revised",
        "#720-004 exists only in the revised configuration (DC-12)");
 
 /* [Hidden] */
-FLANGE_H    = 0.75;     // each flange; leaves a 6.5 mm belt band
-FLANGE_OVER = 0.5;      // flange radius over the tooth tip
 SPLINE_GAP  = SLIP;     // radial gap over the band: the slip clearance, so
                         //   the ring slides along the band by hand
 
-RING_H      = SHAFT_RING_Z[1] - SHAFT_RING_Z[0];
-FLANGE_R    = PULLEY_TIP_D / 2 + FLANGE_OVER;
+RING_H      = PULLEY_RIM_H;   // its span on the band, SHAFT_RING_Z
 
 // The lock screw's hole runs from the ring's bore out through the tip of its
 // own 80T teeth. Outside the root, that is the opening the screw goes in by:
@@ -50,7 +49,7 @@ assert(LOCK_NUT_R[0] - LOCK_R[0] >= JOINT_MIN_WALL,
 assert(RING_H / 2 - joint_hex_r(nut_trap_af(SHAFT_LOCK_SIZE)) >= JOINT_MIN_WALL,
        str("the lock nut leaves ", RING_H / 2 - joint_hex_r(nut_trap_af(SHAFT_LOCK_SIZE)), " to the ring's -Z face"));
 // The opening breaks only the belt band, clear of both flanges.
-assert(RING_H / 2 - FLANGE_H - fastener_clear_d(SHAFT_LOCK_SIZE) / 2 >= JOINT_MIN_WALL,
+assert(RING_H / 2 - PULLEY_FLANGE_H - fastener_clear_d(SHAFT_LOCK_SIZE) / 2 >= JOINT_MIN_WALL,
        "the lock screw's opening reaches a flange");
 // Seated, the screw engages the whole nut and its drive end lies under the
 // 80T root, clear of the belt's teeth.
@@ -62,20 +61,14 @@ assert(PULLEY_ROOT_D / 2 - LOCK_SCREW_END >= RUN,
 
 // The part's extent in 720-001's frame, for the assembly.
 function shaft_pulley_box() =
-    [[-FLANGE_R, -FLANGE_R, SHAFT_RING_Z[0]], [FLANGE_R, FLANGE_R, SHAFT_RING_Z[1]]];
+    [[-PULLEY_FLANGE_R, -PULLEY_FLANGE_R, SHAFT_RING_Z[0]], [PULLEY_FLANGE_R, PULLEY_FLANGE_R, SHAFT_RING_Z[1]]];
 
 module at_lock() zrot(SHAFT_LOCK_ANG) up(SHAFT_LOCK_Z) children();
 
 module diff_shaft_pulley() {
     difference() {
         up(SHAFT_RING_Z[0]) difference() {
-            union() {
-                cyl(r = FLANGE_R, h = FLANGE_H, anchor = BOTTOM);
-                up(FLANGE_H - epsilon)
-                    linear_extrude(RING_H - 2 * FLANGE_H + 2 * epsilon)
-                        pulley_teeth_2d();
-                up(RING_H - FLANGE_H) cyl(r = FLANGE_R, h = FLANGE_H, anchor = BOTTOM);
-            }
+            pulley_rim();
             down(epsilon) linear_extrude(RING_H + 2 * epsilon)
                 offset(delta = SPLINE_GAP) band_spline_2d();
         }

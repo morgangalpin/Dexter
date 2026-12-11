@@ -676,9 +676,10 @@ GEAR_BANDS = let(g = [for (b = exgear_gear_bands()) let(z = [in_frame(exgear_m()
 for (i = [0, 1]) let(z = belt_z(BELTS[i]), g = GEAR_BANDS[i])
     assert(min(z - BELT_W[0] / 2 - g[0], g[1] - z - BELT_W[0] / 2) >= 0.25 - 1e-3,
            str(BELTS[i][0], " is not inside the External Gear's band (510-001 THE J3 BELTS)"));
-// The End Arm's L2 channel is on the Arm Body's socket's axis (410-001 § L2 AXIS).
-assert(abs(apply(end_arm_m(), [0, 0, endarm_l2_axis_z()]).z - L2_TUBE_Z) < 1e-6,
-       "the End Arm's L2 channel is off the Arm Body's socket's axis (410-001 § L2 AXIS)");
+// The End Arm stands where its halves' L2 AXIS lands on the Arm Body's socket's axis, in either config:
+// the revised channel is cut about that axis, the reference's L2_DROP above it (410-001 § L2 AXIS).
+assert(abs(apply(end_arm_m(), [0, 0, endarm_l2_socket_z()]).z - L2_TUBE_Z) < 1e-6,
+       "the End Arm's L2 AXIS is off the Arm Body's socket's axis (410-001 § L2 AXIS)");
 // The parts each belt runs on, its teeth or its back, as the routes above take them: what robot-clash.rs
 // lets it touch. Each list of two pulleys is in the order its group's belt list gives their bands.
 function upper_of(bands, ids) = ids[bands[0][2] > bands[1][2] ? 0 : 1];
@@ -998,10 +999,11 @@ assert(norm(apply(harness_m(), [0, 0, 0]) - [0, J2_STN.y + tube_collar_box_face(
 assert(WRIST_C.x == J4_STN.x && WRIST_C.y == J4_STN.y && WRIST_C.z == J5_STN.z,
        "the J4/J5 crossing sits on the J4 axis at the J4 station, dropped to the J5 station's z");
 // The landing is fixed by Body A's spigot being the L3 tube's far end, so the
-// two have to stay coaxial: the hub's spigot is lowered onto Body A's
-// (420-001 § THE L3 AXIS), and the tube runs on both.
-assert(abs(ARM_AXIS.z - L3_TUBE_Z) < 1e-6 && abs(ARM_AXIS.x) < 0.001,
-       "Body A's spigot and the End Arm Hub's are not coaxial (420-001 § THE L3 AXIS)");
+// two have to stay coaxial: the revised hub's spigot is lowered onto Body A's,
+// the reference's stands L3_DROP above it (420-001 § THE L3 AXIS), and the tube
+// runs on both.
+assert(abs(ARM_AXIS.z - apply(end_arm_m(), [0, 0, l3_body_a_axis_z()]).z) < 1e-6 && abs(ARM_AXIS.x) < 0.001,
+       "Body A's spigot is off the axis the End Arm Hub's is lowered onto (420-001 § THE L3 AXIS)");
 // And the spigot must point back down the arm and stand inside the tube: its
 // tip is the near face along y, and the tube's far face has to reach over it
 // rather than stop short. A lap that went to zero would mean the joint had come
