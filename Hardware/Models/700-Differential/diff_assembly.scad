@@ -353,12 +353,20 @@ module l3_tube_end() color("#202020") difference() {
         offset(r = 1) offset(delta = -1) square(L3_END[0], center = true);
         offset(r = 0.5) offset(delta = -0.5) square(L3_END[1], center = true);
     }
-    if (config != "previous") l3_bolt_tube_holes();
+    if (config != "previous") body_a_l3_tube_holes();
 }
 // The tube's holes at its far end, for a parent that draws the whole tube.
-module diff_l3_tube_holes() if (config != "previous") l3_bolt_tube_holes();
+module diff_l3_tube_holes() if (config != "previous") body_a_l3_tube_holes();
 // L3's lap on the spigot, for a parent that places the tube by its own length.
 function diff_l3_lap() = l3_lap();
+// The L3 clamp's bolts' ends ("revised"), on the first bolt's axis: its tip past K1 and its head's face
+// under K2, for a parent's skin check.
+function diff_l3_bolt_ends() = [for (z = body_a_l3_bolt_z()) [l3_tube_end_x() - L3C_X[0], 0, z]];
+// The 2.5 mm L-key on each L3 clamp bolt, turned from below K2 (part = "l3_keys", a probe for the clash
+// check, not in PARTS): the long arm sweeps the -X half turn only, away from the differential, since the
+// Diff Cover stands in its way over the other half.
+L3_KEY_SWEEP = [-90, 90];   // in the tube's frame, whose +X is this frame's -X
+module l3_keys() color("#c0392b") body_a_l3_keys(L3_KEY_SWEEP);
 
 // The ids `part` selects, for a parent's own section viewer: a -D override of
 // `part` reaches this file too, so diff_assembly() then draws that one id.
@@ -482,8 +490,8 @@ PARTS = concat(
                                  "shaft_pulley_screw", "pulley_pin_screws", "axle_pin_screws"],
     // J4's angle shroud on Body A, and in "revised" its hold-down screws.
     ["824"], config == "previous" ? [] : ["angle_shroud_screws"],
-    // The L3 tube's two through-bolts in Body A's spigot ("revised").
-    config == "previous" ? [] : ["l3_bolts"],
+    // The L3 clamp's two bolts through Body A's brackets and spigot ("revised").
+    config == "previous" ? [] : ["l3_clamp_fasteners"],
     // The Diff Cover's two halves on Body B, the Reader Cap on half B, and their screws ("revised").
     config == "previous" ? [] : ["730-004-A", "730-004-B", "730-005", "diff_cover_screws"]);
 
@@ -497,6 +505,7 @@ module diff_assembly(l3_tube = false) {
     for (p = PARTS) if (part == "all" || part == p) draw(p);
     for (p = RACE_PARTS) if (part == p) draw(p);
     if (part == "l3_tube_end" || (part == "all" && l3_tube)) l3_tube_end();
+    if (part == "l3_keys" && config != "previous") l3_keys();
 }
 
 // One id, in its assembled place. Body A alone is static: it is the wrist
@@ -504,11 +513,11 @@ module diff_assembly(l3_tube = false) {
 // turns with J4.
 module draw(p) {
     if (p == "730-001") color(BODY_C) placed(p);
-    // L3's through-bolts, their heads up in the robot (Body A's -Z).
-    else if (p == "l3_bolts") { if (show_hardware) color(STEEL_C) l3_bolt_hardware(); }
+    // The L3 clamp's bolts, their heads under K2, down in the robot (Body A's +Z).
+    else if (p == "l3_clamp_fasteners") { if (show_hardware) color(STEEL_C) body_a_l3_hardware(); }
     // J4's angle shroud, on Body A's top face with its pegs in the pins.
     else if (p == "824") color(ENC_C) in_angle_shroud() part(p);
-    else if (p == "angle_shroud_screws") { if (show_hardware) color(STEEL_C) in_angle_shroud() angle_shroud_hardware(); }
+    else if (p == "angle_shroud_screws") { if (show_hardware) color(STEEL_C) in_angle_shroud() angle_shroud_hardware(body_a_shroud_grip()); }
     else j4() {
         carried(p);
         if (show_hardware) { rod_and_stacks(p); bearings(p); }
@@ -743,20 +752,27 @@ assert(BEVEL_APEX_SPLIT > -BEVEL_INNER_TIP.y,
 // ../robot_assembly.scad asserts it (004 § Differential interface).
 //
 // The End Pulley hangs off the rod's far end, below Body A: their extents must
-// not overlap along J4, whatever the pulley's size. #720-004 sits inside Body
-// A's chamber, which no extent can check; the clash check holds that pair to the
-// running clearance instead.
-assert(diff_end_pulley_box()[1].z < diff_body_a_box()[0].z,
+// not overlap along J4, whatever the pulley's size, below the lower plate's
+// underside. Revised, the L3 clamp's K1 and its pad stand below that underside,
+// out on the arm: the pulley turns inside the pad's nearest point (its +X end,
+// on y = 0) by the running clearance. #720-004 sits inside Body A's chamber,
+// which no extent can check; the clash check holds that pair to the running
+// clearance instead.
+assert(diff_end_pulley_box()[1].z < body_a_base_z(),
        "the Diff End Pulley reaches Diff Body A");
+END_PULLEY_PAD_GAP = -body_a_k1_pad()[0][1] - diff_end_pulley_box()[1].x;
+assert(config == "previous" || diff_end_pulley_box()[1].z < body_a_k1_pad()[1][0]
+       || END_PULLEY_PAD_GAP >= RUN,
+       str("the Diff End Pulley turns ", END_PULLEY_PAD_GAP, " inside the L3 clamp's K1 pad"));
 echo(str("Diff End Pulley top z=", diff_end_pulley_box()[1].z,
-         ", Diff Body A base z=", diff_body_a_box()[0].z));
+         ", Diff Body A base z=", body_a_base_z(), ", radially inside K1's pad by ", END_PULLEY_PAD_GAP));
 // Nearer than Body A is the shaft's rear MR128, which stands out of the
 // shaft's end: the pulley's top face runs past its outer race, which turns with
 // Input B, so it stands the running clearance off it.
 END_PULLEY_MR128_GAP = SEAT_SHAFT_R - diff_end_pulley_box()[1].z;
 assert(config == "previous" || END_PULLEY_MR128_GAP >= RUN,
        str("the Diff End Pulley stands ", END_PULLEY_MR128_GAP, " off the rear MR128"));
-echo(end_pulley_gaps = [END_PULLEY_MR128_GAP, diff_body_a_box()[0].z - diff_end_pulley_box()[1].z]);
+echo(end_pulley_gaps = [END_PULLEY_MR128_GAP, body_a_base_z() - diff_end_pulley_box()[1].z, END_PULLEY_PAD_GAP]);
 
 // In "revised" the axle's boss is the spacer on the front MR128's inner race:
 // the bearing's outer face is the boss's tip.

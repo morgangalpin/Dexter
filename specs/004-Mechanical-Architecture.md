@@ -318,12 +318,13 @@ convention for. The 20.00 mm across-arm offset between the same two frames is re
 five-length kinematic model does not carry. Both are offsets between chain frames, not distances between
 axes; which frame the wrist's one axis crossing is at is stated below.
 
-**Body A's 81 mm axis lies along world y, down the forearm**, its −x end being the L3 spigot below. That
+**Body A's axis lies along world y, down the forearm**, its −x end being the L3 spigot below. That
 spigot is what orients the differential in the arm; the transform and everything it then measures are in
 `Hardware/Models/robot_assembly.scad`, which owns the arm composition and the cover extents.
 
 **Body A is inside the forearm skin, inside no wrist cover body, and a mating feature outranks a cover
-extent.** The skin holds it with 6.5335 mm to spare on its tightest face. The three wrist boxes all end at
+extent.** The skin holds it, and the heads and tips of the L3 clamp's bolts at its end of the tube;
+`robot_assembly.scad` asserts both and echoes the margins. The three wrist boxes all end at
 or below z = 18.000 while this axis runs at z = 35.5335, and the skin begins on that same plane, so over the
 wrist the two read as the halves of one shell split there. The spigot places the part, and what the wrist
 boxes measure on their own is either a revision the printed differential does not match — as the Main
@@ -335,7 +336,8 @@ tool; it reproduces no plate of Body A's, and taking it for one placed the diffe
 the spigot. An earlier revision compared Body A's 80.98 mm against `HDI-940-001`'s 78.0 mm and called that
 an envelope violation; the two parts do not overlap — `HDI-940` spans z −32.5 to 18.0. The
 `config="revised"` trim to 77.8 mm that violation produced was reverted on 2026-09-06 under
-[CR-3A7](../CHANGES.md); `BODY_A_LEN` is 81.0 mm in both configurations.
+[CR-3A7](../CHANGES.md); `BODY_A_LEN` is 81.0 mm. `revised` runs the spigot on to the L3 clamp's
+spigot tip, which lengthens the part to 93.0 mm (`730-001_DiffBodyA.scad` § L3 CLAMP).
 
 **The wrist has no axis-to-axis distance.** The J4 and J5 axes **intersect**, at the differential centre —
 inherent to a bevel differential, and the reason the measured DH set carries `a ≈ 0` on both wrist rows
@@ -353,14 +355,16 @@ J5 frame would stand it 39.500 mm further out, at 347.000 mm.
 **The bevel apex sits `C = 48.5335 mm` above Diff Body A's base plane**, derived from the Diff Gear
 Shaft's own apex and fixed by three separate seats in Body A that agree exactly: the rear 6703 face on the
 Ø20 waist shoulder, the Ø27 collar 4 mm above the spacer step, and the 40T pulley band centred on the belt
-slot. Body A's remaining datums are its 20 × 20 R4 section spanning z 1–21, its 6 × 6 belt slot at z 8–14,
-and a shell mirror-symmetric about z = 11.000 over z ∈ [2, 20].
+slot. Body A's remaining datums are its 20 × 20 R4 section spanning z 1–21, its 6 × 6 belt slot at z 8–14
+(filled in `revised`), and a shell mirror-symmetric about z = 11.000 over z ∈ [2, 20].
 
 **Body A's 20 × 20 R4 arm is the L3 spigot** — the far end of the forearm tube, and the same plug the End
 Arm Hub presents at the near end. The hub's measures 386.068 mm² in section over a 12.700 × 15.304 mm bore
 of 131.7158 mm²; Body A's measures 386.245 mm² over the same bore, 131.7156 mm², the two bores agreeing to
-two parts in a million. That bore is the belt passage both ends of an L3 span carry, and the six conductors
-REQ-IF-4 routes to the gripper take the through-bore in the table above instead. Body A's spigot axis lands
+two parts in a million. In the reference that bore is the belt passage both ends of an L3 span carry.
+`revised` fills both plugs solid: nothing runs through either, the stage-2 belts run beside the tube, and
+the six conductors REQ-IF-4 routes to the gripper take the through-bore in the table above. Both ends hold
+the tube with one clamp ([004.1](004.1-Joints.md#links-l2-and-l3) rows 18 and 21). Body A's spigot axis lands
 on (x = 0, z = 35.5335) along world y. The CAD stands the hub's plug 0.4665 mm higher, at z = 36.000, which
 is the residual between the differential's own stack and the kinematic frame. A straight tube cannot fit both
 ends, so the revised hub lowers its plug, its counterbore and its clamp by that much onto Body A's axis, and

@@ -67,7 +67,7 @@ matches rest on naming convention alone. Check the geometry before committing fi
 | #410-003 | End Arm Code Disk | 1 | `410-003_EndArmCodeDisk.scad` | `revised` slips the rod holes on the M3 all-thread, which follow #420-001's rods out, and grows the hub to the 6808's inner race, taller so the disk clears #410-001 half B |
 | #410-007 | Bearing Shim | 3 | `410-007_BearingShim.scad` | `revised` only; `layer="set"` draws the 0.2, 0.3 and 0.4 mm rings |
 | #410-008 | L2 Elbow Collar | 1 | `410-008_L2ElbowCollar.scad` | `revised` only; `flanged_tube_clamp` on `tube_collar.scad`'s section, its flange trapped in the halves' groove |
-| #420-001 | End Arm Hub | 1 | `420-001_EndArmHub.scad` | ⚠️ `revised` presses the 6703 seat, the spigot and the tube's counterbore, slips its foot in #420-002's slot (the Cap takes the bottom plate, its THE CAP'S BAND) and the tie rods' holes, and bolts the L3 tube between its upper bracket and the Cap's lower one, the bolts' holes guiding the tube's drill and their nuts in crush-rib traps; it owns the tie rods' radius, moved out from the reference's (its THE RODS) |
+| #420-001 | End Arm Hub | 1 | `420-001_EndArmHub.scad` | ⚠️ `revised` presses the 6703 seat, the spigot and the tube's counterbore, slips its foot in #420-002's slot (the Cap takes the bottom plate, its THE CAP'S BAND) and the tie rods' holes, fills the spigot solid and bolts the L3 tube between its upper bracket and the Cap's lower one, the clamp `l3_clamp.scad` owns and #730-001 shares; it owns the tie rods' radius, moved out from the reference's (its THE RODS) |
 | #420-002 | End Arm Hub Cap | 1 | `420-002_EndArmHubCap.scad` | `revised` presses the MR128 pocket, slips the rod holes, carries the hub's bottom plate with the slot round #420-001's foot and the L3 clamp's lower bracket, and traps the tie rods' M3 nuts in crush-rib traps in its plain face, the holes, traps and bosses following #420-001's rods out; its MR128 pocket and the face under #421-001 stand lower by that pulley's drop |
 | #421-001 | Internal Outer Pulley | 1 | `421-001_InternalOuterPulley.scad` | 40T in both configs; `revised` presses the bore on the tube, slips the set-screw holes and raises them 1.1 over the band, and takes the set screws' nuts in side-slot crush-rib traps; its slotted hub runs further up, dropping its band onto the Diff Shaft Pulley's |
 | #421-002 | Internal Inner Pulley | 1 | `421-002_InternalInnerPulley.scad` | 40T in both configs; `revised` presses the journal, the MR128 pocket and the strake slots, the slots moved in to r 6.293 and blind short of the MR128 (walls ≥ 1 mm); the bore already clears the tube |
@@ -121,9 +121,9 @@ shared stem.
 | #720-004 | Diff Shaft Pulley | 1 | `720-004_DiffShaftPulley.scad` | rendered, `revised` only |
 | #720-007 | Diff Rod Collar | 0 | — | withdrawn (CR-3A21), number not reused; the End Pulley's pins fix it on the rod |
 | #720-008 | Diff Shaft Cap | 1 | `720-008_DiffShaftCap.scad` | rendered, `revised` only; holds Body B on the Diff Gear Shaft |
-| #730-001 | Diff Body A | 1 | `730-001_DiffBodyA.scad` | rendered; `dist`- and `outline`-gated; `revised` seats J4's lower T-1s, traps #824's M2 nuts and takes the L3 tube's two through-bolts |
+| #730-001 | Diff Body A | 1 | `730-001_DiffBodyA.scad` | rendered; `dist`- and `outline`-gated; `revised` seats J4's lower T-1s, runs #824's screws through to nuts in its upper L3 bracket's pad, and fills and lengthens its spigot to take the L3 tube in the End Arm Hub's clamp (`l3_clamp.scad`), between two brackets of its own |
 | #730-002 | Diff Body B | 1 | `730-002_DiffBodyB.scad` | rendered; `compare`-gated (not yet a faithful recreation) |
-| #730-003 | L3 Lap Collar | 0 | — | withdrawn (CR-3A21), number not reused; the L3 tube is bolted through #730-001's spigot |
+| #730-003 | L3 Lap Collar | 0 | — | withdrawn (CR-3A21), number not reused; the L3 tube is clamped on #730-001's spigot |
 | #730-004 | Diff Cover | 1 | `730-004_DiffCover.scad` | `revised` only; two halves joined by a tongue and groove, each screwed to Body B's barrel by 2 × M2 × 4 socket-head screws, seated in the flush skin, into nuts in the barrel's wall; half B (`730-004_DiffCover_B.scad`) carries J5's T-1 reader at press fits, the wires' gallery floor and internal channels (a keel down the back, closed by a lip on half A; a tunnel through the reader) and the Reader Cap's nut slots |
 | #730-005 | Reader Cap | 1 | `730-005_ReaderCap.scad` | `revised` only; a cap over J5's emitters on the Diff Cover's +X end, held to half B by 2 × M2 × 4 socket-head screws into nuts in the half |
 
@@ -145,7 +145,7 @@ shared stem.
 | #821 | Photointerrupter shroud — base | 1 | `821_PhotointerrupterShroudBase_A.scad` | ⚠️ |
 | #822 | Photointerrupter shroud — pivot | 1 | `822_PhotointerrupterShroudPivot_A.scad` | ⚠️; press fits on the T-1 packages in `revised` |
 | #823 | Photointerrupter shroud — end arm | 1 | `823_PhotointerrupterShroudEndArm.scad` | measured against its mesh as repaired in place ([README § Known defects](README.md#known-defects)) |
-| #824 | Photointerrupter shroud — angle | 1 | `824_PhotointerrupterShroudAngle.scad` | press fits on the T-1 packages in `revised`, held by two M2 × 10 screws into Body A in place of the nails |
+| #824 | Photointerrupter shroud — angle | 1 | `824_PhotointerrupterShroudAngle.scad` | press fits on the T-1 packages in `revised`, held by two M2 × 30 screws through Body A in place of the nails, its foot on #730-001's lower L3 bracket's pad |
 | #825 | Photointerrupter shroud — rotate | 0 | — | withdrawn (CR-3A21); J5's reader is in #730-004's half B |
 
 ## 900-ToolInterface — Tool interface

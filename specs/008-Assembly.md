@@ -41,7 +41,7 @@ flowchart TD
 - Rubber mallet; a short aluminum strake as a bearing drift; bearing/arbor press (for strain-wave flex-spline
   pressing)
 - Wave-generator depth-setting tool (a shop-made depth gauge; confirm form during 008.3)
-- Cordless drill with small chuck (reaming; improvised reamer from cut pin stock), a 3.2 mm and a 2.2 mm
+- Cordless drill with small chuck (reaming; improvised reamer from cut pin stock), a 3.2 mm
   jobber drill for the L3 tube's holes at the hub and at Diff Body A ([008.1](#0081-tube-spans) steps 6
   and 9), and a 2.1 mm jobber drill for the differential's CF rod ([008.6](#0086-differential) step 16)
 - Soldering iron, solder, heat-shrink, wire strippers
@@ -91,19 +91,15 @@ be re-gauged on the finished arm.
    an M3 washer on each of 2 × M3 × 30 socket-head screws, drive each up from below through the lower
    bracket, the tube and the spigot into its nut with a 2.5 mm hex key, and tighten the two in turn
    ([004.1](004.1-Joints.md#links-l2-and-l3) row 18).
-8. Slide Diff Body A's spigot into the L3 tube's far end. Lay SpanGauge_L3 beside the tube, level with its
-   axis, its flat end on the hub's front face, and slide Body A until its top plate meets the gauge's arc.
-9. Holding Body A on the gauge, mark the two holes on the tube's top face, each 8.0 mm along the tube from
-   the face where Body A's arm steps out of the spigot (the tube's end stands about 1 mm short of that face)
-   and 2.45 mm in from the tube's side. Centre-punch each mark and drill it with a 2.2 mm drill: down
-   through the top wall, on through the spigot's hole, which guides the drill past the belt slot, and out
-   through the bottom wall, so the tube is drilled in place at its gauged span. Wear a dust mask, and vacuum
-   the carbon dust out of the holes and the belt slot. This comes before [008.9](#0089-belts).
-10. Put an M2 washer on each of 2 × M2 × 25 socket-head screws and drive each down from the top through the
-    tube and the spigot with a 1.5 mm hex key. Put an M2 washer and an M2 nut on each screw's end under the
-    tube, hold the nut with flat-nose pliers, and tighten the two in turn
-    ([004.1](004.1-Joints.md#links-l2-and-l3) row 21). To take the tube off, take the two screws out;
-    `730-001_DiffBodyA.scad` § L3 BOLTS owns where they go.
+8. Slide Diff Body A's spigot into the L3 tube's far end, between its two brackets. Lay SpanGauge_L3 beside
+   the tube, level with its axis, its flat end on the hub's front face, and slide Body A until its top plate
+   meets the gauge's arc.
+9. Holding Body A on the gauge, drill the tube as in step 6, from below through each of Body A's lower
+   bracket's two holes: Body A's holes are the drill's guide, so the tube is drilled in place at its gauged
+   span. This comes before [008.9](#0089-belts).
+10. Fit the nuts, washers and 2 × M3 × 30 socket-head screws as in step 7, the nuts in Body A's upper
+    bracket ([004.1](004.1-Joints.md#links-l2-and-l3) row 21). To take the tube off, take the two screws
+    out.
 
 ## 008.2 Base
 Parts: [007.2](007-Bill-of-Materials.md#0072-base).
@@ -440,12 +436,14 @@ wrist, which does not match `AxisCal` ([DC-12](009-Design-Completion.md#wrist-pu
     0.48 mm. Turn the gear a full revolution: it must not bind anywhere. Do not preload the teeth. After a
     run-in at working load, check again and re-snug if the backlash has come back
     ([DC-22](009-Design-Completion.md#fastened-joints)).
-23. Fit J4's angle shroud (`#824`). Push an M2 nut into each of the two side slots in Diff Body A's arm
-    face, one each side, past the slot's crush ribs, until it seats. Press J4's upper two T-1 packages
-    into the shroud's bores, lens down, their flats on the bores' flats. Set the shroud over Body B's
-    rim, its two pegs in Body A's pin holes, and drive an M2 × 10 mm socket-head screw down through each
-    of its two bosses into its nut with a 1.5 mm hex key, from above, to snug. No nails. To take the
-    shroud off, back both screws out; the nuts stay in their slots.
+23. Fit J4's angle shroud (`#824`). Press an M2 nut into each of the two traps in the face of the pad under
+    Diff Body A's base, beside the arm (the L3 bracket's pad), past the trap's crush ribs, until it seats.
+    Press J4's upper two T-1 packages into the shroud's bores, lens down, their flats on the bores' flats.
+    Set the shroud over Body B's rim, its foot on the pad on Body A's top face and its two pegs in that
+    pad's slots and Body A's pin holes, and drive an M2 × 30 mm socket-head screw down through each of its
+    two bosses and the whole of Body A into its nut with a 1.5 mm hex key, from above, until snug. The
+    two screws also hold the L3 brackets' pads to Body A ([004.1](004.1-Joints.md#differential-j4-j5)
+    row 28b). No nails. To take the shroud off, back both screws out; the nuts stay in their traps.
 24. Fit the Diff Cover (`#730-004`) and its Reader Cap (`#730-005`), after step 22 and before the Tool
     Interface ([008.11](#00811-tool-interface--gripper)). Each half of the cover is screwed to Diff Body
     B's barrel by two radial socket-head screws into the nuts fitted in step 12, so the cover turns with

@@ -932,11 +932,6 @@ CR-3A20, Diff Body B in Body A, the Split Gear's halves and the Roll Driver in t
   and under a crash load;
 - a bench check that each silicone grip tube (#35, #36) neither slides nor rolls off at full grip, and a
   measure of its friction on a test object;
-- the stage-2 belt route at the End Arm Hub, which sets where the L3 tube's joints can go (#18, #21). The
-  hub's channels lead the two belts out beside the tube, and its spigot's bore is blind at the
-  counterbore's floor, yet Diff Body A's 6 × 6 belt slot opens inside the tube, whose bore
-  [004 § Differential interface](004-Mechanical-Architecture.md#differential-interface) reads as the belt
-  passage. Which route the belts take is to be settled in the model set;
 - the residual between Diff Body A's spigot axis and the L3 tube's, which
   [004 § Differential interface](004-Mechanical-Architecture.md#differential-interface) states, against
   the spigot's slip clearance in the tube (#21), which is smaller: `robot_assembly.scad` draws Diff Body A's
@@ -994,6 +989,11 @@ CR-3A20, Diff Body B in Body A, the Split Gear's halves and the Roll Driver in t
   (0.56 as measured), under the [policy](004.1-Joints.md#joint-policy)'s minimum wall (#28b). The bores
   stay on J4's code track and the inner wall a [running](007.2-Printed-Parts.md#print-fits) gap off Diff
   Body B's r 24 collar, so the skin cannot grow. Accept it, or print-test it;
+- the differential's clash check away from J4 = 0 (`diff_assembly.clash.json` with `--set J4_ANG`). Its
+  exceptions are spheres fixed in space at J4 = 0, so the Split Gear's accepted contacts (its split-lock
+  and strake-pinch screws, the thrust stack and the split 6703's races; #22, #24, #28) read as failures once
+  they turn with J4; it failed the same way before the L3 clamp (commit `028b860`). Read those
+  failures against the J4 = 0 list until `scadmesh clash` takes an exception in a part's frame;
 - the Diff Cover's four M2 nuts (#28c) go into Diff Body B's barrel wall through two windows in the bevel
   relief and slide round to their seats past crush ribs. The skin between each pocket and the relief is
   1.5 mm, and the seats at 138° and 222° stand 1.74 mm off the wire bore's round into the relief.

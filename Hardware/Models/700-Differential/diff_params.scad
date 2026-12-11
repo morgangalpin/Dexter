@@ -24,6 +24,7 @@
 include <BOSL2/std.scad>
 include <../gt2_pulley.scad>
 include <../joints.scad>     // the fastener library; it includes print_fit.scad
+include <../l3_clamp.scad>   // the L3 clamp, Body A's end of the tube
 
 /* [Configuration] */
 // Parameter set: revised (004 interface, the default) or previous (matches reference STLs)
@@ -104,8 +105,8 @@ BRG_RING = 0.3;
 function inner_ring_od(spec) = spec[0] + BRG_RING * (spec[1] - spec[0]);
 function outer_ring_id(spec) = spec[1] - BRG_RING * (spec[1] - spec[0]);
 
-L3_TUBE_OD  = 22.00;        // C-505 L3 tube's outside dimension
-L3_TUBE_ID  = 20.07;        // C-505 L3 tube's inside dimension, over Body A's
+L3_TUBE_OD  = L3C_TUBE[1];  // C-505 L3 tube's outside dimension (../l3_clamp.scad)
+L3_TUBE_ID  = L3C_TUBE[0];  // C-505 L3 tube's inside dimension, over Body A's
                             //   20 x 20 arm spigot
 CF_ROD_D    = 8;            // #720-006 CF rod OD
 CF_ROD_ID   = 6;            // #720-006 CF rod bore; the tool conductors' path
@@ -562,7 +563,8 @@ L4             = 39.50;   // specified: specs/003 § Link lengths
 L4_SUPERSEDED  = 59.50;   // the field Firmware/Defaults.make_ins still carries
 
 // ---------------------------------------------------------------------------
-// Diff Body A axis length. One value for both configs.
+// Diff Body A axis length, previous. In revised the arm's spigot runs on to the
+// L3 clamp's spigot tip, 12.0 further (730-001 § L3 CLAMP), so Body A is 93.0.
 //
 // 81.0 is the design dimension: the Ø60 top plate's R30 plus the arm's flat
 // tip face at x = -51.000, both measured directly. The reference STL's
@@ -570,9 +572,8 @@ L4_SUPERSEDED  = 59.50;   // the field Firmware/Defaults.make_ins still carries
 // falls short of its true radius — that 0.016 mm is faceting, not geometry,
 // and driving the model from it would place the arm's flat face wrongly.
 //
-// One value for both configs because Body A lies inside the forearm skin and
-// no wrist cover bounds its length (004 § Differential interface);
-// robot_assembly.scad asserts the skin.
+// Body A lies inside the forearm skin and no wrist cover bounds its length
+// (004 § Differential interface); robot_assembly.scad asserts the skin.
 // ---------------------------------------------------------------------------
 BODY_A_LEN = 81.0;
 

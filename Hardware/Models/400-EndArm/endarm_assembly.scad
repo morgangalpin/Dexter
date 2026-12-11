@@ -236,15 +236,9 @@ module key_sweep(k, b, stroke) let(w = k[0] / sqrt(3), ro = key_arm_r(b), r0 = T
 KEY_AT      = [300, 60];   // the windows the two poses are drawn in, the part's frame
 module ext_outer_keys() color("#c0392b") ext_outer_frame() for (i = [0 : 1]) let(p = ext_outer_key_poses()[i])
     rotate(KEY_AT[i]) translate([0, 0, ext_outer_set_nut().z]) key_sweep(ext_outer_key(), p[0], p[1]);
-// The L3 clamp's bolts are turned from below (008.1) with a 2.5 mm L-key (ISO 2936: short leg 18, long
-// arm 56): on each bolt, the short leg seated on the head's face, as the round its corners sweep, and the
-// long arm's full turn at its end.
-L3_KEY      = [2.5, 18.0, 56.0];        // across flats, short leg, long arm
-module l3_keys() color("#c0392b") let(w = L3_KEY[0] / sqrt(3), z0 = l3_clamp_low_z())
-    for (x = l3_clamp_x()) translate([x, 0, z0]) mirror([0, 0, 1]) {
-        cylinder(r = w, h = L3_KEY[1], $fn = 48);
-        translate([0, 0, L3_KEY[1] - 2 * w]) cylinder(r = L3_KEY[2], h = 2 * w, $fn = 180);
-    }
+// The L3 clamp's bolts are turned from below (008.1) with a 2.5 mm L-key (../l3_clamp.scad's l3c_keys):
+// on each bolt, the short leg seated on the head's face, and the long arm's full turn at its end.
+module l3_keys() color("#c0392b") l3_clamp_keys();
 // The stage-2 belts' lanes beside the hub's brackets, #421-001's belt (lower) and #421-002's, as the
 // hub's l3_belt_lanes() states them: both strands, parallel to X (the worst case), from 1.0 past the
 // front face, clear of the C2 channels' mouths, to past the brackets' tips. The clash check holds

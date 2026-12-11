@@ -363,7 +363,7 @@
      "scad": "824_PhotointerrupterShroudAngle.scad", "out": "out/revised/824.stl"},
     {"kind": "probes", "id": "probes-824", "part": "824 (revised)",
      "stl": "out/revised/824.stl", "after": ["render-824"],
-     "note": "The revised #824 opens B1's T-1 seats by the press clearance per side: Ø3.0 body to Ø3.1, and the flat that keys the flange from 1.5 to 1.55 in; the Ø4.0 round of the counterbore is clearance round the flange and keeps its size. Each fit is open at the press clearance off the mate and material within 0.3 of the drawn wall, measured from the +y bore's axis (-12.986, 8.711). The slit (0.5 wide, the aperture) keeps the reference size; N1, the nail holes, is gone (CR-3A21). The P1 pegs locate in #730-001's Ø3.99 pin holes, printed against printed, so they are narrowed by the slip clearance to Ø3.69: open at r 1.9 off the +y peg's axis (-20.581, 4), where the reference's Ø4.0 stood, and material at r 1.8. The rim channel is open at r 27, L1 open at the running clearance off Body B's rim (R_IN1 30.01) and the wall solid at r 30.8. S1, the hold-down screws' M2 clearance holes (slip) through their bosses, are open off the +y screw's axis and walled within 0.3; the boss stands to its head seat at z 3.",
+     "note": "The revised #824 opens B1's T-1 seats by the press clearance per side: Ø3.0 body to Ø3.1, and the flat that keys the flange from 1.5 to 1.55 in; the Ø4.0 round of the counterbore is clearance round the flange and keeps its size. Each fit is open at the press clearance off the mate and material within 0.3 of the drawn wall, measured from the +y bore's axis (-12.986, 8.711). The slit (0.5 wide, the aperture) keeps the reference size; N1, the nail holes, is gone (CR-3A21). The P1 pegs locate in #730-001's Ø3.99 pin holes, printed against printed, so they are narrowed by the slip clearance to Ø3.69: open at r 1.9 off the +y peg's axis (-20.581, 4), where the reference's Ø4.0 stood, and material at r 1.8. The rim channel is open at r 27, L1 open at the running clearance off Body B's rim (R_IN1 30.01) and the wall solid at r 30.8. S1, the hold-down screws' M2 clearance holes (slip) through their bosses, are open off the +y screw's axis and walled within 0.3; the boss stands to its head seat at z 3. The revised foot is one slab, its underside on Body A's K2 pad at z 1.5335 (open below it) and solid 1.0 up into L4; the pegs run up through the pad's U-slots to it.",
      "items": [
        {"label": "B1 body open at the press clearance off the T-1", "at": [-14.52, 8.711, 5.0], "solid": false},
        {"label": "B1 body wall within 0.3", "at": [-14.836, 8.711, 5.0], "solid": true},
@@ -378,14 +378,18 @@
        {"label": "P1 peg narrowed by the slip clearance: open at r 1.9", "at": [-22.481, 4.0, -1.0], "solid": false},
        {"label": "P1 peg material at r 1.8", "at": [-22.381, 4.0, -1.0], "solid": true},
        {"label": "Rim channel open at r 27", "at": [-14.95, 0.0, 1.5], "solid": false},
-       {"label": "L1 open at r 29.99, the running clearance off Body B's rim", "at": [-17.94, 0.0, 0.4], "solid": false},
-       {"label": "L1 wall solid at r 30.1", "at": [-18.05, 0.0, 0.4], "solid": true},
+       {"label": "L1 open at r 29.99, the running clearance off Body B's rim", "at": [-17.94, 0.0, 2.0], "solid": false},
+       {"label": "L1 wall solid at r 30.1", "at": [-18.05, 0.0, 2.0], "solid": true},
        {"label": "L3 wall solid at r 30.8", "at": [-18.75, 0.0, 2.0], "solid": true},
        {"label": "L4 body solid at r 27", "at": [-14.95, 0.0, 3.0], "solid": true},
-       {"label": "S1 hole open at r 1.1 off the +y screw's axis (-20.76, 8.5)", "at": [-19.66, 8.5, 1.5], "solid": false},
-       {"label": "S1 hole wall within 0.3", "at": [-19.31, 8.5, 1.5], "solid": true},
+       {"label": "S1 hole open at r 1.1 off the +y screw's axis (-20.76, 8.5)", "at": [-19.66, 8.5, 2.2], "solid": false},
+       {"label": "S1 hole wall within 0.3", "at": [-19.31, 8.5, 2.2], "solid": true},
        {"label": "S1 boss solid at r 3.2", "at": [-20.76, 11.7, 2.5], "solid": true},
-       {"label": "S1 boss's top face, the head's seat, open above", "at": [-20.76, 11.7, 3.2], "solid": false}
+       {"label": "S1 boss's top face, the head's seat, open above", "at": [-20.76, 11.7, 3.2], "solid": false},
+       {"label": "Foot open under the pad's top face", "at": [-23.0, 0.0, 1.4], "solid": false},
+       {"label": "Foot solid over the pad", "at": [-23.0, 0.0, 1.7], "solid": true},
+       {"label": "Foot solid up into L4", "at": [-23.0, 0.0, 2.45], "solid": true},
+       {"label": "P1 peg solid through the pad's U-slot", "at": [-20.581, 4.0, 0.8], "solid": true}
      ]}
   ]
 }

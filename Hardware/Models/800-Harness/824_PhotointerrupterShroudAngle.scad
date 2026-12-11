@@ -13,11 +13,15 @@
 //                         (../Reference/meshes/800-Harness/).
 //   config = "revised"  — the T-1 package seats opened by FIT_PRESS and the
 //                         pegs narrowed by FIT_SLIP; see FITS. The nails go:
-//                         two M2 x 10 socket-head screws (S1) hold the
-//                         shroud down, each through a boss on the foot into
-//                         an M2 nut in a side-slot trap in Body A's arm
-//                         (CR-3A21; specs/004.1). L1 and L3's inner radius
+//                         two M2 x 30 socket-head screws (S1) hold the
+//                         shroud down, each through a boss on the foot and
+//                         through Body A into an M2 nut trapped in its L3
+//                         bracket K1's pad, so that they also tie both
+//                         brackets' pads to Body A (CR-3A21; specs/004.1;
+//                         730-001 § THE TIE). L1 and L3's inner radius
 //                         opens to the running clearance off Body B's rim.
+//                         The foot rises onto the pad that roots Body A's L3
+//                         bracket K2 (see REVISED FOOT).
 //
 // FRAME. The reference's own. The rim's axis is parallel to z, through
 // (x 12.05, y 0); r below is the radius about it. The shroud is a band that
@@ -60,6 +64,17 @@
 // L5 are their section cut by a cone about the axis. The beam bores are cut
 // once through every layer (../photo_shroud.scad, beam_bore), N1 along z.
 //
+// REVISED FOOT. Body A's K2 pad (730-001's body_a_k2_pad()) stands FOOT_Z
+// proud of its top face over the whole of the foot's plan: the pad runs from
+// the arm's step, where L1's flat lies, in to an arc just outside the rim
+// channel, and its outline is the arm's, which L1's tangent lines follow. So
+// in "revised" L1 .. L3 give way to one slab of L1's section, FOOT_Z ..
+// FOOT_Z + FOOT_T, its underside on the pad and its top lapped into L4's
+// underside. The pegs run on up through the pad's U-slots to the slab, and
+// the bosses stand from it to the same BOSS_TOP, so the screws, Body A's nut
+// traps and everything from L4 up (the beams, the T-1 seats) stay where they
+// are.
+//
 // FITS (../print_fit.scad):
 //   - B1 Ø3.0 holds a T-1 package body (../photo_shroud.scad, T1_BODY_D) line
 //     to line, and its flat at 1.5 keys the flange's flat line to line. Both
@@ -71,18 +86,23 @@
 //   - P1 locates in #730-001's Ø3.99 pin holes (PIN in
 //     ../700-Differential/730-001_DiffBodyA.scad), printed against printed:
 //     FIT_SLIP in "revised", Ø3.69, its 45 deg lead-in kept 0.5 deep.
-//   - S1's hole is joints.scad's M2 clearance (FIT_SLIP). Body A's nut trap
-//     closes the joint; its grip is the boss (BOSS_TOP) and Body A from its
-//     top face down to the nut (730-001's SHROUD_NUT_TOP).
+//   - S1's hole is joints.scad's M2 clearance (FIT_SLIP). Body A's nut trap,
+//     in its K1 pad, closes the joint; its grip is the boss (BOSS_TOP) and
+//     Body A from its K2 pad down to the nut (730-001's body_a_shroud_grip()).
 //   - L1 and L3's inner radius R_IN1 stands FIT_RUN off Body B's rim (r
 //     29.4925), which turns under it. Body A seats this frame 0.010 off the
 //     rim's axis (AXIS against angle_shroud_at() in 730-001), so R_IN1 is
 //     the rim, the running clearance and that offset, rounded up.
 //   - L4 .. L6's inner radius R_IN2 stands FIT_RUN off Body B's r 24.000
 //     collar (730-002's COLLAR), which turns inside it, with the same offset.
+//   - L1's flat lies on Body A's step, where the pad ends and the L3
+//     bracket K2 roots with its long edges rounded; in "revised" it stands
+//     FIT_SLIP in from it (FLAT_IN), so the foot's edge does not overhang
+//     the rounds.
 //
 // WALLS. S1's hole leaves 1.5 to P1's peg and 2.7 to the rim channel; the
-// boss is 2.35 round it. Asserted below. The skin between B1's body run and
+// boss is 2.35 round it and 1.47 over the pad. The revised foot is FOOT_T
+// thick. Asserted below. The skin between B1's body run and
 // R_IN2 is 0.43 in "revised" (0.56 in the reference): B1 must stay on the
 // slot track's radius and R_IN2 on the collar's running clearance, so it is
 // recorded rather than asserted (specs/009, DC-22).
@@ -108,11 +128,16 @@ R_TOP   = 29.900;                     // L6
 END_R1  = [-16.180, 12.590];          // L1 .. L3 end round centre (R1)
 CORNER  = [-22.955, 12.229];          // L1 tangent line meets the chamfer
 FLAT_X  = -23.960;                    // L1 flat; chamfer ends at y +-11.0
+FLAT_IN = config == "previous" ? 0 : fit_clearances(config)[0];   // see FITS
 LINE_END = [-14.388, 13.983];         // L4 .. L6 tangent line meets the flat
 R2_AT   = [-11.483, 11.983];          // L4 .. L6 inner corner round (R2)
 Z       = [0, 0.75, 1.75, 2.5, 4.25, 6.0, 7.5];   // layer breaks
+// The revised foot's underside, on #730-001's K2 pad (l3_k2_face_z() - H there,
+// which asserts it), and its thickness, up past L4's underside.
+FOOT_Z  = config == "previous" ? 0 : 1.5335;
+FOOT_T  = 1.000;
 PEG_AT  = [-20.581, 4.0];
-PEG_Z   = [-2.5, -2.0, 0];
+PEG_Z   = [-2.5, -2.0, FOOT_Z];
 PIN_HOLE_D = 3.990;                   // #730-001's PIN[0], the pegs' mate
 PEG_D   = config == "previous" ? 4.0 : fit_pin(PIN_HOLE_D, fit_clearances(config)[0]);
 NAIL_D  = 1.0;
@@ -125,14 +150,15 @@ BEAM    = [[2.4, 3.053, "slit", 2.7, 0.5],
            [3.5, 6.0, "round", fit_bore(T1_BODY_D, BEAM_SEATS)],
            [6.0, 7.6, "flat", 4.0, 1.5 + BEAM_SEATS]];
 
-// S1, "revised": the hold-down screws, M2 x 10 socket heads, each through a
-// boss on the foot into Body A, which traps the nut.
+// S1, "revised": the hold-down screws, M2 x 30 socket heads, each through a
+// boss on the foot and the whole of Body A, its K2 pad to its K1 pad, into a
+// nut Body A traps in K1's pad: they tie both L3 clamp brackets' pads to Body
+// A (730-001 § THE TIE). Body A sets the grip (body_a_shroud_grip()).
 BOLT_SIZE = "M2";
-BOLT_L    = 10;
+BOLT_L    = 30;
 BOLT_AT   = [-20.760, 8.500];         // in this frame, mirrored to -y
 BOSS_R    = 3.500;
 BOSS_TOP  = 3.000;                    // the screw head's seat, over the foot's underside
-BOLT_GRIP = BOLT_L - nut_trap_depth(BOLT_SIZE);   // the boss and Body A to the nut: the tip lands on the trap's floor
 RIM_R     = 29.4925;                  // #730-002's RIM_OD, which turns in L1 .. L3
 COLLAR_R  = 24.000;                  // #730-002's COLLAR, which turns inside L4 .. L6
 
@@ -142,7 +168,8 @@ COLLAR_R  = 24.000;                  // #730-002's COLLAR, which turns inside L4
 function angle_shroud_peg_at()   = PEG_AT;
 function angle_shroud_beams()    = [for (s = [-1, 1]) [BORE_AT[0], s * BORE_AT.y]];
 function angle_shroud_bolts()    = [for (s = [-1, 1]) [BOLT_AT[0], s * BOLT_AT.y]];
-function angle_shroud_bolt()     = [BOLT_SIZE, BOLT_L, BOSS_TOP, BOLT_GRIP];
+function angle_shroud_bolt()     = [BOLT_SIZE, BOLT_L, BOSS_TOP];
+function angle_shroud_foot_z()   = FOOT_Z;   // the foot's underside, over Body A's top face
 
 // Walls S1 leaves, and the rim's running clearance (with Body A's 0.010 seat
 // offset off AXIS).
@@ -156,14 +183,19 @@ assert(config == "previous" || R_IN1 - 0.010 - RIM_R >= FIT_RUN, "L1 rubs Body B
 assert(config == "previous" || R_IN2 - 0.010 - COLLAR_R >= FIT_RUN, "L4 rubs Body B's collar");
 assert(config == "previous" || norm(BOLT_AT - AXIS) - fastener_head_d(BOLT_SIZE) / 2 >= R_OUT,
        "S1's head lands on L4");
+assert(config == "previous" || FOOT_T >= JOINT_MIN_WALL, "the foot is too thin");
+assert(config == "previous" || FOOT_Z + FOOT_T >= Z[3], "the foot falls short of L4's underside");
+assert(config == "previous" || BOSS_TOP - FOOT_Z >= JOINT_MIN_WALL, "S1's boss is too thin over the pad");
 
 module rim_circle(r) translate(AXIS) circle(r = r, $fn = 720);
 
 // The tangent-line outline shared by L1 .. L3, before the rim is cut away.
-module foot_2d() hull() {
+// In "revised" the flat stands FLAT_IN in from the reference's, its chamfers
+// cut back along their own lines.
+module foot_2d() let(x = FLAT_X + FLAT_IN, y = CORNER.y + (11.0 - CORNER.y) * (x - CORNER[0]) / (FLAT_X - CORNER[0]))
+hull() {
     for (s = [-1, 1]) translate([END_R1[0], s * END_R1[1]]) circle(r = 1);
-    polygon([[CORNER[0], CORNER.y], [CORNER[0], -CORNER.y],
-             [FLAT_X, -11.0], [FLAT_X, 11.0]]);
+    polygon([[CORNER[0], CORNER.y], [CORNER[0], -CORNER.y], [x, -y], [x, y]]);
 }
 
 module foot_section_2d(r_out) difference() {
@@ -191,18 +223,23 @@ module slab(z0, z1, lap = LAP) translate([0, 0, z0]) linear_extrude(z1 - z0 + la
 module rim_cone(z0, z1, r0, r1) translate([AXIS[0], AXIS[1], z0]) cylinder(h = z1 - z0, r1 = r0, r2 = r1, $fn = 720);
 
 module layers() {
-    slab(Z[0], Z[1]) foot_section_2d(100);
-    intersection() {
-        slab(Z[1], Z[2]) foot_section_2d(100);
-        rim_cone(Z[1] - 1, Z[2] + 1, R_CONE + 1, R_OUT - 1);
-    }
-    slab(Z[2], Z[3]) foot_section_2d(R_OUT);
+    if (config == "previous") foot_layers(); else slab(FOOT_Z, FOOT_Z + FOOT_T) foot_section_2d(100);
     slab(Z[3], Z[4]) body_section_2d(R_OUT);
     intersection() {
         slab(Z[4], Z[5]) body_section_2d(100);
         rim_cone(Z[4] - 1, Z[5] + 1, R_OUT + 1, R_TOP - 1);
     }
     slab(Z[5], Z[6], 0) body_section_2d(R_TOP);
+}
+
+// L1 .. L3, the reference's foot.
+module foot_layers() {
+    slab(Z[0], Z[1]) foot_section_2d(100);
+    intersection() {
+        slab(Z[1], Z[2]) foot_section_2d(100);
+        rim_cone(Z[1] - 1, Z[2] + 1, R_CONE + 1, R_OUT - 1);
+    }
+    slab(Z[2], Z[3]) foot_section_2d(R_OUT);
 }
 
 module pegs() for (s = [-1, 1]) translate([PEG_AT[0], s * PEG_AT.y, 0]) {
@@ -223,8 +260,8 @@ module nails() for (s = [-1, 1])
 
 // S1: a boss on the foot over each screw, and the screw's clearance hole
 // through it and on below the foot, into Body A's hole.
-module bosses() for (b = angle_shroud_bolts()) translate([b[0], b[1], 0])
-    cylinder(h = BOSS_TOP, r = BOSS_R);
+module bosses() for (b = angle_shroud_bolts()) translate([b[0], b[1], FOOT_Z])
+    cylinder(h = BOSS_TOP - FOOT_Z, r = BOSS_R);
 module bolt_holes() for (b = angle_shroud_bolts()) translate([b[0], b[1], BOSS_TOP])
     bolt_hole(BOLT_SIZE, BOSS_TOP + 1, $fn = 48);
 
@@ -235,11 +272,12 @@ module shroud_angle() difference() {
 }
 
 // The hold-down screws and their nuts as they sit, for the assembly's clash
-// check: each head on its boss, each nut on its trap's top face in Body A,
-// turned as 730-001 turns the trap (its side slot outboard).
-module angle_shroud_hardware() for (b = angle_shroud_bolts())
-    translate([b[0], b[1], BOSS_TOP]) rotate([0, 0, b[1] > 0 ? 90 : -90])
-        bolted_joint_hardware(BOLT_SIZE, BOLT_GRIP, BOLT_L, ribbed = false, $fn = 24);
+// check: each head on its boss, each nut `grip` below it on its trap's seat
+// in Body A's K1 pad, turned as 730-001 turns the trap (a flat toward the
+// pad's end).
+module angle_shroud_hardware(grip) for (b = angle_shroud_bolts())
+    translate([b[0], b[1], BOSS_TOP]) rotate([0, 0, 90])
+        bolted_joint_hardware(BOLT_SIZE, grip, BOLT_L, ribbed = true, $fn = 24);
 
 if (layer == "l1") foot_section_2d(100);
 else if (layer == "l2") foot_section_2d(R_CONE);

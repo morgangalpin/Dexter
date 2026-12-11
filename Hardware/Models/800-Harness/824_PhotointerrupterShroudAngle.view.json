@@ -14,6 +14,7 @@
     {"at": [-20.5, 0, 0.4], "text": "L1 foot, inner r 29.95, flat x -23.96, z 0…0.75"},
     {"at": [-20.2, 0, 1.25], "text": "L2 45° cone, r 32.64 to 31.65"},
     {"at": [-18.9, 0, 2.1], "text": "L3 rim wall r 29.95…31.65, z 1.75…2.5"},
+    {"at": [-23.0, 0, 2.0], "text": "Revised foot: one slab, z 1.53…2.53, its underside on Diff Body A's K2 pad"},
     {"at": [-14.9, 0, 3.5], "text": "L4 body, inner r 24.44, z 2.5…4.25"},
     {"at": [-18.3, 0, 5.1], "text": "L5 outer chamfer 31.65 to 29.9"},
     {"at": [-13.0, 0, 7.5], "text": "L6 body top, outer r 29.9, z 6…7.5"},

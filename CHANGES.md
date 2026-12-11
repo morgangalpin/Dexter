@@ -2222,6 +2222,23 @@ anything version 3 does not independently specify
   measure against the axis the revised parts are cut about, since previous keeps the reference's
   offsets.
 
+  **One L3 clamp at both ends** (2026-12-11): Diff Body A now holds the L3 tube exactly as the End Arm Hub
+  does (user, 2026-12-11), and one file, `Hardware/Models/l3_clamp.scad` (new), owns the clamp for both.
+  The two side-by-side M2 × 25 screws (C-640, withdrawn) give way to 2 × M3 × 30
+  ([C-625](specs/007.1-Parts-Catalog.md#6-fasteners), 2 → 4) in line on the tube's axis, 8 and 20 mm from
+  its end, between two brackets of Body A's own, one on a pad under its base and one on a pad on its top
+  face ([004.1](specs/004.1-Joints.md#links-l2-and-l3) row 21). Body A's spigot runs on 12 mm, so the
+  tube laps it 26 mm (was 14) and its cut length is unchanged. Both spigots are now solid: the hub's bore
+  and Body A's belt slot are filled, since nothing ran through either and the stage-2 belts run beside the
+  tube, which closes DC-22's open belt-route item. The angle shroud `#824`'s foot sits on the lower
+  bracket's pad, 1.53 mm higher, with its beams where they were. Body A prints base down, so each pad
+  meets the part across a layer line that the brackets' load would peel (user, 2026-12-11): `#824`'s two
+  screws now run through the whole of Body A into crush-rib traps in the upper bracket's pad and hold both
+  in compression, as M2 × 30 ([C-644](specs/007.1-Parts-Catalog.md#6-fasteners), new) in place of
+  M2 × 10 (C-639, withdrawn); the side-slot traps go. The 2.2 mm drill leaves the tool list
+  ([008.1](specs/008-Assembly.md#0081-tube-spans) steps 8–10, [008.6](specs/008-Assembly.md#0086-differential)
+  step 23). The `previous` configurations are unchanged.
+
   **Smaller changes** (2026-11-14 to 2026-11-20): `Hardware/Models/README.md` states where a view puts
   bearings and fasteners, in the group of the parts they touch and never in a group of their own, and
   the base view's bearings join the groups that carry them. The group assemblies, and the parts the

@@ -110,13 +110,15 @@
 // cover's own section about the tool axis, which begins at the J5 station and
 // runs out to the tool, and it bounds no plate of Body A's.
 //
-// THE L3 JOINT. Body A's spigot tip stands 51.000 mm back from the J4 axis, so
-// the spigot crosses the whole 36.000 mm between the hub's tube spigot and the
-// J4 station and reaches 15.000 mm inside a tube cut stop to stop. C-505 is cut
-// 1.0 short of that (CR-3A21), so it laps the spigot 14.000 mm, bolted through
-// it. Both ends of C-505 are female over the same 20 x 20 R4 male plug, L3_LAP
-// at the hub and 14.000 mm here, and nothing is drawn for the span because
-// nothing is missing from it.
+// THE L3 JOINT. Body A's spigot tip stands 63.000 mm back from the J4 axis
+// (the reference's, 51.000), so the spigot crosses the whole 36.000 mm between
+// the hub's tube spigot and the J4 station and reaches 27.000 mm inside a tube
+// cut stop to stop. C-505 is cut 1.0 short of that (CR-3A21), so it laps the
+// spigot 26.000 mm (the reference's 14.000). Both ends of C-505 are female over
+// the same 20 x 20 R4 male plug, solid in revised, and held by the same clamp
+// (l3_clamp.scad): two M3 bolts in line, 8 and 20 from the tube's end, between
+// a bracket on each face. Nothing is drawn for the span because nothing is
+// missing from it.
 //
 // THE POSE. `pose` picks one of POSES. "straight" is the CAD's: J1..J3 at
 // zero, the arm straight, and the wrist at J4 = 90, which diff_assembly.scad
@@ -517,7 +519,8 @@ module place_groups() for (s = SUBS) for (id = s[1])
 // slides OVER the End Arm Hub's 20 x 20 R4 spigot and butts a counterbore
 // floor 28.500 mm from the J3 axis, the datum; its far end slides on Body A's
 // spigot to the span SpanGauge_L3 sets, 1.0 short of the spigot's step, and the
-// tube is drilled through the spigot's two holes and bolted there (rows 18 and 21).
+// tube is drilled through Body A's brackets and spigot and clamped there, as at
+// the hub (rows 18 and 21).
 // ---------------------------------------------------------------------------
 L2_TUBE_LEN = 263.0;
 // The Arm Body's socket floor, on its axis: the tube's near face, and the section's centre. The Arm
@@ -534,7 +537,7 @@ L3_TUBE_Z   = apply(end_arm_m(), [0, 0, l3_axis_z()]).z;   // the hub's spigot a
 
 L3_TUBE_Y1  = L3_TUBE_Y0 + L3_TUBE_LEN;
 L3_GAP      = J4_STN.y - L3_TUBE_Y1;    // 37.000: the 36.000 stop to stop, and C-505's 1.0 allowance
-L3_FAR_LAP  = L3_TUBE_Y1 - ARM_TIP_Y;   // 14.000 of tube over Body A's spigot, bolted through it
+L3_FAR_LAP  = L3_TUBE_Y1 - ARM_TIP_Y;   // 26.000 of tube over Body A's spigot (previous 14.000), clamped there
 L3_LAP      = l3_spigot_lap();          // what C-505 laps the hub's plug by (420-001)
 
 // ---------------------------------------------------------------------------
@@ -1023,3 +1026,9 @@ assert(box_inside(BODY_A_W, ENV_L3_SKIN),
 // point.
 assert(!l3_clamp_drawn() || l3_clamp_low_z() + END_ARM_Z >= ENV_L3_SKIN[0].z,
        "the L3 clamp's bolt heads hang below the forearm skin");
+// Body A's end of the clamp hangs its heads under K2, below Body A's box, and stands its tips past K1, above
+// it; both must stay inside the skin's height (the bolts lie on the arm's axis, inside its width).
+L3_FAR_BOLT_Z = [for (p = l3_clamp_drawn() ? diff_l3_bolt_ends() : []) wrist_pt(p).z];
+assert(len(L3_FAR_BOLT_Z) == 0 || (min(L3_FAR_BOLT_Z) >= ENV_L3_SKIN[0].z && max(L3_FAR_BOLT_Z) <= ENV_L3_SKIN[1].z),
+       str("Body A's L3 clamp bolts reach z ", L3_FAR_BOLT_Z, ", outside the forearm skin"));
+echo(l3_far_bolt_z = L3_FAR_BOLT_Z, skin_z = [ENV_L3_SKIN[0].z, ENV_L3_SKIN[1].z]);

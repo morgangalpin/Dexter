@@ -1,8 +1,9 @@
 // #730-001 Diff Body A — parametric source (DC-2), faithful recreation.
 // The static wrist frame: it carries the J4 pivot bearings — the 6705 in
 // the Ø32 top seat and a 6703 in the Ø23 bottom seat (008.6 step 1) — on
-// which the Diff Gear Shaft's Ø25 section and Ø17 rear journal turn. The
-// GT2 belts pass through the arm's central slot from the arm (-X) side.
+// which the Diff Gear Shaft's Ø25 section and Ø17 rear journal turn. Its
+// arm is the L3 tube's far spigot. The reference's arm has a central belt
+// slot; "revised" fills it, and the stage-2 belts run beside the arm.
 // The two stepped holes at (-25, +/-8.7) are the seats of J4's lower two T-1
 // photointerrupter packages (C-704 / C-705), each under one of #824's beam
 // bores across Body B's slotted rim; the Ø4.598 D-hole takes the package's
@@ -40,9 +41,9 @@
 // added for printability, because every edge here has to match a measurement.
 //
 // "revised" (DC-12) opens the pulley chamber for the 80T #720-004 ring and
-// changes nothing else a mating part sees: the bearing ladder, the arm, the
-// slot, the pins, the T-1 seats' axes and the pocket track are the measured
-// ones. Two features move to make room:
+// keeps what the differential's other parts see: the bearing ladder, the
+// pins, the T-1 seats' axes and the pocket track are the measured ones. Two
+// features move to make room:
 //   - The chamber wall, the Ø28 relief, becomes RELIEF_R, and the arm's
 //     concave end follows it.
 //   - The +X rib, which stands inside an 80T ring's radius, is replaced by two
@@ -51,7 +52,7 @@
 //     is hulled out to the posts; the upper one carries a pad over each post
 //     instead, because a hull there would floor the end-stop pockets, which
 //     are cut through the top plate and must stay through.
-// and two are added (CR-3A21):
+// and these are added (CR-3A21, and the L3 clamp):
 //   - The T-1 seats stay on #824's beam axes, where J4's slots are (DC-12 once
 //     moved them out to x -30, off the track, taking them for screws). The
 //     reference's D-hole ran up from the base through the belts' band; here
@@ -60,13 +61,34 @@
 //     T1_PASS opens its footprint through the arm's side wall below the
 //     ceiling, so the flange rises into it vertically, and a groove in the
 //     ceiling (T1_LEAD) leads the package's legs out past the plate's edge.
-//   - #824's two M2 hold-down screws (824's S1) end in nuts in side-slot
-//     traps in the arm, entered from its side faces.
-//   - The L3 tube's two through-bolts pass vertically through the spigot,
-//     one each side of the belt slot (L3 BOLTS, below).
+//   - #824's two M2 hold-down screws (824's S1) run through the whole part
+//     into nuts trapped in K1's pad, and tie both L3 brackets' pads to it
+//     (THE TIE, below).
+//   - The L3 tube is held by the End Arm Hub's clamp: the spigot runs on 12.0
+//     and is solid, the belt slot filled, and two brackets stand off the
+//     spigot's faces, one each side of the tube (L3 CLAMP, below).
+//
+// PRINT ("revised"). Body A prints with its base down, standing on K1's outer
+// face and its pad (z -3.9), the bearing seats' axes vertical. Support:
+//   - under the lower plate's underside, 3.9 tall, everywhere outside K1's
+//     pad (the plate faces only the End Pulley, across a running gap);
+//   - under the upper plate's underside over the open middle and the T-1
+//     seats' counterbores, as the reference already needs;
+//   - both tube slots, between K1 and the spigot's underside and between the
+//     spigot's top and K2, each 1.27 tall and 26 long: fill them with support
+//     in a support material (soluble, or a breakaway interface) and draw it
+//     out through the slots' open sides and tips. The slots' faces are the
+//     tube's fits, as at the End Arm Hub (420-001 § PRINT).
+// K2's outer face (z 23.53) is the part's top; K4's traps and the tie's two
+// traps open downward onto the bed through K1's outer face, so their lead-ins
+// print as the first layers. In this orientation each bracket's pad meets the
+// rest of the part across a layer line (z 0 and z 22), which a bracket's
+// cantilever load would peel; the tie's screws hold both in compression
+// (THE TIE).
 
 include <diff_params.scad>
 include <../800-Harness/photo_shroud.scad>   // T1_BODY_D, the packages' body
+include <../encoder_tracks.scad>             // track_rim_r(): Body B's rim, over the top face
 use <../800-Harness/824_PhotointerrupterShroudAngle.scad>
 
 /* [Layer] */
@@ -111,22 +133,28 @@ assert(config == "previous"
 POST         = [8.0, RELIEF_R, RELIEF_R + 4.0];
 
 // Arm. The tip is x = ARM_TIP; "previous" reproduces the reference's 80.984 mm
-// overall width, "revised" trims the arm to fit the HDI-940 cover envelope.
-ARM_TIP      = -(BODY_A_LEN - TOP_D / 2);
+// overall width, "revised" runs the spigot on to the L3 clamp's spigot tip,
+// L3C_SPIGOT_TIP past the tube's end (L3 CLAMP).
 ARM_STEP_X   = -36.0;           // where the outer section meets the plates
+L3_ALLOW     = 1.000;           // C-505 is cut this short of stop to stop
+ARM_TIP      = config == "previous" ? -(BODY_A_LEN - TOP_D / 2) : ARM_STEP_X - L3_ALLOW - L3C_SPIGOT_TIP;
 // [width y, height z, corner radius]. The section is the spigot the L3 tube
 // slides over: measured 20 x 20 against the tube's 20.07. This is L3's
 // adjusting end (specs/004.1 row 21): in "revised" the spigot is the tube's
 // bore less the SLIP clearance per side, so the tube slides to the length the
-// span gauge sets, and two through-bolts then pin the tube to it (L3 BOLTS, below).
+// span gauge sets, and the L3 clamp then holds the tube on it (L3 CLAMP, below).
 ARM_FAR      = config == "previous" ? [20.0, 20.0, 4.0]
              : [fit_pin(L3_TUBE_ID, SLIP), fit_pin(L3_TUBE_ID, SLIP), 4.0 - SLIP];
 ARM_FAR_Z    = 11.0;            // centre of the rounded section
+// The arm's +Y side where it meets the lower and upper plates: from the chamfer's end the straight
+// taper onto the hub circle (arm_plate_2d()).
+ARM_TAPER    = [[-34.996, 12.229], [-9.929, 17.361]];
 
-// Belt slot. The waist is the slot proper; over the boxy arm (x from the tip
-// to ARM_STEP_X) it opens through 45-degree flares into a much larger mouth,
-// so the two GT2 belts can fan out to their pulleys without rubbing. The
-// mouth's z limits are symmetric about z=11, like the rest of the shell.
+// Belt slot, "previous" only ("revised" fills it: the spigot is solid, and the
+// stage-2 belts run beside the arm). The waist is the slot proper; over the
+// boxy arm (x from the tip to ARM_STEP_X) it opens through 45-degree flares
+// into a much larger mouth. The mouth's z limits are symmetric about z=11,
+// like the rest of the shell.
 SLOT         = [3.0, 8.0, 14.0, -12.0];    // [half-width y, z_lo, z_hi, x_inner]
 MOUTH_Y      = 6.350;             // mouth half-width; the flare runs at 45 deg
 MOUTH_Z      = [3.348, 18.652];   // mouth z limits (11 -/+ 7.652)
@@ -151,107 +179,178 @@ T1_BODY      = config == "previous" ? 3.194 : fit_bore(T1_BODY_D, PRESS);
 T1_PASS      = [10.0, PLATE_HI[0]];   // "revised": z span opened to the side
 T1_LEAD      = [3.6, 1.0];            // "revised": the legs' groove, wide x deep
 
-// #824's hold-down screws: each one's nut in a side-slot trap, its top face
-// SHROUD_NUT_TOP, the slot running out through the arm's side face.
+// #824's hold-down screws (THE TIE, below): each from its head on #824's boss
+// down through Body A into a nut trapped in K1's pad.
 SHROUD_BOLTS   = [for (b = angle_shroud_bolts()) [b[0] + angle_shroud_at().x, b[1]]];
-SHROUD_BOLT    = angle_shroud_bolt();          // [size, length, boss top, grip]
-// The screw's tip lands on the trap's floor, so the nut is fully engaged.
-SHROUD_GRIP    = SHROUD_BOLT[3];                // boss + Body A to the nut
-SHROUD_NUT_TOP = H + SHROUD_BOLT[2] - SHROUD_GRIP;
-SHROUD_SLOT    = 5.0;                          // nut centre to past the side face
+SHROUD_BOLT    = angle_shroud_bolt();          // [size, length, boss top]
 
-// L3 BOLTS ("revised"; specs/004.1 row 21). The L3 tube laps the spigot
-// l3_lap(), its end L3_ALLOW short of the step, and two through-bolts along
-// Z pin it there, one each side of the belt slot at the lap's middle: the
-// head on a washer on the tube's -Z face (up in the robot), a washer and nut
-// on its +Z face. The tube is drilled L3_DRILL in place, through these
-// holes, once the span gauge has set its length (specs/008 § 008.1).
-// The belt slot's mouth (MOUTH_Y) runs the spigot's whole length and a
-// vertical bolt passes every z, so each bolt stands a wall and its hole's
-// radius past the mouth. That rules out an M3: its shank would stand past
-// the tube's bore before its hole left a wall to the mouth. The M2's hole
-// then comes within 0.19 of the spigot's side face, too thin to print, so
-// it opens through the face as a slot the hole's width, which the tube's
-// side wall closes.
-L3_ALLOW  = 1.000;        // C-505 is cut this short of stop to stop
-L3_BOLT   = "M2";
-L3_BOLT_L = 25;           // the bolts' length (007.1)
-L3_BOLT_Y = 8.550;        // each bolt's |y|
-L3_DRILL  = 2.200;        // the drill the tube's holes are cut with
-L3_TUBE_FACES = [ARM_FAR_Z - L3_TUBE_OD / 2, ARM_FAR_Z + L3_TUBE_OD / 2];   // the tube's -Z and +Z faces
-function l3_lap()        = ARM_STEP_X - ARM_TIP - L3_ALLOW;
-function l3_tube_end_x() = ARM_TIP + l3_lap();
-L3_BOLT_X = ARM_TIP + l3_lap() / 2;
-function l3_bolts()      = [for (s = [1, -1]) [L3_BOLT_X, s * L3_BOLT_Y]];
-// The walls the bolts leave, and their fit in the tube.
-L3_CLEAR = fastener_clear_d(L3_BOLT);
-L3_WASHER = fastener_washer_h(L3_BOLT);
-assert(config == "previous" || L3_BOLT_Y - L3_CLEAR / 2 - MOUTH_Y >= JOINT_MIN_WALL,
-       "an L3 bolt's hole leaves under a wall to the belt slot's mouth");
-assert(config == "previous" || L3_TUBE_ID / 2 - (L3_BOLT_Y + L3_DRILL / 2) >= FIT_SLIP,
-       "an L3 bolt's drill reaches the tube's side wall");
-assert(config == "previous" || L3_BOLT_X - L3_CLEAR / 2 - ARM_TIP >= JOINT_MIN_WALL,
-       "an L3 bolt's hole leaves under a wall to the spigot's tip");
-assert(config == "previous" || l3_tube_end_x() - L3_BOLT_X - L3_DRILL / 2 >= 2 * L3_DRILL,
-       "an L3 bolt's hole is under 2 diameters from the tube's end");
-assert(config == "previous" || l3_tube_end_x() - L3_BOLT_X >= fastener_washer_od(L3_BOLT) / 2,
-       "an L3 bolt's washer overhangs the tube's end");
-assert(config == "previous" || L3_BOLT_L >= L3_TUBE_OD + 2 * L3_WASHER + fastener_nut_h(L3_BOLT)
-                                           + fastener_pitch(L3_BOLT) - 1e-9,
-       str("an ", L3_BOLT, " x ", L3_BOLT_L, " does not reach a thread through its nut"));
+// L3 CLAMP ("revised"; specs/004.1 row 21). The End Arm Hub's clamp, one
+// design (../l3_clamp.scad), drawn in the tube's frame (l3_in_tube()): the
+// tube's end L3_ALLOW short of the step, at x -37, and its nut side on -Z (up
+// in the robot). The tube laps the solid spigot l3_lap() (26.0), and two
+// M3 x 30 bolts on y = 0, 8 and 20 from the tube's end (x -45 and -57), pass
+// from their heads on washers under K2 through K2, the tube, the spigot, the
+// tube and K1 into nuts trapped in K1, exactly the hub's pattern. Each
+// bracket stands from a pad on the face of the plate it roots on: the plate's
+// outline from the step inward, raised to the bracket's outer face:
+//
+//     K1  -Z, robot up       z -3.9 .. -0.15, x -36 .. -62; its pad z -3.9 .. 0
+//                            under the lower plate, x -36 .. L3_PAD_X, which
+//                            stands radially clear of the End Pulley's flange
+//                            (diff_assembly asserts it)
+//     K2  +Z, robot down     z 22.15 .. 23.53, x -36 .. -62; its pad z 22 ..
+//                            23.53 on the top face, from the step in to an arc
+//                            of k2_pad_r() about J4, across the front of #824's
+//                            foot. The arc stands the running gap outside Body
+//                            B's rim, which turns over the top face. #824's
+//                            hold-down screws' holes (SHROUD_BOLTS) pass through
+//                            the pad; its pegs' holes (PIN_POS), which stand
+//                            under 1 outside the arc, open to it as U-slots the
+//                            hole's width, the peg located by the slot's sides
+//                            and the full hole below in the plate. #824 seats
+//                            over the pad (824's own file).
+//
+// The tube is drilled L3C_DRILL in place, through K3, once the span gauge has
+// set its length (specs/008 § 008.1).
+L3_PAD_X = -29.000;   // K1's pad's inner end
+function k2_pad_r() = track_rim_r("J4") + RUN;   // K2's pad's arc about J4
+function l3_tube_end_x() = ARM_STEP_X - L3_ALLOW;
+function l3_lap()        = l3_tube_end_x() - ARM_TIP;
+function l3_bracket_root() = -L3_ALLOW - L3C_LAP;           // the step, in the tube's frame
+module l3_in_tube() translate([l3_tube_end_x(), 0, ARM_FAR_Z]) rotate([0, 180, 0]) children();
+// The brackets' outer faces in this frame, -Z (K1's) and +Z (K2's).
+function l3_k1_face_z() = ARM_FAR_Z - l3c_k1_z()[1];
+function l3_k2_face_z() = ARM_FAR_Z - l3c_k2_z()[0];
+// The pads, for #824 and the assembly: K1's [x span, z span], its plan the lower plate's outline over the
+// span; K2's [x of the step, the arc's radius about J4, z span], its plan the top face's outline from the
+// step to the arc (l3_pad_2d()).
+function body_a_k1_pad() = [[ARM_STEP_X, L3_PAD_X], [l3_k1_face_z(), PLATE_LO[0]]];
+function body_a_k2_pad() = [ARM_STEP_X, k2_pad_r(), [H, l3_k2_face_z()]];
+function body_a_base_z() = PLATE_LO[0];   // the lower plate's underside, outside K1's pad
+function top_z() = config == "previous" ? H : l3_k2_face_z();   // the top face, or K2's pad's
+// The walls K2's pad leaves: #824's screws' holes to the arc; each peg hole, if not that far inside the arc,
+// opens to it as a U-slot (l3_pad_2d()).
+K2_PAD_WALLS = [for (b = SHROUD_BOLTS) norm(b) - fastener_clear_d(SHROUD_BOLT[0]) / 2 - k2_pad_r()];
+function peg_slotted(p) = norm(p) - PIN[0] / 2 - k2_pad_r() < JOINT_MIN_WALL;
+for (w = K2_PAD_WALLS) assert(config == "previous" || w >= JOINT_MIN_WALL,
+       str("#824's screw hole stands ", w, " outside K2's pad's arc, under 1"));
+assert(config == "previous" || abs(l3_lap() - (L3C_SPIGOT_TIP)) < 1e-9, "the spigot's tip is not the clamp's");
+assert(config == "previous" || abs(angle_shroud_foot_z() - (l3_k2_face_z() - H)) < 1e-9,
+       "#824's foot does not sit on K2's pad");
 if (config != "previous")
-    echo(str("L3 bolts at x ", L3_BOLT_X, ", y +/-", L3_BOLT_Y, ": wall to the belt slot's mouth ",
-             L3_BOLT_Y - L3_CLEAR / 2 - MOUTH_Y, ", drill to the tube's side wall ",
-             L3_TUBE_ID / 2 - L3_BOLT_Y - L3_DRILL / 2));
+    echo(str("L3 clamp: tube end x ", l3_tube_end_x(), ", lap ", l3_lap(), ", bolts at x ",
+             [for (x = L3C_X) l3_tube_end_x() - x], ", K1 face z ", l3_k1_face_z(), ", K2 face z ", l3_k2_face_z(),
+             ", K1 pad x ", body_a_k1_pad()[0], ", K2 pad arc r ", k2_pad_r(), ", screw holes' walls to it ",
+             K2_PAD_WALLS, ", peg holes slotted ", [for (p = PIN_POS) peg_slotted(p)]));
 
-// The spigot's holes, each opened through the side face; the tube's holes, as
-// a cutter for the assemblies; and the bolts, washers and nuts as they sit.
-module l3_bolt_cut() for (b = l3_bolts())
-    translate([b.x, b.y, -epsilon]) zrot(b.y > 0 ? 90 : -90) linear_extrude(H + 2 * epsilon)
-        joint_slot_2d(L3_CLEAR, ARM_FAR[0] / 2 - L3_BOLT_Y + 1, $fn = 32);
-module l3_bolt_tube_holes() for (b = l3_bolts())
-    translate([b.x, b.y, ARM_FAR_Z]) cylinder(d = L3_DRILL, h = L3_TUBE_OD + 2, center = true, $fn = 32);
-module l3_bolt_hardware() for (b = l3_bolts()) translate([b.x, b.y, 0]) {
-    translate([0, 0, L3_TUBE_FACES[0]]) mirror([0, 0, 1]) {
-        washer(L3_BOLT);
-        up(L3_WASHER) screw(L3_BOLT, L3_BOLT_L);
+// A pad's plan: K1's, the lower plate's outline from the step to L3_PAD_X; K2's, the top face's outline from
+// the step in to the arc.
+module l3_pad_2d(top) let(x0 = ARM_STEP_X - epsilon) {
+    if (top) difference() {
+        intersection() {
+            translate([x0, -TOP_D / 2]) square([-x0, TOP_D]);
+            union() { circle(d = TOP_D); arm_top_2d(); }
+        }
+        circle(r = k2_pad_r(), $fn = 360);
+        for (p = PIN_POS) if (peg_slotted(p)) hull() {
+            translate(p) circle(d = PIN[0], $fn = 48);
+            translate(p * (k2_pad_r() - PIN[0]) / norm(p)) circle(d = PIN[0], $fn = 48);
+        }
     }
-    translate([0, 0, L3_TUBE_FACES[1]]) {
-        washer(L3_BOLT);
-        up(L3_WASHER) nut(L3_BOLT);
+    else intersection() {
+        translate([x0, -TOP_D / 2]) square([L3_PAD_X - x0, TOP_D]);
+        arm_plate_2d(17.361);
     }
 }
+// K1 and K2, their pads, and the cuts (K3, K4).
+module l3_brackets() {
+    l3_in_tube() { l3c_k1(l3_bracket_root()); l3c_k2(l3_bracket_root()); }
+    l3_k1_root_blend();
+    translate([0, 0, l3_k1_face_z()]) linear_extrude(PLATE_LO[0] - l3_k1_face_z() + epsilon) l3_pad_2d(false);
+    translate([0, 0, H - epsilon]) linear_extrude(l3_k2_face_z() - H + epsilon) l3_pad_2d(true);
+}
+module l3_clamp_walls() l3_in_tube() l3c_walls(l3_bracket_root());
+module l3_clamp_cut() l3_in_tube() l3c_cut();
+// For the assemblies: the tube's holes, and the bolts, washers and nuts as they sit.
+function body_a_l3_bolt_z() = [ARM_FAR_Z - l3c_tip_z(), ARM_FAR_Z - l3c_low_z()];   // the tips, the heads
+module body_a_l3_tube_holes() l3_in_tube() l3c_tube_holes();
+module body_a_l3_hardware() l3_in_tube() l3c_hardware();
+module body_a_l3_keys(sweep) l3_in_tube() l3c_keys(sweep);
+
+// THE TIE ("revised"). Body A prints base down (PRINT), so each bracket's pad joins Body A across a layer
+// line: K1's at the lower plate's underside (z 0), K2's on the top face (z 22). The clamp's bolts load
+// each bracket as a cantilever from its root, which would peel its pad away along that line. #824's two
+// hold-down screws (SHROUD_BOLTS) therefore run the whole height of Body A at the brackets' root: each
+// from its head on #824's boss, which stands on K2's pad, down through the pad, the arm and K1's pad
+// into an M2 nut trapped in K1's pad, the trap's mouth on K1's outer face. Tightened, they hold both
+// pads' layer lines in compression.
+//   - The trap is turned with a flat toward the pad's +X end (L3_PAD_X), its nearest wall. The nut's
+//     seat is SHROUD_TRAP inside K1's face, so pad material stands between the nut and the lower plate.
+//   - An M2 x 30 is the stock length that reaches a thread through the nut (no M2 x 28 is stocked); its
+//     tip stands below K1's face, short of the clamp bolts' tips.
+//   - K1's long outer edges are rounded (../l3_clamp.scad, L3C_R) right up to the pad, which leaves the
+//     trap's lead-in under 1 from the pad's step face in the outer layer. Over TIE_ROOT from the pad,
+//     the rounds blend into the square corner (l3_k1_root_blend()).
+SHROUD_TRAP = nut_trap_depth(SHROUD_BOLT[0]);
+TIE_ROOT    = 1.5;
+function body_a_shroud_head_z() = H + SHROUD_BOLT[2];
+function body_a_shroud_nut_z()  = l3_k1_face_z() + SHROUD_TRAP;   // the nut's seat
+function body_a_shroud_grip()   = body_a_shroud_head_z() - body_a_shroud_nut_z();
+function body_a_shroud_tip_z()  = body_a_shroud_head_z() - SHROUD_BOLT[1];
+module l3_k1_root_blend() let(r = L3C_R[1], w = l3c_hw(), z0 = l3_k1_face_z())
+    for (s = [-1, 1]) scale([1, s, 1]) hull() {
+        translate([ARM_STEP_X - epsilon, w - r, z0]) cube([2 * epsilon, r, r]);
+        translate([ARM_STEP_X - TIE_ROOT, 0, 0]) rotate([90, 0, 90]) linear_extrude(epsilon)
+            intersection() {
+                translate([w - r, z0]) square([r, r]);
+                translate([w - r, z0 + r]) circle(r = r, $fn = 48);
+            }
+    }
 
 // Code-disk end-stop pockets. Not round holes: each is an annular sector
 // closed by two flat end faces, described in pocket_2d().
 POCKET       = [20.0, 27.0, 2.5, 2.0, 20.0];  // [r_in, r_out, chord, fillet, floor z]
 POCKET_ANG   = [30, -30, 90, -90];
 
-echo(str("Diff Body A width=", BODY_A_LEN, " mm  arm tip x=", ARM_TIP));
-// The T-1 seats on #824's beams, and the walls the hold-down joint leaves.
-NUT_AF2 = nut_trap_af(SHROUD_BOLT[0]) / 2;               // the trap's half-width along x
-NUT_HR  = joint_hex_r(nut_trap_af(SHROUD_BOLT[0]));      // and its reach along y
+echo(str("Diff Body A width=", TOP_D / 2 - ARM_TIP, " mm  arm tip x=", ARM_TIP));
+// The T-1 seats on #824's beams, and the walls the tie (THE TIE) leaves. Its trap's mouth, with the
+// lead-in, reaches TIE_AF2 along x (a flat toward L3_PAD_X) and TIE_R along y.
+TIE_AF  = nut_trap_af(SHROUD_BOLT[0]) + 2 * JOINT_LEAD_IN;
+TIE_AF2 = TIE_AF / 2;
+TIE_R   = joint_hex_r(TIE_AF);
+TIE_CLEAR_R = fastener_clear_d(SHROUD_BOLT[0]) / 2;
+function line_dist(p, a, b) = abs(cross(b - a, p - a)) / norm(b - a);
+// The walls, for the +Y screw (the -Y one is its mirror): the trap to the pad's +X end, to K1's side
+// face past the step, and to the pad's tapered side; the pad over the nut; the hole to the arm's flank
+// through the open middle, the pulley chamber, a peg's hole and the T-1 pass.
+TIE_WALLS = let (b = [SHROUD_BOLTS[0].x, abs(SHROUD_BOLTS[0].y)]) [
+    L3_PAD_X - (b.x + TIE_AF2),
+    l3c_hw() - (b.y + TIE_R / 2),
+    line_dist([b.x, b.y + TIE_R], ARM_TAPER[0], ARM_TAPER[1]),
+    PLATE_LO[0] - body_a_shroud_nut_z(),
+    11.0 - b.y - TIE_CLEAR_R,
+    norm(b) - TIE_CLEAR_R - RELIEF_R,
+    norm(b - PIN_POS[0]) - TIE_CLEAR_R - PIN[0] / 2,
+    (T1_POS[0].x - T1_FLANGE[0] / 2) - (b.x + TIE_CLEAR_R),
+];
 assert(config == "previous" || T1_FLANGE[1] - (T1_PASS[1] + T1_LEAD[1]) >= JOINT_MIN_WALL,
        "the T-1 legs' groove reaches the flange's seat");
-for (b = SHROUD_BOLTS) {
-    assert(config == "previous" || PIN[1] - SHROUD_NUT_TOP >= JOINT_MIN_WALL,
-           "the shroud's nut trap breaks into a pin hole's floor");
-    assert(config == "previous"
-           || norm([b.x + NUT_AF2, abs(b.y) - NUT_HR]) - RELIEF_R >= JOINT_MIN_WALL,
-           "the shroud's nut trap breaks into the pulley chamber");
-    assert(config == "previous" || b.x - NUT_AF2 - ARM_STEP_X >= JOINT_MIN_WALL,
-           "the shroud's nut slot leaves a fin at the spigot's step");
-    assert(config == "previous" || SHROUD_NUT_TOP - nut_trap_depth(SHROUD_BOLT[0]) - SLOT[2] >= 0,
-           "the shroud's nut trap reaches the belt band");
-    assert(config == "previous"
-           || norm(b - PIN_POS[b.y > 0 ? 0 : 1]) - fastener_clear_d(SHROUD_BOLT[0]) / 2 - PIN[0] / 2 >= JOINT_MIN_WALL,
-           "the shroud's screw hole is too close to a pin hole");
-}
+for (w = TIE_WALLS) assert(config == "previous" || w >= JOINT_MIN_WALL, str("the tie leaves a wall of ", w, ": ", TIE_WALLS));
+assert(config == "previous"
+       || body_a_shroud_tip_z() <= body_a_shroud_nut_z() - fastener_nut_h(SHROUD_BOLT[0]) - fastener_pitch(SHROUD_BOLT[0]),
+       str("an ", SHROUD_BOLT[0], " x ", SHROUD_BOLT[1], " does not reach a thread through the tie's nut"));
+assert(config == "previous" || body_a_shroud_tip_z() >= body_a_l3_bolt_z()[0],
+       "the tie's screw tips stand past the L3 clamp bolts' tips, outside what the robot's skin check covers");
+if (config != "previous")
+    echo(str("Tie: M2 x ", SHROUD_BOLT[1], ", head z ", body_a_shroud_head_z(), ", nut seat z ", body_a_shroud_nut_z(),
+             ", grip ", body_a_shroud_grip(), ", tip z ", body_a_shroud_tip_z(), " (clamp tips ", body_a_l3_bolt_z()[0],
+             "), walls [pad end, K1 side, pad side, over nut, flank, chamber, peg, T-1 pass] ", TIE_WALLS));
 
-// The part's extent, for the assembly.
+// The part's extent, for the assembly: revised, K1's and K2's outer faces below and above.
 function body_a_box() =
-    let (w = config == "previous" ? TOP_D / 2 : max(TOP_D / 2, POST[2]))
-    [[ARM_TIP, -w, 0], [TOP_D / 2, w, H]];
+    let (w = config == "previous" ? TOP_D / 2 : max(TOP_D / 2, POST[2]),
+         z = config == "previous" ? [0, H] : [l3_k1_face_z(), l3_k2_face_z()])
+    [[ARM_TIP, -w, z[0]], [TOP_D / 2, w, z[1]]];
 assert(ARM_TIP < min(PIN_POS[0][0], T1_POS[0][0]) - 2,
        "Body A arm is too short to carry its screw and pin features");
 
@@ -268,9 +367,9 @@ function arc_pts(r, a0, a1, n = 64) =
 // straight taper onto the hub circle at (-9.929, +/-17.361).
 module arm_plate_2d(join_y) {
     polygon([
-        [ARM_STEP_X,  10.999], [-34.996,  12.229], [-9.929,  17.361],
+        [ARM_STEP_X,  10.999], ARM_TAPER[0], ARM_TAPER[1],
         [0,  join_y], [0, -join_y],
-        [-9.929, -17.361], [-34.996, -12.229], [ARM_STEP_X, -10.999],
+        [ARM_TAPER[1].x, -ARM_TAPER[1].y], [ARM_TAPER[0].x, -ARM_TAPER[0].y], [ARM_STEP_X, -10.999],
     ]);
 }
 
@@ -412,6 +511,7 @@ module diff_body_a() {
             translate([ARM_TIP, 0, ARM_FAR_Z]) yrot(90)
                 linear_extrude(ARM_STEP_X - ARM_TIP)
                     rect([ARM_FAR[1], ARM_FAR[0]], rounding = ARM_FAR[2]);
+            if (config != "previous") l3_brackets();
         }
 
         // Bearing ladder.
@@ -423,12 +523,14 @@ module diff_body_a() {
         // the open middle through the Ø28 relief, which is what closes it —
         // SLOT[3] only has to reach past the relief, not land on it. The
         // hourglass mouth is cut over the boxy section alone, ending exactly
-        // at ARM_STEP_X where the arm meets the plates.
-        translate([ARM_TIP - epsilon, -SLOT[0], SLOT[1]])
-            cuboid([SLOT[3] - ARM_TIP + epsilon, 2 * SLOT[0], SLOT[2] - SLOT[1]],
-                   anchor = BOTTOM + LEFT + FRONT);
-        translate([ARM_TIP - epsilon, 0, ARM_FAR_Z]) yrot(90)
-            linear_extrude(ARM_STEP_X - ARM_TIP + epsilon) belt_slot_2d();
+        // at ARM_STEP_X where the arm meets the plates. "previous" only.
+        if (config == "previous") {
+            translate([ARM_TIP - epsilon, -SLOT[0], SLOT[1]])
+                cuboid([SLOT[3] - ARM_TIP + epsilon, 2 * SLOT[0], SLOT[2] - SLOT[1]],
+                       anchor = BOTTOM + LEFT + FRONT);
+            translate([ARM_TIP - epsilon, 0, ARM_FAR_Z]) yrot(90)
+                linear_extrude(ARM_STEP_X - ARM_TIP + epsilon) belt_slot_2d();
+        }
 
         // The T-1 seats: the flange's D-hole, its flat facing outboard, and
         // the body's round hole above it on the same axis. "previous" runs the
@@ -452,18 +554,19 @@ module diff_body_a() {
                 cyl(d = T1_BODY, h = H - T1_FLANGE[1] + epsilon, anchor = BOTTOM);
         }
 
-        // #824's hold-down screws, from the boss's top: the clearance hole,
-        // and the nut's trap, its side slot out through the arm's side face.
+        // The tie: #824's hold-down screws, from the boss's top, through the
+        // whole part, and each nut's trap opening on K1's outer face.
         if (config != "previous") for (b = SHROUD_BOLTS)
-            translate([b.x, b.y, H + SHROUD_BOLT[2]]) zrot(b.y > 0 ? 90 : -90)
-                bolted_joint(SHROUD_BOLT[0], SHROUD_GRIP, side_slot = SHROUD_SLOT, $fn = 32);
+            translate([b.x, b.y, body_a_shroud_head_z()]) zrot(90)
+                bolted_joint(SHROUD_BOLT[0], body_a_shroud_grip(), $fn = 32);
 
-        // The L3 tube's through-bolts, either side of the belt slot.
-        if (config != "previous") l3_bolt_cut();
+        // The L3 clamp's bolt holes and nut traps.
+        if (config != "previous") { l3_clamp_walls(); l3_clamp_cut(); }
 
+        // #824's pegs' holes, revised up through K2's pad.
         for (p = PIN_POS)
             translate([p[0], p[1], PIN[1]])
-                cyl(d = PIN[0], h = H - PIN[1] + epsilon, anchor = BOTTOM);
+                cyl(d = PIN[0], h = top_z() - PIN[1] + epsilon, anchor = BOTTOM);
 
         for (a = POCKET_ANG)
             zrot(a) up(POCKET[4])

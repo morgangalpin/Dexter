@@ -86,7 +86,8 @@
 //     T3  spigot's bore               an I: slots 12.7 wide and 1.302 tall at
 //                                     its top and bottom, joined by a waist
 //                                     6.0 wide over z -22 .. -28 with 45 deg
-//                                     tapers; from the tip to x 28.5
+//                                     tapers; from the tip to x 28.5 (revised:
+//                                     filled, the spigot solid; CLAMP)
 //
 // FITS (../print_fit.scad), revised only:
 //
@@ -120,48 +121,31 @@
 //
 // THE L3 AXIS, revised only. The tube's far end laps Diff Body A's spigot, whose axis stands 0.4665 below
 // the reference's T2 (specs/004 § Differential interface). A straight tube cannot fit both, and Body A
-// carries the differential and its belts, so the hub gives way: T1, T2, T3, F1's underside and the clamp
+// carries the differential and its belts, so the hub gives way: T1, T2, F1's underside and the clamp
 // all stand L3_DROP lower, everything keyed to TUBE. The upper belt runs beside K1, and the lower beside
 // the tube, so neither moves. K2 under the tube keeps 1.38 to the bottom face. ../robot_assembly.scad
 // asserts that Body A's spigot lands on l3_body_a_axis_z() in either config, the axis the revised T1
 // stands on.
 //
 // CLAMP (revised only; specs/004.1 row 18). The counterbore's floor at x 28.5
-// is L3's length datum and does not move. Two brackets stand out of the front
-// face along +X, one above the tube and one below it; the tube slides over
-// the spigot and between them to the datum, and two M3 bolts, 12.0 apart
-// along the tube, pass up through the lower bracket, the tube's bottom wall,
-// the spigot, the tube's top wall and the upper bracket into nuts trapped in
-// it. Each bolt sandwiches both walls between a bracket and the spigot, and
-// two along the tube hold it square in yaw and pitch even where it does not
-// bottom on the datum. The tube is drilled in place through K3, its guide
-// (specs/008 § 008.1), with TUBE_DRILL. Revised, the spigot runs on to
-// SPIGOT_TIP, so the second bolt stands inside it:
+// is L3's length datum and does not move. The clamp is ../l3_clamp.scad's, the
+// one design Diff Body A's end of the tube shares (the brackets K1 and K2, the
+// bolt holes K3 and the nut traps K4, their sizes and their walls), drawn in
+// the tube's frame (in_tube()): its end on the datum, its nut side up. Here
+// the brackets stand out of the front face along +X, K1 above the tube and K2
+// below it, and the spigot is solid (T3 is drawn in previous only):
 //
-//     K1  upper bracket  |y| <= 11.0, the tube's width; its face FIT_SLIP over
-//                        the tube's top (z -14.3165), 3.75 thick for K4, from
-//                        the front face to x 53.5. Its top's long edges are
-//                        rounded 1.5, its tip edge 0.7 (the wall past K4's
-//                        mouth, at 1.0), and its root fillets concave 0.7 into
-//                        the front face, its foot at K4's mouth
+//     K1  upper bracket  the hub's, from the front face to x 53.5; its face
+//                        FIT_SLIP over the tube's top (z -14.3165), and its
+//                        root fillets concave 0.7 into the front face, its
+//                        foot at K4's mouth
 //     K2  lower bracket  revised, the Cap's (THE CAP'S BAND), drawn from here;
-//                        K1's plan, |y| <= 11.0; its face FIT_SLIP under the
-//                        tube's bottom (z -36.6165) down to the hub's bottom face
-//                        (z -38.0), 1.38 thick, from the front face to x 53.5;
-//                        its underside's long and tip edges are rounded K2_R
-//                        (1.0), inside the washer's rim, so the bolt's washer
-//                        and head seat on its flat
-//                        Both tips' corners are rounded 1.5 in plan.
-//     K3  bolt holes     bolt_hole() at x 36.5 and 48.5 on y = 0, from K2's
-//                        underside up through the spigot to K4
-//     K4  nut traps      nut_trap(), axial, crush-ribbed, open at K1's top
-//                        face, 1.2 of floor over the tube, turned 90 deg so its
-//                        flats face the tip and the root
-//     K5  columns        T3 left solid Ø7.0 round each K3, so each bolt clamps
-//                        through plastic and not across the bore's void
+//                        its face FIT_SLIP under the tube's bottom (z -36.6165)
+//                        down to the hub's bottom face (z -38.0), which is
+//                        l3_clamp.scad's K2 thickness, asserted
+//     K3  bolt holes     at x 36.5 and 48.5 on y = 0, from K2's underside up
+//                        through the spigot to K4
 //
-// The walls are asserted. The tube's first hole stands 8.0 from its end, so
-// the carbon beyond it is 6.4, twice TUBE_DRILL, and the two are 12.0 apart.
 // The stage-2 belts leave C2 at |y| 11.70 and more (BELT_Y: the 40T's teeth,
 // strands parallel; they diverge toward the 80T), the upper belt over
 // z -12.65 .. -3.65 and the lower over z -29.07 .. -21.57 (BELT_Z), so above
@@ -181,6 +165,7 @@
 
 include <../joints.scad>
 include <../gt2_pulley.scad>
+include <../l3_clamp.scad>
 
 /* [Configuration] */
 // Parameter set: revised (the default) or previous (reference)
@@ -206,7 +191,7 @@ BLOCK_BACK = 13.500;                     // C3: the circle its rounds were made 
 CAP        = [45.000, 19.500];           // B1: Ø, flat x
 TUBE_REF   = [-25.000, 28.500, 22.000, -36.000, -14.000];
                                          // T1 as measured: axis z, counterbore floor x, width, bottom z, top z
-L3_DROP    = 0.4665;                     // revised: how far T1, T2, T3 and the clamp stand below the
+L3_DROP    = 0.4665;                     // revised: how far T1, T2 and the clamp stand below the
                                          //     reference, onto Diff Body A's spigot axis (THE L3 AXIS)
 TUBE       = config == "revised" ? TUBE_REF - [L3_DROP, 0, 0, L3_DROP, L3_DROP] : TUBE_REF;
 SPIGOT     = [26.500, 44.500, 20.000, 4.000];     // T2: start x (inside the hub, where the
@@ -216,19 +201,9 @@ SPIGOT_BORE = [12.700, 6.350, 1.302, 6.000, 3.000];
                                          // T3: slot width, slot's inner |z|, slot height,
                                          //     waist width, waist half-height
 ROD_FN     = 48;                         // H1's facets
-C505       = [20.070, 22.000];           // the tube's ID and OD
+C505       = L3C_TUBE;                   // the tube's ID and OD (../l3_clamp.scad)
 BEARING_OD = 23.000;                     // 6703
 LAP        = 0.005;                      // layers lap this far into each other
-CLAMP_X    = [36.500, 48.500];           // K3: the two bolts' axes along the tube, on y = 0
-CLAMP_SCREW = "M3";
-CLAMP_L    = 30;                         // the bolts' length (007.1 C-625)
-BRACKET    = [53.500, 1.200];            // K1, K2: tip x; K1's floor under K4
-K2_R       = 1.000;                      // K2's long and tip edges (k2_r()), inside its 1.38 (THE L3 AXIS)
-BRACKET_R  = [1.500, 1.500];             // K1, K2: the tip's corners in plan, and the long edges
-                                         //     of K1's top and K2's underside
-COLUMN_D   = 7.000;                      // K5
-SPIGOT_TIP = 54.500;                     // T2's tip, revised
-TUBE_DRILL = 3.200;                      // the drill the tube's holes are cut with, through K3
 BELT_Y     = [11.698, 13.114];           // the stage-2 belts' strands, |y|: their teeth on #421-001's
                                          //     and #421-002's 40T root radius, their backs
                                          //     GT2_BELT_BACK over its tip; the strands parallel to X
@@ -246,108 +221,53 @@ CORNER     = ["M3", 40];                 // J1, revised: the corner bolts (007.1
 
 FITS = fit_clearances(config);
 
-// The clamp's extents: K1's face and top, K2's underside and face, the nut's seat, the bolt's head
-// face (on its washer under K2) and tip, and its head's underside, the lowest point.
-function k1_z()         = [TUBE[4] + FIT_SLIP, TUBE[4] + FIT_SLIP + BRACKET[1] + nut_trap_depth(CLAMP_SCREW)];
-function k2_z()         = [Z[0], TUBE[3] - FIT_SLIP];
-function clamp_nut_z()  = k1_z()[0] + BRACKET[1];
-function bracket_hw()   = C505[1] / 2;   // both brackets are the tube's width
-function clamp_head_z() = Z[0] - fastener_washer_h(CLAMP_SCREW);
-function clamp_tip_z()  = clamp_head_z() + CLAMP_L;
-function spigot_tip()   = config == "revised" ? SPIGOT_TIP : SPIGOT[1];
+// THE CLAMP in the tube's frame (../l3_clamp.scad § FRAME): its end on the counterbore's floor, its
+// nut side up. The spigot's tip is the clamp's in revised.
+module in_tube() translate([TUBE[1], 0, TUBE[0]]) children();
+function spigot_tip() = config == "revised" ? TUBE[1] + L3C_SPIGOT_TIP : SPIGOT[1];
+function bracket_root() = OUTLINE[1] - LAP - TUBE[1];   // the brackets' root, in the tube's frame
+function k2_z()         = [for (z = l3c_k2_z()) TUBE[0] + z];   // K2's underside and face
 
-// K4 turned 90 deg, so its flats face the tip and the root: its mouth's reach along X and its corners'
-// along Y. The radii the walls leave: K1's tip edge, its wall past K4's mouth at JOINT_MIN_WALL; K1's
-// root fillet, its foot at K4's mouth; K2's tip edge, its foot at the washer's rim.
-function k4_reach()  = [nut_trap_af(CLAMP_SCREW) / 2 + JOINT_LEAD_IN, joint_hex_r(nut_trap_af(CLAMP_SCREW) + 2 * JOINT_LEAD_IN)];
-function k1_tip_r()  = BRACKET[0] - CLAMP_X[1] - k4_reach()[0] - JOINT_MIN_WALL;
-function k1_root_r() = CLAMP_X[0] - k4_reach()[0] - OUTLINE[1];
-function k2_tip_r()  = BRACKET[0] - CLAMP_X[1] - fastener_washer_od(CLAMP_SCREW) / 2;
-// K2's long and tip edges, under 1.38 of bracket (THE L3 AXIS): K2_R, or less if the washer's rim needs it.
-function k2_r()      = min(K2_R, k2_tip_r());
+// K1's root fillet, concave along the front face over K1's top, its foot at K4's mouth.
+function k1_root_r() = TUBE[1] + L3C_X[0] - l3c_k4_reach()[0] - OUTLINE[1];
 
-module clamp_walls() let(cd = fastener_clear_d(CLAMP_SCREW), w = fastener_washer_od(CLAMP_SCREW) / 2, r = BRACKET_R) {
-    assert(BRACKET[1] >= JOINT_MIN_WALL, "K1's floor under the nut is under 1");
-    assert(bracket_hw() - r[1] - k4_reach()[1] >= JOINT_MIN_WALL, "K1's wall beside K4's corners, under its long edges' rounds, is under 1");
-    assert(k1_tip_r() > 0 && BRACKET[0] - k1_tip_r() - CLAMP_X[1] - k4_reach()[0] >= JOINT_MIN_WALL - 1e-9,
-           "K1's wall past K4's mouth, under its tip edge's round, is under 1");
-    assert(k1_root_r() > 0 && OUTLINE[1] + k1_root_r() <= CLAMP_X[0] - k4_reach()[0] + 1e-9, "K1's root fillet reaches K4's mouth");
-    assert(k2_r() > 0 && r[0] <= bracket_hw() && r[1] < k1_z()[1] - k1_z()[0] && k2_r() < k2_z()[1] - k2_z()[0],
-           "a bracket's round is larger than the bracket");
-    assert(k2_z()[1] - k2_z()[0] >= JOINT_MIN_WALL, "K2 is under 1 thick");
-    assert((COLUMN_D - cd) / 2 >= JOINT_MIN_WALL, "K5's wall round K3 is under 1");
-    assert(CLAMP_X[0] - COLUMN_D / 2 > TUBE[1] && CLAMP_X[1] + COLUMN_D / 2 + JOINT_MIN_WALL <= spigot_tip(),
-           "K5 does not stand inside the spigot");
-    assert(BRACKET[0] < spigot_tip(), "the brackets reach the spigot's tip, so the tube meets them first");
-    assert(CLAMP_X[0] - w >= OUTLINE[1] && CLAMP_X[1] + w <= BRACKET[0] - k2_r() + 1e-9 && w <= bracket_hw() - k2_r(),
-           "K2's flat does not seat the washers");
-    assert(CLAMP_X[0] - TUBE[1] - TUBE_DRILL / 2 >= 2 * TUBE_DRILL - 1e-9, "the tube's first hole is under 2 diameters from its end");
-    assert(CLAMP_X[1] - CLAMP_X[0] - TUBE_DRILL >= 2 * TUBE_DRILL, "the tube's holes are under 2 diameters apart");
-    assert(clamp_tip_z() >= clamp_nut_z() + fastener_nut_h(CLAMP_SCREW) + fastener_pitch(CLAMP_SCREW) - 1e-9,
-           str("an ", CLAMP_SCREW, " x ", CLAMP_L, " does not reach a thread through its nut"));
-    assert(bracket_hw() + FIT_RUN <= BELT_Y[0], "K1 does not clear the stage-2 belts' teeth by the running gap");
+// The hub's own walls round the clamp: K1's root fillet; K2's underside on the hub's bottom face, which
+// the Cap's band and K2 share; K1's sides beside the stage-2 belts.
+module clamp_walls() {
+    in_tube() l3c_walls(bracket_root());
+    assert(k1_root_r() > 0, "K1's root fillet reaches K4's mouth");
+    assert(abs(k2_z()[0] - Z[0]) < 1e-9, "K2's underside is not the hub's bottom face");
+    assert(l3c_hw() + FIT_RUN <= BELT_Y[0], "K1 does not clear the stage-2 belts' teeth by the running gap");
 }
 
-// A bracket's section across a, over z, its rounded face's (top's, or the underside's) corner at a[1]
-// rounded r, and at a[0] too if both.
-module bracket_edge_2d(a, z, r, top, both) let(zc = top ? z[1] - r : z[0] + r) hull() {
-    translate([a[0], top ? z[0] : zc]) square([a[1] - a[0], top ? zc - z[0] : z[1] - zc]);
-    translate([a[1] - r, zc]) circle(r = r);
-    if (both) translate([a[0] + r, zc]) circle(r = r);
-    else translate([a[0], top ? zc : z[0]]) square([a[1] - a[0] - r, r]);
-}
-
-// K1 (top) or K2, from the front face out along +X to the tip: the plan's tip corners, the rounded
-// face's long edges (edge_r) and its tip edge (tip_r); the root's edges stay square.
-module bracket(z, top, tip_r, edge_r = BRACKET_R[1]) let(x = [OUTLINE[1] - LAP, BRACKET[0]], w = bracket_hw(), r = BRACKET_R) intersection() {
-    translate([0, 0, z[0]]) linear_extrude(z[1] - z[0]) hull() {
-        translate([x[0], -w]) square([x[1] - r[0] - x[0], 2 * w]);
-        for (s = [-1, 1]) translate([x[1] - r[0], s * (w - r[0])]) circle(r = r[0]);
-    }
-    along_x(x[0], x[1]) bracket_edge_2d([-w, w], z, edge_r, top, true);
-    rotate([90, 0, 0]) linear_extrude(2 * w + 2, center = true) bracket_edge_2d(x, z, tip_r, top, false);
-}
-
-// K1's root fillet: concave, along the front face over K1's top, its foot short of K4's mouth.
-module k1_root_fillet() let(r = k1_root_r(), z = k1_z()[1], w = bracket_hw() - BRACKET_R[1])
+module k1_root_fillet() let(r = k1_root_r(), z = TUBE[0] + l3c_k1_z()[1], w = l3c_hw() - L3C_R[1])
     rotate([90, 0, 0]) linear_extrude(2 * w, center = true) difference() {
         translate([OUTLINE[1] - LAP, z - LAP]) square([r + LAP, r + LAP]);
         translate([OUTLINE[1] + r, z + r]) circle(r = r);
     }
 
-// K1 and its fillet; K2 is the Cap's (THE CAP'S BAND, below).
+// K1 and its fillet; K2 is the Cap's (THE CAP'S BAND, below). K3 and K4.
 module brackets() {
-    bracket(k1_z(), true, k1_tip_r());
+    in_tube() l3c_k1(bracket_root());
     k1_root_fillet();
 }
-module k2() bracket(k2_z(), false, k2_r(), k2_r());
-
-// K3 from the nut's seat down out of K2's underside, and K4 down from K1's top face.
-module clamp_cut() for (x = CLAMP_X) translate([x, 0, 0]) {
-    translate([0, 0, clamp_nut_z()]) bolt_hole(CLAMP_SCREW, clamp_nut_z() - Z[0] + 1, head = "none");
-    translate([0, 0, k1_z()[1]]) rotate(90) nut_trap(CLAMP_SCREW, k1_z()[1] - clamp_nut_z());
-}
-
-// K5: the columns T3 is not cut through.
-module columns() for (x = CLAMP_X) translate([x, 0, TUBE[0]])
-    cylinder(d = COLUMN_D, h = 2 * (SPIGOT_BORE[1] + SPIGOT_BORE[2] + 1), center = true);
+module k2() in_tube() l3c_k2(bracket_root());
+module clamp_cut() in_tube() l3c_cut();
 
 // For the assemblies: whether the hub has the clamp, the bolts' x, the tube's drilled holes as a
 // cutter, the bolts, washers and nuts as K2 and K4 seat them, and the lowest point they reach.
 function l3_clamp_drawn() = config == "revised";
-function l3_clamp_x()     = CLAMP_X;
-function l3_clamp_low_z() = clamp_head_z() - fastener_head_h(CLAMP_SCREW);
-function l3_bracket_half_w() = bracket_hw();   // both brackets', K2's in the hub's bottom plate's band
+function l3_clamp_x()     = [for (x = L3C_X) TUBE[1] + x];
+function l3_clamp_low_z() = TUBE[0] + l3c_low_z();
+function l3_bracket_half_w() = l3c_hw();   // both brackets', K2's in the hub's bottom plate's band
 function l3_belt_lanes()  = [BELT_Y, BELT_Z];
 function l3_axis_z()      = TUBE[0];   // the L3 tube's axis (THE L3 AXIS)
 // Diff Body A's spigot axis, in either config: the revised T1 is on it, the reference's L3_DROP above it.
 function l3_body_a_axis_z() = TUBE_REF[0] - L3_DROP;
 function l3_spigot_lap()  = spigot_tip() - TUBE[1];
-module l3_tube_holes() for (x = CLAMP_X) translate([x, 0, TUBE[0]]) cylinder(d = TUBE_DRILL, h = TUBE[2] + 2, center = true);
-module l3_clamp_hardware() for (x = CLAMP_X) translate([x, 0, 0]) {
-    translate([0, 0, clamp_head_z()]) { washer(CLAMP_SCREW); mirror([0, 0, 1]) screw(CLAMP_SCREW, CLAMP_L); }
-    translate([0, 0, clamp_nut_z()]) rotate(90) nut(CLAMP_SCREW, ribbed = true);
-}
+module l3_tube_holes() in_tube() l3c_tube_holes();
+module l3_clamp_hardware() in_tube() l3c_hardware();
+module l3_clamp_keys() in_tube() l3c_keys();
 // The front face, for SpanGauge_L3: its x and half-width, and the bottom face's band below the cavity (in
 // revised, the Cap's).
 function hub_front_face() = [OUTLINE[1], OUTLINE[2]];
@@ -595,10 +515,8 @@ module end_arm_hub() {
             }
             along_x(SPIGOT[0], spigot_tip()) translate([0, TUBE[0]]) spigot_2d();
         }
-        difference() {
-            along_x(TUBE[1], spigot_tip() + 1) translate([0, TUBE[0]]) spigot_bore_2d();
-            if (config == "revised") columns();
-        }
+        // T3, previous only: revised, the spigot is solid (CLAMP).
+        if (config != "revised") along_x(TUBE[1], spigot_tip() + 1) translate([0, TUBE[0]]) spigot_bore_2d();
         if (config == "revised") { clamp_walls(); channel_walls(); rod_walls(); corner_walls(); clamp_cut(); corner_cuts(); }
     }
 }
@@ -606,5 +524,5 @@ module end_arm_hub() {
 if (layer == "top") top_2d(true);
 else if (layer == "wall") wall_2d();
 else if (layer == "bottom") bottom_2d();
-else if (layer == "spigot") translate([0, TUBE[0]]) difference() { spigot_2d(); spigot_bore_2d(); }
+else if (layer == "spigot") translate([0, TUBE[0]]) difference() { spigot_2d(); if (config != "revised") spigot_bore_2d(); }
 else end_arm_hub();

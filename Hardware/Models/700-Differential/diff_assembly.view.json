@@ -5,10 +5,10 @@
   "groups": [
     {"name": "Body", "role": "Body A static, the wrist frame; Body B the carrier, turns on J4", "parts": [
       {"id": "730-001", "name": "Diff Body A", "pn": "#730-001", "color": "#9aa3ad"},
-      {"id": "l3_bolts", "name": "L3 tube bolts, 2 × M2 × 25 through the spigot, washers and nuts", "color": "#6f7782"},
+      {"id": "l3_clamp_fasteners", "name": "L3 clamp bolts, 2 × M3 × 30 in line through K2, the tube, the spigot and K1, washers and nuts", "color": "#6f7782"},
       {"id": "824", "name": "Photointerrupter Shroud (Angle), J4's reader on Body A", "pn": "#824", "color": "#4d525c"},
-      {"id": "angle_shroud_screws", "name": "Shroud hold-down screws, 2 × M2 × 10 with nuts", "color": "#6f7782"},
-      {"id": "l3_tube_end", "name": "L3 tube, its end, bolted on the spigot", "pn": "#420-003", "color": "#202020"},
+      {"id": "angle_shroud_screws", "name": "Shroud hold-down and tie screws, 2 × M2 × 30 with nuts in K1's pad", "color": "#6f7782"},
+      {"id": "l3_tube_end", "name": "L3 tube, its end, clamped between K1 and K2 on the spigot", "pn": "#420-003", "color": "#202020"},
       {"id": "730-002", "name": "Diff Body B", "pn": "#730-002", "color": "#b8bdc7"},
       {"id": "730-004-A", "name": "Diff Cover, half A", "pn": "#730-004", "color": "#c9ced8"},
       {"id": "730-004-B", "name": "Diff Cover, half B (J5 reader, wire channels)", "pn": "#730-004", "color": "#c9ced8"},
