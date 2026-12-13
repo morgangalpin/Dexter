@@ -29,14 +29,16 @@
 include <../print_fit.scad>
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 
 /* [Hidden] */
 $fn = 96;
 OUTER_D = 7.000;   // S1
 BORE_D  = 3.500;   // B1
 HEIGHT  = 8.200;
+
+function pcb_spacer_h() = HEIGHT;   // the boards' gap, for harness_assembly.scad
 
 module pcb_spacer() difference() {
     cylinder(d = OUTER_D, h = HEIGHT);

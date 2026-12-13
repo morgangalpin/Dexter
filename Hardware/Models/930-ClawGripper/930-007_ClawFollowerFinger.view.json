@@ -7,6 +7,7 @@
       {"id": "revised", "name": "config=\"revised\"", "color": "#3a6b8f", "stl": "out/revised/930-007.stl"}]}
   ],
   "labels": [
+    {"at": [6.149, 0, 72.76], "text": "Q1 grip grooves ×2, 0.5 deep, 2 wide, under the silicone grip tube: this one on the arc, the other on the shank"},
     {"at": [9.95, 0, 0.98], "text": "G1 hub teeth: the drive finger's mirrored and moved half a pitch, so that the two mesh"},
     {"at": [3.5, 0, 6.06], "text": "M1 set-screw hole along 60°, blind under the blade: the drive's mirrored"},
     {"at": [-4.5, 0, -7.79], "text": "M1's one mouth, on the hub's far side at 240°: the screw goes in and comes out here, on the bench"},

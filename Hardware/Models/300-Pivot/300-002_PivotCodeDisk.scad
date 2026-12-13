@@ -1,12 +1,15 @@
 // #300-002 Pivot Code Disk — parametric source.
 // J2's encoder wheel. It slides onto the Main Pivot's J2 drum, flat side away
 // from the body (008.4 step 5), and the J2 photointerrupter reads its slits.
-// Six windows lighten it; two pegs stand on its hub side.
+// Six windows lighten it; pegs stand on its hub side, two in the reference.
 //
 //   config = "previous" — a faithful recreation of the reference mesh
 //                         (../Reference/meshes/300-Pivot/), in that mesh's
 //                         frame.
-//   config = "revised"  — the same part with its print fit on the bore.
+//   config = "revised"  — the same part with its print fit on the bore, four
+//                         pegs in place of the two, taking the screws that
+//                         fasten it (FASTENING), and its hub lengthened to lift
+//                         the disc into J2's reader (LIFT).
 //
 // FRAME. The axis is on +Z through the origin, the flat face at z = 0 and the
 // hub rising from the other face. The first code slit and the first window
@@ -47,15 +50,47 @@
 // FITS (../print_fit.scad), revised only:
 //
 //     B1, on the Main Pivot's Ø53 J2 drum     slip
+//     P2, on the M2 screw                      slip: fastener_clear_d()
+//     P2's countersink, on its head            slip: csk_seat()
 //
 // The reference's own bore stands 0.1 off the drum per side.
+//
+// FASTENING (../joints.scad), revised only. Four pegs, PEG_ANGLES_REVISED, stand
+// on the spokes on PEG_REVISED's radius, merged with the hub, in two pairs 60
+// deg apart, one pair either side of J2. Each takes an M2 × 25 countersunk
+// screw (90 deg head) from the flat face, its head sunk flush in a
+// countersink, into an M2 nut trapped in the Main Pivot's +X face (#300-001
+// T3). The countersink is widest at the flat face, so the pegs stand as far
+// out as it needs to leave a wall to the bore there. The Main Pivot's face
+// has room for four screws on that circle only in those two pairs, and on the
+// spokes the countersinks keep their walls to the windows, which keep the
+// reference's size. The pegs are Ø4.6, not the reference's Ø6.
+// The hub's top seats on the face round the drum, so the disk cannot rock,
+// and the four screws hold it down on both sides of J2. The reference's pegs,
+// at r 35.822, cannot both land on the face at any turn. The pegs set the
+// disk's turn about J2: pivot_hardware.scad's PH_DISK, which keeps the screws
+// clear of the face's edges and of the pivot's top holes (H8). The 180 slits
+// are evenly spaced and the disk carries no index mark, so that turn moves no
+// slit off the track's pattern. disk_fastening_walls() asserts the walls each
+// hole leaves.
+//
+// LIFT, revised only. The hub, and the pegs with it, stand HUB_TOP_REVISED
+// tall, not 6.2, so that the disc runs centred in the slot of J2's reader,
+// between the Arm Body's flap and #822 B: its flat face the standard reader's
+// gap off the flap, 19.5 from the Main Pivot's +X face less READER_GAP
+// (../800-Harness/photo_reader.scad, ../800-Harness/822_PhotointerrupterShroudPivot_B.scad). The flat
+// face runs as near the lower 6810's outer race, which turns over it, as it
+// does the flap, so the screws' heads are sunk flush in it (FASTENING). Their
+// tails run on past T3's nuts into the solid behind them, where #300-001
+// drills for them.
 
 include <BOSL2/std.scad>
-include <../print_fit.scad>
+include <../joints.scad>
+include <../encoder_tracks.scad>
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 // What to draw: the part, or one layer's 2D profile
 layer = "part"; // [part, lower, upper]
 
@@ -63,23 +98,29 @@ layer = "part"; // [part, lower, upper]
 $fn = 180;
 epsilon = 0.01;
 
-DISC_D    = 95.000;                    // D1
-HEIGHT    = 1.600;                     // F1
+// The code track (D1, F1, C1's count, centre radius and length, and G1, which is the band the slits
+// open through) is ../encoder_tracks.scad's, which J2's reader shares.
+DISC_D    = 2 * track_rim_r("J2");     // D1
+HEIGHT    = track_t("J2");             // F1
 LOWER_H   = 0.200;                     // the lower layer's top
 BORE_D    = 53.200;                    // B1; the drum it slides on is JOURNAL_D
 JOURNAL_D = 53.000;
 WINDOW    = [31.500, 41.500, 4.000];   // W1: inner radius, outer radius, corner radius
 SPOKE_W   = 6.000;                     // between the windows, on 30 deg + 60 deg k
-SLIT      = [45.000, 3.800, 0.800];    // C1: centre radius, radial length, width
-GROOVE_D  = [87.000, 93.000];          // G1: inner and outer diameter
+SLIT      = concat(track_slit("J2"), 0.800);   // C1: centre radius, radial length, width
+GROOVE_D  = 2 * track_band("J2");      // G1: inner and outer diameter
 HUB       = [29.500, 6.200, 3.600];    // H1: outer radius, top z, z of the cone's start
 HUB_FOOT  = 31.500;                    // the cone's radius at the top face
 PEG       = [35.822, 3.000, 6.200, 1.000, 1.000];   // P1: centre radius, radius, top z, flare, hole Ø
 
 // [count, angle of the first] for each repeated feature.
 WINDOWS = [6, 0];
-SLITS   = [180, 0];
+SLITS   = [track_slits("J2"), 0];
 PEGS    = [2, 30, 60];                 // count, angle of the first, pitch
+PEG_ANGLES_REVISED = [30, 90, 210, 270];   // P1 revised: on spokes, two pairs either side of J2 (FASTENING)
+PEG_REVISED  = [29.750, 2.300];        // P1 revised: centre radius, radius; inside W1, clear of the bore
+HUB_TOP_REVISED = 19.000;              // H1 and P1 revised: their top z (LIFT)
+
 
 SLIP = fit_clearances(config)[0];
 
@@ -115,11 +156,35 @@ module groove_2d() {
 // The bore's radius in this configuration: the reference's, or the drum's plus the slip fit.
 function bore_r() = fit_bore(config == "previous" ? BORE_D : JOURNAL_D, SLIP) / 2;
 
+// P1's pattern, centre radius and radius, and P2's Ø, in this configuration: the reference's, or the
+// four inside the windows (FASTENING), their holes opened to the M2 screw's slip fit. H1's top, which
+// the pegs share: the reference's, or LIFT's.
+function hub_top() = config == "previous" ? HUB[1] : HUB_TOP_REVISED;
+
+function peg_r() = config == "previous" ? PEG[0] : PEG_REVISED[0];
+function peg_radius() = config == "previous" ? PEG[1] : PEG_REVISED[1];
+function peg_hole_d() = config == "previous" ? PEG[4] : fastener_clear_d("M2");
+function pattern_angles(p) = [for (k = [0 : p[0] - 1]) p[1] + p[2] * k];
+function peg_angles() = config == "previous" ? pattern_angles(PEGS) : PEG_ANGLES_REVISED;
+
 module peg_places() {
-    for (k = [0 : PEGS[0] - 1]) rotate(PEGS[1] + PEGS[2] * k) right(PEG[0]) children();
+    for (a = peg_angles()) rotate(a) right(peg_r()) children();
 }
 
-module peg_holes_2d() peg_places() circle(d = PEG[4], $fn = 48);
+// The walls the revised pegs' holes leave, each to be at least JOINT_MIN_WALL: from the hole to the
+// bore, round the hole in its peg, and from the countersink, at the flat face where it is widest, to
+// the bore and to the windows' nearest corners, either side of the spoke. And the margin, to be at
+// least 0: the peg clear of those corners, so it does not overhang a window. A spoke's window corner
+// stands WINDOW[2] in from the window's inner radius and the spoke's edge.
+function revised_bore_r() = fit_bore(JOURNAL_D, fit_clearances("revised")[0]) / 2;
+function corner_gap(r) = let (k = SPOKE_W / 2 + WINDOW[2])
+    norm([sqrt((WINDOW[0] + WINDOW[2]) ^ 2 - k * k) - r, k]) - WINDOW[2];
+function disk_fastening_walls() = let (r = PEG_REVISED[0], h = fastener_clear_d("M2") / 2, c = csk_seat_r("M2"))
+    [["hole to the bore", r - h - revised_bore_r()], ["peg round its hole", PEG_REVISED[1] - h],
+     ["countersink to the bore", r - c - revised_bore_r()], ["countersink to the windows", corner_gap(r) - c]];
+function disk_peg_margins() = [corner_gap(PEG_REVISED[0]) - PEG_REVISED[1]];
+
+module peg_holes_2d() peg_places() circle(d = peg_hole_d(), $fn = 48);
 
 module lower_2d() {
     difference() {
@@ -142,30 +207,42 @@ module upper_2d() {
 }
 
 module hub() {
-    rotate_extrude() polygon([[bore_r(), HEIGHT - epsilon], [bore_r(), HUB[1]], [HUB[0], HUB[1]],
+    rotate_extrude() polygon([[bore_r(), HEIGHT - epsilon], [bore_r(), hub_top()], [HUB[0], hub_top()],
                               [HUB[0], HUB[2]], [HUB_FOOT, HEIGHT], [HUB_FOOT, HEIGHT - epsilon]]);
 }
 
 // A peg's cylinder.
-module peg() cylinder(r = PEG[1], h = PEG[2] - HEIGHT + epsilon, $fn = 90);
+module peg() cylinder(r = peg_radius(), h = hub_top() - HEIGHT + epsilon, $fn = 90);
 
 // A peg's flare: a 45 deg cone from the top face out to PEG[3] past the
-// cylinder, which the spoke clips to its own width.
-module peg_flare() {
-    rotate_extrude() polygon([[0, HEIGHT - epsilon], [PEG[1] + PEG[3], HEIGHT - epsilon],
-                              [PEG[1] + PEG[3], HEIGHT], [PEG[1], HEIGHT + PEG[3]], [0, HEIGHT + PEG[3]]]);
+// cylinder, which the spoke, or the windows' inner edge, clips to the disc.
+module peg_flare() let (r = peg_radius()) {
+    rotate_extrude() polygon([[0, HEIGHT - epsilon], [r + PEG[3], HEIGHT - epsilon],
+                              [r + PEG[3], HEIGHT], [r, HEIGHT + PEG[3]], [0, HEIGHT + PEG[3]]]);
 }
 
-// The pegs, and their flares kept to the material of the top face.
+// The pegs, and their flares kept to the material of the top face: the revised pegs' run in toward the
+// bore.
 module pegs() {
     up(HEIGHT - epsilon) peg_places() peg();
     intersection() {
         peg_places() peg_flare();
-        translate([0, 0, HEIGHT - 1]) linear_extrude(3) difference() { circle(d = DISC_D); windows_2d(); }
+        translate([0, 0, HEIGHT - 1]) linear_extrude(3) difference() { circle(d = DISC_D); circle(r = bore_r()); windows_2d(); }
     }
 }
 
+// What the Main Pivot's T3 traps (#300-001) are placed from: the revised pegs' radius, their angles in
+// this frame, and the hub's height, which the pegs' tops share.
+function code_disk_peg_r() = PEG_REVISED[0];
+function code_disk_peg_angles() = PEG_ANGLES_REVISED;
+function code_disk_hub_h() = HUB_TOP_REVISED;
+
 module pivot_code_disk() {
+    if (config == "revised") {
+        for (w = disk_fastening_walls()) assert(w[1] >= JOINT_MIN_WALL, str("the code disk's ", w[0], " wall is ", w[1]));
+        for (m = disk_peg_margins()) assert(m >= 0, str("a peg stands ", -m, " over the windows"));
+        for (a = PEG_ANGLES_REVISED) assert((a - 30) % 60 == 0, str("the peg at ", a, " deg is off its spoke"));
+    }
     difference() {
         union() {
             linear_extrude(LOWER_H) lower_2d();
@@ -173,7 +250,8 @@ module pivot_code_disk() {
             hub();
             pegs();
         }
-        peg_places() down(1) cylinder(d = PEG[4], h = PEG[2] + 2, $fn = 48);
+        peg_places() down(1) cylinder(d = peg_hole_d(), h = hub_top() + 2, $fn = 48);
+        if (config == "revised") peg_places() mirror([0, 0, 1]) csk_seat("M2", $fn = 48);
     }
 }
 

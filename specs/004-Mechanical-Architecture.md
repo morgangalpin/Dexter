@@ -9,9 +9,9 @@ chain, and the joint-by-joint drivetrain and structure. It implements the struct
 
 ## Structural philosophy
 
-Dexter is built as a **3D-printed body stiffened by bonded pultruded carbon fiber**. Printed parts form the
+Dexter is built as a **3D-printed body stiffened by pultruded carbon fiber**. Printed parts form the
 complex joint housings, motor mounts, and pulleys; straight structural spans are carbon-fiber square tubes
-and flat "strakes" epoxy-bonded into printed sockets. This yields a light, stiff arm at low cost and with
+and flat "strakes" clamped, pinched or trapped in printed sockets ([004.1](004.1-Joints.md)). This yields a light, stiff arm at low cost and with
 desktop fabrication. The materials themselves are specified in the table below.
 
 The design deliberately **tolerates drivetrain compliance**: because the position loop closes on the
@@ -43,16 +43,15 @@ wrist; a two-axis tool interface acts at the end. Structural link spans L1–L5 
 | Element | Design |
 |---|---|
 | Printed body | **Onyx / carbon-fiber-reinforced nylon**, printed on a desktop CF-capable printer; CF reinforcement ("CF" parts) on the highest-load housings |
-| Structural spans | **Pultruded carbon fiber** — square tubes (1", 0.75") and flat strakes, epoxy-bonded into printed sockets |
-| Load-bearing metal | The [base mounting plate](#base-mounting-plate) only — the one part of the robot not printed or bonded |
+| Structural spans | **Pultruded carbon fiber** — square tubes (1", 0.75") and flat strakes, held in printed sockets |
+| Load-bearing metal | The [base mounting plate](#base-mounting-plate) only — the one structural part of the robot that is neither printed nor carbon fiber |
 | Reductions J1–J3 | 52:1 strain-wave (harmonic) drives |
-| Reduction J4–J5 | GT2 timing belts + printed/bonded pulleys driving a differential |
+| Reduction J4–J5 | GT2 timing belts + printed pulleys driving a differential |
 | Bearings | Standard metric ball bearings (trade sizes 68xx, 67xx, MRxxx) at every rotating interface |
 | Fastening | M2/M3 hardware; threadlocker on structural threads; cross-pattern tightening on all multi-bolt joints |
-| Bonding | Two-part epoxy (CF-to-printed structure), cyanoacrylate and hot glue (light captures) |
+| Joints | Every joint fastened and serviceable, with no adhesive: the policy and the connection register are [004.1](004.1-Joints.md); what remains open on them is [DC-22](009-Design-Completion.md#fastened-joints)'s |
 
-**Construction conventions** (apply throughout [008](008-Assembly.md)): bond CF spans with epoxy on both
-mating surfaces; never tighten a multi-bolt interface sequentially — always cross/star pattern to seat parts
+**Construction conventions** (apply throughout [008](008-Assembly.md)): never tighten a multi-bolt interface sequentially — always cross/star pattern to seat parts
 evenly; printed threads and aluminum motor bodies strip easily, so torque is limited and set screws are
 brought up incrementally around the circle.
 
@@ -172,14 +171,17 @@ drawing (`Hardware/Reference/XB1-AS-C-32.pdf`).*
 ### Main Pivot (J2) and Arm Body (J3 support / L2)
 
 The **Main Pivot** is the printed shoulder housing carrying the J2 encoder disk and the J2 pivot motor; its
-short/long ends are stiffened with bonded CF strakes and it mounts onto the base via a pressed bearing and
-all-thread tie rods. The **Arm Body** forms the L2 span (J2→J3) as a 1" CF square tube bonded into
-a printed body, and additionally carries the **belt directors** — printed, bearing-guided pulleys that route
+short/long ends are stiffened with CF strakes and it mounts onto the base via a pressed bearing and
+all-thread tie rods. The **Arm Body** forms the L2 span (J2→J3) as a 1" CF square tube held in a socket
+of a printed body ([004.1](004.1-Joints.md#links-l2-and-l3)), and additionally carries the
+**belt directors** — printed, bearing-guided pulleys that route
 the J4/J5 drive belts along the arm to the differential. The L2 link length is specified in
 [003](003-Kinematics.md#link-lengths); the tube cut length that realizes it is specified in
 [C-504](007.1-Parts-Catalog.md#c-504--braided-carbon-fibre-square-tube-1) and listed in
-[007.5](007-Bill-of-Materials.md#0075-arm-body). The socket carries a concentric 25.5 × 25.5 mm chamfered
-mandrel inside its 29 mm pocket, so the tube is lapped on both faces of its wall rather than one.
+[007.5](007-Bill-of-Materials.md#0075-arm-body). The tube bottoms on its socket's floor and is clamped by a
+collar on the box's face, as [004.1](004.1-Joints.md#links-l2-and-l3) states. **The reading that the socket
+carries a concentric 25.5 × 25.5 mm mandrel inside its 29 mm pocket is withdrawn**: the Arm Body has no
+mandrel, and the socket is an open square pocket.
 
 ## Wrist and differential (J4–J5)
 
@@ -237,7 +239,7 @@ end-effector wiring bundle passes through the differential's hollow bore.
   options, not to build to. The adopted width is the rendered `config="revised"` part. **108 / 80 is adopted** because it leaves margin on both risks rather than spending all of it
   on either. 90/96 preserves every load path at today's values but drives Body A past the
   78 × 73.5 × 50.5 mm cover envelope that the [interface below](#differential-interface) fixes; 120/72
-  keeps that envelope untouched but puts 33 % more torque through a printed tube bonded to three CF
+  keeps that envelope untouched but puts 33 % more torque through a printed tube keyed by three CF
   strakes, which nothing characterizes. The adopted split widens Body A from 60.0 to 63.0 mm inside a
   cover with 13.5 mm of headroom and raises the elbow torque 20 %; its stage 2 is exactly 2:1.
 
@@ -249,9 +251,9 @@ end-effector wiring bundle passes through the differential's hollow bore.
   `.scad` per part beside its mesh, shared dimensions in `diff_params.scad`, placements in
   `diff_assembly.scad`, and a `render.json` that `render.rs` uses to render and verify every part. Two
   parameter sets are selectable: `config="revised"` meets the [interface below](#differential-interface)
-  and is the default, the configuration the model set is worked on and printed from;
-  `config="previous"` reproduces the previous version's built differential, is selected with `-D`, and
-  is what the reference gates measure. Physical build validation
+  and is the configuration the model set is worked on and printed from, every part file's
+  [default](007.2-Printed-Parts.md#printed-parts); `config="previous"` reproduces the previous version's
+  built differential and is what the reference gates measure. Physical build validation
   (binding, wiring survival, code-disk reads) remains in
   [DC-9](009-Design-Completion.md#performance-characterization).
 
@@ -307,7 +309,7 @@ world units are millimetres.
 | Travel | Full J4 and J5 travel without binding; **J5's is the demanding one** for a mechanism routing wiring through its bore | [003 § Joint travel limits](003-Kinematics.md#joint-travel-limits) |
 | Bevel ratio | **1:1** — the differential neither multiplies nor divides; the net 13.5:1 is realized entirely in the two belt stages | Three identical 20T crowns (above) |
 | Input pulleys | **80T GT2**, tip Ø 50.422 mm, one per channel on the J4 axis. The pulley chamber in Diff Body A clears them | Stage 2 above; `#720-003`, `#720-004` ([DC-12](009-Design-Completion.md#wrist-pulley-rework)) |
-| Encoders | Output-side optical code disks, **J4 = 115 slots, J5 = 100 slots**, read through the Angle and Rotate photointerrupter shrouds (`#824`, `#825`). J5's disk is `#710-004` (100 slots, counted on the model); **J4 has no disk — its 115 slots are cut into `#730-002` Diff Body B's mating rim** and read across the pivot from Diff Body A ([DC-11(e)](009-Design-Completion.md#the-j4-code-disk-is-missing)) | [003 § Joint definitions](003-Kinematics.md#joint-definitions), [005 § Sensing](005-Electronics-and-Control.md#sensing) |
+| Encoders | Output-side optical code disks, **J4 = 115 slots, J5 = 100 slots**, read through the Angle photointerrupter shroud (`#824`) and the Diff Cover's J5 reader (`#730-004`, which replaces the Rotate shroud `#825`). J5's disk is `#710-004` (100 slots, counted on the model); **J4 has no disk — its 115 slots are cut into `#730-002` Diff Body B's mating rim** and read across the pivot from Diff Body A ([DC-11(e)](009-Design-Completion.md#the-j4-code-disk-is-missing)) | [003 § Joint definitions](003-Kinematics.md#joint-definitions), [005 § Sensing](005-Electronics-and-Control.md#sensing) |
 | Through-bore | **6 conductors** pass the hollow centre and must survive J5's full travel | REQ-IF-4, [005 § Tool interface wiring](005-Electronics-and-Control.md#tool-interface-wiring) |
 
 **The frame separation is L4.** The 39.50 mm above is the along-arm separation of the J4 and J5 stations,
@@ -316,13 +318,14 @@ convention for. The 20.00 mm across-arm offset between the same two frames is re
 five-length kinematic model does not carry. Both are offsets between chain frames, not distances between
 axes; which frame the wrist's one axis crossing is at is stated below.
 
-**Body A's 81 mm axis lies along world y, down the forearm**, its −x end being the L3 spigot below. That
+**Body A's axis lies along world y, down the forearm**, its −x end being the L3 spigot below. That
 spigot is what orients the differential in the arm; the transform and everything it then measures are in
 `Hardware/Models/robot_assembly.scad`, which owns the arm composition and the cover extents.
 
 **Body A is inside the forearm skin, inside no wrist cover body, and a mating feature outranks a cover
-extent.** The skin holds it with 6.5335 mm to spare on its tightest face. The three wrist boxes all end at
-or below z = 18.000 while this axis runs at z = 36.000, and the skin begins on that same plane, so over the
+extent.** The skin holds it, and the heads and tips of the L3 clamp's bolts at its end of the tube;
+`robot_assembly.scad` asserts both and echoes the margins. The three wrist boxes all end at
+or below z = 18.000 while this axis runs at z = 35.5335, and the skin begins on that same plane, so over the
 wrist the two read as the halves of one shell split there. The spigot places the part, and what the wrist
 boxes measure on their own is either a revision the printed differential does not match — as the Main
 Pivot's and the Arm Body's already are — or a cover the measured set is missing.
@@ -333,7 +336,8 @@ tool; it reproduces no plate of Body A's, and taking it for one placed the diffe
 the spigot. An earlier revision compared Body A's 80.98 mm against `HDI-940-001`'s 78.0 mm and called that
 an envelope violation; the two parts do not overlap — `HDI-940` spans z −32.5 to 18.0. The
 `config="revised"` trim to 77.8 mm that violation produced was reverted on 2026-09-06 under
-[CR-3A7](../CHANGES.md); `BODY_A_LEN` is 81.0 mm in both configurations.
+[CR-3A7](../CHANGES.md); `BODY_A_LEN` is 81.0 mm. `revised` runs the spigot on to the L3 clamp's
+spigot tip, which lengthens the part to 93.0 mm (`730-001_DiffBodyA.scad` § L3 CLAMP).
 
 **The wrist has no axis-to-axis distance.** The J4 and J5 axes **intersect**, at the differential centre —
 inherent to a bevel differential, and the reason the measured DH set carries `a ≈ 0` on both wrist rows
@@ -351,18 +355,23 @@ J5 frame would stand it 39.500 mm further out, at 347.000 mm.
 **The bevel apex sits `C = 48.5335 mm` above Diff Body A's base plane**, derived from the Diff Gear
 Shaft's own apex and fixed by three separate seats in Body A that agree exactly: the rear 6703 face on the
 Ø20 waist shoulder, the Ø27 collar 4 mm above the spacer step, and the 40T pulley band centred on the belt
-slot. Body A's remaining datums are its 20 × 20 R4 section spanning z 1–21, its 6 × 6 belt slot at z 8–14,
-and a shell mirror-symmetric about z = 11.000 over z ∈ [2, 20].
+slot. Body A's remaining datums are its 20 × 20 R4 section spanning z 1–21, its 6 × 6 belt slot at z 8–14
+(filled in `revised`), and a shell mirror-symmetric about z = 11.000 over z ∈ [2, 20].
 
 **Body A's 20 × 20 R4 arm is the L3 spigot** — the far end of the forearm tube, and the same plug the End
 Arm Hub presents at the near end. The hub's measures 386.068 mm² in section over a 12.700 × 15.304 mm bore
 of 131.7158 mm²; Body A's measures 386.245 mm² over the same bore, 131.7156 mm², the two bores agreeing to
-two parts in a million. That bore is the belt passage both ends of an L3 span carry, and the six conductors
-REQ-IF-4 routes to the gripper take the through-bore in the table above instead. The tube runs along world
-y at (x = 0, z = 36.000) and Body A's spigot axis lands on (x = 0, z = 35.5335) — coaxial to 0.4665 mm,
-the residual between the differential's own stack and the kinematic frame
-([C-505](007.1-Parts-Catalog.md#c-505--braided-carbon-fibre-square-tube-075)). **The reading that this arm
-is the tool mount is withdrawn**, and with it the claim that no link lands on Body A.
+two parts in a million. In the reference that bore is the belt passage both ends of an L3 span carry.
+`revised` fills both plugs solid: nothing runs through either, the stage-2 belts run beside the tube, and
+the six conductors REQ-IF-4 routes to the gripper take the through-bore in the table above. Both ends hold
+the tube with one clamp ([004.1](004.1-Joints.md#links-l2-and-l3) rows 18 and 21). Body A's spigot axis lands
+on (x = 0, z = 35.5335) along world y. The CAD stands the hub's plug 0.4665 mm higher, at z = 36.000, which
+is the residual between the differential's own stack and the kinematic frame. A straight tube cannot fit both
+ends, so the revised hub lowers its plug, its counterbore and its clamp by that much onto Body A's axis, and
+[C-505](007.1-Parts-Catalog.md#c-505--braided-carbon-fibre-square-tube-075) runs coaxial with both spigots at
+z = 35.5335. Body A and the differential do not move, so neither the belts nor the J4–J5 crossing does
+(user review, 2026-11-23; `420-001_EndArmHub.scad` § THE L3 AXIS). **The reading that this arm is the tool
+mount is withdrawn**, and with it the claim that no link lands on Body A.
 
 ### End Arm Hub (J3–J4 region)
 
@@ -371,7 +380,8 @@ intersection** (where the J3 and downstream axes meet), the internal and externa
 belt drives across the elbow, and the L3 span (J3→J4) as a 0.75" CF tube. As with the Arm Body, the L3 link
 length is specified in [003](003-Kinematics.md#link-lengths) and its tube cut length in
 [C-505](007.1-Parts-Catalog.md#c-505--braided-carbon-fibre-square-tube-075). The L3 joint is a spigot
-rather than a socket: the tube slides over a printed plug on the hub.
+rather than a socket: the tube slides over a printed plug on the hub
+([004.1](004.1-Joints.md#links-l2-and-l3)).
 
 ## Tool interface (roll + grip)
 

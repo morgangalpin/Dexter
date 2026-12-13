@@ -29,7 +29,7 @@ corrects to the commanded position in real time.
 | Wrist joints (J4–J5) | Differential pair driven through a belt/pulley reduction |
 | Position sensing | Custom **optical encoder on the output side of each joint**, measuring true joint angle after the drivetrain |
 | Control | **FPGA joint-servo loop** running locally on each joint |
-| Structure | 3D-printed body stiffened by bonded pultruded carbon fiber |
+| Structure | 3D-printed body stiffened by pultruded carbon fiber, every joint fastened |
 | Mounting | **Bolted base** — a rigid mount to a work surface |
 | Tool interface | Cross-version-compatible 2-axis interface (roll + grip) using smart servos |
 | Programming | Scripting, physical teach-and-replay, and block coding |
@@ -52,7 +52,7 @@ graph TD
     Dexter --> Firm[Firmware - DexRun]
     Dexter --> Ctrl[Control software & interfaces]
 
-    Mech --> M1[3D-printed body + bonded CF strakes/tubes]
+    Mech --> M1[3D-printed body + clamped CF strakes/tubes]
     Mech --> M2[Strain-wave drives J1-J3]
     Mech --> M3[Belt-reduced differential wrist J4-J5]
     Mech --> M4[Bolted base]
@@ -100,7 +100,7 @@ Denavit–Hartenberg model are specified in [003-Kinematics.md](003-Kinematics.m
 
 Dexter is a line of numbered versions, each a distinct machine rather than a variant of the last. The design
 specified here develops the previous version's architecture — strain-wave base joints, output-side optical
-encoders, the FPGA joint servo, the printed-and-bonded-carbon-fiber body, and the cross-version tool
+encoders, the FPGA joint servo, the printed body stiffened by carbon fiber, and the cross-version tool
 interface — and departs from it in four ways load-bearing enough to affect the whole machine: the
 **belt-reduced wrist**, the **bolted base**, **factory-recorded calibration**, and
 **revised link geometry**. Each is specified as the design in the document that owns it, not as an

@@ -106,13 +106,14 @@ PROFILE_MEASURED = [
     cone_pt(BEVEL_HEEL, 0.000),     // heel cone down to the bottom face
 ];
 
-// The Ø8 bore holds the CF rod alone, epoxied in with its end flush with the
-// bottom face (008.6 step 18). In "revised" the rod is bought, so the bore
-// takes the PRESS clearance (diff_params.scad).
+// The Ø8 bore holds the CF rod alone. In "previous" the rod is epoxied in with
+// its end flush with the bottom face. In "revised" the rod is bought, so the
+// bore takes the PRESS clearance (diff_params.scad), the rod's end stands
+// ROD_END_L past the bottom face, and pins hold it (THE ROD JOINT, 008.6 step 19).
 ROD_R = fit_bore(CF_ROD_D, PRESS) / 2;
 
 // The boss is the spacer that stops the axle on the front MR128's inner race
-// (008.6 step 19: the rod goes in "until it stops"), holding the hub off the
+// (008.6 step 19: the axle goes on "until its boss stops"), holding the hub off the
 // Diff Gear Shaft's end, which turns with the other input. In "revised" its
 // body grows to BOSS_BODY_R for strength, and its tip is a flat face of
 // diff_params.scad's inner_shoulder_d(), with a 45-degree chamfer out to the
@@ -151,10 +152,68 @@ module crown() {
     up(BEVEL_APEX_Z) bevel_crown(BEVEL_ENVELOPE);
 }
 
+// THE ROD JOINT ("revised", 004.1 row 27; diff_params.scad, ROD PINS). No
+// epoxy: four rod pins at ROD_PIN_AXLE_Z, their traps open to the flat back
+// (z = 0). The axle's holes in the rod are round, so it holds the rod both
+// ways, its boss on the front MR128's inner ring against the bevel's thrust.
+//
+// THE KEY HOLES. The pins lie in the gaps between the teeth, where a straight
+// 1.5 hex key reaches each one radially. A gap is narrower than the screw's
+// thread, which is why the screw rides in with its nut, but wider than the
+// key's 1.73 across corners: KEY_HOLE_D runs from the screw's slot out through
+// the root, and keeps the screw captive. The gap's angle was measured on the
+// reference (scadmesh solid --probe, along arcs over the root): 6.75 deg at
+// every z from 3 to 10.
+ROOT_GAP_ANG = 6.75;
+KEY_HOLE_D   = 1.85;
+PIN_R_BORE   = ROD_R;
+function root_r(z) = cone_pt(BEVEL_ROOT, z).x;
+function key_hole_r0() = PIN_R_BORE + screw_nut_slot_end(ROD_PIN_SIZE, ROD_PIN_L) - JOINT_LAP;
+function key_hole_r1() = root_r(ROD_PIN_AXLE_Z - KEY_HOLE_D / 2) + 0.1;
+// The key hole's width against the gap at its top edge, where the root and so
+// the gap are narrowest.
+function key_hole_gap() = root_r(ROD_PIN_AXLE_Z + KEY_HOLE_D / 2) * ROOT_GAP_ANG * PI / 180 - KEY_HOLE_D;
+// The wall left under the key hole's mouth, normal to the heel cone (the
+// bottom skirt, from the bottom face to where the teeth begin).
+function seg_dist(p, a, b) = let(u = b - a, t = max(0, min(1, (p - a) * u / (u * u)))) norm(p - (a + t * u));
+function key_hole_heel_wall() = seg_dist([key_hole_r1(), ROD_PIN_AXLE_Z - KEY_HOLE_D / 2],
+                                         cone_pt(BEVEL_HEEL, 0), bevel_pt(BEVEL_HEEL_ROOT));
+// The traps' inner corners, one pin's against the next one's.
+function trap_trap_wall() = let(c = PIN_R_BORE + JOINT_MIN_WALL, w = nut_trap_af(ROD_PIN_SIZE) / 2,
+                                d = ROD_PIN_AXLE_ANG[1] - ROD_PIN_AXLE_ANG[0])
+    norm([c, w] - [c * cos(d) + w * sin(d), c * sin(d) - w * cos(d)]);
+// The trap's closed end under the root cone, outboard of the nut.
+function trap_root_wall() = root_r(ROD_PIN_AXLE_Z + screw_nut_slot_top(ROD_PIN_SIZE))
+    - PIN_R_BORE - screw_nut_slot_nut_x(ROD_PIN_SIZE);
+if (config != "previous") {
+    for (a = ROD_PIN_AXLE_ANG) assert(abs((a - BEVEL_PITCH_ANG / 2) / BEVEL_PITCH_ANG
+                                          - round((a - BEVEL_PITCH_ANG / 2) / BEVEL_PITCH_ANG)) < 1e-9,
+                                      str("the rod pin at ", a, " deg is not mid-gap between the teeth"));
+    assert(key_hole_gap() >= 0, str("the key hole is ", -key_hole_gap(), " wider than the tooth gap"));
+    assert(key_hole_heel_wall() >= JOINT_MIN_WALL, str("the key hole leaves ", key_hole_heel_wall(), " over the heel"));
+    assert(trap_trap_wall() >= JOINT_MIN_WALL, str("the rod pins' traps leave ", trap_trap_wall(), " between them"));
+    assert(trap_root_wall() >= JOINT_MIN_WALL, str("the rod pin's trap leaves ", trap_root_wall(), " under the root"));
+    assert(ROD_PIN_AXLE_Z + screw_nut_slot_top(ROD_PIN_SIZE) + JOINT_MIN_WALL <= BOSS_Z0,
+           "the rod pin's trap reaches the boss");
+}
+echo(axle_pin_walls = [JOINT_MIN_WALL, trap_trap_wall(), key_hole_heel_wall(), trap_root_wall()],
+     axle_key_hole_gap = key_hole_gap());
+
+module axle_pin_cuts() for (a = ROD_PIN_AXLE_ANG) zrot(a) up(ROD_PIN_AXLE_Z) {
+    rod_pin_trap(PIN_R_BORE, ROD_PIN_AXLE_Z, [0, 0, -1]);
+    translate([key_hole_r0(), 0, 0]) yrot(90) cyl(d = KEY_HOLE_D, h = key_hole_r1() - key_hole_r0(), anchor = BOTTOM);
+}
+// The pins, tightened, in this part's frame; and their holes in the rod.
+module axle_pin_hardware() for (a = ROD_PIN_AXLE_ANG) zrot(a) up(ROD_PIN_AXLE_Z) rod_pin_hardware(PIN_R_BORE);
+module axle_rod_holes() for (a = ROD_PIN_AXLE_ANG) zrot(a) up(ROD_PIN_AXLE_Z) rod_pin_hole();
+
 module diff_gear_axle() {
-    union() {
-        rotate_extrude() polygon(BODY_PROFILE);
-        crown();
+    difference() {
+        union() {
+            rotate_extrude() polygon(BODY_PROFILE);
+            crown();
+        }
+        if (config != "previous") axle_pin_cuts();
     }
 }
 

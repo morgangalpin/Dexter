@@ -11,13 +11,16 @@
   ],
   "labels": [
     {"at": [3.0, 0, 2.5], "text": "previous S1 shank Ø6.0, z 0–5, solid"},
-    {"at": [5.5, 0, 15.0], "text": "revised H1 head Ø11.0 x 2.0, edge R1, on the upper plate"},
-    {"at": [2.45, 0, 7.0], "text": "revised S1 tube Ø4.9, 14.6 long, B1 bore Ø2.3"}
+    {"at": [6.9, 0, -1.0], "text": "revised H1 head Ø13.8 x 2.0, lower edge R1, slot across its underside; its land L1 (to r 5.4) seats on the lower plate's underside"},
+    {"at": [0, 6.4, -1.0], "text": "revised A1 detent arm, r 5.9–6.9, 45°–130°, cut free of L1 by a 0.5 slot and gap (another at 225°–310°)"},
+    {"at": [-3.2, 5.543, 0.25], "text": "revised B1 bump, 0.25 high, 45° flanks, at 120°: clicks into the plate's 24 grooves"},
+    {"at": [4.0, 0, 1.5], "text": "revised T2 thread Ø8 P1.0, right hand, z 0–4.3, in the lower plate"},
+    {"at": [2.45, 0, 8.0], "text": "revised S1 tube Ø4.9, its end at z 14.65, under the upper plate's top face"}
   ],
   "presets": [
     {"label": "Section", "at": [0, 0, 7.5], "span": 20, "from": [0, -1, 0]}
   ],
   "notes": [
-    {"heading": "Comparing", "text": "Toggle the reference against either render. The previous render is the recreation of the reference mesh. The revised render is the plug the D column's through hole takes: a tube as deep as the column, bored for the M2 bolt. The dimensions are in 210-003_IdlerPlug.scad's header. Run render.rs --verify before building this page, because the renders are its output."}
+    {"heading": "Comparing", "text": "Toggle the reference against either render. The previous render is the recreation of the reference mesh. The revised render is the plug the D column's revised plates take, turned over from the reference: a head under the lower plate whose two spring arms click into grooves in it, a thread that screws into it, and a tube that ends in the upper plate, under its top face. The dimensions are in 210-003_IdlerPlug.scad's header. Run render.rs --verify before building this page, because the renders are its output."}
   ]
 }

@@ -7,8 +7,10 @@
 //
 //   config = "previous" — faithful recreation of the reference mesh
 //                         (../Reference/meshes/800-Harness/).
-//   config = "revised"  — the T-1 package's bore and flange seat opened by the
-//                         press clearance; see FITS.
+//   config = "revised"  — J2's standard reader's B (photo_reader.scad,
+//                         reader_b()): the detector jaw and the tongue, held by
+//                         two screws up through the Arm Body's encoder flap,
+//                         which is the reader's A side (THE FLAP).
 //
 // FRAME. The reference's own, which is #822 A's: the code disk's axis is z,
 // through the origin; the part is an annular sector between the radial edges
@@ -43,30 +45,49 @@
 // (fit rms 0.001). The slit's edges are parallel lines 0.8 apart, centred on
 // the bore and lying along its radius, so each bore's slit turns with its angle.
 //
-// CONSTRUCTION. Profile per layer along z, the disk's axis: P1 with the K1
-// corner cut is the one layer, extruded over its z span. The beam bores are
-// cut once through it (../photo_shroud.scad, beam_bore: the slit, round and
-// counterbore runs), with beam_flare, local to this part, for the lead-in
-// (photo_shroud.scad has no curved flare, and its "cone" is straight); N1 is
-// cut along z. The sector, K1, the beam axes and N1 are shroud_pivot.scad's,
-// which #822 A shares.
+// THE FLAP, revised only. The Arm Body's encoder flap F1 (../200-ArmBody/
+// 200-001_ArmBody.scad) is the reader's host: it carries the A side, the
+// emitters' seats and the screws' holes (photo_reader.scad, reader_host_cut()),
+// so #822 A is not printed. The Arm Body prints on the flap's underside
+// (200-001_ArmBody.scad, PRINT), so the flap cannot carry A's tongue without
+// support, and this part takes it on, as the standard B does. The reader on the
+// flap is ../200-ArmBody/arm_body_outline.scad's (flap_reader_spec(),
+// flap_reader_frame()): J2's track, the flap's 6.0 as the host's thickness, and
+// the screws in from the flap's top face into nuts trapped here. This part is
+// that B, drawn in this frame: the reader's frame turned B_TURN about z, which
+// stands its beams on the reference's B1 and B2 (asserted below). What the
+// standard changes from the reference is photo_reader.scad's; here, the slot is
+// 2.6 high, not 2.5, the aperture 0.6 x 0.8 with no lead-in, the body r 42.0
+// .. 53.5 and +-8.07 deg about 212.25, 8.8 at its top, and the screws on r 51
+// radially outside B1 and B2, not on N1. The code disk is lifted into the slot
+// (#300-002 LIFT). It is the plain cap; how the detectors reach the opto board
+// is open (DC-23).
 //
-// FITS (../print_fit.scad): the T-1 package's body (../photo_shroud.scad,
-// T1_BODY_D) is drawn line to line in the reference, tighter than the press
-// class, so "revised" opens the bore by the press clearance: Ø3.1; the slit
-// circle and the lead-in follow the bore. The Ø4.0 counterbore is clearance
-// round the flange (photo_shroud.scad) and keeps its size.
-// The slit's width is the aperture, not a fit. The #19 nails (Ø1.07) drive
-// into N1's Ø1.0: that interference is the reference's intent, a nail pressed
-// into printed plastic, so N1 keeps its size in both configs.
+// It goes on, and comes off, with the disk in place: it slides in radially,
+// the tongue outside the disk's rim and the rest under it.
+//
+// CONSTRUCTION. P1's profile, with the K1 corner cut, extruded along z, the
+// disk's axis, over its span. The beam bores are cut once through P1
+// (photo_shroud.scad, beam_bore: the slit, round and counterbore runs), with
+// beam_flare, local to this part, for the lead-in (photo_shroud.scad has no
+// curved flare, and its "cone" is straight); N1 is cut along z. The sector, K1,
+// the beam axes and N1 are shroud_pivot.scad's, which #822 A shares.
+//
+// FITS (../print_fit.scad), previous: the T-1 package's body
+// (photo_shroud.scad, T1_BODY_D) is drawn line to line, tighter than the press
+// class. The #19 nails (Ø1.07) drive into N1's Ø1.0: that interference is the
+// reference's intent, a nail pressed into printed plastic. Revised: the
+// standard reader's (photo_reader.scad).
 
-include <../print_fit.scad>
+include <../joints.scad>     // the fastener library; it includes print_fit.scad
 include <photo_shroud.scad>
 include <shroud_pivot.scad>
+use <photo_reader.scad>                     // reader_b(): the standard B
+use <../200-ArmBody/arm_body_outline.scad>  // flap_reader_spec(), flap_reader_frame()
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 // 2D layer to draw alone, for outline checks; "part" draws the part
 layer = "part"; // [part, body, slit]
 
@@ -81,6 +102,7 @@ SLIT_Z  = [2.4, 3.4];
 FLARE_Z = [2.911, 3.4];                  // the lead-in's z span
 FLARE_R = 0.524;                         // its fillet radius
 BORE_Z  = [3.4, 7.5];
+B_TURN  = (BEAM_A[0] + BEAM_A[1]) / 2;   // revised: the reader's centreline in this frame
 
 K_IN   = circle_meet(K1_C, R_IN, K_R);        // where K1 meets the inner wall
 K_EDGE = edge_meet(ANG[0], K1_C, K_R);        // where K1 meets the 190 deg edge
@@ -92,8 +114,6 @@ function body_path() = concat(
     arc_pts(K1_C, K_R, ang(K_IN - K1_C), ang(K_EDGE - K1_C), 36));
 
 module body_2d() polygon(body_path());
-
-module body() translate([0, 0, Z[0]]) linear_extrude(Z[1] - Z[0]) body_2d();
 
 // The lead-in: a bore of radius rm at z1 narrowing along a fillet of radius
 // fr to the radius it has at z0, revolved about the beam axis.
@@ -111,20 +131,35 @@ function bore_segs(db, df) = [
     [BORE_Z[1], Z[1] + 1, "round", df]];
 
 module beam(a) {
-    c = fit_clearances(config)[1];
-    db = fit_bore(T1_BODY_D, c);
+    db = fit_bore(T1_BODY_D, fit_clearances(config)[1]);
     translate(pol(BEAM_R, a)) {
         beam_bore(bore_segs(db, CBORE_D), a - 90, $fn = 96);
         beam_flare(FLARE_Z[0], FLARE_Z[1], db / 2, FLARE_R, $fn = 96);
     }
 }
 
-module holes() for (at = NAILS) stepped_hole(at, [[1.5, 9.5, NAIL_D]], $fn = 48);
+module shroud_pivot_b_previous() difference() {
+    translate([0, 0, Z[0]]) linear_extrude(Z[1] - Z[0]) body_2d();
+    for (a = BEAM_A) beam(a);
+    for (at = NAILS) stepped_hole(at, [[1.5, 9.5, NAIL_D]], $fn = 48);
+}
 
-module shroud_pivot_b() difference() { body(); for (a = BEAM_A) beam(a); holes(); }
+// --- Revised: the standard B -------------------------------------------------------------------------
+// The standard reader's beams stand on the reference's B1 and B2.
+for (i = [0, 1]) let(p = reader_beams(flap_reader_spec())[i], q = pol(BEAM_R, BEAM_A[i]))
+    assert(norm(pol(norm(p), ang(p) + B_TURN) - q) < 0.01, str("the reader's beam ", i + 1, " is off the reference's"));
 
-// The section a plane through the part cuts: the outline less the nail holes,
-// and less the bores ("body", above the lead-in) or the slits ("slit", below it).
+module shroud_pivot_b() if (config == "previous") shroud_pivot_b_previous();
+    else rotate(B_TURN) reader_b(flap_reader_spec());
+
+// For ../200-ArmBody/armbody_assembly.scad, which hangs this part on the flap: this frame carried onto
+// the Arm Body's, and the screws and nuts in this frame.
+module shroud_pivot_b_on_flap() flap_reader_frame() rotate(-B_TURN) children();
+module shroud_pivot_b_screws() rotate(B_TURN) reader_screws_hw(flap_reader_spec());
+module shroud_pivot_b_nuts() rotate(B_TURN) reader_nuts_hw(flap_reader_spec());
+
+// The section a plane through the previous part cuts: the outline less the nail holes, and less the
+// bores ("body", above the lead-in) or the slits ("slit", below it).
 module section_2d(kind) difference() {
     body_2d();
     for (at = NAILS) translate(at) circle(d = NAIL_D, $fn = 48);

@@ -47,6 +47,8 @@
 //     K1  pinion pocket        x 1.389 .. 26.889 below the hub, R12.75 about it above, y 2.757 .. 10.757
 //     T1  rack T-slot          along X: y 2.757 .. 9.757 z 24.7 .. 34.5, y 1.257 .. 11.257 z 30.75 .. 32.75
 //     M1  MR128 seats          Ø12 at y 10.757 .. 13.507 and 14.007 .. 18.757, Ø11.2 between
+//     Q1  grip grooves ×2      revised: 0.5 deep, 2 wide round F1, centred at z 85 and 67, under the grip
+//                              tube (grip_tube.scad, CR-3A21)
 //
 // FITS (revised). M1 takes the MR128s (C-405, 12 OD), pressed: fit_bore(12, FIT_PRESS) = Ø12.1. S1, S2 and
 // S3 are the shared socket on the Span Mount, ../900-ToolInterface/span_socket.scad's, which owns their
@@ -70,12 +72,12 @@
 // part passes both them and its Ø12 boss. Under the floor K1 runs from side to side, y 2.757 .. 10.757: its R17
 // walls would thin to nothing there, so they stop at the floor, 1 thick, and G1 stands either side of the slot.
 
-include <../print_fit.scad>
+include <grip_tube.scad>
 use <../900-ToolInterface/span_socket.scad>
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 
 /* [Hidden] */
 $fn = 144;
@@ -402,6 +404,14 @@ module seats(cfg) let(d = fit_bore(SEATS[0], fit_clearances(cfg)[1])) {
 module top_chamfer() along_x(0, 20) polygon([[BASE_Y - 0.5, TOP + 1], [BASE_Y - 0.5 - 1, TOP + 1],
     [BASE_Y - 0.5, TOP], [BASE_Y + 1, TOP - 1.5], [BASE_Y + 1, TOP + 1]]);
 
+// --- grip tube (CR-3A21) -----------------------------------------------------------------------
+
+// F1 within its x span at z, for grip_tube.scad's grooves (revised) and the tube the assembly draws.
+module static_grip_grooves() grip_grooves(FINGER_TOP, function (z) [taper_x(z), 0]) plan_2d();
+module static_grip_tube() grip_tube(FINGER_TOP, function (z) [taper_x(z), 0]) plan_2d();
+assert(grip_groove_wall(-taper_x(grip_groove_z(FINGER_TOP)[0] + grip_groove()[1] / 2)) >= JOINT_MIN_WALL,
+       "a grip groove leaves F1 under JOINT_MIN_WALL at the tip");
+
 module static_finger(cfg = config) difference() {
     body(cfg);
     lug_bore();
@@ -418,6 +428,7 @@ module static_finger(cfg = config) difference() {
     t_slot();
     seats(cfg);
     top_chamfer();
+    if (cfg == "revised") static_grip_grooves();
 }
 
 static_finger();

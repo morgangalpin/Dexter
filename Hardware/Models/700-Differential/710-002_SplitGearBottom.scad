@@ -2,7 +2,11 @@
 // The inner half of the split output bevel gear: it presses into the Split
 // Gear Top (008.6 step 8) and carries the apex-side half of the 20 bevel
 // teeth. Tooth clocking against the Top half is set during assembly by
-// driving brads through the four radial holes (008.6 steps 8-9).
+// driving brads through the four radial holes (008.6 steps 8-9); in "revised"
+// four cone-point set screws bear in four offset 90 deg seats in its Ø27 wall
+// and turn it against the Top to take up the backlash (diff_params.scad,
+// SPLIT LOCK). The reference's holes and teeth are in phase with the Top's to
+// 0.025 deg: the brads clocked the halves and did not spread them.
 //
 // STRUCTURE -- this mirrors how the part was actually authored. The reference
 // STL is an assembly export holding two *unmerged* solids, which
@@ -244,9 +248,13 @@ module split_gear_bottom() {
         }
         crown_bore_fit();
         translate(WIRE_OFFSET) rotate_extrude() polygon(WIRE_CUT);
-        for (a = BRAD_A)
+        if (config == "previous") for (a = BRAD_A)
             zrot(a) up(BRAD_Z) right(BRAD_FLOOR) yrot(90)
                 cyl(d = BRAD_HOLE_D, h = BEVEL_OD / 2 - BRAD_FLOOR, anchor = BOTTOM);
+        // "revised": the split lock's four 90 deg seats (diff_params.scad,
+        // SPLIT LOCK), each offset from its screw so that the cone point
+        // turns this half against the Top as it is driven in.
+        else split_lock_seats();
     }
 }
 

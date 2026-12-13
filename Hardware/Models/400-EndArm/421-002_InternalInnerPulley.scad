@@ -1,9 +1,11 @@
 // #421-002 Internal Inner Pulley — parametric source.
 // The inner channel's stage-2 driver: a 40T GT2 pulley on a long tube. Three
-// C-503 strakes are epoxied into its slots (008.7 step 6) and carry the drive
-// across the elbow from the New Belt Pulley; the tube is the inner race seat
-// of the 6703 that supports it there (specs/004 § Wrist and differential), and
-// the stainless tube of the outer channel runs through its bore.
+// C-503 strakes sit dry in its slots, trapped end to end between this part's
+// blind slot ends and the External Inner Pulley's (revised; 008.7; specs/004.1
+// row 15), and carry the drive across the elbow
+// from the External Inner Pulley; the tube is the inner race seat of the 6703
+// that supports it there (specs/004 § Wrist and differential), and the
+// stainless tube of the outer channel runs through its bore.
 //
 //   config = "previous" — a faithful recreation of the reference mesh
 //                         (../Reference/meshes/400-EndArm/), in that mesh's
@@ -21,8 +23,9 @@
 //      rung 3): tube, boss, flanges, the band's core, and the bore with its
 //      pocket and cone;
 //   2. extrude a 40T tooth ring of ../gt2_pulley.scad over the band (rung 7);
-//   3. cut the three strake slots through the whole length (rung 2's
-//      primitive cutters, patterned).
+//   3. cut the three strake slots (rung 2's primitive cutters, patterned):
+//      through the whole length in "previous", blind in "revised" (THE BLIND
+//      SLOTS).
 //
 // Measured from the reference with scadmesh planes/radial/slice/arcs/profile
 // and teeth. 421-002_InternalInnerPulley.dwg is not a source: its ACIS solid
@@ -47,34 +50,53 @@
 //     B2  MR128 pocket                Ø12.000, z 25.8 .. 30.0, a 45 deg cone down
 //                                     to the bore at z 24.3
 //     S1  strake slots, 3 on 90 deg   5.000 tangential x 2.000 radial, r 6.091
-//         + 120 deg k                 .. 8.091, through
+//         + 120 deg k                 .. 8.091, through (revised: THE BLIND
+//                                     SLOTS)
 //
 // FITS (../print_fit.scad), revised only:
 //
 //     J1, in the 6703's 17 mm bore            press
 //     B2, on the MR128's Ø12 OD               press
-//     S1, on the C-503 strake (1.45 x 4.50)   press; the reference's slot
-//                                             already stands 0.25 off it a
-//                                             side, so it keeps its size
+//     S1, on the C-503 strake (1.45 x 4.50)   press, both ways: the reference's
+//                                             slot stood 0.25 off it a side,
+//                                             which with no epoxy is +-2 deg of
+//                                             play at r 7.09
 //     B1, round the Ø8 stainless tube         the reference's bore stands 0.5
 //                                             off it a side, which is the
 //                                             running clearance; it keeps its
 //                                             size
 //
 // J2's face is the 6703's shoulder, a face contact.
+//
+// THE BLIND SLOTS, revised only. Where the strakes pass B2, J1 (r 8.45) and B2
+// (r 6.05) leave 2.4 of material, which two JOINT_MIN_WALL walls and a 1.55
+// slot cannot share: the reference's slots stood 0.03 off J1 at their corners
+// and 0.09 off B2, and at press, on r 7.091, they stood 0.255 and 0.266. So S1
+// moves in to STRAKE_R, where its outer corners stand JOINT_MIN_WALL inside J1
+// and its inner face JOINT_MIN_WALL outside B1, and stops SLOT_TOP, JOINT_MIN_WALL
+// or more short of B2's cone; it opens on J1's end, where the strakes go in.
+// Revised S1 is 1.55 x 4.60 on r 6.293 (r 5.518 .. 7.068), from J1's end up to
+// z 23.8; its walls are 1.016 to J1 at the corners (1.382 mid-face), 1.018 to
+// B1 and 1.038 to B2's cone.
+// The External Inner Pulley's slots stop the same way short of its MR128
+// (430-002 § THE BLIND SLOTS), so the strakes are trapped between the two
+// pulleys' blind ends, not between the Pulley Spacers (endarm_assembly.scad,
+// C503). STRAKE_R is the strakes' radius in both pulleys; this file owns it
+// (int_inner_strake_r()). Each wall is asserted.
 
 include <../gt2_pulley.scad>
-include <../print_fit.scad>
+include <../joints.scad>       // JOINT_MIN_WALL; it includes print_fit.scad
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 
 /* [Hidden] */
 $fn = 180;
 epsilon = 0.01;
 
 TEETH      = 40;                  // T1
+function int_inner_teeth() = TEETH;   // for the robot's belts
 TIP_D      = 24.968;              // T1, measured
 BAND       = [20.000, 29.000];    // T1: z span
 ROOT_CLEAR = 0.1;                 // the revolved core stops this far inside the grooves
@@ -90,10 +112,32 @@ SLOT       = [7.091, 5.000, 2.000];      // S1: centre r, tangential width, radi
 SLOT_AT    = [90, 120];                  // S1: first angle, pitch
 BEARING_ID = 17.000;              // 6703
 MR128_OD   = 12.000;
+STRAKE     = [1.450, 4.500];          // C-503: radial, tangential
+STRAKE_R   = 6.293;                   // S1 revised: centre r (THE BLIND SLOTS)
+SLOT_TOP   = 23.800;                  // S1 revised: its blind end, z (THE BLIND SLOTS)
 
 FITS = fit_clearances(config);
 function journal_d() = min(JOURNAL[0], fit_pin(BEARING_ID, FITS[1]));
 function pocket_d()  = max(POCKET[0], fit_bore(MR128_OD, FITS[1]));
+function slot()      = config == "previous" ? [SLOT[2], SLOT[1]] : [fit_bore(STRAKE[0], FITS[1]), fit_bore(STRAKE[1], FITS[1])];
+function slot_r()    = config == "previous" ? SLOT[0] : STRAKE_R;
+function slot_top()  = config == "previous" ? TOP + 1 : SLOT_TOP;
+// For the strakes and the External Inner Pulley, as revised draws them (whatever `config` a user of
+// this file sees): the strakes' centre r, and S1's blind end, z.
+function int_inner_strake_r() = STRAKE_R;
+function int_inner_slot_top() = SLOT_TOP;
+// B2's cone's foot on the bore, z.
+function cone_foot_z() = POCKET[1] - (pocket_d() - BORE_D) / 2;
+// THE BLIND SLOTS' walls: S1's outer corners to J1, its inner face to B1, and its blind end to B2's
+// 45 deg cone (the cone's normal distance from the end's inner edge).
+function slot_walls() = let(ri = slot_r() - slot()[0] / 2, ro = slot_r() + slot()[0] / 2, w = slot()[1] / 2)
+    [journal_d() / 2 - norm([ro, w]), ri - BORE_D / 2, ((ri - BORE_D / 2) - (slot_top() - cone_foot_z())) / sqrt(2)];
+if (config == "revised") let(w = slot_walls()) {
+    assert(w[0] >= JOINT_MIN_WALL, str("S1's corners stand ", w[0], " inside J1"));
+    assert(w[1] >= JOINT_MIN_WALL, str("S1's inner face stands ", w[1], " outside B1"));
+    assert(w[2] >= JOINT_MIN_WALL, str("S1's blind end stands ", w[2], " short of B2's cone"));
+    echo(int_inner_slot_walls = w);
+}
 
 // The meridional outline [r, z], bore included; the band at the grooves'
 // bottom less ROOT_CLEAR, under the tooth ring.
@@ -116,10 +160,11 @@ module tooth_ring() {
         }
 }
 
-// One slot, on +X, run out past both end faces.
+// One slot, on +X, run out past J1's end face, and up past the top face (previous) or to its
+// blind end (revised).
 module slot_cutter() {
-    translate([SLOT[0], 0, (BOTTOM + TOP) / 2])
-        cube([SLOT[2], SLOT[1], TOP - BOTTOM + 2], center = true);
+    translate([slot_r(), 0, (BOTTOM - 1 + slot_top()) / 2])
+        cube([slot()[0], slot()[1], slot_top() - BOTTOM + 1], center = true);
 }
 
 module internal_inner_pulley() {

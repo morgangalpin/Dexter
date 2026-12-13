@@ -1,0 +1,80 @@
+{
+  "scad": "robot_assembly.scad",
+  "title": "Whole robot",
+  "subtitle": "robot_assembly.scad · L1 {l1_built} mm, the arm {arm_rise} mm above the CAD chain · J4 at {j4_pose}° · drawn straight · orthographic",
+  "from": [1, 0, 0],
+  "groups": [
+    {"name": "Tool Interface Body", "role": "on the Split Gear Top's strakes, carries the tool interface", "parts": [
+      {"id": "tool-ti_body", "name": "Tool Interface Body", "pn": "#900-001", "color": "#7d8794"},
+      {"id": "tool-ti_bolts", "name": "Lobe bolts, 3 × M3 × 10 with nuts, through the strakes", "color": "#8a8f94"},
+      {"id": "tool-m1_fasteners", "name": "Roll Body bolts, 4 × M2 × 16 through its ring into nuts in the flange plate", "pn": "M2 × 16, M2 nut", "color": "#8a8f94"}]},
+    {"name": "Structural stock", "role": "the links' CF tubes", "parts": [
+      {"id": "l2_tube", "name": "L2 tube, 1 in CF square", "pn": "#200-005", "color": "#202020"},
+      {"id": "l3_tube", "name": "L3 tube, 0.75 in CF square", "pn": "#420-003", "color": "#202020"}]},
+    {"name": "Belts", "role": "on their pitch lines, teeth not drawn; routes and lengths in the notes", "parts": [
+      {"id": "belt_j3_lower", "name": "J3 belt, lower: External Gear to New Belt Pulley", "pn": "C-303", "color": "#2b2b2b"},
+      {"id": "belt_j3_upper", "name": "J3 belt, upper: External Gear to New Belt Pulley", "pn": "C-303", "color": "#2b2b2b"},
+      {"id": "belt_stage1_upper", "name": "Stage 1, upper: motor to External Outer Pulley, past director B", "pn": "C-302", "color": "#2b2b2b"},
+      {"id": "belt_stage1_lower", "name": "Stage 1, lower: motor to External Inner Pulley, past directors A, C and D", "pn": "C-302", "color": "#2b2b2b"},
+      {"id": "belt_stage2_lower", "name": "Stage 2, lower: Internal Outer Pulley to the Diff Shaft Pulley", "pn": "C-301", "color": "#2b2b2b"},
+      {"id": "belt_stage2_upper", "name": "Stage 2, upper: Internal Inner Pulley to the Diff End Pulley", "pn": "C-301", "color": "#2b2b2b"}]},
+    {"name": "Reference", "role": "not parts: the joint stations and the CAD cover boxes", "parts": [
+      {"id": "frame", "name": "Joint stations and axes", "color": "#e6bf33"},
+      {"id": "env_l3_skin", "name": "Forearm skin envelope", "color": "#7389b3", "shown": false},
+      {"id": "env_j3_cover", "name": "J3 cover envelope", "color": "#7389b3", "shown": false},
+      {"id": "env_diff_cover", "name": "Differential cover envelope", "color": "#7389b3", "shown": false},
+      {"id": "env_diff_cap", "name": "Differential cap envelope", "color": "#7389b3", "shown": false},
+      {"id": "env_gripper", "name": "Gripper cover envelope", "color": "#7389b3", "shown": false}]}
+  ],
+  "labels": [
+    {"at": [0, 192.5, 89.75], "text": "Spacer tube #520-006 in Arm Body #200-001's second Q1 socket, facing the base, near face on the floor, under Spacer Tube Collar #200-008"},
+    {"at": [0, 278.5, 89.75], "text": "L2 tube #200-005 in Arm Body #200-001's Q1 socket, near face on the floor at y {l2_tube_y0}"},
+    {"at": [0, 533.0, 89.75], "text": "L2 tube #200-005 in Axis Intersection Half #410-001's channel, far face at y {l2_tube_y1}"},
+    {"at": [0, 611.1, 36], "text": "L3 tube #420-003 on End Arm Hub #420-001's spigot, {l3_lap} mm lap, near face on the counterbore at y {l3_tube_y0}"},
+    {"at": [0, 838.6, 36], "text": "L3 tube #420-003 on Diff Body A #730-001's spigot, {l3_far_lap} mm lap, far face at y {l3_tube_y1}"}
+  ],
+  "presets": [
+    {"label": "Whole robot", "at": [0, 475, 60], "span": 1000, "from": [1, -0.6, 0.5]},
+    {"label": "Shoulder: J2, the External Gear stack and the motors", "at": [0, 200, 90], "span": 260, "from": [1, -0.6, 0.6]},
+    {"label": "Elbow: the J3 pulleys", "at": [0, 575, 90], "span": 180, "from": [1, -0.4, 0.6]},
+    {"label": "Wrist: the differential, Tool Interface and gripper", "at": [20, 900, 20], "span": 200, "from": [1, -0.5, 0.6]},
+    {"label": "Belts from above", "at": [0, 400, 100], "span": 700, "from": [0, 0, 1]},
+    {"label": "Arm Body sockets", "at": [0, 235.5, 75], "span": 120},
+    {"label": "L2 at the Arm Body", "at": [0, 278.5, 89.75], "span": 60},
+    {"label": "Board stack on L2", "at": [0, 400.7, 110], "span": 220, "from": [1, -0.5, 0.7]},
+    {"label": "L2 at the Axis Intersection", "at": [0, 533.0, 89.75], "span": 60},
+    {"label": "L3 at the End Arm Hub", "at": [0, 611.1, 36], "span": 60},
+    {"label": "L3 at Diff Body A", "at": [0, 838.6, 36], "span": 60}
+  ],
+  "notes": [
+    {"heading": "Belt lengths", "emphasis": true,
+     "text": "Each belt's length on the route drawn, against its length in specs/007.1 § 3: C-303's cut length, which adds the laced link's eyes and takes off its gap; C-302's welded loops, which the Ex Gear Mount's jacks tension; and C-301's former cut length. The stage 1 routes past the directors are this model's reading, which no record states. C-301 is flagged: no laced link fits its free run, and how it is closed is open (specs/009 DC-12). C-303's link is centred in the straight run between the Arm Body's pillars and the New Belt Pulley's flanges, not at mid-span, which would carry it past the pillars.",
+     "rows": [
+       {"text": "C-303, J3 lower", "value": "{belt_j3_lower_len} of {belt_j3_lower_cut} mm"},
+       {"text": "C-303, J3 upper", "value": "{belt_j3_upper_len} of {belt_j3_upper_cut} mm"},
+       {"text": "C-303's link at J3's mid-travel, its centre short of J3", "value": "{c303_link_from_j3} mm"},
+       {"text": "C-303's link, least room to the pillars or the flanges over J3's travel", "value": "{c303_link_margin} mm"},
+       {"text": "C-302, stage 1 upper", "value": "{belt_stage1_upper_len} of {belt_stage1_upper_cut} mm"},
+       {"text": "C-302, stage 1 lower", "value": "{belt_stage1_lower_len} of {belt_stage1_lower_cut} mm"},
+       {"text": "C-301, stage 2 lower", "value": "{belt_stage2_lower_len} of {belt_stage2_lower_cut} mm", "warn": true},
+       {"text": "C-301, stage 2 upper", "value": "{belt_stage2_upper_len} of {belt_stage2_upper_cut} mm", "warn": true}]},
+    {"heading": "Tube joint labels",
+     "text": "Each label marks one end of a CF tube on its axis, midway along the length the tube shares with the part it is joined to, and names that part and its feature. Show the labels from the side panel, then cut on X: the tube presets look square onto that cut, so the tube shows in section inside the socket or channel, or over the spigot. Positions along the arm are y, in mm from the base mount's foot."},
+    {"heading": "Where the groups come from",
+     "text": "Each group's parts are its own assembly's, drawn by it and placed on the group below by a feature they share (robot_assembly.scad § WHAT PLACES WHAT); their names and colours are that group's view's. A part two groups both draw appears once, in the group it is seated in."},
+    {"heading": "Not placed",
+     "text": "These have no mating feature measured in this model yet, so the assembly leaves them out rather than drawing them at a guess (robot_assembly.scad § UNPLACED):",
+     "items": [
+       "The harness's plugs, shrouds and wire entries; its board stack on the L2 tube is drawn",
+       "Calibration Arrows #200-006",
+       "The Roll Body's 4 × M2 × 16 bolts: #911-001 has no holes over the Tool Interface Body's M1 nuts"]},
+    {"heading": "The board stack on L2", "emphasis": true,
+     "text": "The Motor Control Board, the MicroZed, the PCB Brackets and the Fan Bracket with its fan and its two screws stand on the L2 tube where specs/008.10 step 7 puts them (800-Harness/harness_assembly.scad): the board's driver end toward J2, centred on the tube's exposed span between the Arm Body's box face and the Axis Intersection halves' end face.",
+     "rows": [
+       {"text": "C-303's link, across the arm, to the PCB Brackets", "value": "{c303_link_to_pcb_brackets} mm"},
+       {"text": "C-303's link, across the arm, to the Fan Bracket's screw heads", "value": "{c303_link_to_fan_screws} mm"},
+       {"text": "The J3 belts' top edge, under the board's back", "value": "{c303_to_board} mm"}]},
+    {"heading": "Reference",
+     "text": "The cover envelopes are boxes from the CAD bodies' measured extents and open hidden; the joint stations are spheres on each joint's axis."}
+  ]
+}

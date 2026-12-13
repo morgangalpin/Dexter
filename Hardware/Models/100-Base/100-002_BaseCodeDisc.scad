@@ -43,29 +43,32 @@
 
 include <BOSL2/std.scad>
 include <../print_fit.scad>
+include <../encoder_tracks.scad>
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 // What to draw: the part, or one layer's 2D profile
 layer = "part"; // [part, lower, upper]
 
 /* [Hidden] */
 $fn = 180;  // the mesh's own facets set the residual (0.021 mm either way); 360 doubles the render time
 
-DISC_D   = 94.300;                     // D1
-HEIGHT   = 1.600;                      // F1
+// The code track (D1, F1, C1's count, centre radius and length, and G1, which is the band the slits
+// open through) is ../encoder_tracks.scad's, which J1's reader shares.
+DISC_D   = 2 * track_rim_r("J1");      // D1
+HEIGHT   = track_t("J1");              // F1
 LOWER_H  = 0.200;                      // the lower layer's top
 BORE_D   = 65.000;                     // B1
 NOTCH    = [35.540, 5.200, 1.000];     // N1: centre radius, radius, blend radius
 SLOT     = [35.650, 12.700, 3.300];    // S1: centre radius, tangential length, radial width
-SLIT     = [44.475, 4.000, 0.800];     // C1: centre radius, radial length, width
-GROOVE_D = [85.900, 92.000];           // G1: inner and outer diameter
+SLIT     = concat(track_slit("J1"), 0.800);   // C1: centre radius, radial length, width
+GROOVE_D = 2 * track_band("J1");       // G1: inner and outer diameter
 
 // [count, angle of the first] for each repeated feature.
 NOTCHES = [6, 30];
 SLOTS   = [6, 0];
-SLITS   = [200, 0];
+SLITS   = [track_slits("J1"), 0];
 
 SLIP = fit_clearances(config)[0];
 

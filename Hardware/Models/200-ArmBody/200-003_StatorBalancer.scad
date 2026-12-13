@@ -21,8 +21,8 @@
 // the holder's ear slot (whose revised slip is the holder's); each carries its own gap.
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 
 /* [Hidden] */
 SHANK = [3.900, 86.000, 96.000];   // radial depth, z bottom, z top

@@ -63,6 +63,8 @@
 // part, everything inside is 710-002, and the teeth run across it uninterrupted.
 // That is why the two halves have to be clocked on assembly by driving brads
 // through the four radial holes (008.6 steps 8-9) -- they are one set of teeth.
+// In "revised" four cone-point set screws in offset seats clock them and turn
+// them apart against the side gears' backlash (diff_params.scad, SPLIT LOCK).
 //
 // Agreement, candidate→reference: see specs/009-Design-Completion.md § DC-2.
 
@@ -121,11 +123,12 @@ BODY_PROFILE = [
     [18.490,  9.000],   // chamfer out to the code-disk stop collar
     [18.500,  9.000],
     [18.500,  8.000],
-    [18.990,  8.000],   // Ø37.98 collar
-    [18.990,  7.000],
-    [18.500,  7.000],
-    [18.500, -1.000],   // Ø37 body, down to the base
+    [18.990,  8.000],   // Ø37.98 collar, its face at CODE_DISK_FACE: z 7 as measured,
+    [18.990, CODE_DISK_FACE],   //   z 6.5 in "revised", where the flipped code disk's plate bears
+    [TOP_BODY_D / 2, CODE_DISK_FACE],
+    [TOP_BODY_D / 2, -1.000],   // Ø37 body, down to the base
 ];
+assert(TOP_BODY_D / 2 == 18.500, "TOP_BODY_D is the Ø37 body as measured");
 
 // The blank the teeth stand on. Only its Ø28 core is this part's own: the
 // other three sides are the gear's heel, root and parting cones, so they are
@@ -175,7 +178,7 @@ BRAD_ANG    = [0, 90, 180, 270];
 // 5.6 x 2.5 on inner and outer faces at r 13.000 and 15.500. The strake is
 // C-502's strip (diff_params.scad's STRAKE_25), so in "revised" each slot is the strip's
 // section plus the PRESS clearance per side, about the same centre, which
-// leaves the epoxy its gap. The reference's 2.5 already clears the strip's
+// lets the strip slide in for its pinch. The reference's 2.5 already clears the strip's
 // 2.337 by more than that, so it keeps its 2.5.
 STRIP     = [STRAKE_25[1], STRAKE_25[2]];
 SLOT_REF  = [5.6, 2.5];
@@ -183,7 +186,7 @@ STRAKE    = config == "previous" ? SLOT_REF
           : [for (i = [0, 1]) max(SLOT_REF[i], fit_bore(STRIP[i], PRESS))];
 STRAKE_RC = 14.250;             // the slot's centre radius
 STRAKE_R  = [STRAKE_RC - STRAKE[1] / 2, STRAKE_RC + STRAKE[1] / 2];   // inner and outer faces
-STRAKE_ANG = [90, 210, 330];
+// The slots' angles, STRAKE_ANG, are diff_params.scad's: the code disk's tabs sit on them too.
 STRAKE_TOP = 8.000;
 
 // Where the slots are, for diff_assembly.scad, which seats a strake in each
@@ -191,18 +194,64 @@ STRAKE_TOP = 8.000;
 function strake_rc()  = STRAKE_RC;
 function strake_ang() = STRAKE_ANG;
 function strake_top() = STRAKE_TOP;
+// A strake's outer face, from the axis, as diff_assembly.scad seats it (centred on STRAKE_RC): what the
+// Tool Interface Body's pinch bolts bear on (../900-ToolInterface/tool_assembly.scad's ti_bolts).
+function strake_face_r() = STRAKE_RC + STRIP[1] / 2;
+
+// STRAKE PINCH ("revised", 004.1 row 24). The strakes key the Tool Interface
+// Body (#900-001), so they carry J5's torque and the tool's pull, and nothing
+// may bond them. Each is held by joints.scad's strake_pinch(): an M2 nut,
+// dropped down the empty slot on edge and pushed outward into its trap on the
+// slot's outer face, and an M2 x 4 set screw driven radially in from outside,
+// which presses the strake onto the slot's inner face. The pinch has no
+// pad: the 4.25 from the strake's centre to the body's face holds the nut and
+// its 1 mm wall with 0.13 to spare, less than a pad's printable thickness.
+// It sits at z 3.0 (PINCH_Z, diff_params.scad), not lower: the trap's lead-in
+// reaches PINCH_Z - 2.94, and that must stay a wall's width above the base
+// face. The screw stands out of the Ø37 body on purpose: it is driven first
+// through a tap pilot in one of the code disk's three tabs (710-004), which
+// lie over the body there, so the same three screws clock and hold the disk
+// (004.1 row 24). The assembly asserts that each one's end stays inside its tab.
+PINCH_SIZE  = "M2";
+PINCH_FACE  = TOP_BODY_D / 2 - STRAKE_RC;   // the Ø37 body, from the slot's centre
+PINCH_SCREW = 4;   // M2 x 4 set screw, ISO 4026 flat point
+PINCH_SECTION = [STRIP[0], STRIP[1]];
+PINCH_PAD   = [nut_trap_af(PINCH_SIZE) + 0.6, 0];   // the nut's way out of the slot; no pad
+
+function pinch_lead_in_floor() =
+    PINCH_Z - joint_hex_r(nut_trap_af(PINCH_SIZE) + 2 * JOINT_LEAD_IN) - Z_BASE;
+assert(config == "previous" || pinch_lead_in_floor() >= JOINT_MIN_WALL,
+       str("the strake pinch's nut trap leaves ", pinch_lead_in_floor(), " over the base face"));
+assert(config == "previous" || PINCH_SECTION[1] / 2 + PINCH_SCREW > PINCH_FACE,
+       "the pinch's set screw does not reach out of the body into the code disk's tab");
+// The screw's drive end, from the Split Gear's axis, as drawn (the strake centred in its slot).
+function pinch_screw_end_r() = STRAKE_RC + PINCH_SECTION[1] / 2 + PINCH_SCREW;
+
+// One pinch, in the slot frame strake_pinch() works in: the strake's centre on
+// the origin, its thickness along +X (outward), its width along Y.
+module at_pinches() for (a = STRAKE_ANG) zrot(a) translate([STRAKE_RC, 0, PINCH_Z]) children();
+module strake_pinch_cuts()
+    at_pinches() strake_pinch(PINCH_SECTION, PINCH_SIZE, PINCH_PAD, PINCH_FACE, 0, "cut");
+
+// The three pinches' nuts and set screws, in this part's frame, for an
+// assembly's clash check: the screw drawn from the strake's face out, as it
+// sits once tightened.
+module strake_pinch_hardware() at_pinches() {
+    x = strake_pad_back(PINCH_SECTION, PINCH_PAD);
+    translate([x, 0, 0]) rotate([0, 90, 0]) nut(PINCH_SIZE, ribbed = true);
+    translate([PINCH_SECTION[1] / 2 + PINCH_SCREW, 0, 0]) rotate([0, 90, 0]) set_screw(PINCH_SIZE, PINCH_SCREW);
+}
 
 // The bevel: the ring, plus this half's twenty teeth. BEVEL_ENVELOPE_OUTER is
 // the whole-gear envelope with its toe-side face replaced by the parting cone,
 // so what it keeps is exactly what 710-002's envelope does not.
-module crown() {
-    rotate_extrude() polygon(CROWN_RING);
-    up(BEVEL_APEX_Z) bevel_crown(BEVEL_ENVELOPE_OUTER);
-}
+module crown_ring() rotate_extrude() polygon(CROWN_RING);
+module crown_teeth() up(BEVEL_APEX_Z) bevel_crown(BEVEL_ENVELOPE_OUTER);
 
-// The castellation, the brad holes and the strake slots. These cut the cage
-// only, never the crown: the windows stop at z = 14.500 and the strakes at
-// 8.000, while the crown ring starts at 15.448.
+// The castellation, the brad holes and the strake slots, and in "revised" the
+// strake pinches and the split lock. These never cut the teeth: the windows
+// stop at z = 14.500 and the strakes at 8.000, while the crown ring starts at
+// 15.448; only the split lock's nut traps reach into that ring, to 16.55.
 //
 // Every tool here is a single primitive. Nothing in this module may be a
 // module that is internally boolean -- BOSL2's pie_slice() and any of its
@@ -216,7 +265,7 @@ module cage_cuts() {
         zrot(a) up(WINDOW_Z[0])
             translate([12, -WINDOW_W / 2, 0])
                 cube([9, WINDOW_W, WINDOW_Z[1] - WINDOW_Z[0]]);
-    for (a = BRAD_ANG)
+    if (config == "previous") for (a = BRAD_ANG)
         zrot(a) up(BRAD_Z_TOP) yrot(90)
             cylinder(d = BRAD_HOLE_D, h = 21);
     for (a = STRAKE_ANG)
@@ -225,6 +274,20 @@ module cage_cuts() {
                 cube([STRAKE[0],
                       STRAKE_R[1] - STRAKE_R[0],
                       STRAKE_TOP - Z_BASE + epsilon]);
+    if (config != "previous") { strake_pinch_cuts(); split_lock_cuts(); }
+}
+
+// The split lock (diff_params.scad, SPLIT LOCK): at each quadrant the thin
+// nut's trap opens on the Ø28 bore face, its flats along Z, and the screw's
+// clearance runs out through the cage band. The nuts go in from the bore
+// before the Bottom does, each held there by its screw run in from outside
+// until the point is flush with the bore. The Top is the same for the wedge's
+// cone points as it was for flat points: only the Bottom's seats are offset.
+module split_lock_cuts() at_split_locks() {
+    translate([SPLIT_LOCK_BORE, 0, 0]) rotate([0, -90, 0]) rotate(30)
+        nut_trap(SPLIT_LOCK_SIZE, nut_trap_depth(SPLIT_LOCK_SIZE, true));
+    translate([BODY_PROFILE[len(BODY_PROFILE) - 1].x + 1, 0, 0]) rotate([0, 90, 0])
+        bolt_hole(SPLIT_LOCK_SIZE, BODY_PROFILE[len(BODY_PROFILE) - 1].x + 1 - SPLIT_LOCK_BORE + 0.5, head = "none");   // 0.5 past the faceted bore
 }
 
 // Cut the cage BEFORE unioning the crown on, not after. Cutting afterwards is
@@ -232,15 +295,20 @@ module cage_cuts() {
 // OpenCSG normalization distributes each cut across every term of the union,
 // and the crown alone is twenty teeth, so the tree passes 200000 elements,
 // normalization aborts, and the part disappears from the GUI until a full F6.
-// Cutting the cage while it is still a single revolved solid keeps the
-// difference at one term and leaves a plain union on top.
+// Cutting the cage while it is still revolved solids keeps the difference at
+// two terms and leaves a plain union on top. The crown's ring is one of them:
+// the split lock's nut traps reach 1.1 into it (SPLIT LOCK, diff_params.scad),
+// and it stands at least 4 thick over them, up to the parting cone.
 module split_gear_top() {
     union() {
         difference() {
-            rotate_extrude() polygon(BODY_PROFILE);
+            union() {
+                rotate_extrude() polygon(BODY_PROFILE);
+                crown_ring();
+            }
             cage_cuts();
         }
-        crown();
+        crown_teeth();
     }
 }
 

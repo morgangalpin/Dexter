@@ -5,7 +5,8 @@
     {"id": "911-001", "scad": "911-001_RollBody.scad"},
     {"id": "911-002", "scad": "911-002_RollDriver.scad"},
     {"id": "912-001", "scad": "912-001_SpanMount.scad"},
-    {"id": "912-002", "scad": "912-002_SpanDriver.scad"}
+    {"id": "912-002", "scad": "912-002_SpanDriver.scad"},
+    {"id": "912-004", "scad": "912-004_StrakePad.scad", "configs": ["revised"]}
   ],
   "checks": [
     {"kind": "dist_gate", "id": "dist-900-001", "part": "900-001",
@@ -15,14 +16,41 @@
      "scad": "900-001_ToolInterfaceBody.scad", "out": "out/revised/900-001.stl"},
     {"kind": "fits", "id": "fits-900-001", "part": "900-001 (revised)",
      "stl": "out/revised/900-001.stl", "after": ["render-900-001"],
-     "note": "The revised #900-001's print fits: the M3 bolt in the 0 deg lobe's B1 beyond its nut slot, on its top; the M3 nut in N1 on its outer face and its +Y flat; the M2 bolt in the +Y side M1 hole and the M2 nut on its trap's upper flat; the XL-320's +Y side in S1, clear of the W1 holes.",
+     "note": "The revised #900-001's print fits: the M3 bolt in the 0 deg lobe's B1 beyond its nut slot, on its top; the M3 nut in N1's side-slot trap on its outer face and its +Y flat, seated on B1; the M2 bolt in the +Y side M1 hole and the M2 nut on its trap's flat toward S1, which has no crush rib; the XL-320's +Y side in S1, clear of the W1 holes, and its front face off F1 beside the window, below the axis; the Roll Body's Ø33 ring in F2's bore, 45 deg below its +Y side, clear of the notches, and its block's +X side in F2's opening.",
      "probes": [
        {"label": "B1 bolt hole", "at": [21.5, 0.171, 0.25], "toward": [0.0, 0.0, -1.0], "fit": "slip"},
-       {"label": "N1 nut's outer face", "at": [19.5, 0.0, -4.5], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
-       {"label": "N1 nut's flat", "at": [18.3, 2.75, -1.25], "toward": [0.0, -1.0, 0.0], "fit": "slip"},
-       {"label": "M1 bolt hole", "at": [-41.0, 16.25, 4.0], "toward": [0.0, -1.0, 0.0], "fit": "slip"},
-       {"label": "M1 nut trap's flat", "at": [-39.3, 15.25, 6.0], "toward": [0.0, 0.0, -1.0], "fit": "slip"},
-       {"label": "S1 servo's side", "at": [-26.0, 12.0, 10.0], "toward": [0.0, -1.0, 0.0], "fit": "press"}
+       {"label": "N1 nut's outer face, the nut on the trap's inner face", "at": [19.425, 0.171, -3.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
+       {"label": "N1 nut's flat, seated on B1", "at": [18.3, 2.921, -1.25], "toward": [0.0, -1.0, 0.0], "fit": "slip"},
+       {"label": "M1 bolt hole", "at": [-41.0, 15.161, 5.99], "toward": [0.0, -1.0, 0.0], "fit": "slip"},
+       {"label": "M1 nut trap's flat toward S1, without a rib", "at": [-39.3, 12.161, 5.99], "toward": [0.0, 1.0, 0.0], "fit": "slip"},
+       {"label": "S1 servo's side", "at": [-26.0, 12.0, 10.0], "toward": [0.0, -1.0, 0.0], "fit": "press"},
+       {"label": "S1 servo's front face, off F1", "at": [-38.04, 9.5, -1.5], "toward": [1.0, 0.0, 0.0], "fit": "slip"},
+       {"label": "F2 bore on the Roll Body's ring", "at": [-43.74, 11.667, -7.667], "toward": [0.0, -0.70711, 0.70711], "fit": "slip"},
+       {"label": "F2 opening on the Roll Body's block", "at": [-43.74, 12.5, 17.0], "toward": [0.0, -1.0, 0.0], "fit": "slip"}
+     ]},
+    {"kind": "probes", "id": "probes-900-001-a1", "part": "900-001 (revised)",
+     "stl": "out/revised/900-001.stl", "after": ["render-900-001"],
+     "note": "A1, the wire bundle's tie anchor in T1's +Y wall: the bridge solid between its windows, the tunnel open behind it and both windows open into T1, and material past the tunnel's back, toward S1's face and above and below it.",
+     "items": [
+       {"label": "A1 bridge", "at": [-11.0, 6.2, -1.0], "solid": true},
+       {"label": "A1 tunnel behind the bridge", "at": [-11.0, 7.7, -1.0], "solid": false},
+       {"label": "A1 upper window", "at": [-11.0, 6.2, 2.0], "solid": false},
+       {"label": "A1 lower window", "at": [-11.0, 6.2, -4.0], "solid": false},
+       {"label": "A1 tunnel's back wall", "at": [-11.0, 9.2, -1.0], "solid": true},
+       {"label": "A1 wall toward S1's face", "at": [-13.3, 7.7, -1.0], "solid": true},
+       {"label": "A1 tunnel's top", "at": [-11.0, 7.7, 3.5], "solid": true},
+       {"label": "A1 tunnel's foot", "at": [-11.0, 7.7, -5.5], "solid": true}
+     ]},
+    {"kind": "probes", "id": "probes-900-001-m1", "part": "900-001 (revised)",
+     "stl": "out/revised/900-001.stl", "after": ["render-900-001"],
+     "note": "M1's traps sunk to 1 mm short of F1's -X face, at the +Y side trap and the +Y lower trap, each on a flat without a rib: the skin solid, the trap open past the floor; and F1's -X face, which the Roll Body's M1 seats bear on, at x -41.74.",
+     "items": [
+       {"label": "M1 side trap's skin", "at": [-40.9, 12.561, 5.99], "solid": true},
+       {"label": "M1 side trap past its floor", "at": [-40.6, 12.561, 5.99], "solid": false},
+       {"label": "M1 lower trap's skin", "at": [-40.9, 3.315, -9.16], "solid": true},
+       {"label": "M1 lower trap past its floor", "at": [-40.6, 3.315, -9.16], "solid": false},
+       {"label": "F1's -X face under a seat, inside", "at": [-41.738, 12.56, 5.99], "solid": true},
+       {"label": "F1's -X face under a seat, outside", "at": [-41.742, 12.56, 5.99], "solid": false}
      ]},
     {"kind": "outline", "id": "outline-911-001-B1", "part": "911-001", "config": "previous",
      "scad": "911-001_RollBody.scad", "out": "out/2d/911-001-B1.svg", "layer": "B1",
@@ -40,8 +68,17 @@
        {"label": "S1 upper seat", "at": [11.5, 0.0, 14.5], "toward": [-1.0, 0.0, 0.0], "fit": "press"},
        {"label": "H1 bolt hole", "at": [1.0, -24.0, 6.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
        {"label": "H1 counterbore", "at": [1.9, -24.0, 15.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
+       {"label": "M1 bolt hole at 70 deg", "at": [5.891, 13.438, 6.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
        {"label": "F1 rim on the servo's tab end", "at": [0.0, -27.0, -1.0], "toward": [0.0, 1.0, 0.0], "fit": "press"},
        {"label": "F1 rim on the servo's side", "at": [10.5, -20.0, -1.0], "toward": [-1.0, 0.0, 0.0], "fit": "press"}
+     ]},
+    {"kind": "probes", "id": "probes-911-001-m1", "part": "911-001 (revised)",
+     "stl": "out/revised/911-001.stl", "after": ["render-911-001"],
+     "note": "The M1 seat under R1 at the 70 deg hole: material in its ring round the hole down to z 3.2, open below it, and open under R1 just beyond the seat's edge.",
+     "items": [
+       {"label": "M1 seat at 70 deg", "at": [6.541, 13.438, 3.25], "solid": true},
+       {"label": "Below the M1 seat", "at": [6.541, 13.438, 3.15], "solid": false},
+       {"label": "Under R1 beyond the seat's edge", "at": [7.391, 13.438, 3.35], "solid": false}
      ]},
     {"kind": "outline", "id": "outline-911-002-L1", "part": "911-002", "config": "previous",
      "scad": "911-002_RollDriver.scad", "out": "out/2d/911-002-L1.svg", "layer": "L1",
@@ -62,10 +99,10 @@
      "scad": "911-002_RollDriver.scad", "out": "out/revised/911-002.stl"},
     {"kind": "fits", "id": "fits-911-002", "part": "911-002 (revised)",
      "stl": "out/revised/911-002.stl", "after": ["render-911-002"],
-     "note": "The revised #911-002's print fits: S1 in the two 6703s' Ø17 bores, on +X mid-shaft, clear of the pin and bolt holes on r 6; an M2 head in C1 on 45 deg, on its outer side; the roll XL-320's horn hole (../c102_servo.scad) round the N1 boss on +X, on its outer side.",
+     "note": "The revised #911-002's print fits: S1 in the two 6703s' Ø17 bores, on +X mid-shaft, clear of the pin and bolt holes on r 6; a countersunk M2 head's rim in C2 on 45 deg, on its outer side; the roll XL-320's horn hole (../c102_servo.scad) round the N1 boss on +X, on its outer side.",
      "probes": [
        {"label": "S1 in the 6703", "at": [8.5, 0.0, 15.0], "toward": [1.0, 0.0, 0.0], "fit": "press"},
-       {"label": "C1 bolt head counterbore", "at": [5.5861, 5.5861, 8.5], "toward": [-0.7071, -0.7071, 0.0], "fit": "press"},
+       {"label": "C2 countersunk head's rim", "at": [5.5861, 5.5861, 7.4], "toward": [-0.7071, -0.7071, 0.0], "fit": "press"},
        {"label": "N1 boss in the horn's hole", "at": [8.0, 0.0, 5.9], "toward": [1.0, 0.0, 0.0], "fit": "press"}
      ]},
     {"kind": "outline", "id": "outline-912-001-F1", "part": "912-001", "config": "previous",
@@ -78,12 +115,14 @@
      "scad": "912-001_SpanMount.scad", "out": "out/revised/912-001.stl"},
     {"kind": "fits", "id": "fits-912-001", "part": "912-001 (revised)",
      "stl": "out/revised/912-001.stl", "after": ["render-912-001"],
-     "note": "The revised #912-001's print fits: the C-502 strip (2.337 x 5.588) bonded in S1, on its +X face and +Y edge mid-column; an M2 bolt in H1 on 45 deg below its pocket; an M2 washer (Ø5) in the K1 pocket on 135 deg; the servo's M2 bolt in the upper H2; the span XL-320's rivet hole (../c102_servo.scad) round the N1 nub at y 14.139, on its +X side and at its floor.",
+     "note": "The revised #912-001's print fits: the C-502 strip (2.337 x 5.588) in S1, on its +X face under P1's pocket and on its +Y edge mid-column; an M2 bolt in H1 on 45 deg below its pocket; an M2 nut (4 AF) in the K1 hex trap on 135 deg, on a flat without a rib; the servo's M2 bolt in the upper H2; the span XL-320's rivet hole (../c102_servo.scad) round the N1 nub at y 14.139, on its +X side and at its floor; P1's pad (#912-004) in its pocket, on its +Y side, and P1's M2 set screw in its hole through V1.",
      "probes": [
-       {"label": "S1 strip face", "at": [1.1684, 0.0, 12.0], "toward": [-1.0, 0.0, 0.0], "fit": "press"},
+       {"label": "S1 strip face", "at": [1.1684, 0.0, 9.0], "toward": [-1.0, 0.0, 0.0], "fit": "press"},
+       {"label": "P1 pad's side in its pocket", "at": [2.1, 2.0, 16.0], "toward": [0.0, -1.0, 0.0], "fit": "slip"},
+       {"label": "P1 set screw's hole", "at": [6.5, 1.0, 16.0], "toward": [0.0, -1.0, 0.0], "fit": "slip"},
        {"label": "S1 strip edge", "at": [0.0, 2.794, 12.0], "toward": [0.0, -1.0, 0.0], "fit": "press"},
        {"label": "H1 bolt hole on 45 deg", "at": [5.2426, 4.2426, 1.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
-       {"label": "K1 washer pocket on 135 deg", "at": [-1.7426, 4.2426, 3.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
+       {"label": "K1 nut trap on 135 deg, its unribbed flat at 270 deg about the nut", "at": [-2.8284, 5.6569, 2.6], "toward": [-0.7071, -0.7071, 0.0], "fit": "slip"},
        {"label": "H2 upper servo bolt hole", "at": [6.5, -9.861, 23.0], "toward": [0.0, 0.0, -1.0], "fit": "slip"},
        {"label": "N1 nub in the rivet hole", "at": [15.243, 14.139, 5.0], "toward": [1.0, 0.0, 0.0], "fit": "press"},
        {"label": "N1 nub's top under the hole's floor", "at": [13.243, 14.139, 6.2], "toward": [0.0, 0.0, 1.0], "fit": "press"}
@@ -134,11 +173,14 @@
        {"label": "K1 bolt hole", "at": [1.3, 7.0, 0.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"},
        {"label": "C1 bolt head counterbore", "at": [2.75, 11.5, 0.0], "toward": [-1.0, 0.0, 0.0], "fit": "slip"}
      ]},
+    {"kind": "render", "id": "render-912-004", "config": "revised",
+     "scad": "912-004_StrakePad.scad", "out": "out/revised/912-004.stl",
+     "note": "#912-004 is new in CR-3A21 and has no reference; its pocket in #912-001 is checked by fits-912-001."},
     {"kind": "counts", "id": "counts-revised", "after": ["render-911-001", "render-912-002"],
-     "note": "Patterns the dist gate would pass with one feature missing: the Roll Body's seven W1 windows, read as the seven arcs of ring between them at their axis' height, and the Span Driver's 20-tooth B1 spline bore, on the section across Y mid-layer.",
+     "note": "Patterns the dist gate would pass with one feature missing: the Roll Body's seven W1 windows, read as the seven arcs of ring between them at their axis' height inside the M1 holes, and the Span Driver's 20-tooth B1 spline bore, on the section across Y mid-layer.",
      "items": [
        {"label": "911-001 7 W1 windows (revised)", "stl": "out/revised/911-001.stl",
-        "args": ["--band", "12,16", "--slice-at", "10", "--center", "0,0"], "key": "radius_peaks", "expect": 7},
+        "args": ["--band", "11.0,13.0", "--slice-at", "10", "--center", "0,0"], "key": "radius_peaks", "expect": 7},
        {"label": "912-002 20-tooth B1 (revised)", "stl": "out/revised/912-002.stl",
         "args": ["--axis", "y", "--band", "2.3,2.75", "--slice-at", "3.5", "--center", "0,0"], "key": "radius_peaks", "expect": 20}
      ]}

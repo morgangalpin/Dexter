@@ -1,0 +1,37 @@
+{
+  "scad": "harness_assembly.scad",
+  "title": "Board stack on L2",
+  "subtitle": "harness_assembly.scad · the Motor Control Board and the MicroZed on two PCB Brackets, and the Fan Bracket with its fan · the L2 tube's frame, its axis on +Z from the Arm Body's box face, the board on +X",
+  "from": [1, -0.6, 0.5],
+  "groups": [
+    {"name": "Boards", "role": "bolted to the PCB Brackets through the spacers (specs/008.10 steps 4, 7 and 8)", "parts": [
+      {"id": "board", "name": "Motor Control Board, at its gerber outline", "pn": "C-702", "color": "#2e6b3a"},
+      {"id": "microzed", "name": "MicroZed, at its 4.00 × 2.25 in outline", "pn": "C-701", "color": "#1f3b5a"},
+      {"id": "pcb_bracket_lower", "name": "PCB Bracket, bottom, where SpanGauge_L2's tab stops it", "pn": "#800-006", "color": "#d4ad6b"},
+      {"id": "pcb_bracket_upper", "name": "PCB Bracket, top, on the board's upper bolt row", "pn": "#800-006", "color": "#d4ad6b"},
+      {"id": "spacers", "name": "PCB Spacers (4), between the boards", "pn": "#800-007", "color": "#e0a458"},
+      {"id": "board_bolts", "name": "M3 × 20 bolts (4), through the MicroZed, the spacers and the board into the brackets", "pn": "#642-002", "color": "#8a8f94"}]},
+    {"name": "Fan", "role": "screwed to the board's bottom row of holes, over the drivers (specs/008.10 steps 5 and 6)", "parts": [
+      {"id": "fan_bracket", "name": "Fan Bracket, revised", "pn": "#800-005", "color": "#d99a45"},
+      {"id": "fan_bracket_screws", "name": "M3 × 10 screws (2), up through the board into the bosses' pilots", "pn": "C-609", "color": "#8a8f94"},
+      {"id": "fan", "name": "Cooling fan, stand-in", "pn": "C-716", "color": "#444a52"},
+      {"id": "fan_screws", "name": "Fan screws (4), through the corner pads", "pn": "C-619", "color": "#c8ccd0"}]}
+  ],
+  "labels": [
+    {"at": [20.6, 24.87, 38.0], "text": "Fan Bracket's H1 holes on the board's bottom row, v 1.153 in, {harness_fan_row_z} mm up the tube"},
+    {"at": [19, 24.75, 76.0], "text": "Bottom PCB Bracket's H1, on the board's row v 2.649 in"},
+    {"at": [19, 0, 0], "text": "z = 0: the Arm Body's box face, the L2 tube's joint"}
+  ],
+  "presets": [
+    {"label": "Whole stack", "at": [25, 0, 116.5], "span": 200, "from": [1, -0.6, 0.5]},
+    {"label": "Fan end", "at": [30, 0, 50], "span": 80, "from": [1, -0.4, -0.3]},
+    {"label": "Across the tube at the bottom bracket", "at": [0, 0, 76.0], "span": 80, "from": [0, 0, 1]}
+  ],
+  "notes": [
+    {"heading": "Placement", "emphasis": true,
+     "text": "The board's place on the tube, its driver end toward J2 and centred on the tube's exposed span (board off the span's middle: {harness_board_off_mid} mm), is specs/008.10 step 7's. The Fan Bracket's M3 × 10 screws come up through the board from its back and tap the bosses' pilots (step 6). The PCB Brackets' set screws and nuts and the boards' components are not drawn.",
+     "rows": [
+       {"text": "Fan Bracket screws' thread in the pilot", "value": "{harness_fan_screw_engagement} mm"},
+       {"text": "Their tips short of the pilot's far end", "value": "{harness_fan_screw_tip_short} mm"}]}
+  ]
+}

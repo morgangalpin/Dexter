@@ -4,7 +4,9 @@
 // IS the J4 pivot axis, and the shaft continues outward into Diff Body A's
 // 6705 / 6703. Perpendicular to it, the Ø17 column carries the Split Gear on
 // its 6703, and the Ø8 tube above carries the Split Gear's MR128, the thrust
-// stack (2x AS0819 + AXK0819), and the epoxied Diff Keeper (steps 5, 23).
+// stack (2x AS0819 + AXK0819), and the Diff Keeper (step 21), epoxied in
+// "previous" and a clamped slit collar in "revised". In "revised" the Diff
+// Shaft Cap (#720-008) on the shaft's front end holds this part on the shaft.
 // The tool conductors run up the tube's bore (step 14), which is not round —
 // see WIRE_POLY below.
 //
@@ -119,6 +121,7 @@
 // added for printability, because every edge here has to match a measurement.
 
 include <diff_bevel.scad>          // and, through it, diff_params.scad
+include <../encoder_tracks.scad>
 use <720-001_DiffGearShaft.scad>
 
 /* [Hidden] */
@@ -158,15 +161,17 @@ FRONT_SHIFT = config == "previous" ? 0
 REAR_END_X  = config == "previous" ? CYL_X
             : COL_XY[0] - crown_zone()[0][1] - RUN;
 
-RIM_OD    = 29.4925;      // mating rim, against Diff Body A's Ø60 plate
-RIM_X     = [45.700, 47.000];
+// The mating rim and the J4 code track in it (its radius, its thickness, the slots' count and span,
+// and the read slit) are ../encoder_tracks.scad's, which J4's reader shares.
+RIM_OD    = track_rim_r("J4");      // mating rim, against Diff Body A's Ø60 plate (a radius)
+RIM_X     = [47.000 - track_t("J4"), 47.000];
 
 // J4 encoder track. 115 radial slots on an exact 360/115 pitch; each is a true
 // rectangle (its sides hold a constant perpendicular offset from the radius
 // over the whole 4.3 mm length, so it is a cuboid cut, not a wedge). Same
 // construction as 710-004's disk, which carries J5's 100.
-SLOTS      = 115;
-SLOT_R     = [24.500, 28.800];
+SLOTS      = track_slits("J4");
+SLOT_R     = track_slit_ends("J4");
 SLOT_W     = 0.800;
 SLOT_PHASE = 2.270;       // angle of the first slot, from +y toward +z
 
@@ -188,10 +193,10 @@ SLOT_PHASE = 2.270;       // angle of the first slot, from +y toward +z
 // difference sheds a sliver per slot instead of closing (231 loops of
 // 0.007 mm2 where there should be 115 of 2.86).
 TIE_X      = 46.750;      // where the ties start; they overrun the RIM_X[1] face
-TIE_R      = [[SLOT_R[0] - 1, 25.000], [28.574, SLOT_R[1] + 1]];
+TIE_R      = [[SLOT_R[0] - 1, track_band("J4")[0]], [track_band("J4")[1], SLOT_R[1] + 1]];
 
 // Wire bore blends.
-WIRE_R    = 4.000;        // Ø8 conductor bore below the tube
+WIRE_R    = BODY_B_WIRE_R;   // Ø8 conductor bore below the tube (diff_params.scad)
 GROOVE_R  = 11.000;       // Ø22 bevel relief — the bore breaks through here
 GROOVE_X  = [19.000, 23.000];
 BLEND_R   = 2.000;        // round between that relief and the wire bore
@@ -256,6 +261,14 @@ COLLAR = [
     [RIM_OD,  RIM_X[1]],
     [ 0.000,  RIM_X[1]],
 ];
+
+// What the Diff Cover (#730-004) screws to and keeps clear of, in this part's frame (x along
+// the J4 axis): the barrel's radius and where its cylinder ends toward -X; the collar's profile from
+// its r 18 face out to the rim's far face (COLLAR's points, the face first); the flats' half width
+// and the z of the face they rise to (CLIP_Z); and the angle of the planes through the axis that cut
+// the collar back on the column's side.
+function body_b_cover_faces() = let(b = BARREL_FRONT[len(BARREL_FRONT) - 1])
+    [b[0], b[1] + FRONT_SHIFT, [for (i = [1 : len(COLLAR) - 2]) COLLAR[i]], FLAT_Y, CLIP_Z, CONE_ANG];
 
 // Everything cut away on the axis: both 6703 seats, the two Ø17.5 shaft
 // lands, the Ø22 bevel relief between them, and the conical inner wall. The
@@ -335,7 +348,14 @@ BORE = concat(
 // MR128 inner races and the thrust washers) take the PRESS clearance
 // (diff_params.scad). The journal steps in by it at the foot of its R2
 // fillet, and the tube's 45-degree chamfer follows the tube in.
+//
+// In "revised" the tube also runs TUBE_EXT further out, so the Diff Keeper's
+// slit collar (#710-003, 7.0 long where the epoxied ring was 4.0) grips it over
+// its whole length with room to slide while the thrust preload is set. The
+// collar and the tube's end both lie inside the Tool Interface Body's Ø20 bore.
 // ---------------------------------------------------------------------------
+TUBE_EXT = config == "previous" ? 0 : 1.5;
+TUBE_TOP = 72.000 + TUBE_EXT;
 COLUMN = concat(
     [[0.000, 29.750],
      [6.000, 29.750]],
@@ -350,8 +370,8 @@ COLUMN = concat(
     arcpts(7.000 - PRESS, 40.500, 1.500, 0, 90, 16),      // R1.5 off it
     [[4.500, 42.000],                             // flat annular shoulder
      [4.000 - PRESS, 42.500 + PRESS],             // 45-degree chamfer, 0.5 leg
-     [4.000 - PRESS, 72.000],                     // Ø8.000 thrust tube
-     [0.000, 72.000]]
+     [4.000 - PRESS, TUBE_TOP],                    // Ø8.000 thrust tube
+     [0.000, TUBE_TOP]]
 );
 
 // The conductor path, in three parts. Below the tube it is a plain Ø8.000
@@ -391,7 +411,7 @@ WIRE_POLY = [
     [-1.750, -1.700], [-0.662, -2.788], [-0.150, -3.000],
     [ 0.150, -3.000], [ 0.662, -2.788], [ 1.750, -1.700],
 ];
-WIRE_POLY_Z = [33.900, 73.000];
+WIRE_POLY_Z = [33.900, TUBE_TOP + 1.000];
 POLY_HX     = 1.750;
 
 // The lead-in from the Ø8 hole into the 12-gon is a genuine loft and is not a
@@ -979,8 +999,34 @@ module diff_body_b() {
         // it has no nested difference ahead of them to multiply against.
         render() bore_groove_blend();
         render() rim_slots();
+        if (config != "previous") cover_nut_cuts();
     }
 }
+
+// The Diff Cover's four M2 nuts ("revised", diff_params.scad's DIFF COVER
+// SCREWS), each in a pocket in the barrel's wall behind the bevel relief,
+// reached through a window in the relief's wall. The pockets stand inside the
+// relief's height along J4, with the shaft's lands above and below, and clear
+// of the wire bore's blend into the relief, toward the column and toward the
+// -X wire hole alike: each pocket's inner corner nearest the column's axis
+// stands JOINT_MIN_WALL off the blend, taken in the plane through that axis as
+// a round of BLEND_R between the relief's bore and the wire bore.
+COVER_FRAME_GROOVE = [COL_XY[0] - GROOVE_X[1], COL_XY[0] - GROOVE_X[0]];   // the relief, along the cover's +Z
+// How far a point r from the J4 axis and d from the column's stands off the relief, the wire
+// bore and the round between them.
+function blend_clear(r, d) = d >= WIRE_R + BLEND_R ? r - GROOVE_R
+    : r >= GROOVE_R + BLEND_R ? d - WIRE_R
+    : BLEND_R - norm([r - GROOVE_R - BLEND_R, d - WIRE_R - BLEND_R]);
+assert(config == "previous" || COVER_NUT_WALL[1] == BARREL_FRONT[len(BARREL_FRONT) - 1][0],
+       "the cover screws' wall is not the barrel's");
+assert(config == "previous" || COVER_NUT_WALL[0] == GROOVE_R, "the cover screws' wall is not the bevel relief's");
+assert(config == "previous" || (COVER_FRAME_GROOVE[0] < COVER_SCREW_Z && COVER_SCREW_Z < COVER_FRAME_GROOVE[1]),
+       "the cover's nuts do not stand at the bevel relief");
+assert(config == "previous" || min([for (a = COVER_SCREW_ANG, s = [-1, 1])
+           let(c = a + s * atan2(cover_nut_wide() / 2, COVER_NUT_R[0]), r = norm([COVER_NUT_R[0], cover_nut_wide() / 2]))
+           blend_clear(r, r * abs(sin(c)))]) >= JOINT_MIN_WALL,
+       "a cover nut's pocket runs into the wire bore's blend");
+module cover_nut_cuts() translate([COL_XY[0], J4_YZ[0], J4_YZ[1]]) yrot(-90) cover_nut_slots();
 
 if (keepout_check)
     intersection() { diff_body_b(); toe_keepout(RUN - KEEPOUT_TOL); }

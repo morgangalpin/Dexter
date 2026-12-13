@@ -11,13 +11,13 @@
       {"id": "revised", "name": "config=\"revised\"", "color": "#d99a45", "stl": "out/revised/410-002.stl", "shown": false}]}
   ],
   "labels": [
-    {"at": [17.5, 0, -5.5], "text": "J1 6807 journals Ø35.0, z -9…-2 and 28…38"},
-    {"at": [19.5, 0, -0.75], "text": "J2 shoulders Ø39.0, z -2…0.5 and 25.5…28"},
+    {"at": [17.5, 0, -5.5], "text": "J1 journals Ø35.0 for the 6807, z -9…-2 and 28…38; revised Ø40 for the 6808"},
+    {"at": [19.5, 0, -0.75], "text": "J2 shoulders Ø39.0, z -2…0.5 and 25.5…28; revised Ø44.0, the 6808's land"},
     {"at": [32, 0, 1.25], "text": "F1 flanges ×3 Ø64.0, 0.4 × 45° chamfer toward a band"},
     {"at": [30.786, 0, 6.75], "text": "T1 100T GT2 bands ×2, tip Ø63.144, root Ø61.571"},
     {"at": [10.5, 0, 15], "text": "B1 bore Ø21.0"},
     {"at": [11.5, 0, -6], "text": "B2 6703 pockets Ø23.0, z -9…-3.5 and 29.5…38"},
-    {"at": [16.75, 0, 38], "text": "H1 rod holes ×4 Ø3.0 at r 15.25, through"},
+    {"at": [16.75, 0, 38], "text": "H1 rod holes ×4 Ø3.0 at r 15.25, through; revised at r 17.0, slip"},
     {"at": [20, 20, 13], "text": "W1 windows ×4 on the diagonals, r 19.5…28.28"},
     {"at": [12, 12, 40], "text": "P1 pegs ×4 Ø5.0 at r 14.5, z 38…41.75"}
   ],

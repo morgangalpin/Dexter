@@ -59,8 +59,8 @@
 include <../print_fit.scad>
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 // Which holder to draw
 holder = "both"; // [both, A, B]
 // What to draw: the part, or one layer's 2D profile

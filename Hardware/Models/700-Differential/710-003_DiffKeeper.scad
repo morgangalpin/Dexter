@@ -1,6 +1,12 @@
 // #710-003 Diff Keeper — parametric source (DC-2).
-// Retaining ring epoxied over the Diff Body B shaft against the 6703 bearing
-// (008.6 step 21); the second joins the Front Panel (008.7 step 26).
+//   config = "previous" — the retaining ring epoxied over the Diff Body B
+//     shaft against the thrust stack (008.6), recreated from its mesh: most of
+//     this header.
+//   config = "revised"  — a printed slit clamp collar on the same Ø8 tube, in
+//     the same place (004.1 row 28): slid down onto the thrust stack to set its
+//     preload, then closed by one tangential M2 x 8 screw into a trapped nut.
+//     See SLIT COLLAR below. The elbow's copy is gone in "revised": the
+//     stainless tube ends at the External Outer Pulley (specs/004.1 row 19).
 //
 // The bore profile is stepped and filleted: a sliding Ø8.0 seat, an R0.7
 // concave fillet out to a short Ø8.5 relief, then an R0.7 quarter round
@@ -105,7 +111,9 @@ assert(abs((FLARE_TOP_D - RELIEF_D)/2 - FIL_R) < 1e-9,
        "upper fillet is not tangent to both the relief wall and the top face");
 assert(BORE_D < RELIEF_D, "the seat bore must stay inside the relief bore");
 
-module diff_keeper() {
+module diff_keeper() if (config == "previous") keeper_ring(); else keeper_collar();
+
+module keeper_ring() {
     // Six and nine points reproduce the reference's ring spacing (see header).
     lower_arc = arc(n=6, cp=[LOWER_FIL_CR, SEAT_TOP],
                     r=FIL_R, angle=[180, LOWER_FIL_A]);
@@ -123,6 +131,74 @@ module diff_keeper() {
         cyl(d=OD, h=H, anchor=BOTTOM);
         rotate_extrude() polygon(bore_profile);
     }
+}
+
+// ---------------------------------------------------------------------------
+// SLIT COLLAR ("revised"). FRAME, the ring's: the tube on +Z, z = 0 the face
+// that bears on the thrust stack's outer AS0819 race, z = COLLAR_H outward; the
+// slit on the +Y side of x = 0, the screw along X across it at y = COLLAR_SCREW_Y.
+//
+// The collar turns inside the Tool Interface Body's Ø20 bore, so its outside
+// is Ø19, the running clearance off it, and nothing stands outside that: no
+// clamp ears. The screw runs as a chord instead, its socket head in a seat on
+// the +X side and its nut in a hex trough on the -X side. Both open outward
+// through a flat spot face that runs out of the collar's round above the
+// screw's line: below that line each seat is closed, the trough's lower half
+// keeping the nut from turning; above it the round would leave a sliver over
+// the seat thinner than a wall. The two jaws between the seats and the slit
+// carry the clamp. Its walls to the bore and the end faces are asserted below.
+//
+// The bore is the slip clearance over the tube as printed: Ø8.0 less the press
+// clearance its MR128s and thrust races take. The collar slides on by hand, a
+// printed part on a printed part, and the screw closes the 1.0 slit on it. The tube's wall is 0.95 thin where its conductor bore is widest (±y in
+// Body B's frame), so the screw is brought up only until the collar no longer
+// slides: the thrust stack's load is about 150 N (004 § Wrist).
+//
+// PRINT. On its z = 0 face; the screw's hole and the nut's trough print as
+// short horizontal bridges.
+// ---------------------------------------------------------------------------
+COLLAR_OD      = 19.0;
+COLLAR_H       = 7.0;
+COLLAR_BORE    = fit_bore(fit_pin(8.0, PRESS), SLIP);
+COLLAR_GAP     = 1.0;
+COLLAR_SIZE    = "M2";
+COLLAR_SCREW_L = 8;        // M2 x 8 socket head
+COLLAR_JAW     = 2.5;      // the screw's seats stand this far out from the slit's centre plane
+COLLAR_SCREW_Y = 6.4;      // the screw's line, from the bore's axis
+
+function keeper_h() = config == "previous" ? H : COLLAR_H;
+
+// The bore's circle at the jaws' outer faces, and what each seat leaves to it.
+function collar_bore_y(x) = sqrt(pow(COLLAR_BORE / 2, 2) - x * x);
+function collar_nut_wall() = COLLAR_SCREW_Y - nut_trap_af(COLLAR_SIZE) / 2 - collar_bore_y(COLLAR_JAW);
+function collar_head_wall() = COLLAR_SCREW_Y - fastener_cbore_d(COLLAR_SIZE) / 2 - collar_bore_y(COLLAR_JAW);
+function collar_hole_wall() = COLLAR_SCREW_Y - fastener_clear_d(COLLAR_SIZE) / 2 - COLLAR_BORE / 2;
+function collar_face_wall() = COLLAR_H / 2 - joint_hex_r(nut_trap_af(COLLAR_SIZE));
+function collar_jaw() = COLLAR_JAW - COLLAR_GAP / 2;
+assert(config == "previous" || min(collar_nut_wall(), collar_head_wall(), collar_hole_wall(),
+                                   collar_face_wall(), collar_jaw()) >= JOINT_MIN_WALL,
+       str("the keeper collar's walls: nut ", collar_nut_wall(), ", head ", collar_head_wall(),
+           ", hole ", collar_hole_wall(), ", end faces ", collar_face_wall(), ", jaws ", collar_jaw()));
+// The screw passes its nut and stops inside the trough.
+assert(config == "previous" || COLLAR_SCREW_L >= 2 * COLLAR_JAW + fastener_nut_h(COLLAR_SIZE));
+
+module keeper_collar() let(r = COLLAR_OD / 2, x = COLLAR_JAW, y = COLLAR_SCREW_Y, z = COLLAR_H / 2,
+                           n = nut_trap_depth(COLLAR_SIZE)) difference() {
+    cyl(d = COLLAR_OD, h = COLLAR_H, anchor = BOTTOM);
+    down(epsilon) cyl(d = COLLAR_BORE, h = COLLAR_H + 2 * epsilon, anchor = BOTTOM);
+    translate([-COLLAR_GAP / 2, 0, -epsilon]) cube([COLLAR_GAP, r + 1, COLLAR_H + 2 * epsilon]);
+    // the screw, the head's seat and the nut's trough, each run out past the round
+    translate([x, y, z]) rotate([0, 90, 0]) bolt_hole(COLLAR_SIZE, 2 * x, head = "none");
+    translate([x, y, z]) rotate([0, 90, 0]) joint_prism(0, r) circle(d = fastener_cbore_d(COLLAR_SIZE));
+    translate([-x, y, z]) rotate([0, -90, 0]) joint_prism(0, r) joint_hex_2d(nut_trap_af(COLLAR_SIZE));
+    // the spot faces above the screw's line
+    for (s = [-1, 1]) translate([s > 0 ? x : -x - r, y, -epsilon]) cube([r, r, COLLAR_H + 2 * epsilon]);
+}
+
+// The collar's screw and nut, in its frame, for an assembly's clash check.
+module keeper_collar_hardware() if (config != "previous") {
+    translate([COLLAR_JAW, COLLAR_SCREW_Y, COLLAR_H / 2]) rotate([0, 90, 0]) screw(COLLAR_SIZE, COLLAR_SCREW_L);
+    translate([-COLLAR_JAW, COLLAR_SCREW_Y, COLLAR_H / 2]) rotate([0, -90, 0]) nut(COLLAR_SIZE);
 }
 
 diff_keeper();

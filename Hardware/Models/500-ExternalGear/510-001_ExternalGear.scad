@@ -7,7 +7,8 @@
 //   config = "previous" — a faithful recreation of the reference mesh
 //                         (../Reference/meshes/500-ExternalGear/), in that
 //                         mesh's frame.
-//   config = "revised"  — the same part with its print fits on the two 6810s.
+//   config = "revised"  — the same part with its print fits on the two 6810s,
+//                         and F1 trimmed for the J3 belts (THE J3 BELTS).
 //
 // FRAME. The part is drawn about +Z, its notched end up (external_gear()).
 // The file's top level turns it into the reference's frame, whose axis is +X:
@@ -85,13 +86,23 @@
 // B4 above the bearing is the Stator Holder's socket. That fit is drawn on the
 // holder (#511-002), so the socket keeps its size. The teeth carry GT2 belts,
 // and the slots the holder's keys, whose fit is also the holder's.
+//
+// THE J3 BELTS, revised only. Each C-303 runs between this gear and the New
+// Belt Pulley (#410-002), whose flanges hold it to their 9.5 mm bands, so the
+// belts run on that pulley's bands. Its bands stand 12.5 apart where these
+// stand 14.15, so the reference's F1, 4.0 thick, reached 0.29 and 0.21 into
+// the two belts. Revised, F1 is the New Belt Pulley's middle flange carried
+// across the arm, F1_REVISED in this frame, and both teeth bands run on to
+// it: each belt then stands the pulley's own 0.25 off F1's faces, and F1's
+// chamfers meet in a ridge at r 33.500. ../robot_assembly.scad asserts the
+// belts inside these bands.
 
 include <../print_fit.scad>
 include <../gt2_pulley.scad>
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 // What to draw: the part, or a section's 2D profile
 layer = "part"; // [part, band, socket]
 
@@ -105,6 +116,7 @@ BAND_R      = 30.700;       // the body under the teeth, inside their root
 BAND_LAP    = 0.005;        // each band's lap into the flanges either side
 BAND_LOWER  = [-9.050, 1.700];   // T1
 BAND_UPPER  = [5.700, 15.250];   // T2
+F1_REVISED  = [2.242, 5.242];    // F1 revised: the New Belt Pulley's middle flange (THE J3 BELTS)
 SEAT_D      = 65.000;       // B1, B4
 BORE_R      = 27.500;       // B3
 LOWER_SHLDR = -24.763;      // B1's shoulder
@@ -118,19 +130,31 @@ OUTER_D     = 65.000;       // the 6810's outer race
 INNER_D     = 54.500;       // the 6810's inner race, its outside
 
 // For the assembly: the shoulders the two 6810s stand on, the notched end, the
-// lower end, and the largest radius.
+// lower end, the largest radius, the two tooth bands (T1, T2) as [bottom, top],
+// and the bands' tooth count.
 function gear_lower_shoulder() = LOWER_SHLDR;
 function gear_upper_shoulder() = UPPER_SHLDR;
 function gear_keyed_end() = KEYED_END;
 function gear_bottom() = BOTTOM;
 function gear_rotor_r() = 73.954 / 2;
+function gear_bands(cfg = "revised") = cfg == "revised"
+    ? [[BAND_LOWER[0], F1_REVISED[0]], [F1_REVISED[1], BAND_UPPER[1]]] : [BAND_LOWER, BAND_UPPER];
+function gear_teeth() = TEETH;
 
 function seat_r(cfg) = (cfg == "previous" ? SEAT_D : fit_bore(OUTER_D, fit_clearances(cfg)[1])) / 2;
 function bore_r(cfg) = cfg == "previous" ? BORE_R : fit_bore(INNER_D, fit_clearances(cfg)[2]) / 2;
+// B2's cone, under the bore: its radius at gear z (along the axis), in cfg.
+function gear_cone_r(z, cfg = "revised") = let (p = body_profile(cfg), a = p[3], b = p[4]) a[0] + (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]);
 
 // The body's [r, z] profile, the bore up and the outside down, with the seats
 // and the bore in configuration cfg. B4 above the bearing keeps SEAT_D.
-function body_profile(cfg) = let (s = seat_r(cfg), u = SEAT_D / 2, b = bore_r(cfg)) [
+// F1 between the bands' faces lo and hi: r 32.000 at both, 45 deg chamfers out to r 33.500 and a flat
+// between them, or a ridge where the faces stand under two chamfers apart.
+function f1_profile(lo, hi) = let (h = min(1.500, (hi - lo) / 2))
+    hi - lo > 2 * h + 1e-6 ? [[32.000, hi], [32.000 + h, hi - h], [32.000 + h, lo + h], [32.000, lo]]
+                           : [[32.000, hi], [32.000 + h, (lo + hi) / 2], [32.000, lo]];
+
+function body_profile(cfg) = let (s = seat_r(cfg), u = SEAT_D / 2, b = bore_r(cfg), t = gear_bands(cfg)) [
     [s, BOTTOM], [s, LOWER_SHLDR],                          // B1
     [31.000, LOWER_SHLDR], [31.000, -23.763],               // B2
     [b, -13.652], [b, UPPER_SHLDR],                         // B2's cone, B3
@@ -138,10 +162,9 @@ function body_profile(cfg) = let (s = seat_r(cfg), u = SEAT_D / 2, b = bore_r(cf
     [u, UPPER_SHLDR + BEARING_W], [u, KEYED_END],           // B4 above it
     [36.977, KEYED_END], [36.977, 24.468],                  // O5
     [33.723, 21.214], [33.723, 18.450], [32.478, 17.205],   // O4
-    [32.478, BAND_UPPER[1]], [BAND_R, BAND_UPPER[1]],       // T2
-    [BAND_R, BAND_UPPER[0]], [32.000, BAND_UPPER[0]],
-    [33.500, 4.200], [33.500, 3.200], [32.000, BAND_LOWER[1]],   // F1
-    [BAND_R, BAND_LOWER[1]], [BAND_R, BAND_LOWER[0]],       // T1
+    [32.478, t[1][1]], [BAND_R, t[1][1]],                   // T2
+    [BAND_R, t[1][0]], each f1_profile(t[0][1], t[1][0]),   // F1
+    [BAND_R, t[0][1]], [BAND_R, t[0][0]],                   // T1
     [31.723, BAND_LOWER[0]], [33.723, -11.050],             // O3
     [33.723, -14.362], [36.977, -23.763],                   // O2
     [36.977, -30.263], [35.263, -30.263], [35.263, BOTTOM]  // O1, E1
@@ -175,8 +198,7 @@ module external_gear(cfg = config) {
     difference() {
         union() {
             rotate_extrude() polygon(body_profile(cfg));
-            band(BAND_LOWER);
-            band(BAND_UPPER);
+            for (t = gear_bands(cfg)) band(t);
         }
         crack();
         for (k = [0 : SLOT[0] - 1]) rotate(k * 360 / SLOT[0]) slot();

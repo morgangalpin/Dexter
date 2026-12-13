@@ -3,7 +3,8 @@
 Model files for the robot's printed parts, organized by **arm component**. This directory is the build
 source: everything needed to print one complete robot is here, and nothing else is. Most parts are meshes
 you can print directly; `700-Differential/` is parametric `.scad` and is rendered first, as is the base
-mounting plate — see [Moving to OpenSCAD](#moving-to-openscad).
+mounting plate — see [Moving to OpenSCAD](#moving-to-openscad). A `.scad` part opens in its `revised`
+configuration, the part as printed ([007.2](../../specs/007.2-Printed-Parts.md#printed-parts)).
 
 - **[robot_assembly.scad](robot_assembly.scad)** — the arm composed in the CAD kinematic frame, so the
   build can be reviewed by looking at it. Every placement in it is solved from a feature the part carries;
@@ -23,6 +24,10 @@ mounting plate — see [Moving to OpenSCAD](#moving-to-openscad).
   clearances from `print_fit.scad` and the parts from `<assembly>.clash.json`; the rules are
   `openscad-tools/specs/003-CLI.md` § The clash manifest, and the `assembly-clearance` skill is the
   procedure.
+- **[robot-clash.rs](robot-clash.rs)** — the same check over the whole robot, in one of
+  `robot_assembly.scad`'s poses (`--pose straight` or `curled`): it builds the robot's manifest from the
+  groups' own, and reports the pairs no group's check holds, the joins between groups and the parts a
+  pose turns past each other. Its header says how.
 - **[PART-INDEX.md](PART-INDEX.md)** — every part in
   [007.2](../../specs/007.2-Printed-Parts.md#printed-parts) with its file, grouped as the directories are.
 - **[MANIFEST.csv](MANIFEST.csv)** — every model and model-source file (meshes, CAD, `.scad`, and the
@@ -49,18 +54,18 @@ and `TI1-` CAD IDs name bodies in the CAD model and cover only 13 of 70 parts; t
 
 | Directory | Parts | Files | What |
 |---|---|---|---|
-| [`100-Base/`](100-Base/) | 7 | 18 | Base clamp, mount, mounting plate, stator holder, code disc, pivot skirt, long member; the Clamp, the Code Disc, the Pivot Skirt, the Mount Bottom (with its measured floor table), the Stator Holder and the Base Long (with its measured rib table) are `.scad`; `base_dodecagon.scad` holds the outline the Base Long and the Stator Holder share, and `window_round.scad` the window rounds the Base Long and the Mount Bottom share |
-| [`200-ArmBody/`](200-ArmBody/) | 9 | 23 | Arm body, stator holder and balancers, belt directors; every part is `.scad`; `arm_body_outline.scad` holds the outline the Arm Body and the Stator Holder share, and `belt_director.scad` the sleeve both Belt Directors are |
-| [`300-Pivot/`](300-Pivot/) | 4 | 12 | Main pivot, code disk, motor end caps; every part is `.scad`, and `312-001_MotorEndCapPivot.scad` is `311-001_MotorEndCapBase.scad`'s source with its own outline and counterbores; `pivot_assembly.scad` places the group with its motors and 6810s |
-| [`400-EndArm/`](400-EndArm/) | 10 | 26 | Axis intersection, hub, internal and external pulleys; every part is `.scad`, and `external_pulley.scad` holds the definition the two External pulleys share; `421-002_InternalInnerPulley.dwg` is another revision of the Internal Inner Pulley, not a source; `endarm_assembly.scad` places the group about J3 with its bearings, strakes and stainless tube |
+| [`100-Base/`](100-Base/) | 7 | 21 | Base clamp, mount, mounting plate, stator holder, code disc, pivot skirt, long member; every part is `.scad`, the Mount Bottom with its measured floor table and the Base Long with its measured rib table; `base_dodecagon.scad` holds the outline the Base Long and the Stator Holder share, and `window_round.scad` the window rounds the Base Long and the Mount Bottom share; `base_assembly.scad` places the group, `long_hardware.scad` the Base Long's strake pinches in it, and `base_assembly.clash.json` checks it |
+| [`200-ArmBody/`](200-ArmBody/) | 12 | 28 | Arm body, stator holder and balancers, belt directors, idler spacers, tube collars; every part is `.scad`; `arm_body_outline.scad` holds the outline the Arm Body and the Stator Holder share, `belt_director.scad` the sleeve both Belt Directors are, and `tube_collar.scad` the collar both Tube Collars are |
+| [`300-Pivot/`](300-Pivot/) | 5 | 14 | Main pivot, code disk, motor bands, motor end caps; every part is `.scad`, and `312-001_MotorEndCapPivot.scad` is `311-001_MotorEndCapBase.scad`'s source with its own outline and counterbores; `pivot_assembly.scad` places the group with its motors and 6810s, `pivot_hardware.scad` its strakes and fasteners, and `pivot_assembly.clash.json` checks it |
+| [`400-EndArm/`](400-EndArm/) | 12 | 29 | Axis intersection halves and their bearing shim set, L2 elbow collar, hub, internal and external pulleys; every part is `.scad`, `410-001_AxisIntersectionHalf_B.scad` draws half B from half A's source, and `external_pulley.scad` holds the definition the two External pulleys share; `421-002_InternalInnerPulley.dwg` is another revision of the Internal Inner Pulley, not a source; `endarm_assembly.scad` places the group about J3 with its bearings, strakes, stainless tube and fasteners, and `endarm_assembly.clash.json` checks it |
 | [`500-ExternalGear/`](500-ExternalGear/) | 7 | 14 | External gear, stator holder, mount and nut holders; every part is `.scad`, and `520-003_ExGearNutHold.scad` draws both Nut Holders, A and B, from one source; `exgear_assembly.scad` places the group with its motor, drive and fasteners, and closes J3's stack; `exgear_assembly.clash.json` checks it |
 | [`600-StrainWave/`](600-StrainWave/) | 3 | 8 | Wave gen coupler, flex spline attach and cap; every part is `.scad`, and `c201_spline_seat.scad` holds the drive's interface for the Attach, the Cap and the three Stator Holders |
-| [`700-Differential/`](700-Differential/) | 10 | 28 | Split gears, diff gear shaft and axle, diff pulleys, diff bodies — **the OpenSCAD set**, `.scad` only, each part with a view sidecar; the meshes it is measured against are under `Reference/meshes/`; `diff_assembly.scad` places the set, has a section view, and is checked by `assembly-clash.rs` |
-| [`800-Harness/`](800-Harness/) | 14 | 41 | Wire entries, pivot plugs, PCB brackets, strain reliefs, photointerrupter shrouds; every part is `.scad`. `800-002_WireEntryRight.scad` and `800-004_MainPivotPlugB.scad` are their pair's source selecting the other half; `strain_relief_comb.scad` holds the comb both strain reliefs share, `photo_shroud.scad` the beam bores every shroud shares, and `shroud_base.scad`, `shroud_pivot.scad` and `photo_shroud_rotate.scad` what each shroud's two halves share |
-| [`900-ToolInterface/`](900-ToolInterface/) | 5 | 20 | Tool interface body, roll and span — the interface every gripper mounts on; every part is `.scad`, and `span_socket.scad` holds the socket on the Span Mount that the Static Finger and the Claw Body share; `tool_assembly.scad` places the roll stack and the Span Mount with their 6703s and both XL-320s, and `tool_assembly.clash.json` checks it |
-| [`920-ParallelGripper/`](920-ParallelGripper/) | 4 | 12 | The parallel gripper, the baseline build's: Static Finger, rack Dynamic Finger, Pinion Gear and Pinion Bearing EXT; every part is `.scad`; `gripper_assembly.scad` places it on the tool interface with its MR128s and the Span Driver, and `gripper_assembly.clash.json` checks it |
+| [`700-Differential/`](700-Differential/) | 12 | 30 | Split gears, diff gear shaft and axle, diff pulleys, diff bodies, the shaft cap and the Diff Cover with J5's reader — **the OpenSCAD set**, `.scad` only, each converted part with a view sidecar; the meshes it is measured against are under `Reference/meshes/`; `diff_assembly.scad` places the set, has a section view, and is checked by `assembly-clash.rs` |
+| [`800-Harness/`](800-Harness/) | 13 | 36 | Wire entries, pivot plugs, PCB brackets, strain reliefs, photointerrupter shrouds; every part is `.scad`. `800-002_WireEntryRight.scad` and `800-004_MainPivotPlugB.scad` are their pair's source selecting the other half; `strain_relief_comb.scad` holds the comb both strain reliefs share, `photo_shroud.scad` the beam bores every shroud shares, and `shroud_base.scad` and `shroud_pivot.scad` what each shroud's two halves share; `harness_assembly.scad` places the board stack, the Fan Bracket and its fan on the L2 tube, and `fan_hardware.scad` draws the fan and its screws |
+| [`900-ToolInterface/`](900-ToolInterface/) | 6 | 22 | Tool interface body, roll and span, and the span's strake pad — the interface every gripper mounts on; every part is `.scad`, and `span_socket.scad` holds the socket on the Span Mount that the Static Finger and the Claw Body share; `tool_assembly.scad` places the roll stack and the Span Mount with their 6703s and both XL-320s, and `tool_assembly.clash.json` checks it |
+| [`920-ParallelGripper/`](920-ParallelGripper/) | 4 | 13 | The parallel gripper, the baseline build's: Static Finger, rack Dynamic Finger, Pinion Gear and Pinion Bearing EXT; every part is `.scad`, and `grip_tube.scad` holds the grooves for the silicone grip tubes this gripper and the claw share; `gripper_assembly.scad` places it on the tool interface with its MR128s and the Span Driver, and `gripper_assembly.clash.json` checks it |
 | [`930-ClawGripper/`](930-ClawGripper/) | 12 | 33 | The claw gripper, an alternate at quantity 0 with two fingers or four: Claw Finger, Claw Follower Finger, Claw Gear, Claw Axle, Claw Body, Claw Finger Wall, Claw Pinion and Claw Cap, and the 4-finger build's longer body, wall, axle and pinion, each drawn from the 2-finger part's source; every part is `.scad`, designed with no reference mesh, `claw_params.scad` holds the dimensions they share and `claw_gears.scad` draws their teeth and the housing's outline; `claw2_assembly.scad` and `claw4_assembly.scad` place the two builds on the tool interface, and their `.clash.json` files check them ([DC-20](../../specs/009-Design-Completion.md#the-claw)) |
-| [`950-Tooling/`](950-Tooling/) | 2 | 25 | Solder jigs, glue-rig jig bodies, and the print-fit coupon; every part is `.scad`; `l2_rig_joint.scad` and `l3_rig_joint.scad` hold the joints the glue rigs' halves share (the L3 span with them), and `lead_groove.scad` the groove both solder jigs share |
+| [`950-Tooling/`](950-Tooling/) | 2 | 13 | Solder jigs, span gauges, the rod drill jig, and the print-fit and joint coupons; every part is `.scad`; `span_gauge.scad` holds what the three span gauges share, and `lead_groove.scad` the groove both solder jigs share |
 | [`Reference/`](#reference) | — | 310 | Not printed for a build. See below |
 
 ### Shared parts
@@ -84,8 +89,8 @@ Not part of a build. Kept because the geometry exists nowhere else.
 | `Reference/onshape-v1/` | 193 | **v1** B-rep solids as STEP, plus assembly definitions. Dimension recovery only — see [its README](Reference/onshape-v1/README.md) |
 | `Reference/inventor/` | 8 | Inventor `.ipt` with feature history: arm, CF tube and tube mould, valve and ratchet, arm-body spacer. No part in the build list maps to these |
 | `Reference/covers/` | 6 | Cosmetic ducts, **not in the [007](../../specs/007-Bill-of-Materials.md) build list**. Includes SketchUp source |
-| [`Reference/meshes/`](Reference/meshes/) | 99 | The original meshes of parts that now have parametric source: `700-Differential/`, `400-EndArm/`'s Axis Intersection Half, New Belt Pulley, End Arm Code Disk, End Arm Hub and its Cap, Internal Outer and Inner Pulleys, Pulley Spacer and two External pulleys, `500-ExternalGear/`'s External Gear, Motor End Cap, Mount, Mount Top and Nut Holders (one mesh for A and B), `600-StrainWave/`'s Wave Gen Coupler, Flex Spline Attach and Cap, `100-Base`'s Base Clamp, Base Code Disc, Pivot Skirt, Base Mount Bottom and Base Long, `300-Pivot`'s Main Pivot, Pivot Code Disk and both Motor End Caps, `200-ArmBody`'s Arm Body, Stator Balancer, Calibration Arrows, Idler Plug, Belt Director Pulley and both Belt Directors, `800-Harness`'s Wire Entries, Main Pivot Plugs, Fan and PCB Brackets, PCB Spacer, both strain reliefs and all five photointerrupter shrouds, `900-ToolInterface`'s Tool Interface Body, Roll Body, Roll Driver, Span Mount and Span Driver, `920-ParallelGripper`'s Static Finger, Dynamic Finger, Pinion Gear and Pinion Bearing EXT (with their `.f3d` and `.step` where they have them; the Static Finger's mesh is the glTF body, exported, and the Tool Interface Body's and the parallel gripper's moving parts' are their STEPs, tessellated), `950-Tooling`'s eight glue rigs (the L3 rig's B half as corrected to the 307.500 span) and both solder jigs, and the three Stator Holders in `100-Base/`, `200-ArmBody/` and `500-ExternalGear/`. A part's mesh moves here when its `.scad` lands; `render.rs --verify` measures its renders against these meshes (see [Checking a group](#checking-a-group)) |
-| [`Reference/superseded/`](Reference/superseded/) | 4 | Earlier revisions of parts the build no longer uses. `ClawFinger_published-920-002.stl` and `FingerCap_published-920-003.stl` are the legacy claw, retired when the claw was designed ([009 § The claw](../../specs/009-Design-Completion.md#the-claw)). `GlueRig_EndArmHubToDiff_B_span309500.stl` is the L3 rig as first exported ([PART-INDEX](PART-INDEX.md#glue-rig-jigs)). `DiffA2CodeDiskEndStop.dwg` is the v1 J4 code disk and end stop, whose 115-slot track is now cut into `#730-002`'s rim |
+| [`Reference/meshes/`](Reference/meshes/) | 91 | The original meshes of parts that now have parametric source: `700-Differential/`, `400-EndArm/`'s Axis Intersection Half, New Belt Pulley, End Arm Code Disk, End Arm Hub and its Cap, Internal Outer and Inner Pulleys, Pulley Spacer and two External pulleys, `500-ExternalGear/`'s External Gear, Motor End Cap, Mount, Mount Top and Nut Holders (one mesh for A and B), `600-StrainWave/`'s Wave Gen Coupler, Flex Spline Attach and Cap, `100-Base`'s Base Clamp, Base Code Disc, Pivot Skirt, Base Mount Bottom and Base Long, `300-Pivot`'s Main Pivot, Pivot Code Disk and both Motor End Caps, `200-ArmBody`'s Arm Body, Stator Balancer, Calibration Arrows, Idler Plug, Belt Director Pulley and both Belt Directors, `800-Harness`'s Wire Entries, Main Pivot Plugs, Fan and PCB Brackets, PCB Spacer, both strain reliefs and all five photointerrupter shrouds, `900-ToolInterface`'s Tool Interface Body, Roll Body, Roll Driver, Span Mount and Span Driver, `920-ParallelGripper`'s Static Finger, Dynamic Finger, Pinion Gear and Pinion Bearing EXT (with their `.f3d` and `.step` where they have them; the Static Finger's mesh is the glTF body, exported, and the Tool Interface Body's and the parallel gripper's moving parts' are their STEPs, tessellated), `950-Tooling`'s two solder jigs, and the three Stator Holders in `100-Base/`, `200-ArmBody/` and `500-ExternalGear/`. A part's mesh moves here when its `.scad` lands; `render.rs --verify` measures its renders against these meshes (see [Checking a group](#checking-a-group)) |
+| [`Reference/superseded/`](Reference/superseded/) | 12 | Earlier revisions of parts the build no longer uses. `ClawFinger_published-920-002.stl` and `FingerCap_published-920-003.stl` are the legacy claw, retired when the claw was designed ([009 § The claw](../../specs/009-Design-Completion.md#the-claw)). The six `GlueRig_*` span rigs were retired when the tubes were clamped, and the two `GlueRig_Epoxy*` cartridge tools when nothing was left to glue; `GlueRig_EndArmHubToDiff_B_span309500.stl` is the L3 rig as first exported ([PART-INDEX](PART-INDEX.md#span-gauges-and-retired-rigs)). `DiffA2CodeDiskEndStop.dwg` is the v1 J4 code disk and end stop, whose 115-slot track is now cut into `#730-002`'s rim |
 
 ## Known defects
 
@@ -581,8 +586,11 @@ quotes echoes through `{name}` placeholders. The format is in `openscad-tools`'
 `specs/003-CLI.md` § The view sidecar. Every `*.view.json` in this tree names a viewable assembly.
 
 An assembly sidecar groups its parts by **sub-component**: the parts that are built and move as one,
-such as a housing, an input or an output. Each bearing, fastener and stack goes in the group of the
-sub-component it is seated in, not in a group of its own. Hiding a group then hides the whole
+such as a housing, an input or an output. Bearings and fasteners never have a group of their own:
+each goes in the group of the parts it touches. A bearing goes in the group of the axle part it
+carries, the part through its bore, or in its housing's group where that reads more clearly. A
+fastener goes in the group of the bracket it tightens onto, and so does other small hardware: nuts,
+washers, set screws, pins, shims, all-threads and stacks. Hiding a group then hides the whole
 sub-component, with its hardware.
 
 ### Prerequisites
@@ -682,6 +690,27 @@ End Arm, `http://localhost:8080/tool_assembly/` for the tool interface and
   parts.
 - A rebuild while `miniserve` runs needs only a browser refresh. `Ctrl+C` stops the server, and
   `miniserve -p <port> out/view` serves on another port when 8080 is taken.
+
+### The tour: every assembly in one page
+
+[tour.rs](tour.rs) builds the whole robot's view and every group's assembly view, then writes a page
+that shows them one at a time, like slides. A bar at the top holds the previous and next views and a
+list of them all, and ← and → step through them. Its header says which views it finds, in what order,
+and where it writes them. Each view's mesh caches must be built first, as above; a full
+`./render.rs all --meshes` builds them all. Then, from this directory:
+
+```
+./tour.rs
+miniserve --index index.html out/tour
+```
+
+`./tour.rs --only endarm` rebuilds one view. The whole-robot view takes the longest, at about as long
+as all of its parts' renders together.
+
+Each view's part list tags the parts that are new or changed since `version-3`, and an **Only these**
+box hides the rest; the jump list gives each view's count. The script's header says how a part is
+judged. `./tour.rs --no-build` re-tags the views already built, in seconds; `--base REF` compares with
+another commit.
 
 ### Making an assembly viewable
 

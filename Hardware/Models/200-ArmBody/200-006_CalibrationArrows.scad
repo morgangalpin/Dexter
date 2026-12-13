@@ -38,8 +38,8 @@
 // arm body's assembly (armbody_assembly), so revised draws none yet.
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 // What to draw: the part, or the 2D section at z 0
 layer = "part"; // [part, base]
 

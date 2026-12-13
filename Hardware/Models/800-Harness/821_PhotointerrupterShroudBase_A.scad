@@ -2,14 +2,18 @@
 // Straddles the edge of J1's code disk (#100-002) and holds J1's emitter and
 // detector facing each other across it; it stands on its plate, #821 B
 // (821_PhotointerrupterShroudBase_B.scad), pinned to it by #19 nails, and the
-// optical board (C-703) sits against its back face.
+// optical board (C-703) sits against its back face. It turns with J1: the
+// plate stands on the Main Pivot's -Y face (shroud_base.scad, MOUNT).
 //
 //   config = "previous" — faithful recreation of the reference mesh
 //                         (../Reference/meshes/800-Harness/).
-//   config = "revised"  — identical to "previous"; see FITS.
+//   config = "revised"  — the same body placed on the code track and the
+//                         revised pivot's face, held to B by two M2 screws
+//                         in place of the nails; see REVISED.
 //
 // FRAME. The reference's own. The code disk's axis is parallel to y, through
-// (x 0, z -32.5); the disk runs in the slot S1, between the outer jaw (y < -14)
+// (x 0, z -shroud_disk_r()): -32.5 in the reference, the revised pivot's
+// face's apothem in "revised"; the disk runs in the slot S1, between the outer jaw (y < -14)
 // and the body. The body's underside is z = 7, where it stands on #821 B.
 //
 // Measured from the reference (scadmesh planes/slice/arcs/solid); feature IDs
@@ -51,16 +55,39 @@
 // FITS (../print_fit.scad): none is drawn. The T-1 packages (Ø3.0 body) sit in
 // Ø3.2 and their flanges in Ø4.2, already wider than the press fit; the #19
 // nails (Ø1.07) in Ø1.5; and the disk (#100-002, 1.6 thick) runs in a 3.0
-// slot. So "revised" draws the reference, and probes-821-a-wide holds the
+// slot, 0.7 clear each side once B centres it. probes-821-a-wide holds the
 // beam bores open.
+//
+// REVISED. The body's section is the reference's; what changes is where its
+// arcs and bores stand about the disk's axis, which in "revised" lies the
+// revised pivot face's apothem below the plate (shroud_base.scad):
+//
+//     B1, B2  BEAM_R on the code track's centre (#100-002 C1, shroud_track_r()),
+//             so both apertures lie inside the slits' open band (the disc's
+//             groove G1, r 42.95 .. 46.0); at the reference's 44.0, with the
+//             face 0.15 in, the slits (2.8 radially) would run 0.5 past
+//             its inner edge
+//     J1      cut to J1_R, the running clearance off the Base Long's outline
+//             (base_dodecagon.scad), which turns under it
+//     S1, J2  the reference's radii: the disc's edge (Ø94.3) stands 0.85 inside
+//             S1, and J2's underside 3.2 outside the corners of the Long's
+//             strakes, which turn under it
+//     S2      two M2 x 16 socket-head screws down through the body, heads on
+//             its top face, into M2 nuts in B (821_PhotointerrupterShroudBase_B.scad),
+//             at the outer two nail positions; the nails and N1 go
+//
+// B2 keeps the reference's 8.777 deg from B1, which on the 200-slit track is
+// 4.876 slit pitches: the two channels are 44 deg apart in phase, not the 90
+// a quadrature pair takes. Drawn as the reference has it; an open question.
 
-include <../print_fit.scad>
+include <../joints.scad>      // the fastener library; it includes print_fit.scad
 include <photo_shroud.scad>
 include <shroud_base.scad>
+include <../100-Base/base_dodecagon.scad>   // the Base Long's outline
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 // 2D layer to draw alone, for outline checks; "part" draws the part
 layer = "part"; // [part, j1, s1, j2, back]
 
@@ -69,13 +96,16 @@ $fn = 144;
 LAP     = 0.005;
 BOX_Y   = [-20.000, 1.750];
 BOX_Z   = [7.000, 18.000];
-DISK_Z  = -32.500;                    // the disk's axis, at x 0
+REV     = config == "revised";
+DISK_Z  = -shroud_disk_r(config);     // the disk's axis, at x 0: -32.5 in the reference
+LONG_R  = dodecagon_centre_r() + DODECAGON_ROUND;   // the Base Long's outline at its corners
+J1_R    = REV ? max(42.500, LONG_R + fit_clearances(config)[2]) : 42.500;
 // [y0, y1, cut radius] per layer, from -y; 0 is uncut
-LAYERS  = [[-20.000, -14.000, 42.500],   // J1
+LAYERS  = [[-20.000, -14.000, J1_R],     // J1
            [-14.000, -11.000, 48.000],   // S1
            [-11.000,  -8.000, 41.000],   // J2
            [ -8.000,   1.750, 0]];       // back
-BEAM_R  = 44.000;
+BEAM_R  = REV ? shroud_track_r() : 44.000;
 BEAM_A  = [0, 8.777];                 // B1, B2: degrees from +z towards +x
 BEAM    = [[-21.0, -18.0, "flat", 4.2, 1.6],
            [-18.0, -13.0, "key", 3.2, 1.7],
@@ -106,10 +136,24 @@ module beams() for (a = BEAM_A)
     translate([BEAM_R * sin(a), 0, DISK_Z + BEAM_R * cos(a)]) rotate([-90, 0, 0])
         beam_bore(BEAM, a, $fn = 96);
 
+// N1 in "previous"; S2's clearance holes in "revised", down through the body.
 module holes() {
-    for (x = NAILS) stepped_hole([x, NAIL_Y], [[6.0, 19.0, NAIL_D]], $fn = 48);
+    if (REV) for (x = BODY_SCREWS) stepped_hole([x, NAIL_Y], [[6.0, 19.0, fastener_clear_d("M2")]], $fn = 48);
+    else for (x = NAILS) stepped_hole([x, NAIL_Y], [[6.0, 19.0, NAIL_D]], $fn = 48);
     for (x = H1_X) stepped_hole([x, NAIL_Y], H1, $fn = 48);
 }
+
+// The beams' x and the widest bore round them; S2's walls to them, where the
+// screw (along z) passes the bore (along y) closest.
+BEAM_X = [for (a = BEAM_A) BEAM_R * sin(a)];
+BORE_R = max([for (s = BEAM) s[3]]) / 2;
+S2_WALLS = [for (s = BODY_SCREWS, b = BEAM_X) abs(s - b) - BORE_R - fastener_clear_d("M2") / 2];
+if (REV) assert(min(S2_WALLS) >= JOINT_MIN_WALL, str("#821 A: S2 leaves ", min(S2_WALLS), " to a beam bore"));
+echo(shroud_a_beam_r = BEAM_R, shroud_a_j1_r = J1_R, shroud_a_j1_off_long = J1_R - LONG_R,
+     shroud_a_s2_wall = REV ? min(S2_WALLS) : undef);
+
+// For an assembly: the top face, where S2's heads sit.
+function shroud_body_top() = BOX_Z[1];
 
 module shroud_base_a() difference() { layers(); beams(); holes(); }
 

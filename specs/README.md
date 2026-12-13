@@ -27,6 +27,7 @@ Read top to bottom for a full picture; each document is self-contained and cross
 | 002 | [Requirements](002-Requirements.md) | Capabilities the robot must deliver: degrees of freedom, workspace, precision, motion limits, environment, interfaces |
 | 003 | [Kinematics](003-Kinematics.md) | Coordinate frames, joint conventions, link lengths, the Denavit–Hartenberg model, and motion commands |
 | 004 | [Mechanical Architecture](004-Mechanical-Architecture.md) | Joint-by-joint mechanical design: drivetrains, structure, and the design intent behind each subassembly |
+| 004.1 | [Joints](004.1-Joints.md) | How parts connect: the joint policy and the connection register of every interface between parts |
 | 005 | [Electronics and Control](005-Electronics-and-Control.md) | Sensing, actuation, the FPGA joint-servo loop, boards, power, and the control-command interface |
 | 006 | [Firmware and Calibration](006-Firmware-and-Calibration.md) | Firmware parameters, the calibration model, and the factory calibration and bring-up procedure |
 | 007 | [Bill of Materials](007-Bill-of-Materials.md) | The parts that realize the design in 004–006, organized by subassembly |
@@ -60,6 +61,7 @@ specification, find the owner below and write it there.
 | What the robot must do: requirement IDs, targets, and their traceability | [002](002-Requirements.md) |
 | Frames, joint conventions, link lengths, the DH model, and motion commands | [003](003-Kinematics.md) |
 | Mechanical design and design intent, subassembly by subassembly; drive ratios and mechanical interfaces | [004](004-Mechanical-Architecture.md) |
+| How parts connect: the joint policy, and each interface's joint, load, and adjustment | [004.1](004.1-Joints.md) |
 | Sensing, actuation, boards, power, the control loop, and the command interface | [005](005-Electronics-and-Control.md) |
 | Firmware parameter values, drive constants, and the calibration and bring-up procedure | [006](006-Firmware-and-Calibration.md) |
 | Which parts each subassembly consumes, and in what quantity | [007](007-Bill-of-Materials.md) |

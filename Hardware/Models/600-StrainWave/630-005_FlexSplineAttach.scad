@@ -70,7 +70,8 @@
 //
 //     centre bore                  the coupler's grip,
 //                                  Ø13.0                  2 .. top + 2.2
-//     access hole, on +Y           Ø3.0 (M3), out through
+//     access hole, on +Y           the grub screw's Ø
+//                                  (wgc_grub_d(), M2 2.0), out through
 //                                  the +Y notch; axis on
 //                                  the coupler's grub
 //                                  screw, z 9.4
@@ -90,8 +91,10 @@
 //                                          on the flexspline's axis
 //     nubs, in the hub                     press
 //     hub screw holes and head pockets     slip
-//     access hole, on the M3 grub screw    slip
+//     access hole, on the grub screw       slip
 //     centre bore, round the coupler       run
+//     notches' floor fillets, off the      press: STRAKE_FILLET (land_2d)
+//     strake on the motor's flat
 //
 // The motor holes (Ø3.5 for M3), their Ø10.3 counterbores and the Ø23 pilot
 // over the motor's Ø22 boss already clear by more and keep their size.
@@ -123,8 +126,8 @@ use <c201_spline_seat.scad>
 use <630-004_WaveGenCoupler.scad>
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 // Revised only: how far the hub face and recess drop, mm (J3 only; J1/J2 print at 0)
 hub_drop = 0.000;
 
@@ -137,6 +140,7 @@ HUB_FACE      = 9.000;     // previous hub face
 LAND_R        = 25.000;
 NOTCH         = [6.500, 21.000];   // half-width, floor radius
 NOTCH_FILLET  = 0.650;
+STRAKE_FILLET = 0.300;     // revised: the notches' floor fillets, clear of the strake on the motor's flat
 MOUTH_ROUND   = [0.800, 0.650];   // radius, its centre off the notch side
 FLARE_ROUND   = 0.720;     // quarter round under the land, previous only
 MOUTH_LIP     = [0.300, -0.400];   // flare side round at the notch mouth: radius, start z
@@ -163,7 +167,6 @@ CBORE_RISE    = 1.000;             // revised: the counterbore floors raised wit
 HEAD_RAISE    = 1.000;             // the head seat raised, for an M2 x 16
 HUB_CLEAR     = 0.200;             // nub tops under the hub's inner face
 M2            = [2.000, 3.800];    // screw and head diameters
-M3            = 3.000;             // the coupler's grub screw
 
 function attach_motor_face() = MOTOR_FACE;
 function attach_hub_face(cfg = config, drop = hub_drop) = cfg == "previous" ? HUB_FACE : HUB_FACE + SPACING - drop;
@@ -196,8 +199,13 @@ module notch_cutters(half = NOTCH[0], reach = 40)
 // The land's outline: the R25 disc less the four notches. The mouth rounds
 // are tangent to R25 but not to the notch sides, which they meet at an angle:
 // rounds of a notch narrower by the difference, then the notch cut to width.
+// A strake stands on the motor's flat, 0.15 off the notch's floor and its
+// sides, so the reference's R0.65 floor fillets stand on its corners
+// (DC-16): the revised fillets are STRAKE_FILLET, as on the Motor End Caps'
+// notches, which clears them by more than the press clearance.
+function notch_fillet(cfg) = cfg == "previous" ? NOTCH_FILLET : STRAKE_FILLET;
 module land_2d(cfg)
-    concave_fillet(NOTCH_FILLET) intersection() {
+    concave_fillet(notch_fillet(cfg)) intersection() {
         convex_round(MOUTH_ROUND[0]) difference() {
             circle(r = land_r(cfg));
             notch_cutters(NOTCH[0] - (MOUTH_ROUND[0] - MOUTH_ROUND[1]));
@@ -340,7 +348,7 @@ function coupler_bore_d(cfg) = fit_bore(wgc_grip("revised")[0], run(cfg));
 module coupler_cuts(cfg, top) {
     translate([0, 0, PILOT[1] - epsilon]) cylinder(d = coupler_bore_d(cfg), h = top - PILOT[1] + 2 * epsilon);
     translate([0, 0, coupler_z(wgc_screw_z("revised"))]) rotate([-90, 0, 0])
-        cylinder(d = fit_bore(M3, slip(cfg)), h = LUG_R + 1, $fn = 48);
+        cylinder(d = fit_bore(wgc_grub_d(), slip(cfg)), h = LUG_R + 1, $fn = 48);
 }
 
 module cuts(cfg, top) {

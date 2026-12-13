@@ -1,17 +1,25 @@
 // #200-001 Arm Body — parametric source.
 // L2's body at J2: a tube that takes the 6810s and the Pivot Stator Holder, with the L2 tube's socket
 // in a box on each side, the four Stator Balancer slots, the belt directors' lug columns and the
-// encoder flap (specs/004 § Arm, specs/008.5).
+// encoder flap (specs/004 § Arm, specs/008.5). The flap is the body of J2's photointerrupter reader: it
+// seats the emitters, and #822 B, the reader's cap, is screwed up under it
+// (../800-Harness/822_PhotointerrupterShroudPivot_B.scad, THE FLAP).
 //
 //   config = "previous" — a faithful recreation of the reference mesh
 //                         (../Reference/meshes/200-ArmBody/), in that mesh's frame.
 //   config = "revised"  — the same part, with the C column's lower plate filleted onto the +Y box as
-//                         the D column's is, the -Y ear filleted onto its box as the +Y ear is, and
-//                         the top and bottom edges of X1's sides rounded, and drawn at its print fits
-//                         (below).
+//                         the D column's is, the -Y ear filleted onto its box as the +Y ear is, the
+//                         top and bottom edges of X1's sides rounded, the ±X pillars relieved off the
+//                         J3 belts with K1 moved out behind them (W1, below), and drawn at its print
+//                         fits (below).
 //
 // FRAME. The reference's own: J2 on +Z through the origin, the bottom face at z = -7, the top at 91,
 // the L2 tube's socket on ±Y and the lug columns on the +Y half.
+//
+// PRINT: on the bottom face, the bores along Z (specs/007.2 § Orientation). The part is shaped to rise
+// from that face: L2's 45° chamfer is under its ledge, C1's lower cone flares the boxes out from the
+// tube at 45°, N1 flares out at 45° going up, and fills and cones stand under the lug columns' plates.
+// So nothing stands below z = -7, and the flap prints on the bed.
 //
 // CONSTRUCTION, a region split (each region is drawn as 2D sections and extruded):
 //   1. T1/P1, the tube with its four ears: arm_body_outline.scad's outline, full height.
@@ -24,7 +32,8 @@
 //   5. The lug columns A-D: each plate is a 2D layer, extruded and unioned with the web between, and
 //      each column's stepped hole is one revolved cutter, cut after (the lug sandwich).
 //   6. N1, the collar: the outline grown 4.0 on the +Y half, flaring out at 45°.
-//   7. Cuts: the bore (one revolved cutter), the slots, the socket, the tie holes and their nut traps.
+//   7. Cuts: the bore (one revolved cutter), the slots, the socket, the tie holes and their nut traps
+//      (in revised, the collars' flange screw holes and nut pockets at both sockets: tie_cuts).
 //
 // Measured from the reference with scadmesh slice/arcs/profile/solid/planes. The feature IDs are those
 // of 200-001_ArmBody.view.json:
@@ -32,7 +41,8 @@
 //     ID  feature                     value                                          z span
 //     T1  tube                        R36.500 (arm_body_outline.scad)                -7 .. 91
 //     P1  ears                        the K1 slots grown R4 (arm_body_outline.scad)  -7 .. 91
-//     K1  Stator Balancer slots       10.000 x 4.000, r 33.516 .. 37.516             -7 .. 91
+//     K1  Stator Balancer slots       10.000 x 4.000, r 33.516 .. 37.516 (revised    -7 .. 91
+//                                     arm_body_slot(), moved out)
 //     B1  bore                        Ø65.000                                        through
 //     L1  lower ledge                 Ø56.000 (the 6810 seat below it, z -7 .. 0)    0 .. 4
 //     L2  upper ledge                 Ø56.000, a 45° chamfer from Ø65 at z 44.5      49 .. 54
@@ -40,20 +50,28 @@
 //     C1  box envelope                cones about Z: r <= z + 43.533, r <= 99.033 - z
 //     G1  box fillets                 R5.000, the box walls onto T1
 //     Q1  L2 tube socket              29.000 x 29.000, centre z 27.75, floor y ±37.516
-//     M1  tie holes                   Ø2.000 along Y, x ±17.250, z 11.121 / 44.379  through
+//     M1  tie holes                   Ø2.000 along Y, x ±17.250, z 11.121 / 44.379  through (previous;
+//                                     revised: the collars' flange screws, below)
 //     N2  nut traps                   hex 4.100 AF, corners on ±Z, on M1, the bore
 //                                     out to y ±35.533
-//     W1  windows                     between X1 and the ±X pillars                  14.5 .. 41
+//     W1  windows                     between X1 and the ±X pillars (revised: their  14.5 .. 41
+//                                     inner faces the plane |x| = pillar_face())
 //     F1  encoder flap                outer edge R53.500 about Z, corners R7 on
 //                                     r 46.5 at 139.6° and 162.3°, -X side radial
-//                                     at 170.98°, +Y side tangent arcs (FLAP_ARCS)   -7 .. -1
+//                                     at 170.98°, +Y side tangent arcs (FLAP_ARCS,   -7 .. -1
+//                                     arm_body_outline.scad)
 //     H1  flap holes                  Ø3.000 x 2, counterbore Ø4.000 from z -2       -7 .. -1
 //     H2  flap holes                  Ø1.000 x 2                                     -7 .. -1
-//     A   lug column (-X)             plates z 55.75..60.25, 77.25..82.75, no web
-//     B   lug column (+X)             plates z 65.75..70.25 (revised 65.05), 77.25..82.75, no web
-//     C   lug column                  plates z 55.65..60.25, 68.25..72.35, web
-//     D   idler column                plates z 55.65..60.25, 68.25..70.25, web
+//         (revised: J2's standard reader's A side, its emitter seats and screw holes, in place of H1
+//         and H2: arm_body_outline.scad, flap_reader_spec(), and ../800-Harness/photo_reader.scad)
+//     A   lug column (-X)             plates z 55.75..60.25 (revised 54.45..58.95), 77.25..82.75, no web
+//     B   lug column (+X)             plates z 65.75..70.25 (revised 65.05..69.75), 77.25..82.75
+//                                     (revised 77.75..82.75), no web
+//     C   lug column                  plates z 55.65..60.25, 68.25..72.35 (revised 54.35..58.95,
+//                                     66.95..71.55), web
+//     D   idler column                plates z 55.65..60.25, 68.25..70.25 (revised D_FLOOR, D_REVISED), web
 //     E1  post beside D, E2 beside C  the webs' outboard part, past the belt slot    60.25 .. 68.25
+//                                     (revised: removed, so the slot opens outboard)
 //     N1  collar                      the outline grown 4.000 on +Y, 45° flare       79.5 .. 84.5
 //
 // The lug columns. A and B are bosses R7.690 with a tab out to the tube whose top edge is tangent to
@@ -65,13 +83,33 @@
 // slot y 42.547 .. 45.547 (which leaves E1 and E2 standing) and a clearance about the column, R8 at C
 // and R11 at D. Each plate holds a Ø12 bearing pocket 3.5 deep from its outer face (4.5 on A and B's
 // upper plates) and a Ø9 hole through the rest; D's upper plate has a Ø5 hole. `revised` opens A's lower
-// pocket onto the face C's plate leaves over it, extends B's lower plate and pocket 0.7 down so its bearings stand as far
-// apart as C's (16.7 between their outer faces, one Small Belt Director for both), and gives D's lower plate the same Ø5 hole as its upper.
+// pocket onto the face C's plate leaves over it, extends B's lower plate and pocket 0.7 down, and raises B's and
+// C's upper pockets B_WIDEN (C's plate's top with its pocket), so B's bearings stand as far apart as C's (17.2
+// between their outer faces, one Small Belt Director for both) and every plate keeps 1.0 or more between its
+// pocket and its face to the belt; and it gives D's lower plate the same Ø5 hole as its upper.
+//
+// The lanes. The two stage-1 belts run on the directors' shanks between the plates, the lower between C's
+// (and on D's idler) and the upper between B's; arm_body_lanes() gives each lane's centre, which the External
+// Gear's motor pulleys are set to (../500-ExternalGear/exgear_assembly.scad). The upper belt's strand to B
+// crosses over D's column, so `revised` lowers the lower lane LANE_DROP, 1.3, to z 62.95, and nothing stands on
+// D's top: A's lower plate and both of C's drop whole with their pockets and holes (C_FLOOR, with C's fill and
+// fillets under it), and D's gap is 8.6 about the lane (D_REVISED): the lower plate drops whole too, on D_FLOOR
+// with its fill, relief and fillets under it (d_drop), and is thinned from its inner face to 4.3, z 54.35 ..
+// 58.65, and the upper plate is 2.0 thick, z 67.25 .. 69.25, while the web runs on between them. The Belt
+// Director Pulley (7.392 long) runs 0.604 off each plate, past the running clearance and half the idler's end
+// play (armbody_assembly.scad asserts both). The Idler Plug screws up into D's lower plate from below
+// (lug_hole_cuts, 210-003_IdlerPlug.scad's thread), its head's arms clicking into the detent's grooves in the
+// plate's underside (idler_plug_notches), and its tube's end stands in the upper plate's hole, under its top
+// face. B's gap is 8.0 about the upper lane, its plates B_WIDEN further from it than the reference's, so the
+// upper belt runs 1.0 off each. The lower belt's strand from C to D crosses the webs in their belt slot, whose
+// floor `revised` lowers off the belt's back (slot_floor, at web_2d) and which `revised` opens outboard, through
+// E1 and E2, so that the welded loop (C-302) slips into it from +Y.
 //
 // D's fill and the fillets. D's lower plate stands on a fill on the box (x 16..20, y to 42.4, from z 45,
 // its +X end corner R2). The plate's x = 16 edge is relieved across the belt slot: a 45° line from
 // the edge at z 57.65, then an R3.93 arc onto the underside, so the plate's end wall at y 42.4 stands
-// to the arc, and the vertical edge where it meets x = 16 is rounded R1. Every concave edge between
+// to the arc, and the vertical edge where it meets x = 16 is rounded R1 (`revised` draws the fill's top, the
+// relief and the fillets under the plate d_drop lower, with the plate). Every concave edge between
 // two of the bodies the column is made of is a fillet of that pair, R2. Each is a ball rolled along
 // its edge and drawn as one skin of its section at stations along the edge (fillet_section), and the
 // walls that one ball runs along without leaving the same floor are one skin, so no two skins meet at
@@ -106,6 +144,16 @@
 // nothing where the lug's fill leaves the box's side, where the edge turns into the concave one between
 // the fill and the cone, to R2 short of the face.
 //
+// The pillars (revised). J3's two C-303 belts run from the External Gear past J2 to the New Belt Pulley
+// with their backs on the planes |x| = belt_back_x(), through the window band beside the ±X pillars. The
+// reference's pillars stand on the bore, and the belts' backs cut into their rounded corners. `revised`
+// cuts each pillar's inner face back to the plane |x| = pillar_face(), BELT_GAP off the belts' backs,
+// over the whole window band, and rounds its corners R4 as the ear's outer ones are; above and below
+// the window the bore stands as before, out of the belts' reach. K1 stood just behind the old face, so
+// it moves out ARM_BODY_SLOT_OUT (arm_body_outline.scad), with the holder's ear slots and the
+// balancers, which leaves pillar_k1_wall() between the face and K1 (asserted) and thickens the wall
+// between K1 and the 6810 seats.
+//
 // No skin ends in a cut face: each runs out where its faces meet tangent, fades to nothing where its
 // edge turns from convex to concave (the ears' over EAR_TAPER, the -Y round and T1 fillets over
 // EXT_FADE, the +Y side rounds along their sides), or ends on a wall it is flush with (X1's front face).
@@ -124,19 +172,29 @@
 //          Ø65.1. The lug pockets on the MR128s (Ø12.1), Q1 on the
 //          L2 tube (C-504, +0.05 per side)
 //          the K1 slots on the Stator Balancers (4.0 x 10.0 round the 3.9 x 9.9 shank, as the reference has them:
-//          a tapped-in press, though both are printed)
-//   slip   D's Ø5 holes on the Idler Plug (Ø5.2), the
-//          M1 tie holes (Ø2.3) and N2 nut traps (4.3 AF) on an M2 rod and nut
-//   kept   the Ø9 holes, which are 0.5 per side to the Belt Directors' shanks, past the slip clearance
-// Deferred: the flap's holes (H1, H2), whose fasteners the model does not yet place.
+//          a tapped-in press, though both are printed); the flap's emitter seats, which with its screw
+//          holes are J2's standard reader's A side (../800-Harness/photo_reader.scad, reader_host_cut();
+//          they replace H1 and H2 in revised)
+//   slip   D's upper Ø5 hole on the Idler Plug (Ø5.2), the detent's grooves under D's lower plate on the
+//          plug's bumps (210-003_IdlerPlug.scad), the
+//          M1 flange screw holes (Ø2.3) and N2 nut pockets (4.3 AF) on an M2 screw and nut
+//   thread D's lower plate on the Idler Plug's male thread (210-003_IdlerPlug.scad)
+//   kept  the Ø9 holes, which are 0.5 per side to the Belt Directors' shanks, past the slip clearance
 
 include <BOSL2/std.scad>
 include <../print_fit.scad>
 include <arm_body_outline.scad>
+use <../joints.scad>                              // fastener_clear_d(): the flap's reader's walls
+use <tube_collar.scad>
+use <210-003_IdlerPlug.scad>   // idler_plug_thread() and the plug's lengths
+use <../gt2_pulley.scad>
+use <../400-EndArm/410-002_NewBeltPulley.scad>   // new_belt_pulley_teeth(): the J3 belts' pulley
+use <belt_director.scad>                          // belt_director_r(): C's shank, under the stage-1 belt's back
+use <210-002_BeltDirectorPulley.scad>             // idler_teeth(): D's idler, under its teeth
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 // What to draw: the part, or its section at one of the gated heights
 layer = "part"; // [part, flap, body, window, plates, web, upper, top, none]
 
@@ -158,19 +216,7 @@ TIE        = [17.250, [11.121, 44.379], 2.000];  // M1 x, z's, diameter
 NUT        = [4.100, 35.533];               // N2 across flats, outer end
 SLOT_Y_FLOOR = -5.250;                      // K1 on ±Y stops here; ±X runs the full height
 
-FLAP_Z     = [-7.000, -1.000];
-FLAP_OUTER = 53.500;
-FLAP_SIDE  = 170.980;                       // the -X side's angle
-// The +Y side and the corners, each [centre, radius, from, to] in degrees, in order.
-FLAP_ARCS  = [
-    [[-22.103, 36.167],  7.034,  -89.06, -128.91],   // fillet onto T1
-    [[-13.538, 45.009], 19.323, -132.20, -142.04],
-    [[-44.139, 21.125], 19.497,   37.99,   47.68],
-    [[-35.430, 30.108],  7.005,   50.89,  139.60],   // corner
-    [[  0.000,  0.000], FLAP_OUTER, 139.64, 162.32],
-    [[-44.299, 14.125],  7.003,  162.36, FLAP_SIDE + 90]];  // corner, to the radial side
-FLAP_HOLES = [[-36.620, 26.141], [-40.086, 20.443]];   // H1
-FLAP_PINS  = [[-38.118, 33.882], [-48.632, 15.362]];   // H2
+// F1's outline, z span and hole centres are arm_body_outline.scad's, which #822 B shares.
 FLAP_HOLE  = [3.000, 4.000, -2.000];        // H1, its counterbore, the counterbore's floor
 FLAP_PIN   = 1.000;                         // H2
 
@@ -210,35 +256,41 @@ WEB_CLEAR = [8.000, 11.000];                // about C, about D
 // edge nearly tangent to it, so the round ends the sliver between them.
 WEB_ROUNDS = [[[-25.10, 41.85], 1.00, 1.5], [[35.80, 40.00], 1.00, 1.8], [[24.55, 46.20], 1.00, 1.5],
               [[-35.00, 30.40], 0.28, 2.0], [[-31.40, 46.30], 0.50, 2.5]];
-C_BOSS   = [55.650, 57.650, 9.920];         // below z [1], C's lower plate is a 45° cone about C,
-                                            //   R[2] at z [0]
-
-// Plate z spans, and each column's hole as [z, radius] steps from the bottom up.
-PLATES = [
-    // column, z bottom, z top
-    ["A", 55.750, 60.250], ["A", 77.250, 82.750],
-    ["B", 65.750, 70.250], ["B", 77.250, 82.750],
-    ["C", 55.650, 60.250], ["C", 68.250, 72.350],
-    ["D", 55.650, 60.250], ["D", 68.250, 70.250]];
-A_OPEN_Z = 55.650;                          // revised: A's pocket opens at C's lower plate face
-B_OPEN_Z = 65.050;                          // revised: B's lower plate and pocket open here, so B's bearings stand as far apart as C's
-WEB_Z  = [60.250, 68.250];                  // C's and D's webs
+// C_BOSS, the plates' z spans (PLATES, plate_span) and the lanes (arm_body_lanes) are arm_body_plates.scad's,
+// so the assemblies can read the lanes without BOSL2.
+include <arm_body_plates.scad>
+// The web's z span: in revised it runs on into the room D's plates leave. C's plates cover the extra
+// heights, so only D's column changes.
+function web_z(cfg) = cfg == "previous" ? WEB_Z : [D_REVISED[0], D_REVISED[1]];
+// Each column's hole as [z, radius] steps from the bottom up.
 HOLES = [
     ["A", COL_A, [[55.750, 6.0], [59.250, 4.5], [60.250, 6.0], [77.250, 4.5], [78.250, 6.0], [84.500, 6.0]]],
     ["B", COL_B, [[65.750, 6.0], [69.250, 4.5], [70.250, 6.0], [77.250, 4.5], [78.250, 6.0], [84.500, 6.0]]],
     ["C", COL_C, [[55.650, 6.0], [59.150, 4.5], [60.250, 6.0], [68.250, 4.5], [68.850, 6.0], [72.350, 6.0]]],
     ["D", COL_D, [[55.650, 6.0], [59.150, 4.5], [60.250, 6.0], [68.250, 2.5], [70.250, 2.5]]]];
-// `revised` changes two columns' steps. A's pocket opens at C's lower plate face, which `revised` draws
+// `revised` changes every column's steps. A's lower plate's steps and all of C's drop LANE_DROP with their
+// plates. A's pocket opens at C's lower plate face, which `revised` draws
 // over it; cut from A's own face, a 0.1 mm skin would close the pocket on -Z, and the bearing could not be
-// pressed in from there as it is at B and C. D's lower plate takes the upper plate's Ø5 hole through,
-// replacing its Ø12 pocket and Ø9 hole, so the Idler Plug passes through both plates and its head stands
-// on the upper one.
+// pressed in from there as it is at B and C. B's lower pocket opens at B_OPEN_Z, B's plates' faces to the belt
+// stand back B_WIDEN, and B's upper pocket rises B_WIDEN with its plate's face, as C's upper pocket and plate top
+// do, so each Ø9 hole, the lip a bearing seats on, stays 1 long or more (asserted). D's lower plate
+// takes the upper plate's Ø5 hole through, from D_FLOOR, replacing its Ø12 pocket and Ø9 hole, and the Idler
+// Plug's thread is cut in it (lug_hole_cuts), so the plug screws in from below and its tube passes up into the
+// upper plate; its steps follow D_REVISED.
+function lowered(st, n) = [for (i = [0 : len(st) - 1]) i < n ? [st[i][0] - LANE_DROP, st[i][1]] : st[i]];
+function raised(s, i, d) = [s[i][0] + d, s[i][1]];
 function column_steps(h, cfg) =
     cfg == "previous" ? h[2]
-  : h[0] == "A" ? concat([[A_OPEN_Z, h[2][0][1]]], [for (i = [1 : len(h[2]) - 1]) h[2][i]])
-  : h[0] == "B" ? concat([[B_OPEN_Z, h[2][0][1]], [B_OPEN_Z + h[2][1][0] - h[2][0][0], h[2][1][1]]], [for (i = [2 : len(h[2]) - 1]) h[2][i]])
-  : h[0] == "D" ? concat([[h[2][0][0], h[2][3][1]]], [for (i = [2 : len(h[2]) - 1]) h[2][i]])
+  : h[0] == "A" ? let(s = lowered(h[2], 3)) concat([[A_OPEN_Z, s[0][1]]], [for (i = [1 : len(s) - 1]) s[i]])
+  : h[0] == "B" ? let(s = h[2]) [[B_OPEN_Z, s[0][1]], [B_OPEN_Z + s[1][0] - s[0][0], s[1][1]], raised(s, 2, -B_WIDEN),
+                                 raised(s, 3, B_WIDEN), raised(s, 4, B_WIDEN), s[5]]
+  : h[0] == "C" ? let(s = lowered(h[2], len(h[2]))) [s[0], s[1], s[2], s[3], raised(s, 4, B_WIDEN), raised(s, 5, B_WIDEN)]
+  : h[0] == "D" ? [[D_FLOOR, h[2][3][1]], [D_REVISED[0], h[2][2][1]], [D_REVISED[1], h[2][3][1]], [D_REVISED[2], h[2][4][1]]]
   : h[2];
+// Revised: the lips under the pockets, each column's Ø9 steps but D's.
+for (h = HOLES) if (h[0] != "D") let(s = column_steps(h, "revised"))
+    for (i = [0 : len(s) - 2]) if (s[i][1] == 4.5)
+        assert(s[i + 1][0] - s[i][0] >= 1 - 1e-9, str(h[0], "'s lip at z ", s[i][0], " is ", s[i + 1][0] - s[i][0], " long"));
 
 // The fits (print_fit.scad): the Ø12 pockets are the MR128s' seats at the press clearance, and D's Ø5 holes
 // take the Idler Plug's tube (Ø4.9, the MR85's bore at the press clearance) at the slip clearance. The
@@ -252,6 +304,21 @@ function pocket_r(cfg)   = fit_bore(POCKET_D, press(cfg)) / 2;
 function plug_hole_r(cfg) = fit_bore(fit_pin(PLUG_D, press(cfg)), slip(cfg)) / 2;
 function hole_steps(h, cfg) = [for (s = column_steps(h, cfg))
     [s[0], s[1] == 6.0 && h[0] != "D" ? pocket_r(cfg) : s[1] == 2.5 ? plug_hole_r(cfg) : s[1]]];
+
+// Revised: D's gap is centred on the lower lane; the Idler Plug's thread is as long as D's lower plate is thick,
+// so its end face is flush with the plate's inner face, and its tube ends inside the upper plate, under its top
+// face; the lower plate leaves 1 outside the female's root, over the relief under its edge, between the detent's
+// grooves and the boss's edge, and over the grooves.
+function idler_thread_wall() = CD_BOSS - (idler_plug_thread_d() / 2 + FIT_THREAD);
+function d_relief_wall(cfg = "revised") = plate_span(PLATES[6], cfg)[1] - (D_RELIEF[0] - d_drop(cfg));
+let(d = [plate_span(PLATES[6], "revised"), plate_span(PLATES[7], "revised")], top = d[0][0] + idler_plug_top()) {
+    assert(abs((D_REVISED[0] + D_REVISED[1]) / 2 - arm_body_lanes()[0]) < 1e-6, "D's gap is not centred on the lower lane");
+    assert(abs(d[0][1] - d[0][0] - idler_plug_thread_l()) < 1e-6, "the Idler Plug's thread is not as long as D's lower plate is thick");
+    assert(top <= d[1][1] && top - d[1][0] >= 1, "the Idler Plug's tube does not end inside D's upper plate, under its face");
+    assert(idler_thread_wall() >= 1, str("the Idler Plug's thread leaves ", idler_thread_wall(), " of D's lower plate"));
+    assert(d_relief_wall() >= 1, str("D's lower plate is ", d_relief_wall(), " thick over the relief under its edge"));
+    assert(CD_BOSS - idler_plug_notch_r()[1] >= 1, str("the detent's grooves end ", CD_BOSS - idler_plug_notch_r()[1], " inside D's boss"));
+}
 
 COLLAR   = [79.500, 83.500, 84.500, 4.000];  // flare start, flare end, top, growth
 
@@ -306,26 +373,51 @@ module box_round_cut() for (m = [0, 1], sx = [-1, 1]) mirror([0, m, 0]) {
         round_section([p.x, p.y, base_z(p)], [s[1].x, s[1].y, 0], base_n(p), s[2])]);
 }
 
-module pillars_2d() for (a = [0, 180]) rotate(a) opening(ARM_BODY_EAR[2]) difference() { arm_body_ear_2d(); circle(r = BORE_R); }
+// The pillars: each ear in the window band, its inner face the bore (previous) or the plane x = pillar_face()
+// (revised), its inner corners rounded R4.
+BELT_GAP = 1.000;                            // revised: a belt to the faces it runs past, the J3 belts' backs to
+                                             //   the pillars' faces, as 410-001's posts (P2) stand off the same
+                                             //   belts, and the lower stage-1 belt's back to the belt slot's floor
+function belt_back_x() = gt2_pitch_r(new_belt_pulley_teeth()) + gt2_back_over_pitch();
+function pillar_face() = belt_back_x() + BELT_GAP;
+module pillars_2d(cfg) for (a = [0, 180]) rotate(a) opening(ARM_BODY_EAR[2])
+    if (cfg == "previous") difference() { arm_body_ear_2d(); circle(r = BORE_R); }
+    else intersection() { arm_body_ear_2d(); translate([pillar_face(), -BOX[1]]) square(2 * BOX[1]); }
 
-module window_cut()
+module window_cut(cfg)
     translate([0, 0, WINDOW[0]]) linear_extrude(WINDOW[1] - WINDOW[0])
-        difference() { circle(r = 2 * BOX[1]); boxes_2d(); pillars_2d(); circle(r = BORE_R - 1); }
+        difference() { circle(r = 2 * BOX[1]); boxes_2d(); pillars_2d(cfg); circle(r = BORE_R - 1); }
 
 // --- F1 ----------------------------------------------------------------------------------------
-module flap_2d()
+// The reference's H1 bores and H2 pin holes ("previous"). In "revised" the flap is J2's reader's host
+// (arm_body_outline.scad, flap_reader_spec()): the standard reader's A side cuts its emitter seats and
+// the hold-down screws' holes (../800-Harness/photo_reader.scad, reader_host_cut()).
+module flap_2d(cfg)
     difference() {
-        polygon(concat(
-            [for (a = FLAP_ARCS) each arc_pts(a[0], a[1], a[2], a[3])],
-            [tube_pt(FLAP_SIDE) * 0.9, [-20, 20]]));
-        for (h = FLAP_HOLES) translate(h) circle(d = FLAP_HOLE[0], $fn = 48);
-        for (h = FLAP_PINS) translate(h) circle(d = FLAP_PIN, $fn = 48);
+        arm_body_flap_2d();
+        if (cfg == "previous") {
+            for (h = FLAP_HOLES) translate(h) circle(d = FLAP_HOLE[0], $fn = 48);
+            for (h = FLAP_PINS) translate(h) circle(d = FLAP_PIN, $fn = 48);
+        }
     }
 
-module flap()
+// The walls the reader's holes leave to the flap's outline, each [what, wall, least]: the screws'
+// holes, their heads (on the flap's top face, which must not hang over its edge), and the emitters'
+// lead exits.
+function flap_reader_walls() = let(s = flap_reader_spec(), edge = function(p) arm_body_flap_edge(flap_reader_xy(p)))
+    concat(
+    [for (p = reader_screws(s)) ["a screw's hole", edge(p) - fastener_clear_d("M2") / 2, 1]],
+    [for (p = reader_screws(s)) ["a screw's head", edge(p) - fastener_head_d("M2") / 2, 0]],
+    [for (p = reader_beams(s)) ["an emitter's lead exit", edge(p) - reader_cbore_d() / 2, 1]]);
+if (config == "revised") for (w = flap_reader_walls())
+    assert(w[1] >= w[2], str("the flap's reader: ", w[0], " leaves ", w[1]));
+
+module flap(cfg)
     difference() {
-        translate([0, 0, FLAP_Z[0]]) linear_extrude(FLAP_Z[1] - FLAP_Z[0]) flap_2d();
-        for (h = FLAP_HOLES) translate([h[0], h[1], FLAP_HOLE[2]]) cylinder(d = FLAP_HOLE[1], h = FLAP_Z[1] - FLAP_HOLE[2] + epsilon, $fn = 48);
+        translate([0, 0, FLAP_Z[0]]) linear_extrude(FLAP_Z[1] - FLAP_Z[0]) flap_2d(cfg);
+        if (cfg == "previous")
+            for (h = FLAP_HOLES) translate([h[0], h[1], FLAP_HOLE[2]]) cylinder(d = FLAP_HOLE[1], h = FLAP_Z[1] - FLAP_HOLE[2] + epsilon, $fn = 48);
+        else flap_reader_frame() reader_host_cut(flap_reader_spec());
     }
 
 // --- Lug columns -------------------------------------------------------------------------------
@@ -396,10 +488,45 @@ module round_at(rounds) {
     for (c = rounds) intersection() { opening(c[1]) children(); translate(c[0]) square(2 * c[2], center = true); }
 }
 
-module web_2d()
-    round_at(WEB_ROUNDS) difference() {
+// The belt slot's floor (revised). The lower stage-1 belt crosses the webs from C to D with its back on C's shank
+// and its teeth on D's idler, so it runs on the two circles' crossing tangent, which rises from C to D. The
+// reference's floor is the tangent along the top of C's shank, which the belt's back leaves at a slope of a few
+// tenths of a degree, so the belt grazes the floor where the R8 clearance about C opens onto it. `revised` lowers
+// the floor until it stands BELT_GAP off the belt's back at C's shank, the strand's nearest point to it, and the
+// slot's floor runs down onto the +Y ear's face, which the belt passes a little further off (both in
+// probes-200-001-slot). `revised` also takes away the ceiling and the posts E1 and E2 past it, so the slot is open
+// outboard from its floor and the welded C-302 loop slips in from +Y; the floor's convex corners are rounded
+// SLOT_ROUNDS. The posts carried no load the webs below the slot and the tube do not: every load on C's and D's
+// plates lies in their plane (specs/009 DC-3 records the judgement). Asserted: the floor at C, and the strand's
+// back over the floor's rounded corners.
+// [direction (degrees), the back's tangent point on C's shank, the pitch line's tangent point on D's idler]
+function c_to_d_strand() = let(rc = belt_director_r(), rp = rc + gt2_back_over_pitch(), rd = gt2_pitch_r(idler_teeth()),
+        v = COL_D - COL_C, t = atan2(v.y, v.x) - asin((rp + rd) / norm(v)), n = [-sin(t), cos(t)])
+    [t, COL_C + rc * n, COL_D - rd * n];
+function slot_floor(cfg) = cfg == "previous" ? BELT_SLOT[0] : let(s = c_to_d_strand()) s[1].y - BELT_GAP / cos(s[0]);
+// The belt's back to the floor, at C, and its land to the ceiling, at D's idler, where the strand stands highest;
+// the land is the pitch line less GT2's pitch line distance, and the teeth stand a tooth further in (gt2_pulley.scad).
+function gt2_land_under_pitch() = gt2_pitch_r(1) - gt2_tip_d(1) / 2;
+function slot_floor_gap(cfg = "revised") = let(s = c_to_d_strand()) (s[1].y - slot_floor(cfg)) * cos(s[0]);
+// The strand's back over the floor at x, square to the strand: its gap at a rounded corner of the floor is at
+// least this, since the round only takes material away below the floor.
+function slot_back_gap(x) = let(s = c_to_d_strand()) (s[1].y + (x - s[1].x) * tan(s[0]) - slot_floor("revised")) * cos(s[0]);
+// The slot's top: previous, the ceiling; revised, open past the outline.
+function slot_top(cfg) = cfg == "previous" ? BELT_SLOT[1] : ARM_BODY_R + 30;
+// The floor's convex corners, revised, each [point near it, radius, half-width of the window it applies in]: on
+// C's 45° edge, on D's x = 16 edge, and where it meets the clearance about D.
+SLOT_ROUNDS = [[[-18.68, 41.55], 1.00, 1.5], [[16.00, 41.55], 1.00, 1.5], [[30.38, 41.55], 1.00, 1.5]];
+assert(c_to_d_strand()[0] >= 0, "the C to D strand falls toward D, so the slot's floor is nearest it past C");
+assert(slot_floor_gap() >= BELT_GAP - 1e-9, str("the lower stage-1 belt runs ", slot_floor_gap(), " off the belt slot's floor"));
+for (c = SLOT_ROUNDS) assert(slot_back_gap(c[0].x) >= BELT_GAP, str("the lower stage-1 belt runs ", slot_back_gap(c[0].x),
+                                                                     " off the slot's floor at x ", c[0].x));
+echo(stage1_belt_to_slot_floor = slot_floor_gap(), stage1_belt_over_slot_rounds = [for (c = SLOT_ROUNDS) slot_back_gap(c[0].x)],
+     slot_floor = slot_floor("revised"), c_to_d_strand_deg = c_to_d_strand()[0]);
+
+module web_2d(cfg)
+    round_at(cfg == "previous" ? WEB_ROUNDS : concat(WEB_ROUNDS, SLOT_ROUNDS)) difference() {
         fill_at(LUG_FILLETS) union() { arm_body_outline_2d(); c_hull_2d(); d_hull_2d(D_Q_FILLET[0]); }
-        translate([-60, BELT_SLOT[0]]) square([120, BELT_SLOT[1] - BELT_SLOT[0]]);
+        translate([-60, slot_floor(cfg)]) square([120, slot_top(cfg) - slot_floor(cfg)]);
         translate(COL_C) circle(r = WEB_CLEAR[0]);
         translate(COL_D) circle(r = WEB_CLEAR[1]);
     }
@@ -407,15 +534,14 @@ module web_2d()
 // In previous, C's lower plate stands on a cone about C below z C_BOSS[1]; revised draws it whole,
 // on a fill and fillets onto the box as D's is.
 module lugs(cfg) {
-    for (p = PLATES) let(z0 = cfg == "previous" && p[0] == "C" && p[1] == C_BOSS[0] ? C_BOSS[1]
-        : cfg == "revised" && p[0] == "B" && p[1] == PLATES[2][1] ? B_OPEN_Z : p[1])
-        translate([0, 0, z0]) linear_extrude(p[2] - z0) plate_2d(p[0], p[1]);
+    for (p = PLATES) let(s = plate_span(p, cfg))
+        translate([0, 0, s[0]]) linear_extrude(s[1] - s[0]) plate_2d(p[0], p[1]);
     if (cfg == "previous") intersection() {
         translate([0, 0, C_BOSS[0]]) linear_extrude(C_BOSS[1] - C_BOSS[0] + epsilon) c_hull_2d();
         translate([COL_C[0], COL_C[1], C_BOSS[0]])
             cylinder(r1 = C_BOSS[2], r2 = C_BOSS[2] + C_BOSS[1] - C_BOSS[0] + epsilon, h = C_BOSS[1] - C_BOSS[0] + epsilon);
     }
-    translate([0, 0, WEB_Z[0] - epsilon]) linear_extrude(WEB_Z[1] - WEB_Z[0] + 2 * epsilon) web_2d();
+    let(w = web_z(cfg)) translate([0, 0, w[0] - epsilon]) linear_extrude(w[1] - w[0] + 2 * epsilon) web_2d(cfg);
 }
 
 // The fill under D's lower plate, on the box: x [0]..[1], y to [3], its +X end corner R[4].
@@ -502,13 +628,17 @@ function side_to_tube_stations(s, y0, a1) = let(g = g1_centre(s), t = atan2(g.y,
            arc_stations(g, BOX_FILLET, s > 0 ? 180 : 0, s > 0 ? t + 180 : t - 180, 12, -1),
            arc_stations([0, 0], ARM_BODY_R, t, a1, 24));
 
-// The plate's underside across the belt slot at x, as [z, its normal into the air in x and z]: the
-// relief's 45° line, its arc, and past the arc the underside itself.
-function relief_at(x) = let(p1 = D_RELIEF[1], p2 = [D_FILL[0], D_RELIEF[0]], c = D_RELIEF[2], r = D_RELIEF[3],
+// How far D's lower plate's underside stands below the reference's, with its fill, its relief and the fillets
+// under it: revised drops it whole with the lower lane (D_FLOOR).
+function d_drop(cfg) = cfg == "previous" ? 0 : PLATES[6][1] - D_FLOOR;
+
+// The plate's underside across the belt slot at x, dz below the reference's, as [z, its normal into the air
+// in x and z]: the relief's 45° line, its arc, and past the arc the underside itself.
+function relief_at(x, dz = 0) = let(p1 = D_RELIEF[1], p2 = [D_FILL[0], D_RELIEF[0]], c = D_RELIEF[2], r = D_RELIEF[3],
         d = (p2 - p1) / norm(p2 - p1))
-    x <= p1.x ? [p1.y + (x - p1.x) * d.y / d.x, [-d.y, d.x]]
-  : x < c.x  ? let(a = -acos((x - c.x) / r)) [c.y + r * sin(a), [cos(a), sin(a)]]
-  : [C_BOSS[0], [0, -1]];
+    x <= p1.x ? [p1.y + (x - p1.x) * d.y / d.x - dz, [-d.y, d.x]]
+  : x < c.x  ? let(a = -acos((x - c.x) / r)) [c.y + r * sin(a) - dz, [cos(a), sin(a)]]
+  : [C_BOSS[0] - dz, [0, -1]];
 
 // D's walls under its plate, in one skin: from the x = D_FILL[0] face round the corner round, along the end
 // wall under the relief, round the end round, down the box's side and G1, and along T1 to where the
@@ -533,10 +663,10 @@ function smooth01(u) = let(v = min(1, max(0, u))) v * v * (3 - 2 * v);
 function cone_sections(st, l = function(p) 0) = [for (s = st) let(p = s[0], nw = [s[1].x, s[1].y, 0])
     upright_section([p.x, p.y, cone_z(p)], nw, cone_n(p), FILLET_R, l(p))];
 
-// The plan of a lug's lower plate, through the height its fillets hang and climb in.
-module plate_room(n) translate([0, 0, C_BOSS[0] - 2 * FILLET_R]) linear_extrude(D_RELIEF[0] - C_BOSS[0] + 3 * FILLET_R) plate_2d(n, C_BOSS[0]);
+// The plan of a lug's lower plate, through the height its fillets hang and climb in, from its underside z0.
+module plate_room(n, z0 = C_BOSS[0]) translate([0, 0, z0 - 2 * FILLET_R]) linear_extrude(D_RELIEF[0] - C_BOSS[0] + 3 * FILLET_R) plate_2d(n, C_BOSS[0]);
 
-module d_fillets() {
+module d_fillets(dz = 0) {
     // the face, the corner round, the end wall and the end round onto the cone, in one skin, which stops
     // at the box's side
     intersection() {
@@ -545,13 +675,13 @@ module d_fillets() {
     }
     // the walls under the plate onto its underside and the relief, in one skin, which the plate's edge stops
     intersection() {
-        fillet_skin(under_sections(d_under_stations(), function(x) relief_at(x), function(p) corner_l(p)));
-        plate_room("D");
+        fillet_skin(under_sections(d_under_stations(), function(x) relief_at(x, dz), function(p) corner_l(p)));
+        plate_room("D", C_BOSS[0] - dz);
     }
 }
 
-// Revised only: C's fill stands on the box as D's does, its tip on the box's side rounded C_TIP, with the
-// same fillets onto the cone and onto the plate's underside.
+// Revised only: C's fill stands on the box as D's does, up to its plate's underside at C_FLOOR, its tip on the
+// box's side rounded C_TIP, with the same fillets onto the cone and onto the plate's underside.
 C_TIP = 0.500;
 C_TIP_PT = [-BOX[0], C_EDGE + BOX[0]];        // the sharp tip, whose angle is 45°
 function c_tip_centre() = let(u = unit3([1 / sqrt(2), -1 - 1 / sqrt(2), 0]))
@@ -572,12 +702,12 @@ module c_fillets() {
         translate([-BOX[0], -100, 0]) cube([100, 200, 100]);
     }
     intersection() {
-        fillet_skin(under_sections(c_under_stations(), function(x) [C_BOSS[0], [0, -1]], function(p) c_tip_l(p)));
-        plate_room("C");
+        fillet_skin(under_sections(c_under_stations(), function(x) [C_FLOOR, [0, -1]], function(p) c_tip_l(p)));
+        plate_room("C", C_FLOOR);
     }
 }
 
-module lug_fillets(n) if (n == "D") d_fillets(); else c_fillets();
+module lug_fillets(n, dz = 0) if (n == "D") d_fillets(dz); else c_fillets();
 
 // P1's ear on +Y stands out of the box's cone, and the reference rounds the edge between them R1 along
 // the ear's whole outline: the concave R4 onto the tube, the convex R4 corner and the face. `revised`
@@ -619,31 +749,40 @@ function ear_sections(ext, taper = EAR_TAPER) = let(st = ear_stations(ext), k = 
 module ear_fillet(s, ext = false) mirror([0, s < 0 ? 1 : 0, 0]) fillet_skin(ear_sections(ext));
 
 // The corner round's cutter: the corner's plan beyond the round, where the end wall stands, which is
-// below the relief's underside.
-module d_corner_cut() let(r = D_CORNER[0], c = [D_FILL[0] + D_CORNER[0], D_FILL[3] - D_CORNER[0]])
+// below the relief's underside, dz below the reference's.
+module d_corner_cut(dz = 0) let(r = D_CORNER[0], c = [D_FILL[0] + D_CORNER[0], D_FILL[3] - D_CORNER[0]], z = D_RELIEF[0] - dz)
     difference() { intersection() {
-        translate([0, 0, D_CORNER[1]]) linear_extrude(D_RELIEF[0] - D_CORNER[1] + 1)
+        translate([0, 0, D_CORNER[1]]) linear_extrude(z - D_CORNER[1] + 1)
             difference() { translate([D_FILL[0] - epsilon, c[1]]) square([r + epsilon, r + epsilon]); translate(c) circle(r = r, $fn = 48); }
         translate([0, D_FILL[3] + 1, 0]) rotate([90, 0, 0]) linear_extrude(2) mirror([0, 0])
             polygon(concat(
                 [[D_FILL[0] - 1, D_CORNER[1]], [D_RELIEF[2][0], D_CORNER[1]]],
-                arc_pts([D_RELIEF[2][0], D_RELIEF[2][1]], D_RELIEF[3], -90, -135, 12),
-                [[D_FILL[0], D_RELIEF[0]], [D_FILL[0] - 1, D_RELIEF[0] + 1]]));
+                arc_pts([D_RELIEF[2][0], D_RELIEF[2][1] - dz], D_RELIEF[3], -90, -135, 12),
+                [[D_FILL[0], z], [D_FILL[0] - 1, z + 1]]));
     }
     envelope(); }
 
-module d_relief_cut()
+// The relief, dz below the reference's. Its foot starts 1 under the underside, or, once the plate has dropped,
+// 0.1 under it: the box's cone stands only 0.3 under the dropped underside where the cutter starts at x 15.
+module d_relief_cut(dz = 0) let(z = D_RELIEF[0] - dz, z0 = dz == 0 ? C_BOSS[0] - 1 : C_BOSS[0] - dz - 0.1)
     translate([0, D_FILL[3], 0]) rotate([-90, 0, 0]) linear_extrude(15) mirror([0, 1]) polygon(concat(
-        [[D_FILL[0] - 1, C_BOSS[0] - 1], [D_RELIEF[2][0], C_BOSS[0] - 1]],
-        arc_pts(D_RELIEF[2], D_RELIEF[3], -90, -135, 12),
-        [[D_FILL[0], D_RELIEF[0]], [D_FILL[0] - 1, D_RELIEF[0] + 1]]));
+        [[D_FILL[0] - 1, z0], [D_RELIEF[2][0], z0]],
+        arc_pts(D_RELIEF[2] - [0, dz], D_RELIEF[3], -90, -135, 12),
+        [[D_FILL[0], z], [D_FILL[0] - 1, z + 1]]));
 
-module lug_hole_cuts(cfg)
+module lug_hole_cuts(cfg) {
     for (h = HOLES) let(s = hole_steps(h, cfg), n = len(s)) translate(h[1])
         rotate_extrude($fn = 96) polygon(concat(
             [[0, s[0][0] - epsilon]],
             [for (i = [0 : n - 2]) each [[s[i][1], i == 0 ? s[0][0] - epsilon : s[i][0]], [s[i][1], s[i + 1][0]]]],
             [[s[n - 1][1], s[n - 1][0] + epsilon], [0, s[n - 1][0] + epsilon]]));
+    // revised: the Idler Plug's thread through D's lower plate, and the detent's grooves in its underside, in
+    // the plug's frame, its head's top face on the plate's underside (210-003_IdlerPlug.scad)
+    if (cfg != "previous") translate([COL_D[0], COL_D[1], D_FLOOR]) {
+        idler_plug_thread(true, fit_clearances(cfg)[4]);
+        idler_plug_notches(slip(cfg));
+    }
+}
 
 // --- N1 ----------------------------------------------------------------------------------------
 // The +Y half above the ±X ears' top edges.
@@ -666,15 +805,43 @@ module collar_top() translate([0, 0, COLLAR[1]]) linear_extrude(COLLAR[2] - COLL
 // --- Cuts --------------------------------------------------------------------------------------
 // The fits, in `revised`: the 6810s' seats below L1 and from L2's top up (B1; the Pivot Stator Holder's
 // body is drawn at the slip clearance to the upper one), the K1 slots on the Stator Balancers' 3.9 x 9.9
-// shanks at the press clearance (a tapped-in press: the reference's 4.0 x 10.0 already is that), Q1 on the 1" CF tube (C-504) at the press clearance, and the tie
-// holes and nut traps at the slip clearance to an M2 rod and nut (4.0 AF).
+// shanks at the press clearance (a tapped-in press: the reference's 4.0 x 10.0 already is that), Q1 on the 1" CF tube (C-504) at the press clearance, and the
+// collars' flange screw holes (M1) and nut pockets (N2) at the slip clearance to the M2 screw and nut.
 BEARING_6810_D = 65.000;
 BALANCER      = [3.900, 9.900];             // #200-003's shank, radial depth by width
-M2_NUT_AF     = 4.000;
 function seat_r(cfg)  = fit_bore(BEARING_6810_D, press(cfg)) / 2;
+// The collars' flange screws (revised): tube_collar.scad's holes in each socket's collar frame, here in
+// the part's frame ([x, z]); M1 and N2 start FLANGE_BORE off J2, inside the bore at every height they
+// cross, and N2 ends at the nut's bearing face.
+FLANGE_SCREW = tube_collar_flange_screw();
+FLANGE_BORE  = 25.000;
+function socket_z() = (SOCKET[1] + SOCKET[2]) / 2;
+function flange_screw_axes(s) = [for (c = tube_collar_flange_holes()) [-s * c.x, socket_z() + c.y]];
+function flange_hole_d(cfg) = fit_bore(fastener_d(FLANGE_SCREW), slip(cfg));
+function flange_nut_r(cfg) = fit_bore(fastener_nut_af(FLANGE_SCREW), slip(cfg)) / sqrt(3);
+function flange_nut_y() = BOX[1] - tube_collar_flange_nut();
+// The walls they leave (revised): M1 at the face to the box's cones, and to Q1 above or below it; N2's
+// flats to K1, its end to Q1's floor, and its corners clear of L1 below and inside the bore's chamfer
+// under L2 above.
+let(cfg = "revised", r = flange_hole_d(cfg) / 2, n = flange_nut_r(cfg), af = n * sqrt(3)) {
+    assert(SOCKET[3] - flange_nut_y() >= 1, "an N2 pocket's end leaves under 1 to the socket's floor");
+    for (h = flange_screw_axes(1)) let(c = norm([abs(h.x) + r, BOX[1]])) {
+        assert(BOX_CONE[1] - c - (h.y + r) >= 1, str("M1 at ", h, " leaves under 1 to the box's top cone"));
+        assert(h.y - r - (c - BOX_CONE[0]) >= 1, str("M1 at ", h, " leaves under 1 to the box's bottom cone"));
+        assert(abs(h.y - socket_z()) - r - (SOCKET[2] - socket_z() + press(cfg)) >= 1, str("M1 at ", h, " leaves under 1 to the socket"));
+        assert(abs(h.x) - af / 2 - (arm_body_slot(cfg)[2] + slot_grow(cfg)) >= 1, str("N2 at ", h, " leaves under 1 to K1"));
+        assert(h.y - n >= L1[1] + 1 && h.y + n <= L2[1], str("N2 at ", h, " runs into L1 or L2"));
+    }
+}
 // K1 is drawn 4.0 x 10.0 round a 3.9 x 9.9 shank, which is the press clearance already: grown only if that is ever less.
-function slot_grow(cfg) = let(g = max(0, (fit_bore(BALANCER[0], press(cfg)) - ARM_BODY_SLOT[1] + ARM_BODY_SLOT[0]) / 2,
-                                 (fit_bore(BALANCER[1], press(cfg)) - 2 * ARM_BODY_SLOT[2]) / 2)) round(g * 1e6) / 1e6;
+function slot_grow(cfg) = let(s = arm_body_slot(cfg), g = max(0, (fit_bore(BALANCER[0], press(cfg)) - s[1] + s[0]) / 2,
+                                 (fit_bore(BALANCER[1], press(cfg)) - 2 * s[2]) / 2)) round(g * 1e6) / 1e6;
+// Revised: the J3 belts' backs to the relieved pillars, and the wall the face leaves to K1 (W1, above).
+function pillar_belt_gap() = pillar_face() - belt_back_x();
+function pillar_k1_wall(cfg = "revised") = arm_body_slot(cfg)[0] - slot_grow(cfg) - pillar_face();
+assert(pillar_belt_gap() >= 1 - 1e-9, str("the J3 belts run ", pillar_belt_gap(), " off the pillars"));
+assert(pillar_k1_wall() >= 1 - 1e-9, str("the relieved pillar leaves ", pillar_k1_wall(), " to K1"));
+echo(j3_belt_to_pillar = pillar_belt_gap(), pillar_face = pillar_face(), pillar_k1_wall = pillar_k1_wall());
 
 module bore_cut(cfg)
     rotate_extrude() polygon([
@@ -683,8 +850,8 @@ module bore_cut(cfg)
         [seat_r(cfg), Z[1] + 1], [0, Z[1] + 1]]);
 
 module slot_cut(cfg) {
-    translate([0, 0, Z[0] - 1]) linear_extrude(Z[1] - Z[0] + 2) intersection() { offset(delta = slot_grow(cfg)) arm_body_slots_2d(); square([2 * BOX[1], BOX[1]], center = true); }
-    translate([0, 0, SLOT_Y_FLOOR]) linear_extrude(Z[1] - SLOT_Y_FLOOR + 1) difference() { offset(delta = slot_grow(cfg)) arm_body_slots_2d(); square([2 * BOX[1], BOX[1]], center = true); }
+    translate([0, 0, Z[0] - 1]) linear_extrude(Z[1] - Z[0] + 2) intersection() { offset(delta = slot_grow(cfg)) arm_body_slots_2d(cfg); square([2 * BOX[1], BOX[1]], center = true); }
+    translate([0, 0, SLOT_Y_FLOOR]) linear_extrude(Z[1] - SLOT_Y_FLOOR + 1) difference() { offset(delta = slot_grow(cfg)) arm_body_slots_2d(cfg); square([2 * BOX[1], BOX[1]], center = true); }
 }
 
 module socket_cut(cfg)
@@ -692,12 +859,22 @@ module socket_cut(cfg)
     for (s = [-1, 1]) translate([-SOCKET[0] - g, s > 0 ? SOCKET[3] : -BOX[1] - 1, SOCKET[1] - g])
         cube([2 * (SOCKET[0] + g), BOX[1] - SOCKET[3] + 1, SOCKET[2] - SOCKET[1] + 2 * g]);
 
+// `previous`: the reference's M1 tie rods through both boxes and their N2 traps. `revised`: the collars'
+// flange screws (tube_collar.scad owns the pattern, specs/004.1 rows 9 and 11), M1 at each socket from the
+// face through to the bore, and on each an N2 pocket from the bore out to the nut's bearing face, its
+// corners on ±Z, the M2 nut pushed out along it from the bore.
 module tie_cuts(cfg)
-    for (x = [-TIE[0], TIE[0]], z = TIE[1]) {
+    if (cfg == "previous") for (x = [-TIE[0], TIE[0]], z = TIE[1]) {
         translate([x, 0, z]) rotate([90, 0, 0]) cylinder(d = fit_bore(TIE[2], slip(cfg)), h = 2 * BOX[1] + 4, center = true, $fn = 48);
         for (s = [-1, 1]) translate([x, 0, z]) rotate([s * -90, 0, 0]) rotate([0, 0, 30 + 90 * (1 - s)])
-            cylinder(d = (cfg == "previous" ? NUT[0] : fit_bore(M2_NUT_AF, slip(cfg))) / cos(30), h = NUT[1], $fn = 6);
+            cylinder(d = NUT[0] / cos(30), h = NUT[1], $fn = 6);
     }
+    else for (s = [-1, 1], h = flange_screw_axes(s)) {
+        flange_along(s, h, FLANGE_BORE, BOX[1] + 1) circle(d = flange_hole_d(cfg), $fn = 48);
+        flange_along(s, h, FLANGE_BORE, flange_nut_y()) rotate(30) circle(r = flange_nut_r(cfg), $fn = 6);
+    }
+// A 2D section extruded along socket s's outward axis (s * +Y) at h = [x, z], from y0 to y1 off J2.
+module flange_along(s, h, y0, y1) translate([h.x, s * y0, h.y]) rotate([-s * 90, 0, 0]) linear_extrude(y1 - y0) children();
 
 // --- Part --------------------------------------------------------------------------------------
 // Below the C1 bottom cone, inside the boxes' slab: the ±Y ears stop on the cone as the boxes do.
@@ -720,19 +897,19 @@ module body(cfg) {
         union() {
             difference() { translate([0, 0, Z[0]]) linear_extrude(Z[1] - Z[0]) arm_body_outline_2d(); under_cone(); }
             box(cfg);
-            flap();
+            flap(cfg);
             lugs(cfg);
             collar();
-            translate([0, 0, D_FILL[2]]) linear_extrude(C_BOSS[0] - D_FILL[2] + epsilon) d_fill_2d();
-            if (cfg == "revised") translate([0, 0, D_FILL[2]]) linear_extrude(C_BOSS[0] - D_FILL[2] + epsilon) c_fill_2d();
+            translate([0, 0, D_FILL[2]]) linear_extrude(C_BOSS[0] - d_drop(cfg) - D_FILL[2] + epsilon) d_fill_2d();
+            if (cfg == "revised") translate([0, 0, D_FILL[2]]) linear_extrude(C_FLOOR - D_FILL[2] + epsilon) c_fill_2d();
         }
-        d_relief_cut();
-        d_corner_cut();
+        d_relief_cut(d_drop(cfg));
+        d_corner_cut(d_drop(cfg));
     }
     // The fillets are computed from the body above, and the outline gates below z 50 or above z 63.6
     // need none of them.
     if (layer == "part" || layer == "plates") {
-        lug_fillets("D");
+        lug_fillets("D", d_drop(cfg));
         if (cfg == "revised") lug_fillets("C");
         ear_fillet(1, cfg == "revised");
         if (cfg == "revised") ear_fillet(-1, true);
@@ -742,7 +919,7 @@ module body(cfg) {
 module arm_body(cfg = config)
     difference() {
         body(cfg);
-        window_cut();
+        window_cut(cfg);
         bore_cut(cfg);
         slot_cut(cfg);
         socket_cut(cfg);

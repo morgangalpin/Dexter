@@ -23,7 +23,8 @@
 
 include <BOSL2/std.scad>
 include <../gt2_pulley.scad>
-include <../print_fit.scad>
+include <../joints.scad>     // the fastener library; it includes print_fit.scad
+include <../l3_clamp.scad>   // the L3 clamp, Body A's end of the tube
 
 /* [Configuration] */
 // Parameter set: revised (004 interface, the default) or previous (matches reference STLs)
@@ -104,11 +105,71 @@ BRG_RING = 0.3;
 function inner_ring_od(spec) = spec[0] + BRG_RING * (spec[1] - spec[0]);
 function outer_ring_id(spec) = spec[1] - BRG_RING * (spec[1] - spec[0]);
 
-L3_TUBE_ID  = 20.07;        // C-505 L3 tube's inside dimension, over Body A's
+L3_TUBE_OD  = L3C_TUBE[1];  // C-505 L3 tube's outside dimension (../l3_clamp.scad)
+L3_TUBE_ID  = L3C_TUBE[0];  // C-505 L3 tube's inside dimension, over Body A's
                             //   20 x 20 arm spigot
 CF_ROD_D    = 8;            // #720-006 CF rod OD
 CF_ROD_ID   = 6;            // #720-006 CF rod bore; the tool conductors' path
-CF_ROD_LEN  = 96;           // reference: cut length, set by 008.6 not by geometry
+// The rod's cut length. Its end is flush with the Diff Gear Axle's back face, in
+// "revised" as in "previous": the Diff Cover's wire gallery is over it (730-004),
+// and the axle's pin holes stand ROD_PIN_AXLE_Z from its end (user, 2026-11-09).
+// The pulley end is where the length tells: the End Pulley stands
+// PULLEY_FROM_TIP off the rod's tip, so the cut sets its band's height on J4.
+// "previous" is cut to the reference 96, which 008.6 set rather than geometry;
+// "revised" to ROD_CUT_REVISED, which puts the band on the Internal Inner
+// Pulley's (#421-002), at the other end of its C-301 (specs/009 DC-12;
+// ../robot_assembly.scad echoes what is left between the two).
+ROD_END_L   = 0;
+ROD_CUT_REVISED = 91;
+CF_ROD_LEN  = (config == "previous" ? 96 : ROD_CUT_REVISED) + ROD_END_L;
+// PULLEY_FROM_TIP is stated with the pulleys' rim (THE END PULLEY'S STATION, below).
+// ROD PINS ("revised", 004.1 rows 26, 27). The End Pulley and the Diff Gear
+// Axle each hold the rod with M3 dog-point set screws (ISO 4028) whose dogs
+// sit in holes drilled through the rod's wall: 3 in the pulley, 4 in the axle.
+// A screw cannot be fed in through its part, so it is threaded into its nut
+// on the bench and the pair slides into joints.scad's screw_nut_slot(), open
+// to the part's face. The dog is no longer than the rod's 1 mm wall, so the
+// Ø6 conductor path stays open. Both parts' holes are round, so the pins fix
+// each part on the rod along it as well as in torque: the axle at ROD_END_L
+// from its end, where 008.6 glued it, and the pulley PULLEY_FROM_TIP from the
+// other, its belt where 008.6 glued it. The axle's boss on the front MR128
+// stops the rod moving toward C. Nothing holds it from moving away, as nothing did in
+// "previous": the axle's back face meets the floor of the Diff Cover's wire
+// gallery first, which stands RUN over it (730-004). The pins' strength against the stall torque is a
+// DC-22 bench check (009 § Fastened joints).
+ROD_PIN_SIZE   = "M3";
+ROD_PIN_L      = 4;            // M3 x 4, dog 1.0 long
+ROD_PIN_HOLE_D = fit_bore(fastener_set_point_d(ROD_PIN_SIZE, "dog"), PRESS);   // drilled through the wall
+assert(config == "previous" || fastener_set_dog_z(ROD_PIN_SIZE) <= (CF_ROD_D - CF_ROD_ID) / 2,
+       "the rod pin's dog reaches into the rod's bore");
+// The pins' stations, each in its part's own frame: the height above the
+// face the traps open on, and the angles. The pulley's stands midway between
+// its two bounds on the rim's height: its nut's corner (screw_nut_slot_top())
+// inside the bottom face, and the trap's closed end JOINT_MIN_WALL under the
+// top face (720-003's pin_top_wall()). The axle's sit in the gaps between
+// its teeth, which lie half a pitch off the tooth on its +x (720-002).
+ROD_PIN_PULLEY_Z   = 3.5;
+ROD_PIN_PULLEY_ANG = [60, 180, 300];
+ROD_PIN_AXLE_Z     = 4.5;
+ROD_PIN_AXLE_ANG   = [for (k = [0 : 3]) 9 + 90 * k];
+// The holes' centres along the rod, from the end each part sits on: what the
+// rod drill jig (950-Tooling) drills to.
+function rod_pin_from_pulley_end() = PULLEY_FROM_TIP + ROD_PIN_PULLEY_Z;
+function rod_pin_from_axle_end()   = ROD_END_L + ROD_PIN_AXLE_Z;
+// The pin's trap cut into a part, its screw on +X at z = 0, from the bore's
+// face at r_bore to the face slot_len along dir (screw_nut_slot()'s frame).
+module rod_pin_trap(r_bore, slot_len, dir)
+    translate([r_bore, 0, 0]) screw_nut_slot(ROD_PIN_SIZE, ROD_PIN_L, slot_len, dir);
+// The pin screw and its nut, tightened, in the same frame: the dog through the
+// rod's wall, its shoulder on the rod's outside, and the nut on its trap's
+// outer face.
+function rod_pin_drive_r() = CF_ROD_D / 2 + ROD_PIN_L - fastener_set_dog_z(ROD_PIN_SIZE);
+module rod_pin_hardware(r_bore) {
+    translate([rod_pin_drive_r(), 0, 0]) yrot(90) set_screw(ROD_PIN_SIZE, ROD_PIN_L, "dog");
+    translate([r_bore + screw_nut_slot_nut_x(ROD_PIN_SIZE), 0, 0]) yrot(-90) nut(ROD_PIN_SIZE, ribbed = true);
+}
+// A pin's round hole in the rod, along +X at z = 0.
+module rod_pin_hole() yrot(90) cyl(d = ROD_PIN_HOLE_D, h = CF_ROD_D, anchor = BOTTOM);
 STRAKE_25   = [25, 5.588, 2.337];   // #710-005, 3x: length, and C-502's
                                 //   .220 x .092 in strip section. The slots
                                 //   are in the Split Gear TOP (710-001 sizes
@@ -144,6 +205,82 @@ BRAD_D      = 1.8;          // #680-001 1" #19 finishing nail (locking dowel)
 BRAD_Z      = 12.750;
 BRAD_Z_TOP  = config == "previous" ? 12.250 : BRAD_Z;
 
+// SPLIT LOCK AND BACKLASH WEDGE ("revised", 004.1 row 22). No brads: the
+// halves are clocked, locked and turned apart by four radial M3 x 5 cone-point
+// set screws on the brads' four quadrants. Each runs in from the Top's Ø35 cage
+// band, through a thin M3 nut trapped on the Top's Ø28 bore face, and its 90
+// deg point bears in a 90 deg conical seat in the Bottom's Ø27 wall. Each seat's
+// axis stands SPLIT_LOCK_E off its screw's, all four the same way (+theta
+// about the split's +z), so the cone meets the seat's near flank along one
+// generatrix. Driving a screw in moves its seat toward the screw's axis, a
+// millimetre for a millimetre: the Bottom turns -theta and the Top +theta
+// (seen from the tool side, the Bottom counter-clockwise), 0.50 per turn at
+// the seat, until the halves' teeth close on both side gears' flanks. Both
+// side gears mesh the split gear across both halves, so one spread takes up
+// both meshes' backlash. The cones stop the halves closing again; the teeth
+// stop them spreading further. At SPLIT_LOCK_E the cones are concentric, a
+// hard stop at 1.55 deg, 0.48 of backlash at the mesh's pitch radius.
+//
+// The drawn halves are in phase, as printed: the screws are drawn at first
+// contact, the point's apex SPLIT_LOCK_E outside the seat's.
+//
+// Load: driving one way, only the Bottom's flanks carry, and the whole torque
+// crosses the four cones in their closing direction (up to about 12 N m at
+// input stall, 240 N a cone). The cones' bedded bearing, about 1.4 mm2 each,
+// keeps under 40 MPa only up to about 3 N m: above that the seats bed in and
+// the screws are re-snugged (DC-22, the wedge bench check). The thrust preload
+// holds the halves together along the axis (Diff Keeper -> thrust stack -> Top
+// -> parting cone -> Bottom -> column 6703).
+//
+// The seats sit where the brads' holes were raised to: the seat's Ø3.3 mouth
+// keeps a wall's width to the Ø27 wall's foot at z 11.000, below which the
+// flank falls away.
+SPLIT_LOCK_SIZE  = "M3";
+SPLIT_LOCK_ANG   = [0, 90, 180, 270];
+SPLIT_LOCK_SEAT_D = fastener_clear_d(SPLIT_LOCK_SIZE);   // the seat's mouth on the Ø27 wall, Ø3.3
+SPLIT_LOCK_Z     = 11.000 + JOINT_MIN_WALL + SPLIT_LOCK_SEAT_D / 2;   // 13.65
+SPLIT_LOCK_SCREW = 5;          // M3 x 5 set screw, ISO 4027 cone point (nylon patch, else Loctite 222)
+SPLIT_LOCK_E     = 0.35;       // each seat's axis off its screw's, +theta
+SPLIT_LOCK_BORE  = 14.000;     // the Top's Ø28 bore face, where the nut's trap opens
+SPLIT_LOCK_CAGE  = 17.500;     // the Top's Ø35 cage band, where the screw enters
+SPLIT_LOCK_FACE_R = 13.500;    // the Bottom's Ø27 wall, where the seat opens
+SPLIT_LOCK_APEX_R = SPLIT_LOCK_FACE_R - cone_wedge_seat_depth(SPLIT_LOCK_SEAT_D);   // the seat's apex, r 11.85
+// The point's face at first contact: the 90 deg cone's apex SPLIT_LOCK_E outside the seat's, less
+// the point's own flat.
+SPLIT_LOCK_TIP_R = SPLIT_LOCK_APEX_R + SPLIT_LOCK_E + fastener_set_point_d(SPLIT_LOCK_SIZE, "cone") / 2;
+SPLIT_LOCK_NUT_R = SPLIT_LOCK_BORE + nut_trap_depth(SPLIT_LOCK_SIZE, true);   // the trap's outer face
+assert(config == "previous" || SPLIT_LOCK_CAGE - SPLIT_LOCK_NUT_R >= JOINT_MIN_WALL,
+       str("the split lock's nut leaves ", SPLIT_LOCK_CAGE - SPLIT_LOCK_NUT_R, " to the cage band"));
+// The screw's drive end, inside the band from first contact to the full spread.
+function split_lock_screw_end() = SPLIT_LOCK_TIP_R + SPLIT_LOCK_SCREW;
+assert(config == "previous" || split_lock_screw_end() < SPLIT_LOCK_CAGE,
+       str("the split lock's screw stands ", split_lock_screw_end() - SPLIT_LOCK_CAGE, " out of the cage band"));
+module at_split_locks() for (a = SPLIT_LOCK_ANG) zrot(a) up(SPLIT_LOCK_Z) children();
+// The Bottom's seats (710-002), in its frame: joints.scad's seat frame is the screw's line on +X, so
+// each opens on the Ø27 wall; cone_wedge_seat asserts that the point lands in its seat.
+module split_lock_seats() at_split_locks() translate([SPLIT_LOCK_FACE_R, 0, 0])
+    cone_wedge_seat(SPLIT_LOCK_SIZE, SPLIT_LOCK_SEAT_D, SPLIT_LOCK_E);
+module split_lock_hardware() at_split_locks() {
+    // the nut in its trap's own frame (710-001), so its rib notches meet the ribs, seated on the outer face
+    translate([SPLIT_LOCK_BORE, 0, 0]) rotate([0, -90, 0]) rotate(30) down(SPLIT_LOCK_NUT_R - SPLIT_LOCK_BORE)
+        nut(SPLIT_LOCK_SIZE, ribbed = true, thin = true);
+    translate([split_lock_screw_end(), 0, 0]) rotate([0, 90, 0]) set_screw(SPLIT_LOCK_SIZE, SPLIT_LOCK_SCREW, point = "cone");
+}
+
+// CODE DISK ("revised", 004.1 row 24). #710-004 is placed plate-first against
+// the Split Gear Top's collar, its hub toward the tool, and the three strake
+// pinch screws (710-001) run on through tap pilots in its three tabs, which
+// clock it and hold it along the axis. The plate stands at split z 5.5..6.5
+// (A x 33.077..34.077), 1.5 toward the gear from the plane it had (z 4..5),
+// to make room toward the tool for the clamshell cover's J5 reader (user, R1).
+// The collar's face, the hub's end at z 7 as measured, comes down to 6.5. The strakes' angles and
+// the pinch's height are therefore the disk's too, so both live here.
+CODE_DISK_FACE = config == "previous" ? 7.000 : 6.500;   // the Top's collar face, split z
+TOP_BODY_D     = 37.000;   // the Top's body below the collar, which the disk's bore rides on
+STRAKE_ANG     = [90, 210, 330];   // the Top's strake slots, and the disk's tabs
+PINCH_Z        = 3.000;    // the strake pinch's screw axis, split z (710-001's STRAKE PINCH)
+SPLIT_BASE_Z   = -1.000;   // the Top's base face, split z: the Diff Keeper's stack and the Tool Interface stand on it
+
 // ---------------------------------------------------------------------------
 // Gear teeth (measured from the reference STLs — see 004 amendment)
 // All three bevels are 20T and mesh 1:1:1 at 90 deg. The GT2 inputs are 40T
@@ -159,7 +296,7 @@ BEVEL_MOD     = BEVEL_OD / (BEVEL_TEETH + 2*cos(45));
 //
 // The Diff Gear Shaft's band is 40T in both configs. In "previous" it is the
 // shaft's own pulley; in "revised" it is the spline that drives #720-004, the
-// 80T ring epoxied over it, because an 80T ring cannot be turned on the shaft
+// 80T ring keyed over it and held there by a set screw (SHAFT LOCK, below), because an 80T ring cannot be turned on the shaft
 // itself: the shaft enters Body A through the 6705's Ø25 bore, and the ring
 // has to be in the chamber before it does (specs/008 § 008.6).
 //
@@ -171,7 +308,8 @@ BEVEL_MOD     = BEVEL_OD / (BEVEL_TEETH + 2*cos(45));
 BAND_TEETH    = 40;         // Diff Gear Shaft band, both configs
 BAND_TIP_D    = 24.97;      // its tooth tip diameter (measured)
 BAND_Z        = [34.04, 42.04];   // its span on the shaft, in 720-001's frame;
-                                  //   #720-004 is authored on the same span
+                                  //   #720-004 sits on it, SLIP along
+                                  //   (SHAFT LOCK, below)
 PULLEY_TEETH  = config == "previous" ? 40 : 80;   // Diff End Pulley, #720-004
 PULLEY_TIP_D  = PULLEY_TEETH == BAND_TEETH ? BAND_TIP_D
                                            : gt2_tip_d(PULLEY_TEETH);
@@ -182,11 +320,95 @@ PULLEY_ROOT_D = gt2_root_d(PULLEY_TIP_D);
 assert(abs(BAND_TIP_D - gt2_tip_d(BAND_TEETH)) < 0.05,
        "measured pulley tip diameter disagrees with the 40T GT2 standard");
 
-// The Diff Gear Shaft's band section.
+// The Diff Gear Shaft's band section, as measured.
 module band_teeth_2d() { gt2_teeth_2d(BAND_TEETH, BAND_TIP_D); }
+
+// SHAFT LOCK ("revised", 004.1 row 25). #720-004 is held along the band by
+// one M2 x 10 cone-point set screw (ISO 4027). The screw runs in radially
+// at SHAFT_LOCK_ANG, a band tooth's crest that lies under one of the ring's
+// 80T grooves. It passes through an opening in those teeth and an M2 nut
+// trapped in the ring, and its point seats in a dimple in the band: a
+// counterbore at the screw's clearance through the tooth to the root, then
+// a 90 deg cone in the solid below. The cone carries the ring's axial load
+// as a shape, not by friction. The band's spline carries the torque, up to
+// 6.2 N m at stall; the screw carries none.
+//
+// The dimple stands SLIP off mid-band, toward Body A's lower plate. The
+// cone alone then sets where the ring sits: the ring's span, SHAFT_RING_Z,
+// stands SLIP off the journal face its internal teeth would otherwise butt.
+//
+// THE MASTER TOOTH. The ring fits the band at 40 angles and only one puts
+// its screw over the dimple. In "revised" the band tooth at BAND_MASTER_ANG
+// is therefore left off, down to the root circle. #720-004's bore is the
+// band's section grown by the slip clearance, so it fills that place itself,
+// and the ring goes on at the one angle. The master stands opposite the
+// screw, on the same plane, so the ring also fits either end up. "previous"
+// keeps the measured 40T, which is the shaft's own pulley there.
+SHAFT_LOCK_SIZE  = "M2";
+SHAFT_LOCK_SCREW = 10;                       // M2 x 10 cone point, ISO 4027
+SHAFT_LOCK_ANG   = 180 / BAND_TEETH;         // 4.5: a band tooth's crest
+SHAFT_LOCK_Z     = (BAND_Z[0] + BAND_Z[1]) / 2 + SLIP;
+SHAFT_RING_Z     = BAND_Z + [SLIP, SLIP];    // #720-004's span, in 720-001's frame
+BAND_MASTER_ANG  = SHAFT_LOCK_ANG + 180;
+BAND_ROOT_R      = gt2_root_d(BAND_TIP_D) / 2;
+// The dimple (joints.scad's set_screw_dimple()): its counterbore runs from
+// the band's tip circle to the root, and its 90 deg cone runs to a point in
+// the solid below the root.
+SHAFT_LOCK_CLEAR_DEPTH = BAND_TIP_D / 2 - BAND_ROOT_R;
+SHAFT_LOCK_CONE        = fastener_clear_d(SHAFT_LOCK_SIZE) / 2;
+function shaft_lock_dimple_floor_r() =
+    BAND_TIP_D / 2 - set_screw_dimple_depth(SHAFT_LOCK_CLEAR_DEPTH, SHAFT_LOCK_CONE);
+// Where the seated screw's point lies: its 90 deg cone meets the dimple's
+// cone where the two diameters agree.
+function shaft_lock_tip_r() = BAND_ROOT_R
+    - (fastener_clear_d(SHAFT_LOCK_SIZE) - fastener_set_point_d(SHAFT_LOCK_SIZE, "cone")) / 2;
+
+module band_spline_2d() {
+    if (config == "previous") band_teeth_2d();
+    else difference() {
+        band_teeth_2d();
+        // The master: the sector between the two groove centres either side
+        // of the tooth, outside the root circle. Its edges run through the
+        // grooves' centres, so the cut meets each groove's bottom tangentially.
+        difference() {
+            polygon([[0, 0],
+                     for (a = [BAND_MASTER_ANG - 180 / BAND_TEETH : 1 : BAND_MASTER_ANG + 180 / BAND_TEETH])
+                         2 * BAND_TIP_D * [cos(a), sin(a)]]);
+            circle(r = BAND_ROOT_R);
+        }
+    }
+}
 
 // The input pulleys' tooth section, 720-003 and 720-004.
 module pulley_teeth_2d() { gt2_teeth_2d(PULLEY_TEETH, PULLEY_TIP_D); }
+
+// THE INPUT PULLEYS' RIM ("revised", DC-12). #720-003 and #720-004 carry the
+// same 6 mm GT2 belt (C-301), so both draw this one rim and are the same along
+// Z: a flange, the tooth band, a flange. Its height is #720-004's span on the
+// shaft's band, and each part cuts its own bore through it.
+PULLEY_FLANGE_H    = 0.75;     // each flange; leaves a 6.5 mm belt band
+PULLEY_FLANGE_OVER = 0.5;      // the flanges' radius over the tooth tip
+PULLEY_FLANGE_R    = PULLEY_TIP_D / 2 + PULLEY_FLANGE_OVER;
+PULLEY_RIM_H       = SHAFT_RING_Z[1] - SHAFT_RING_Z[0];   // 8.0, each part's whole height
+// The belt band, from the rim's bottom face.
+function pulley_band_z() = [PULLEY_FLANGE_H, PULLEY_RIM_H - PULLEY_FLANGE_H];
+// The rim, solid to the axis, its bottom face on z = 0.
+module pulley_rim() {
+    cyl(r = PULLEY_FLANGE_R, h = PULLEY_FLANGE_H, anchor = BOTTOM);
+    up(PULLEY_FLANGE_H - epsilon)
+        linear_extrude(PULLEY_RIM_H - 2 * PULLEY_FLANGE_H + 2 * epsilon)
+            pulley_teeth_2d();
+    up(PULLEY_RIM_H - PULLEY_FLANGE_H) cyl(r = PULLEY_FLANGE_R, h = PULLEY_FLANGE_H, anchor = BOTTOM);
+}
+
+// THE END PULLEY'S STATION: its bottom face from the rod's tip. "previous"
+// stands it 6.0 up the rod, where 008.6 step 16 glues it, and the middle of its
+// belt band (720-003's BELT_Z) then lies PULLEY_BELT_FROM_TIP up. "revised"
+// keeps the belt on that line, which ROD_CUT_REVISED sets on the Internal Inner
+// Pulley's, and centres the rim on it, so the bottom face stands half the rim's
+// height below it. 720-003 asserts the line in both configurations.
+PULLEY_BELT_FROM_TIP = 12.000;
+PULLEY_FROM_TIP = config == "previous" ? 6.000 : PULLEY_BELT_FROM_TIP - PULLEY_RIM_H / 2;   // 8.0 in "revised"
 
 // ---------------------------------------------------------------------------
 // Diff Body B's two axes, in Body B's own frame. The J4 tunnel runs along X at
@@ -208,6 +430,114 @@ BODY_B_COL_XY = [ 21.0, -21.0];
 //                     the outer race.
 BODY_B_REAR_SEAT = 28.200;
 BODY_B_COL_SEAT  = 36.000;
+// And the -X tunnel 6703's outer face, x, as measured: "revised" moves that
+// seat, and with it this face, by 720-001's front_drop(). Its face is where
+// #720-008 bears on the inner race.
+BODY_B_FRONT_SEAT = 9.800;
+
+// SHAFT CAP ("revised", 004.1 row 28a). Body B hangs from Body A along J4, and
+// the front 6703's inner race is the only thing on the Diff Gear Shaft that
+// faces that way: as measured, Body B's weight and the tool's pull came off a
+// press. #720-008 screws onto a thread on the shaft's front end and bears on
+// that inner race, which closes the loop through Body B's two seat steps, the
+// rear 6703 and the shaft's Ø19 shoulder. The male's major diameter stands
+// SLIP under the journal's, so the shaft still goes through both 6703s; the
+// pitch is the finest standard one whose depth (0.3 x pitch) engages 0.2 past
+// FIT_THREAD (joints.scad's thread_fit: 1.33 at least). Right hand: the cap
+// turns with the inner race it bears on, so no drag reaches it, and it is
+// locked by being snugged against that race.
+SHAFT_CAP_THREAD = [fit_pin(BRG_6703[0], PRESS) - 2 * SLIP, 1.5];   // [major d, pitch]
+// Its outside, the running clearance inside Body B's Ø23 front seat.
+SHAFT_CAP_OD = fit_bore(BRG_6703[1], PRESS) - 2 * RUN;
+
+// Body B's Ø8 conductor bore below its tube, on J5: the tool wires' way from
+// the Diff Cover's W1 (#730-004) down through Body B.
+BODY_B_WIRE_R = 4.000;
+
+// DIFF COVER SCREWS ("revised", 004.1 row 28c). Each half of the Diff Cover
+// (#730-004) is held to Diff Body B by two radial M2 socket-head screws, driven
+// in from outside the cover through the skin of its stem, into M2 nuts in Body
+// B's barrel wall. FRAME: the cover's (730-004, diff_assembly's in_cover()): +Z
+// up J4, +X along J5, angles about J4 from +X toward +Y. Half B takes the two
+// below 180 deg, half A the two above.
+//
+// The nuts stand at the height of Body B's bevel relief, the Ø22 groove inside
+// the barrel that the tool wires run round (008.6 step 14), level with the
+// column and the Ø8 wire hole (user, 2026-11-09). Each half's two nuts go in
+// through one window in the relief's wall, at COVER_NUT_ENTRY, before the Diff
+// Gear Shaft does: a nut is set in the window, its axis radial and its flats
+// up and down, pushed out into the wall, and slid round to its seat, one each
+// way, past a pair of crush ribs. At the seat the wall's skin stands behind the
+// whole nut, so the screw cannot push it back into the bore, and the screw's
+// hole is blind: it runs from the barrel's outside to the nut and no further.
+// The window's half-widths and a gap stand between it and each seat.
+//
+// Each head seats COVER_SCREW_SINK down in the stem's skin, which is flush, with
+// no boss, so the head stands proud of it (user, 2026-11-10). The socket head
+// takes the 1.5 mm hex key the build's other M2 screws take (user, 2026-11-09).
+// The screw's point stops inside the nut, so it never bears on the skin behind
+// it; to take the sunk head, the screw is 4 long and the nut's pocket stands
+// COVER_NUT_OUT off the relief's skin.
+COVER_WALL       = 1.6;    // the Diff Cover's skin (#730-004), its stem's here
+COVER_SCREW_SIZE = "M2";
+COVER_SCREW_HEAD = "socket";
+COVER_SCREW_L    = 4;
+COVER_SCREW_SINK = 0.5;
+COVER_SCREW_Z    = 0;
+assert(COVER_WALL - COVER_SCREW_SINK >= JOINT_MIN_WALL, "a cover screw's seat leaves too thin a skin under its head");
+// The barrel wall the nuts stand in: the bevel relief's bore to the barrel's outside.
+COVER_NUT_WALL   = [11.000, 15.500];
+// The nut's pocket, radially: the skin's inside, then the nut and its slip.
+COVER_NUT_OUT    = 0.5;
+COVER_NUT_R      = [COVER_NUT_WALL[0] + JOINT_MIN_WALL + COVER_NUT_OUT,
+                    COVER_NUT_WALL[0] + JOINT_MIN_WALL + COVER_NUT_OUT + nut_trap_depth(COVER_SCREW_SIZE)];
+COVER_NUT_ENTRY  = [113, 247];
+// The pocket's width round the barrel (the nut's corners, at slip) and height along J4 (its
+// flats), and the angle each nut slides from the window to its seat.
+function cover_nut_wide() = 2 * joint_hex_r(nut_trap_af(COVER_SCREW_SIZE));
+function cover_nut_high() = nut_trap_af(COVER_SCREW_SIZE);
+function cover_nut_slide() = (cover_nut_wide() + 0.5) / COVER_NUT_R[0] * 180 / PI;
+COVER_SCREW_ANG  = [for (e = COVER_NUT_ENTRY, s = [-1, 1]) e + s * cover_nut_slide()];
+// Where the head seats (in the stem's skin, SLIP off the barrel) and where the screw's point is.
+function cover_screw_face_r() = COVER_NUT_WALL[1] + SLIP + COVER_WALL - COVER_SCREW_SINK;
+function cover_screw_tip_r() = cover_screw_face_r() - COVER_SCREW_L;
+assert(cover_screw_tip_r() >= COVER_NUT_R[0] + SLIP, "a cover screw's point reaches the skin behind its nut");
+assert(COVER_NUT_R[1] - cover_screw_tip_r() >= 0.8 * fastener_nut_h(COVER_SCREW_SIZE),
+       "a cover screw engages too little of its nut");
+assert(COVER_NUT_WALL[1] - COVER_NUT_R[1] - (sqrt(COVER_NUT_R[1] ^ 2 + cover_nut_wide() ^ 2 / 4) - COVER_NUT_R[1]) >= JOINT_MIN_WALL,
+       "a cover nut's pocket leaves too thin a wall to the barrel's outside");
+module at_cover_screws() for (a = COVER_SCREW_ANG) rotate(a) translate([0, 0, COVER_SCREW_Z]) children();
+// Which way round the barrel each screw's window is: +1 toward higher angles.
+function cover_window_side(a) = [for (e = COVER_NUT_ENTRY) if (abs(a - e) < 90) e > a ? 1 : -1][0];
+// The pocket at a seat along +X, as a box: the nut's corners round the barrel, its flats along J4.
+module cover_nut_box(r0, r1) translate([r0, -cover_nut_wide() / 2, -cover_nut_high() / 2])
+    cube([r1 - r0, cover_nut_wide(), cover_nut_high()]);
+// Body B's cuts, in the cover's frame, per screw: its blind hole from the barrel's outside to
+// the pocket; the pocket, swept from the window to the seat, less the crush ribs on its flats
+// just past the seated nut's corner toward the window (joints.scad's side-slot ribs); and the
+// window, through the skin from the relief's bore.
+module cover_nut_cuts_at(a) let(w = cover_window_side(a), af = nut_trap_af(COVER_SCREW_SIZE),
+                                r = JOINT_RIB_R, o = af / 2 + r - joint_rib_reach())
+    rotate(a) translate([0, 0, COVER_SCREW_Z]) {
+        translate([COVER_NUT_WALL[1] + 1, 0, 0]) rotate([0, -90, 0])
+            cylinder(d = fastener_clear_d(COVER_SCREW_SIZE), h = COVER_NUT_WALL[1] + 1 - COVER_NUT_R[1] + JOINT_LAP, $fn = 24);
+        difference() {
+            hull() {
+                cover_nut_box(COVER_NUT_R[0], COVER_NUT_R[1]);
+                rotate(w * cover_nut_slide()) cover_nut_box(COVER_NUT_R[0], COVER_NUT_R[1]);
+            }
+            for (s = [-1, 1]) translate([COVER_NUT_R[0] - 1, w * (cover_nut_wide() / 2 + r), s * o])
+                rotate([0, 90, 0]) cylinder(r = r, h = COVER_NUT_R[1] - COVER_NUT_R[0] + 2, $fn = 24);
+        }
+        rotate(w * cover_nut_slide()) cover_nut_box(COVER_NUT_WALL[0] - 0.5, COVER_NUT_R[0] + JOINT_LAP);
+    }
+module cover_nut_slots() for (a = COVER_SCREW_ANG) cover_nut_cuts_at(a);
+// The screws and nuts, tightened, in the cover's frame: each head seated in the skin, each
+// nut drawn up onto its pocket's outer face, its flats along J4.
+module cover_screw_hardware() at_cover_screws() {
+    translate([cover_screw_face_r(), 0, 0]) rotate([0, 90, 0]) screw(COVER_SCREW_SIZE, COVER_SCREW_L, COVER_SCREW_HEAD, $fn = 24);
+    translate([COVER_NUT_R[1], 0, 0]) rotate([0, -90, 0]) rotate(90) nut(COVER_SCREW_SIZE);
+}
 
 // ---------------------------------------------------------------------------
 // L4, the J4 -> J5 offset (004 § Differential interface, specs/003)
@@ -233,7 +563,8 @@ L4             = 39.50;   // specified: specs/003 § Link lengths
 L4_SUPERSEDED  = 59.50;   // the field Firmware/Defaults.make_ins still carries
 
 // ---------------------------------------------------------------------------
-// Diff Body A axis length. One value for both configs.
+// Diff Body A axis length, previous. In revised the arm's spigot runs on to the
+// L3 clamp's spigot tip, 12.0 further (730-001 § L3 CLAMP), so Body A is 93.0.
 //
 // 81.0 is the design dimension: the Ø60 top plate's R30 plus the arm's flat
 // tip face at x = -51.000, both measured directly. The reference STL's
@@ -241,9 +572,8 @@ L4_SUPERSEDED  = 59.50;   // the field Firmware/Defaults.make_ins still carries
 // falls short of its true radius — that 0.016 mm is faceting, not geometry,
 // and driving the model from it would place the arm's flat face wrongly.
 //
-// One value for both configs because Body A lies inside the forearm skin and
-// no wrist cover bounds its length (004 § Differential interface);
-// robot_assembly.scad asserts the skin.
+// Body A lies inside the forearm skin and no wrist cover bounds its length
+// (004 § Differential interface); robot_assembly.scad asserts the skin.
 // ---------------------------------------------------------------------------
 BODY_A_LEN = 81.0;
 

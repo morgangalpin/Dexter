@@ -7,9 +7,9 @@
 //                          hole: the SEAT_D of
 //                          ../700-Differential/720-001_DiffGearShaft.scad
 //     C-502 strake slot    5.588 x 2.337 + 2 x FIT_PRESS, through: the fit
-//                          #710-001 bonds its #710-005 strakes into
+//                          #710-001 pinches its #710-005 strakes in
 //     rod bore             Ø8 + 2 x FIT_PRESS, through: the bore a C-506 tube
-//                          is bonded into
+//                          is keyed into
 //     slip bore            Ø10 + 2 x FIT_SLIP, through
 //     peg                  Ø10 x 10, a second body printed beside the plate,
 //                          for the slip bore: printed against printed

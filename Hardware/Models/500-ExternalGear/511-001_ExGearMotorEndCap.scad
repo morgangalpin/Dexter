@@ -13,7 +13,8 @@
 //                         deepened to TRAP_REV, so the M3 x 10 screws from
 //                         the Mount pass their nuts and stop short of the
 //                         motor. What sets seat_raise is recorded in
-//                         exgear_assembly.scad.
+//                         exgear_assembly.scad. The screws move in from
+//                         the motor's square (THE SCREWS MOVED IN, below).
 //
 // FRAME. The reference's own: the axis on +Z, the seat at z = -2.200 (the face
 // the motor's rear bears on), the land from z = 0 to the top face at 7.000,
@@ -65,6 +66,7 @@
 //     lugs, on the motor's 42.3 body       press: they centre the motor
 //     motor holes, on M3                   slip, over Ø3.0
 //     their nut traps, on the M3 nut       slip
+//     key cheeks, on a strake's edges      press (see THE STRAKE PINCH)
 //
 // The Ø22.5 bore over the motor's Ø22 boss already clears by more and keeps
 // its size. The deeper pocket is the motor's pocket (../end_cap_channel.scad),
@@ -72,13 +74,53 @@
 // channel's sides are rounded into the bore, as its ceiling is, from the
 // ceiling down to the seat (end_cap_channel.scad, round_sides). The reference
 // meets them sharp.
+//
+// THE SCREWS MOVED IN, revised only. The reference puts the four screws on the
+// NEMA 17 motor's 31.0 square, where each nut trap's outer flat, which faces
+// the land's outside, leaves 0.07 at its corners under the 6810's inner race.
+// The screws reach only the Mount (they stop short of the motor), so they move
+// in along the diagonals to the SCREW_PITCH_REV square. There the trap's
+// corners stand JOINT_MIN_WALL or more inside the land, and so does the
+// lead-in's floor; and the lead-in's top edge stays on the face, inside the
+// land's chamfer, so the boss it stands on meets no edge below the face
+// (all asserted). The Mount's M1 holes and bosses move with them: it reads
+// the axes from here.
+//
+// THE STRAKE PINCH, revised only (specs/004.1 rows 20 and 12a). The motor's
+// three strakes (#511-003, C-510) lie on its flats in the notches at 90, 180
+// and 270 deg; the +x notch is the wires'. Across each of those notches,
+// outside its strake, a bridge joins the two lugs from the ring's face to the
+// lugs' end, and carries a lock screw (../joints.scad thread_lock_screw()):
+// an M2 x 4 flat-point set screw (C-623) through an M2 nut in a side-slot
+// trap that opens on the lugs' end face. Driven from outside, it presses the
+// strake onto the motor's flat, which holds the motor in the cap and the
+// strake in both, and takes the play out of the strake's key in the Mount's
+// S1 slot. The screws are reached before the External Gear goes on: the gear
+// turns round the bridges, and its lower cone, less the running clearance,
+// is what sets their outer radius (exgear_assembly.scad asserts it). The
+// bridge's face on the ring's level carries the lower 6810's inner race on
+// round the notch; its outer edge there is chamfered 45 deg from BRIDGE_LIP,
+// past the race, so it prints top face down with a short overhang. The
+// notch is cut for the reference's wider C-501 strip, so under each bridge
+// two cheeks narrow it to the strake's edges at press, as the Mount's S1
+// slot takes them: they key the strake on the notch's centre line before
+// it is pinched, so it goes into S1 when the Mount goes on.
+//
+//     bridge                flat inner face FIT_SLIP off the strake's face,
+//                           outer face R BRIDGE_R, BRIDGE_HALF either side
+//                           of the notch's centre line     -7.2 .. 0
+//     key cheeks            strake_key_half() to the notch's sides, from
+//                           FIT_SLIP off the motor's flat to the bridge
+//                                                          -7.2 .. 0
+//     lock screw            on the notch's centre line     z PINCH_Z
 
-include <../print_fit.scad>
+include <../joints.scad>
 use <../end_cap_channel.scad>
+use <../c101_motor.scad>
 
 /* [Configuration] */
-// Parameter set: previous (reference) or revised
-config = "previous"; // [previous, revised]
+// Parameter set: revised (the default) or previous (reference)
+config = "revised"; // [revised, previous]
 // Revised only: how far the seat rises into the cap, mm
 seat_raise = 2.000;
 
@@ -106,12 +148,37 @@ BORE_ROUND    = 1.000;
 CHANNEL       = [5.980, 2.000, 1.000];   // half-width at mid-height, height above the seat, round radius
 SLOT          = [1.500, 18.146];   // wire slot half-width, floor radius
 MOTOR_PITCH   = 31.000;
+SCREW_PITCH_REV = 29.000;  // revised: the screws' square, moved in (see the header)
 MOTOR_HOLE_D  = 3.200;
 NUT           = [5.500, 3.000];    // across flats, depth above the seat
 TRAP_REV      = 4.000;             // revised traps' depth above the seat
 LEAD_IN       = [6.000, 8.000, 6.000];   // Ø at its floor, Ø at the top, floor z
 
 M3_D          = 3.000;     // the motor screws' nominal diameter
+
+// The strake pinch, revised only (see the header).
+STRAKE        = c101_strake();     // radial x tangential: the strip on the motor's flats
+STRAKE_ANGLES = [90, 180, 270];    // the notches the strakes lie in
+PINCH_SIZE    = "M2";
+BRIDGE_R      = 28.250;    // the bridge's outer face
+BRIDGE_LIP    = 27.500;    // its face on the ring's level, out to here, then 45 deg
+BRIDGE_HALF   = 9.000;     // either side of the notch's centre line: 2.5 onto each lug
+PINCH_Z       = -4.200;    // the lock screw's axis
+
+// For the assembly: the strakes' notches, the strake's section, the radius
+// the strake's outer face lies on (on the motor's flat), and the lock screws' axis height and outer
+// end (the bridge's face they are driven from).
+function end_cap_strake_angles() = STRAKE_ANGLES;
+function end_cap_strake() = STRAKE;
+function end_cap_strake_r() = c101_half() + STRAKE[0];
+function end_cap_pinch_z() = PINCH_Z;
+function end_cap_pinch_size() = PINCH_SIZE;
+function end_cap_bridge_r() = BRIDGE_R;
+function end_cap_bridge_in() = end_cap_strake_r() + FIT_SLIP;
+function end_cap_lug_end() = LUG_Z;
+// The lock screw's nut: its trap's radial span, as thread_lock_screw() puts
+// it at mid-wall.
+function pinch_nut_r() = let(x = (end_cap_bridge_in() + BRIDGE_R) / 2, n = nut_trap_depth(PINCH_SIZE)) [x - n / 2, x + n / 2];
 
 function end_cap_top() = TOP;
 function end_cap_seat(cfg = config, raise = seat_raise) = cfg == "previous" ? SEAT : SEAT + raise;
@@ -122,6 +189,19 @@ function end_cap_trap_floor(cfg = config, raise = seat_raise) = end_cap_seat(cfg
 // The press clearance moves the land in and the lugs out; `c` below is it.
 function slip(cfg) = fit_clearances(cfg)[0];
 function press(cfg) = fit_clearances(cfg)[1];
+
+// The screws: their square, and their axes in the cap's plan, for the Mount's
+// M1 holes and bosses (see THE SCREWS MOVED IN).
+function screw_pitch(cfg) = cfg == "previous" ? MOTOR_PITCH : SCREW_PITCH_REV;
+function end_cap_screw_axes(cfg = config) = [for (x = [-1, 1], y = [-1, 1]) [x, y] * screw_pitch(cfg) / 2];
+// A nut trap's across-flats, and the land left outside its outer flat's
+// corners, under the 6810's inner race; and outside a lead-in's floor edge.
+function trap_af(cfg) = fit_bore(NUT[0], slip(cfg));
+function trap_land_wall(cfg = config) = let(r = screw_pitch(cfg) / sqrt(2), af = trap_af(cfg))
+    LAND_R - press(cfg) - norm([r + af / 2, af / (2 * sqrt(3))]);
+function lead_in_land_wall(cfg = config) = LAND_R - press(cfg) - screw_pitch(cfg) / sqrt(2) - LEAD_IN[0] / 2;
+// The face left between a lead-in's top edge and the land's chamfer.
+function lead_in_face_left(cfg = config) = LAND_R - press(cfg) - LAND_CHAMFER - screw_pitch(cfg) / sqrt(2) - LEAD_IN[1] / 2;
 
 // --- 2D outlines -----------------------------------------------------------
 module convex_round(r) offset(r = r) offset(delta = -r) children();
@@ -265,8 +345,8 @@ module mouth_chamfer(c, land_r) {
 
 module slot_2d()translate([SLOT[1], -SLOT[0]]) square([RING_R, 2 * SLOT[0]]);
 
-module motor_holes()
-    for (a = [45 : 90 : 315]) rotate(a) translate([MOTOR_PITCH / sqrt(2), 0]) children();
+module motor_holes(cfg = config)
+    for (a = [45 : 90 : 315]) rotate(a) translate([screw_pitch(cfg) / sqrt(2), 0]) children();
 
 module cuts(s, cfg) {
     c = press(cfg);
@@ -284,9 +364,9 @@ module cuts(s, cfg) {
     top_chamfer(NOTCH_CHAMFER) slot_2d();
     rotate_extrude() polygon([[land_r - LAND_CHAMFER - epsilon, TOP + epsilon], [land_r + 1, TOP + epsilon],
                               [land_r + 1, TOP - LAND_CHAMFER - 1 - 2 * epsilon]]);
-    motor_holes() {
+    motor_holes(cfg) {
         translate([0, 0, SEAT - 1]) cylinder(d = hole_d, h = TOP - SEAT + 2, $fn = 48);
-        translate([0, 0, s - epsilon]) rotate(-30) cylinder(r = fit_bore(NUT[0], slip(cfg)) / sqrt(3), h = trap_depth(cfg) + epsilon, $fn = 6);
+        translate([0, 0, s - epsilon]) rotate(-30) cylinder(r = trap_af(cfg) / sqrt(3), h = trap_depth(cfg) + epsilon, $fn = 6);
         translate([0, 0, LEAD_IN[2]]) cylinder(d1 = LEAD_IN[0], d2 = LEAD_IN[1] + 2 * epsilon, h = TOP - LEAD_IN[2] + epsilon, $fn = 96);
     }
     if (s > SEAT)   // the deeper pocket: the motor's, up to the raised seat
@@ -294,16 +374,61 @@ module cuts(s, cfg) {
             motor_pocket_2d(LUG_FLAT + c, NOTCH[0] - NARROWER, LUG_EDGE, RING_R);
 }
 
+// --- The strake pinch (revised) ----------------------------------------------
+// A bridge in plan, in its notch's frame (the notch on +x): inside R BRIDGE_R,
+// BRIDGE_HALF either side, from a flat inner face FIT_SLIP off the strake's
+// flat outer face; and the key's two cheeks under it, which narrow the notch
+// to the strake's edges at press, from FIT_SLIP off the motor's flat out to
+// the bridge, and run into the lugs and the ring past their corner rounds.
+function strake_key_half() = STRAKE[1] / 2 + press("revised");
+module strake_bridge_2d() {
+    intersection() {
+        circle(r = BRIDGE_R);
+        translate([end_cap_bridge_in(), -BRIDGE_HALF]) square([BRIDGE_R, 2 * BRIDGE_HALF]);
+    }
+    for (m = [0, 1]) mirror([0, m]) translate([c101_half() + FIT_SLIP, strake_key_half()])
+        square([end_cap_bridge_in() - c101_half() - FIT_SLIP + epsilon, NOTCH[0] + LUG_EDGE - strake_key_half()]);
+}
+
+// The bridges from the lugs' end to the ring's face, the outer edge there
+// chamfered, each less its lock screw: the nut's slot runs down to the lugs'
+// end face.
+module strake_bridges() for (a = STRAKE_ANGLES) rotate(a) difference() {
+    translate([0, 0, LUG_Z]) linear_extrude(-LUG_Z) strake_bridge_2d();
+    rotate_extrude() polygon([[BRIDGE_LIP, epsilon], [BRIDGE_R + 1, epsilon], [BRIDGE_R + 1, BRIDGE_LIP - BRIDGE_R - 1]]);
+    translate([0, 0, PINCH_Z]) mirror([0, 0, 1])
+        thread_lock_screw(PINCH_SIZE, end_cap_bridge_in(), BRIDGE_R, PINCH_Z - LUG_Z, $fn = 48);
+}
+
+// The pinch's walls besides thread_lock_screw()'s radial ones: the nut's
+// vertex under the ring's face, its outer face's top corner inside the
+// chamfer, and the bridge on the lugs.
+function pinch_hex_r() = joint_hex_r(nut_trap_af(PINCH_SIZE));
+assert(-PINCH_Z - pinch_hex_r() >= JOINT_MIN_WALL, "the pinch nut leaves under 1 under the ring's face");
+assert((BRIDGE_LIP - pinch_nut_r()[1] - (PINCH_Z + pinch_hex_r())) / sqrt(2) >= JOINT_MIN_WALL,
+       "the pinch nut leaves under 1 inside the bridge's chamfer");
+assert(PINCH_Z - pinch_hex_r() > LUG_Z, "the pinch nut runs past the lugs' end");
+assert(BRIDGE_HALF - NOTCH[0] >= 2, "the bridge stands under 2 on each lug");
+assert(NOTCH[0] - strake_key_half() >= JOINT_MIN_WALL, "the key's cheeks stand under 1 wide");
+assert(sqrt(BRIDGE_R * BRIDGE_R - BRIDGE_HALF * BRIDGE_HALF) - end_cap_bridge_in() >= JOINT_MIN_WALL,
+       "the bridge leaves under 1 at its ends");
+
 // The root fillets go on last: the cuts would take them with the deeper
-// pocket, and the channel where they run up onto its seat rounds.
+// pocket, and the channel where they run up onto its seat rounds. The
+// bridges go on after them, over the deeper pocket's notches.
 module ex_gear_motor_end_cap(cfg = config, raise = seat_raise) {
     s = end_cap_seat(cfg, raise);
     assert(s + trap_depth(cfg) < LEAD_IN[2], "nut traps would reach the lead-ins");
+    assert(cfg == "previous" || trap_land_wall(cfg) >= JOINT_MIN_WALL, "a nut trap's corners leave under 1 inside the land");
+    assert(cfg == "previous" || lead_in_land_wall(cfg) >= JOINT_MIN_WALL, "a lead-in's floor leaves under 1 inside the land");
+    assert(cfg == "previous" || lead_in_face_left(cfg) > 0, "a lead-in breaks into the land's chamfer under the boss");
     union() {
         difference() { body(s, press(cfg)); cuts(s, cfg); }
         root_fillets(s, cfg);
+        if (cfg != "previous") strake_bridges();
     }
 }
 
 ex_gear_motor_end_cap();
 echo(end_cap_seat = end_cap_seat());
+echo(trap_land_wall = trap_land_wall(), lead_in_land_wall = lead_in_land_wall(), lead_in_face_left = lead_in_face_left());

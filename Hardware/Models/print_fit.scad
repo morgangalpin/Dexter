@@ -6,7 +6,7 @@
 // clearances, per side, chosen by what the mate is:
 //
 //     FIT_PRESS    a bought part the printed one is seated on, located by
-//                  or bonded to: bearings, motors, splines, CF rods, tubes
+//                  or clamped to: bearings, motors, splines, CF rods, tubes
 //                  and strakes
 //     FIT_SLIP     another printed part, and every fastener's clearance:
 //                  screw holes, nut traps and pockets
@@ -21,9 +21,14 @@
 //     FIT_TAP      a pilot a screw cuts its own thread into, drawn as
 //                  fit_pin(the screw's nominal, FIT_TAP)
 //
+// A fifth class is a printed thread screwed into another printed thread:
+//
+//     FIT_THREAD   the female drawn as the male's profile grown FIT_THREAD
+//                  radially, crest and root alike (joints.scad, thread_fit())
+//
 // The classes, their members and exclusions, and how a machine is qualified
-// against these values are owned by specs/007.2 § Print fits; the coupon that
-// qualifies them is 950-Tooling/fit_coupon.scad.
+// against these values are owned by specs/007.2 § Print fits; the coupons that
+// qualify them are 950-Tooling/fit_coupon.scad and joint_coupon.scad.
 //
 // Every part `include`s this file, so `-D FIT_SLIP=...` reaches a single
 // render, and an edit here retunes every part. `config="previous"` draws at
@@ -33,12 +38,14 @@ FIT_SLIP  = 0.15;
 FIT_PRESS = 0.05;
 FIT_RUN   = 0.50;
 FIT_TAP   = 0.20;
+FIT_THREAD = 0.20;
 
 // A hole or bore that takes a mate of diameter d, and a pin or shaft that
 // goes into one, with clearance c per side.
 function fit_bore(d, c) = d + 2 * c;
 function fit_pin(d, c) = d - 2 * c;
 
-// The clearances a part draws in configuration cfg: [slip, press, run, tap].
+// The clearances a part draws in configuration cfg: [slip, press, run, tap,
+// thread].
 function fit_clearances(cfg) =
-    cfg == "previous" ? [0, 0, 0, 0] : [FIT_SLIP, FIT_PRESS, FIT_RUN, FIT_TAP];
+    cfg == "previous" ? [0, 0, 0, 0, 0] : [FIT_SLIP, FIT_PRESS, FIT_RUN, FIT_TAP, FIT_THREAD];

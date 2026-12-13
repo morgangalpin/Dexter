@@ -1,0 +1,31 @@
+{
+  "parts": [
+    {"id": "board",              "kind": "bought",   "side": "fixed"},
+    {"id": "microzed",           "kind": "bought",   "side": "fixed"},
+    {"id": "pcb_bracket_lower",  "kind": "printed",  "side": "fixed"},
+    {"id": "pcb_bracket_upper",  "kind": "printed",  "side": "fixed"},
+    {"id": "spacers",            "kind": "printed",  "side": "fixed"},
+    {"id": "board_bolts",        "kind": "fastener", "side": "fixed"},
+    {"id": "fan_bracket",        "kind": "printed",  "side": "fixed"},
+    {"id": "fan",                "kind": "bought",   "side": "fixed"},
+    {"id": "fan_screws",         "kind": "fastener", "side": "fixed"},
+    {"id": "fan_bracket_screws", "kind": "fastener", "side": "fixed"}
+  ],
+  "engaged": [],
+  "exceptions": [
+    {"pair": ["fan_bracket", "fan_bracket_screws"], "at": [24.8, 24.869, 38.002], "radius": 5.0, "reason": "the M3 screw cuts its own thread in the boss's H1 pilot: the pilot and the screw's thread are both drawn at fastener_tap_d, under the screw's major diameter, as a tapped hole is"},
+    {"pair": ["fan_bracket", "fan_bracket_screws"], "at": [24.8, -24.869, 38.002], "radius": 5.0, "reason": "the M3 screw cuts its own thread in the boss's H1 pilot: the pilot and the screw's thread are both drawn at fastener_tap_d, under the screw's major diameter, as a tapped hole is"},
+    {"pair": ["pcb_bracket_lower", "board_bolts"], "at": [14.7, 24.765, 76.0], "radius": 5.5, "reason": "the M3 bolt cuts its own thread in the bracket's H1 pilot: the pilot and the bolt's thread are both drawn at fastener_tap_d, under the bolt's major diameter, as a tapped hole is"},
+    {"pair": ["pcb_bracket_lower", "board_bolts"], "at": [14.7, -24.765, 76.0], "radius": 5.5, "reason": "the M3 bolt cuts its own thread in the bracket's H1 pilot: the pilot and the bolt's thread are both drawn at fastener_tap_d, under the bolt's major diameter, as a tapped hole is"},
+    {"pair": ["pcb_bracket_upper", "board_bolts"], "at": [14.7, 24.765, 170.0], "radius": 5.5, "reason": "the M3 bolt cuts its own thread in the bracket's H1 pilot: the pilot and the bolt's thread are both drawn at fastener_tap_d, under the bolt's major diameter, as a tapped hole is"},
+    {"pair": ["pcb_bracket_upper", "board_bolts"], "at": [14.7, -24.765, 170.0], "radius": 5.5, "reason": "the M3 bolt cuts its own thread in the bracket's H1 pilot: the pilot and the bolt's thread are both drawn at fastener_tap_d, under the bolt's major diameter, as a tapped hole is"},
+    {"pair": ["fan_bracket", "fan_screws"], "at": [30.0, 15.925, 30.14], "radius": 4.0, "reason": "the fan screw's flat head bears on its countersink cone on cone, as a countersunk screw seats (800-005_FanBracket.scad § FAN SCREWS)"},
+    {"pair": ["fan_bracket", "fan_screws"], "at": [30.0, 15.925, 62.14], "radius": 4.0, "reason": "the fan screw's flat head bears on its countersink cone on cone, as a countersunk screw seats (800-005_FanBracket.scad § FAN SCREWS)"},
+    {"pair": ["fan_bracket", "fan_screws"], "at": [30.0, -16.075, 30.14], "radius": 4.0, "reason": "the fan screw's flat head bears on its countersink cone on cone, as a countersunk screw seats (800-005_FanBracket.scad § FAN SCREWS)"},
+    {"pair": ["fan_bracket", "fan_screws"], "at": [30.0, -16.075, 62.14], "radius": 4.0, "reason": "the fan screw's flat head bears on its countersink cone on cone, as a countersunk screw seats (800-005_FanBracket.scad § FAN SCREWS)"},
+    {"pair": ["fan", "fan_screws"], "at": [35.4, 15.925, 30.14], "radius": 5.5, "reason": "the Ø5 self-tapping fan screw cuts its thread in the fan's Ø4.3 hole, as C-716's specification provides (specs/007.1 C-619)"},
+    {"pair": ["fan", "fan_screws"], "at": [35.4, 15.925, 62.14], "radius": 5.5, "reason": "the Ø5 self-tapping fan screw cuts its thread in the fan's Ø4.3 hole, as C-716's specification provides (specs/007.1 C-619)"},
+    {"pair": ["fan", "fan_screws"], "at": [35.4, -16.075, 30.14], "radius": 5.5, "reason": "the Ø5 self-tapping fan screw cuts its thread in the fan's Ø4.3 hole, as C-716's specification provides (specs/007.1 C-619)"},
+    {"pair": ["fan", "fan_screws"], "at": [35.4, -16.075, 62.14], "radius": 5.5, "reason": "the Ø5 self-tapping fan screw cuts its thread in the fan's Ø4.3 hole, as C-716's specification provides (specs/007.1 C-619)"}
+  ]
+}

@@ -1,17 +1,22 @@
 // #720-003 Diff End Pulley — parametric source (DC-2).
-// GT2 input pulley epoxied onto the 96 mm CF rod, 6 mm from the tip
-// (008.6 step 16): 40T in "previous", 80T in "revised" (DC-12).
+// GT2 input pulley on the CF rod, PULLEY_FROM_TIP from the tip
+// (diff_params.scad): 40T and epoxied in "previous", 80T (DC-12) and pinned to
+// the rod by set screws in "revised" (see THE ROD JOINT below).
 //
-// "revised" keeps every measured axial station and the whole hub, and moves
-// only the rim out: the flanges and the root band stand the same height over
-// the new tooth ring as they did over the old one, and the web between hub and
-// rim fills solid. The tooth band is the GT2 standard ring from
-// gt2_pulley.scad rather than the measured 40T sector, which fits no other
-// count. Everything below about the reference describes "previous".
+// "revised" is the Diff Shaft Pulley's (#720-004) rim, diff_params.scad's
+// pulley_rim(): the two carry the same belt, so they are the same along Z. The
+// rim is solid from the bore out; the measured hub boss and the web below the
+// rim go. Its belt band is centred on the measured one's, at BELT_MID, so the
+// belt's line on J4 does not move; its bottom face, nearer that line than the
+// measured one's, stands PULLEY_FROM_TIP from the rod's tip. Its tooth band is
+// the GT2 standard ring from gt2_pulley.scad rather than the measured 40T
+// sector, which fits no other count. Everything below about the reference
+// describes "previous".
 //
-// Authored in the reference mesh's own coordinates (z 17.500 .. 27.750), so
-// every number below is a measurement rather than a derived offset and the
-// part can be compared to 720-003_DiffEndPulley.stl without alignment.
+// Authored in the reference mesh's own coordinates (z 17.500 .. 27.750 in
+// "previous"), so every number below is a measurement rather than a derived
+// offset and the part can be compared to 720-003_DiffEndPulley.stl without
+// alignment. "revised" is drawn in the same frame, on the same belt line.
 // Z0 carries that origin for the assembly, which wants the part based at 0.
 //
 // Built the way the reference was built, and in this order:
@@ -58,8 +63,14 @@ include <diff_params.scad>
 layer = "part"; // [part, band]
 
 /* [Hidden] */
-Z0 = 17.500;    // reference-frame z of the part's bottom face
-Z1 = 27.750;    // reference-frame z of the top face
+// The belt's centreline, mid-way between the flanges in both configurations,
+// and the station of the outline gate's section.
+BELT_MID = 23.500;
+// The faces, in the reference frame: as measured in "previous"; in "revised",
+// the shared rim centred on the belt's line.
+Z0 = config == "previous" ? 17.500 : BELT_MID - PULLEY_RIM_H / 2;   // bottom face
+Z1 = config == "previous" ? 27.750 : BELT_MID + PULLEY_RIM_H / 2;   // top face
+function end_pulley_z0() = Z0;   // for the assembly, which bases the part
 
 // Meridional outline, measured (scadmesh profile --simplify 0.005, 23 of 85
 // points, area within 0.04% of the section). Revolving this reproduces the
@@ -98,29 +109,50 @@ BODY_PROFILE = [
 // a ring the mesh records as a face. Measured lobe radius tracks it within
 // 0.027 mm over the lead-in.
 LOBE_APEX_Z  = 14.984;
-BELT_Z       = [19.750, 27.250];   // tooth band, between the flanges
+// The tooth band, between the flanges: as measured, or the shared rim's.
+BELT_Z       = config == "previous" ? [19.750, 27.250] : [for (z = pulley_band_z()) Z0 + z];
+function end_pulley_belt_z() = BELT_Z;   // for the robot's belts
 TOOTH_PITCH  = 360 / PULLEY_TEETH; // 9.000 deg at 40T, confirmed on the mesh
 
-// The rim, moved out to the configured tooth count. RIM_R0 splits the profile:
-// everything at or beyond it is rim (root band and flanges) and moves by
-// RIM_SHIFT, the growth of the tip radius over the measured 40T's; the hub
-// inside it stays. The root band stops ROOT_CLEAR short of the grooves so its
-// cylinder never lies on their bottoms — the teeth disc is solid below them,
-// so the band's own surface is buried either way.
-RIM_R0     = 11.69;
-RIM_SHIFT  = (PULLEY_TIP_D - BAND_TIP_D) / 2;
-ROOT_CLEAR = 0.1;
-FLANGE_R0  = 12.5;     // above the root band, below the flanges
+// The belt's line: mid-band, and PULLEY_BELT_FROM_TIP up the rod from its tip,
+// in both configurations (diff_params.scad, THE END PULLEY'S STATION).
+assert(abs((BELT_Z[0] + BELT_Z[1]) / 2 - BELT_MID) < 1e-9, "the End Pulley's band is not centred on BELT_MID");
+assert(abs(BELT_MID - Z0 + PULLEY_FROM_TIP - PULLEY_BELT_FROM_TIP) < 1e-9,
+       str("the End Pulley's belt stands ", BELT_MID - Z0 + PULLEY_FROM_TIP, " from the rod's tip"));
 
-function rim_shift(p) =
-    RIM_SHIFT == 0 || p.x < RIM_R0 ? p
-    : [p.x + RIM_SHIFT - (p.x < FLANGE_R0 ? ROOT_CLEAR : 0), p.y];
-
-PROFILE = [for (p = BODY_PROFILE) rim_shift(p)];
+// THE ROD JOINT ("revised", 004.1 row 26; diff_params.scad, ROD PINS). No
+// epoxy: the bottom face stands PULLEY_FROM_TIP from the rod's tip, which keeps
+// the belt where 008.6 glued it. Three rod pins at ROD_PIN_PULLEY_Z carry the
+// rod's torque, their traps open to the bottom face, and their dogs sit in
+// round holes through the rod's wall, so they also fix the part along the rod.
+// The glue lobes and the Ø4 web slots go, and three WINDOWs, one outboard of
+// each pin, run right through the part from its bottom face to its top: an
+// L-key's short arm lies radial in one, its tip in the screw's socket, and its
+// long arm comes out through the bottom face. The window's outer end stands
+// WINDOW_RIM_WALL inside the belt's root, the wall the belt's pressure bends
+// across the window's width.
+ROD_R       = fit_bore(CF_ROD_D, PRESS) / 2;
+WINDOW_W    = 7.0;
+WINDOW_R0   = 8.6;
+WINDOW_RIM_WALL = 1.9;
+WINDOW_R1   = PULLEY_ROOT_D / 2 - WINDOW_RIM_WALL;
+PIN_Z       = Z0 + ROD_PIN_PULLEY_Z;
+// The walls round each pin: its nut's backing wall beside the screw's slot,
+// out to the window's round end; and the trap's closed end under the top face.
+function pin_backing_wall() = let(c = WINDOW_R0 + WINDOW_W / 2, y = fastener_clear_d(ROD_PIN_SIZE) / 2)
+    c - sqrt(pow(WINDOW_W / 2, 2) - y * y) - ROD_R - screw_nut_slot_nut_x(ROD_PIN_SIZE);
+function pin_top_wall() = Z1 - PIN_Z - screw_nut_slot_top(ROD_PIN_SIZE);
+if (config != "previous") {
+    assert(pin_backing_wall() >= JOINT_MIN_WALL, str("the rod pin's nut is backed by ", pin_backing_wall()));
+    assert(pin_top_wall() >= JOINT_MIN_WALL, str("the rod pin's trap leaves ", pin_top_wall(), " under the top face"));
+    assert(WINDOW_R0 < ROD_R + screw_nut_slot_end(ROD_PIN_SIZE, ROD_PIN_L), "the pulley's window does not open onto the screw's slot");
+}
+echo(pulley_pin_walls = [JOINT_MIN_WALL, pin_backing_wall(), pin_top_wall(), WINDOW_RIM_WALL]);
 
 // The part's extent in the reference frame, for the assembly.
 function end_pulley_box_ref() =
-    let (r = max([for (p = PROFILE) p.x])) [[-r, -r, Z0], [r, r, Z1]];
+    let (r = config == "previous" ? max([for (p = BODY_PROFILE) p.x]) : PULLEY_FLANGE_R)
+    [[-r, -r, Z0], [r, r, Z1]];
 
 // one 9.000 deg pitch sector, measured at z = 23.5; spans 9.046 deg so copies overlap
 TOOTH_SECTOR = [
@@ -636,45 +668,56 @@ BORE_LOBED = [
     [-4.6815, -0.4653],
 ];
 
-// The turned body: the measured outline, revolved.
+// The turned body ("previous"): the measured outline, revolved.
 module pulley_body() {
-    rotate_extrude() polygon(PROFILE);
+    rotate_extrude() polygon(BODY_PROFILE);
 }
 
-// The GT2 band. At the measured 40T: one measured pitch sector, closed through
-// the axis so the copies tile the full circle; the sector spans slightly more
-// than one pitch, so consecutive copies overlap rather than risk a seam. At
-// any other count: the standard ring.
+// The GT2 band ("previous"): one measured pitch sector, closed through the
+// axis so the copies tile the full circle; the sector spans slightly more than
+// one pitch, so consecutive copies overlap rather than risk a seam.
 module tooth_band() {
     up(BELT_Z[0]) linear_extrude(BELT_Z[1] - BELT_Z[0])
-        if (RIM_SHIFT == 0)
-            zrot_copies(n = PULLEY_TEETH)
-                polygon(concat([[0, 0]], TOOTH_SECTOR));
-        else
-            pulley_teeth_2d();
+        zrot_copies(n = PULLEY_TEETH)
+            polygon(concat([[0, 0]], TOOTH_SECTOR));
 }
 
 // Everything cut away, in the same reference coordinates as the body: the Ø8
-// rod bore over the full height, the three glue lobes (the measured lobed
-// section clipped by its 45-degree entry cone), and the three web slots,
-// which run right through. The rod is epoxied in, and in "revised" its bore
-// takes the PRESS clearance (diff_params.scad); the profile's own Ø8 wall
-// then lies inside the cut.
+// rod bore over the full height, then in "previous" the three glue lobes (the
+// measured lobed section clipped by its 45-degree entry cone) and the three
+// web slots, which run right through; in "revised" the pins' traps and the
+// windows. In "previous" the rod is epoxied in; in "revised" its bore takes
+// the PRESS clearance (diff_params.scad) through the solid rim.
 module pulley_cuts() {
     h = Z1 - Z0 + 2*epsilon;
-    up(Z0 - epsilon) cyl(d = fit_bore(CF_ROD_D, PRESS), h = h, anchor = BOTTOM);
-    intersection() {
-        up(Z0 - epsilon) linear_extrude(h) polygon(BORE_LOBED);
-        up(LOBE_APEX_Z) cyl(r1 = 0, r2 = Z1 + epsilon - LOBE_APEX_Z,
-                            h = Z1 + epsilon - LOBE_APEX_Z, anchor = BOTTOM);
+    up(Z0 - epsilon) cyl(r = ROD_R, h = h, anchor = BOTTOM);
+    if (config == "previous") {
+        intersection() {
+            up(Z0 - epsilon) linear_extrude(h) polygon(BORE_LOBED);
+            up(LOBE_APEX_Z) cyl(r1 = 0, r2 = Z1 + epsilon - LOBE_APEX_Z,
+                                h = Z1 + epsilon - LOBE_APEX_Z, anchor = BOTTOM);
+        }
+        zrot_copies(n = 3) up(Z0 - epsilon) linear_extrude(h) polygon(WEB_SLOT);
+    } else {
+        for (a = ROD_PIN_PULLEY_ANG) zrot(a) {
+            up(PIN_Z) rod_pin_trap(ROD_R, ROD_PIN_PULLEY_Z, [0, 0, -1]);
+            up(Z0 - epsilon) linear_extrude(h) pulley_window_2d();
+        }
     }
-    zrot_copies(n = 3) up(Z0 - epsilon) linear_extrude(h) polygon(WEB_SLOT);
 }
+module pulley_window_2d() hull() for (r = [WINDOW_R0, WINDOW_R1] + [1, -1] * WINDOW_W / 2)
+    translate([r, 0]) circle(d = WINDOW_W);
+
+// The pins, tightened, in the part's based frame (diff_end_pulley()'s); and
+// their round holes in the rod.
+module end_pulley_pin_hardware() for (a = ROD_PIN_PULLEY_ANG) zrot(a) up(ROD_PIN_PULLEY_Z) rod_pin_hardware(ROD_R);
+module end_pulley_rod_holes() for (a = ROD_PIN_PULLEY_ANG) zrot(a) up(ROD_PIN_PULLEY_Z) rod_pin_hole();
 
 // The part in the reference mesh's coordinates.
 module diff_end_pulley_ref() {
     difference() {
-        union() { pulley_body(); tooth_band(); }
+        if (config == "previous") union() { pulley_body(); tooth_band(); }
+        else up(Z0) pulley_rim();
         pulley_cuts();
     }
 }
@@ -684,12 +727,11 @@ module diff_end_pulley() {
     down(Z0) diff_end_pulley_ref();
 }
 
-// The section at BAND_LAYER_Z, mid-way between the flanges, where the tooth
-// band, the bore, the glue lobes and the web slots all cross one plane. It is
-// cut from the built part rather than composed again from the 2D pieces, so
-// the outline gate in render.json checks what is extruded, not a second copy.
-BAND_LAYER_Z = 23.5;
-module band_layer_2d() projection(cut = true) down(BAND_LAYER_Z) diff_end_pulley_ref();
+// The section at BELT_MID, mid-way between the flanges, where the tooth band,
+// the bore, the glue lobes and the web slots all cross one plane. It is cut
+// from the built part rather than composed again from the 2D pieces, so the
+// outline gate in render.json checks what is extruded, not a second copy.
+module band_layer_2d() projection(cut = true) down(BELT_MID) diff_end_pulley_ref();
 
 echo(end_pulley_box_ref = end_pulley_box_ref());   // render.rs --verify checks it
 if (layer == "band") band_layer_2d();

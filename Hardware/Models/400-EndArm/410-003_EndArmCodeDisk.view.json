@@ -15,11 +15,11 @@
     {"at": [26, 0, 1.5], "text": "F1 top face z 1.5"},
     {"at": [26, 0, 0], "text": "F2 flat face z 0"},
     {"at": [11.5, 0, 2.75], "text": "B1 bore Ø23.0, through"},
-    {"at": [16.75, 0, 4], "text": "H1 rod holes ×4 Ø3.0 at r 15.25, through"},
+    {"at": [16.75, 0, 4], "text": "H1 rod holes ×4 Ø3.0 at r 15.25, through; revised at r 17.0"},
     {"at": [34.75, 0.347, 0.25], "text": "G1 underside groove Ø66.0–Ø73.0, 0.25 deep"},
     {"at": [37.44, 1.124, 1], "text": "C1 code slits ×157, ends at r 31.515 and 37.485, drafted"},
     {"at": [34.5, 0.347, 1.5], "text": "C2 bars 0.492 wide at z 0.25, 0.643 at z 1.5"},
-    {"at": [20.5, 0, 2.75], "text": "U1 hub Ø41.0, z 1.5…4.0"}
+    {"at": [20.5, 0, 2.75], "text": "U1 hub Ø41.0, z 1.5…4.0; revised Ø45.0, z 1.5…4.5, on the 6808's inner race"}
   ],
   "presets": [
     {"label": "Top", "at": [0, 0], "part": "ref", "span": 90, "from": [0, 0, 1]},

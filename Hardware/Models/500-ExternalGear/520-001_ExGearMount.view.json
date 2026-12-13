@@ -24,10 +24,10 @@
     {"at": [-35.0, 25.0, 52], "text": "D1 bridge, R5 fillets under it; blend at the column's corner"},
     {"at": [-31.5, 25.0, 66], "text": "FRONT_S: S profile to R41 and the R3 top round"},
     {"at": [-24.346, 60, 66], "text": "P2 lower motor plate, z 62 … 70"},
-    {"at": [-45.346, 53.5, 101], "text": "G1 Ø22 in P3 (Ø18 lip), Ø23 in P2"},
+    {"at": [-45.346, 53.5, 101], "text": "G1 Ø22 in P3 (Ø18 lip), Ø23 in P2; revised moves G1, G2 and P1's pockets out along y"},
     {"at": [-60.846, 69, 101], "text": "G2 M3 holes, Ø3 / Ø7"},
     {"at": [-26.0, 64, 101], "text": "P3 top plate: inner edge R16 about G1, R5.5 about G2"},
-    {"at": [-47.2, 75.5, 85], "text": "E1 wall, z 70 … 93.5"},
+    {"at": [-47.2, 75.5, 85], "text": "E1 wall, z 70 … 93.5; its inner face moves out with G2 in revised"},
     {"at": [-56.9, 23, 101], "text": "E2 back block"},
     {"at": [-45.0, 10, 69.5], "text": "N1 Nut Holder slot, z 65.5 … 69.5"},
     {"at": [-46.278, 10, 77.5], "text": "H2 all-thread hole Ø3"}
