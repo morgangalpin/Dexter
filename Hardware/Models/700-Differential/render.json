@@ -264,9 +264,9 @@
        {"label": "nothing below the bottom face at 90 deg (r 7, z 19.4)", "at": [0.0, 7.0, 19.4], "solid": false}
      ]},
     {"kind": "fits", "id": "fits-720-004", "part": "720-004 (revised)", "stl": "out/revised/720-004.stl", "after": ["render-revised-720-004"],
-     "note": "The spline bore over the shaft's 40T band (slip, a printed mate), mid-band on a tooth land: the grooves lie on 0 deg + k * 9 deg, so 94.5 deg is mid-land at the tip radius 12.485, a quarter turn off the lock screw's hole at 4.5 deg.",
+     "note": "The hex bore over the shaft's hex key (slip, a printed mate), mid-height on the key's flat at 60 deg (r 10.75, BAND_KEY_AF / 2), between the lock screws' holes at 0 and 120 deg.",
      "probes": [
-       {"label": "spline bore on the band's tip land", "at": [-0.9796, 12.4465, 4.0], "toward": [0.07846, -0.99692, 0.0], "fit": "slip"}
+       {"label": "hex bore on the key's flat", "at": [5.375, 9.30977, 4.0], "toward": [-0.5, -0.86603, 0.0], "fit": "slip"}
      ]},
     {"kind": "fits", "id": "fits-710-004", "part": "710-004 (revised)", "stl": "out/revised/710-004.stl", "after": ["render-revised-710-004"],
      "note": "The bore over 710-001's Ø37 body (r 18.5) is a slip, Ø37.3, which centres the disk. Probed in the hub at 0 deg, between the tabs, and through a tab at 90 deg.",
@@ -313,17 +313,19 @@
      ]},
 
     {"kind": "counts", "id": "counts-revised",
-     "after": ["render-revised-720-003", "render-revised-720-004", "render-revised-720-001"],
-     "note": "The DC-12 tooth counts on the revised renders: 40T to 80T at the wrist. The shaft's band is the 40T spline #720-004 is keyed on, less its master tooth (diff_params.scad, SHAFT LOCK), so it and the ring's bore count 39. The ring is sliced at z 2.5, clear of the lock screw's opening at mid-ring. The elbow's 108T External pulleys are counted in 400-EndArm/render.json.",
+     "after": ["render-revised-720-003", "render-revised-720-004", "render-revised-720-001", "render-revised-730-001"],
+     "note": "The DC-12 tooth counts on the revised renders: 40T to 80T at the wrist. The shaft's band is the hex key #720-004 is keyed on (diff_params.scad, SHAFT LOCK), so it and the pulley's bore each count the hex's 6 corners. The pulley is sliced at z 2.5 and the shaft at its z 36.0, both clear of the lock screws and their dimples at mid-band. Body A's K2 pad is sliced across the top plate's rim, where drawing the plate into the pad once left a ring of fins. The elbow's 108T External pulleys are counted in 400-EndArm/render.json.",
      "items": [
        {"label": "720-003 80T GT2 (revised)", "stl": "out/revised/720-003.stl",
         "args": ["--band", "24.3,25.3", "--slice-at", "23.5", "--center", "0,0"], "key": "radius_peaks", "expect": 80},
        {"label": "720-004 80T GT2 (revised)", "stl": "out/revised/720-004.stl",
         "args": ["--band", "24.3,25.3", "--slice-at", "2.5", "--center", "0,0"], "key": "radius_peaks", "expect": 80},
-       {"label": "720-004 spline bore, 39 + the master (revised)", "stl": "out/revised/720-004.stl",
-        "args": ["--band", "11.5,12.8", "--slice-at", "2.5", "--center", "0,0"], "key": "radius_peaks", "expect": 39},
-       {"label": "720-001 band, 39 + the master (revised)", "stl": "out/revised/720-001.stl",
-        "args": ["--axis", "y", "--band", "11.5,12.7", "--slice-at", "36.0", "--center", "0,0"], "key": "radius_peaks", "expect": 39}
+       {"label": "720-004 hex bore, 6 corners (revised)", "stl": "out/revised/720-004.stl",
+        "args": ["--band", "10.6,12.8", "--slice-at", "2.5", "--center", "0,0"], "key": "radius_peaks", "expect": 6},
+       {"label": "720-001 hex key, 6 corners (revised)", "stl": "out/revised/720-001.stl",
+        "args": ["--axis", "y", "--band", "10.5,12.5", "--slice-at", "36.0", "--center", "0,0"], "key": "radius_peaks", "expect": 6},
+       {"label": "730-001 K2's pad leaves no slivers on the top plate's rim (revised)", "stl": "out/revised/730-001.stl",
+        "args": ["--band", "29.5,30.5", "--slice-at", "22.8", "--center", "0,0"], "key": "loops_in_band", "expect": 0}
      ]},
 
     {"kind": "extents", "id": "extent-730-001-previous", "part": "730-001", "config": "previous", "after": ["dist-730-001"],

@@ -174,7 +174,7 @@ parts list realizes the previous version's differential, built as a working subs
 | #710-005 | 25 × 5.6 × 2.5 mm CF strake | Fabricate | 3 | Cut from [C-502](007.1-Parts-Catalog.md#c-502--carbon-fibre-strip-092--220) — .092″ × .220″ stock |
 | #710-006 | AXK0819 thrust bearing (1/4") | Off the shelf | 1 | |
 | #710-007 | AS thrust races | Off the shelf | 2 | |
-| #720-001 | Diff Gear Shaft | 3D print | 1 | Its 40T band keys `#720-004` |
+| #720-001 | Diff Gear Shaft | 3D print | 1 | Its band's hex key carries `#720-004` |
 | #720-002 | Diff Gear Axle | 3D print | 1 | |
 | #720-003 | Diff End Pulley | 3D print | 1 | **80T GT2** per [004 § Wrist](004-Mechanical-Architecture.md#wrist-and-differential-j4j5) |
 | #720-004 | Diff Shaft Pulley | 3D print | 1 | **80T GT2** — the Diff Gear Shaft's input ([DC-12](009-Design-Completion.md#wrist-pulley-rework)) |
@@ -193,12 +193,12 @@ parts list realizes the previous version's differential, built as a working subs
 | — | M3 × 5 mm set screws (grub, cone point) | Off the shelf | 4 | The Split Gear's split lock and backlash wedge ([C-637](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M3 thin nuts | Off the shelf | 4 | The split lock's, trapped on the Split Gear Top's bore face ([C-624](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M2 × 4 mm set screws (grub, flat point) | Off the shelf | 3 | The Split Gear Top's strake pinches, through the Rotate Code Disk's tabs ([C-623](007.1-Parts-Catalog.md#6-fasteners)) |
-| — | M2 × 10 mm set screw (grub, cone point) | Off the shelf | 1 | The Diff Shaft Pulley's band lock ([C-633](007.1-Parts-Catalog.md#6-fasteners)) |
+| — | M2 × 10 mm set screws (grub, cone point) | Off the shelf | 3 | The Diff Shaft Pulley's band lock ([C-633](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M2 × 8 mm socket head screw | Off the shelf | 1 | The Diff Keeper's ([C-634](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M2 × 4 mm socket-head screws | Off the shelf | 6 | Four hold the Diff Cover's halves to Diff Body B, two the Reader Cap to half B ([C-641](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M2 × 30 mm socket head screws | Off the shelf | 2 | **Were M2 × 10.** They hold the angle shroud `#824` on Diff Body A and run through it to its upper L3 bracket's pad, tying both brackets' pads to it ([C-644](007.1-Parts-Catalog.md#6-fasteners)) |
 | — | M3 × 30 mm socket head screws | Off the shelf | 2 | **Were 2 × M2 × 25.** The L3 tube's clamp at Diff Body A, as at the End Arm Hub ([C-625](007.1-Parts-Catalog.md#6-fasteners)) |
-| #660-001 | M2 nuts | Off the shelf | **13** | **Was 5.** 3 strake pinches, 1 band lock, 1 Diff Keeper, 2 in Diff Body A's upper L3 bracket's pad for `#824`, 4 in Diff Body B's barrel pockets for the Diff Cover, 2 in the Diff Cover's half B for the Reader Cap |
+| #660-001 | M2 nuts | Off the shelf | **15** | **Was 5.** 3 strake pinches, 3 band lock, 1 Diff Keeper, 2 in Diff Body A's upper L3 bracket's pad for `#824`, 4 in Diff Body B's barrel pockets for the Diff Cover, 2 in the Diff Cover's half B for the Reader Cap |
 | #670-002 | M3 washers | Off the shelf | 2 | Under the L3 clamp's bolt heads ([C-613](007.1-Parts-Catalog.md#6-fasteners)) |
 
 `#720-005`, five 60 × 4.4 × 1.5 mm CF strakes, is **withdrawn**: no part in this subassembly carries a slot
@@ -446,7 +446,7 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 
 | Part | Total | Catalog |
 |---|---|---|
-| M2 nuts | 80 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 nuts | 82 | [C-604](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 nuts | 103 | [C-612](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 thin nuts | 9 | [C-624](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 washers | 14 | [C-605](007.1-Parts-Catalog.md#6-fasteners) |
@@ -462,7 +462,7 @@ where one PBS number covers two different fastener sizes. Aggregate by **size**,
 | M2 × 4 mm socket-head screws | 6 | [C-641](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 4 mm set screws, flat point | 7 | [C-623](007.1-Parts-Catalog.md#6-fasteners) |
 | M2 × 4 mm set screws, cup point | 6 | [C-627](007.1-Parts-Catalog.md#6-fasteners) |
-| M2 × 10 mm set screws, cone point | 1 | [C-633](007.1-Parts-Catalog.md#6-fasteners) |
+| M2 × 10 mm set screws, cone point | 3 | [C-633](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 4 mm set screws, cup point | 11 | [C-618](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 4 mm set screws, dog point | 7 | [C-638](007.1-Parts-Catalog.md#6-fasteners) |
 | M3 × 5 mm set screws, flat point | 2 | [C-629](007.1-Parts-Catalog.md#6-fasteners) |

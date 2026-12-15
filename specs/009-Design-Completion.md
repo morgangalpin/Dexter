@@ -249,16 +249,30 @@ root diameters from the tooth count.
 | `#430-002` External Inner Pulley | 90T | **108T** | [`430-002_ExternalInnerPulley.scad`](../Hardware/Models/400-EndArm/430-002_ExternalInnerPulley.scad) |
 | `#720-003` Diff End Pulley | 40T | **80T** | [`720-003_DiffEndPulley.scad`](../Hardware/Models/700-Differential/720-003_DiffEndPulley.scad) |
 | `#720-004` Diff Shaft Pulley | — | **80T** | [`720-004_DiffShaftPulley.scad`](../Hardware/Models/700-Differential/720-004_DiffShaftPulley.scad) |
-| `#720-001` Diff Gear Shaft | 40T input band | 40T spline band carrying `#720-004` | [`720-001_DiffGearShaft.scad`](../Hardware/Models/700-Differential/720-001_DiffGearShaft.scad) |
+| `#720-001` Diff Gear Shaft | 40T input band | hex key carrying `#720-004` | [`720-001_DiffGearShaft.scad`](../Hardware/Models/700-Differential/720-001_DiffGearShaft.scad) |
 | `#730-001` Diff Body A | measured chamber | opened pulley chamber | [`730-001_DiffBodyA.scad`](../Hardware/Models/700-Differential/730-001_DiffBodyA.scad) |
 
 `#421-001` and `#421-002` stay at **40T** — the Internal pair is what the decomposition holds fixed.
 
-The Diff Gear Shaft's 80T input is the separate ring `#720-004`: the shaft enters Diff Body A through the
-6705's Ø25 bore, which an 80T ring cannot pass. The ring keys on the shaft's 40T band as a spline and is
-set into the chamber before the shaft ([008.6](008-Assembly.md#0086-differential)). Diff Body A's M3
-screws sit outboard of the ring. Each part's dimensions, clearances, and what it keeps from its reference
-are stated in its `.scad` file.
+The Diff Gear Shaft's 80T input is the separate pulley `#720-004`: the shaft enters Diff Body A through
+the 6705's Ø25 bore, which an 80T pulley cannot pass. The pulley is set into the chamber before the shaft
+([008.6](008-Assembly.md#0086-differential)). Diff Body A's M3 screws sit outboard of the pulley. Each
+part's dimensions, clearances, and what it keeps from its reference are stated in its `.scad` file.
+
+**Cleaned up (user, 2026-12-14).** As first authored, `#720-004` was an 80T ring keyed over the shaft's
+own 40T GT2 band as a spline, so it read as one pulley over another, and Diff Body A's chamber was opened
+with add-on geometry: a lower plate hulled out to two square posts standing past the Ø60 top plate, a pad
+over each post, sharp corners where the arm met the plates, and a ring of sliver fins round the top
+plate's rim where K2's pad drew the plate in. Chosen in the viewer:
+
+- **One pulley on a hex key.** The band becomes a plain hex that passes the 6705's bore, and `#720-004`
+  is one 80T pulley with a hex bore, held as [004.1](004.1-Joints.md#differential-j4-j5) row 25 says.
+  Chosen over broad splines, and over teeth on the shaft itself, which would need Diff Body A split.
+- **One outline for Diff Body A.** The lower plate, the posts and the top plate end on the measured
+  Ø60, the arm blended into both plates. Each post's inner face continues the end-stop pockets' outer
+  arc and the matching windows in the lower plate, its outer face the plates' rim. The bounds on the
+  posts' span are asserted in [`730-001_DiffBodyA.scad`](../Hardware/Models/700-Differential/730-001_DiffBodyA.scad)
+  § ONE OUTLINE.
 
 [`render.rs --verify`](009.3-Render-Program.md) verifies the revised set: every
 revised part renders as one clean solid, the tooth counts are counted on the rendered meshes, the extents

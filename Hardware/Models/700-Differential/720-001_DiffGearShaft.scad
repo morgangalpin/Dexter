@@ -4,8 +4,8 @@
 // through it on two MR128 bearings pressed into the Ø12 end seats
 // (008.6 steps 4, 12, 21). Integrated on the shaft: a 20T bevel gear
 // facing the Diff Gear Axle's bevel (both mesh the Split Gear at 90 deg)
-// and a 40T GT2 band. In "previous" the band is the pulley its drive belt
-// runs on; in "revised" it is the spline #720-004's 80T ring is keyed on,
+// and a band. In "previous" the band is the 40T GT2 pulley its drive belt
+// runs on; in "revised" it is the hex key #720-004's 80T pulley is keyed on,
 // and the front end carries the thread #720-008, the Diff Shaft Cap, screws
 // onto (THE CAP'S THREAD below).
 //
@@ -71,10 +71,9 @@ PULLEY_TOP  = BAND_Z[1];   // band top
 D25B_TOP    = config == "previous" ? 42.79 : 43.04 - RUN;
 D19B_TOP    = 44.04;    // Ø19 collar top / rear journal start, rear 6703 face
 // The collar behind the band. Ø25 as measured; "revised" turns it down to the
-// band's root, less 0.2 so its edge does not lie on the groove bottoms, so
-// #720-004's internal teeth pass over it when the shaft is driven through
-// the ring (008.6).
-COLLAR_D    = config == "previous" ? 25.0 : gt2_root_d(BAND_TIP_D) - 0.2;
+// hex key's flats, less 0.2 so its edge does not lie on them, so #720-004's
+// hex bore passes over it when the shaft is driven through the pulley (008.6).
+COLLAR_D    = config == "previous" ? 25.0 : BAND_KEY_AF - 0.2;
 // The rod clearance bore, whose ends are the floors the MR128s' outer races
 // bear on: "revised" bores it to shoulder_bore(), clear of the inner rings.
 BORE_D      = config == "previous" ? 10.0 : shoulder_bore(BRG_MR128);
@@ -123,12 +122,11 @@ assert(config == "previous" || (CAP_END < Z0 && CAP_FACE > Z0),
 assert(cap_thread_wall() >= JOINT_MIN_WALL,
        str("the cap's thread leaves ", cap_thread_wall(), " round the MR128 seat"));
 
-// THE LOCK'S DIMPLE ("revised"; diff_params.scad, SHAFT LOCK). #720-004's
-// cone-point screw seats here, on a band tooth's crest at SHAFT_LOCK_ANG:
-// a counterbore through the tooth to the root, then a 90 deg cone in the
-// solid below it. The band's tooth opposite is left off (band_spline_2d()),
-// so the ring meets the dimple at one angle only.
-module lock_dimple() zrot(SHAFT_LOCK_ANG) up(SHAFT_LOCK_Z) right(BAND_TIP_D / 2)
+// THE LOCK'S DIMPLES ("revised"; diff_params.scad, SHAFT LOCK). #720-004's
+// cone-point screw seats in one of these, a 90 deg cone in the middle of each
+// of the hex key's six flats, so it finds one at whichever angle the pulley
+// went on.
+module lock_dimple() for (a = SHAFT_LOCK_FLATS) zrot(a) up(SHAFT_LOCK_Z) right(BAND_KEY_AF / 2)
     set_screw_dimple(SHAFT_LOCK_SIZE, SHAFT_LOCK_CLEAR_DEPTH, SHAFT_LOCK_CONE);
 LOCK_DIMPLE_EDGE = fastener_clear_d(SHAFT_LOCK_SIZE) / 2;
 assert(config == "previous" || shaft_lock_dimple_floor_r() - BORE_D / 2 >= JOINT_MIN_WALL,
@@ -402,7 +400,7 @@ module diff_gear_shaft() {
                 cyl(d=D6705_D, h=D25_TOP - D27_TOP + epsilon, anchor=BOTTOM);
             up(D25_TOP - epsilon)
                 linear_extrude(PULLEY_TOP - D25_TOP + 2*epsilon)
-                    band_spline_2d();
+                    band_section_2d();
             up(PULLEY_TOP) cyl(d=COLLAR_D, h=D25B_TOP - PULLEY_TOP, anchor=BOTTOM);
             up(D25B_TOP - epsilon)
                 cyl(d=D19_D, h=D19B_TOP - D25B_TOP + epsilon, anchor=BOTTOM);

@@ -280,8 +280,8 @@ end-effector wiring bundle passes through the differential's hollow bore.
   meshed, on a form one revision old. The Diff Gear Shaft is now rebuilt to the shared crown instead
   ([CR-3A7](../CHANGES.md)), a matched set of four rather than a faithful copy of its own superseded
   reference — the **1:1:1 claim is exact for all three** positions. Both belt inputs are **80T GT2**
-  pulleys in `config="revised"`: the Diff End Pulley, and the `#720-004` Diff Shaft Pulley ring keyed on
-  the shaft's 40T band, which is the shaft's own input in `config="previous"`
+  pulleys in `config="revised"`: the Diff End Pulley, and the `#720-004` Diff Shaft Pulley keyed on
+  the shaft's band, which is the shaft's own 40T input in `config="previous"`
   ([DC-12](009-Design-Completion.md#wrist-pulley-rework)); the Diff Gear
   Shaft doubles as the **J4 pivot axle** (its Ø25 section rides Diff Body A's 6705, its Ø17 rear journal
   the 6703); the Split Gear is **split along a 45° cone**, `r = z − 7` in its own frame — the Top half keeps

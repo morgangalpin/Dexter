@@ -2251,3 +2251,35 @@ anything version 3 does not independently specify
 - **Status:** `[TBD]` until every register row is fastened
   ([DC-22](specs/009-Design-Completion.md#fastened-joints)).
 - **Re-derive:** 007, 007.1 §6 and §8, 007.2, and 008 as each interface is replaced.
+
+### CR-3A22: One Diff Shaft Pulley on a hex key, and Diff Body A on one outline
+
+- **Affects:** [004 §Wrist and differential](specs/004-Mechanical-Architecture.md#wrist-and-differential-j4j5),
+  [004.1](specs/004.1-Joints.md#differential-j4-j5) row 25,
+  [007 §7.6](specs/007-Bill-of-Materials.md#0076-differential),
+  [007.1 §6](specs/007.1-Parts-Catalog.md#6-fasteners),
+  [007.2](specs/007.2-Printed-Parts.md#printed-parts),
+  [008 §8.6](specs/008-Assembly.md#0086-differential) step 13,
+  [DC-12](specs/009-Design-Completion.md#wrist-pulley-rework),
+  `Hardware/Models/700-Differential/` (`diff_params.scad`, `720-001_DiffGearShaft.scad`,
+  `720-004_DiffShaftPulley.scad`, `730-001_DiffBodyA.scad`, `render.json`, and the views of all three
+  parts and the assembly).
+- **Was:** [CR-3A18](#cr-3a18-wrist-pulleys-re-cut-to-the-specified-tooth-counts)'s `#720-004` was an 80T
+  ring keyed over the Diff Gear Shaft's own 40T GT2 band as a spline, clocked by a master tooth and held
+  by one M2 × 10 cone-point set screw. Diff Body A's opened chamber was add-on geometry: a lower plate
+  hulled out to two square posts standing 1.5 mm past the Ø60 top plate, a pad over each post, sharp
+  corners where the arm met the plates, and a ring of sliver fins round the top plate's rim where K2's
+  pad drew the plate in.
+- **Now:** The shaft's band in `config="revised"` is a plain 21.5 mm hex key that passes the 6705's bore,
+  with a cone dimple in each flat, and `#720-004` is one 80T pulley with a hex bore that goes on at any
+  of six angles, held by three M2 × 10 cone-point set screws 120° apart
+  ([C-633](specs/007.1-Parts-Catalog.md#6-fasteners) 1 → 3, [C-604](specs/007.1-Parts-Catalog.md#6-fasteners)
+  80 → 82). Diff Body A's lower plate, posts and top plate end on the measured Ø60, the arm blended into
+  both plates; each post's inner face continues the end-stop pockets' outer arc, and the lower plate
+  carries matching windows under the pockets. The fins are gone, and `render.json` counts the top
+  plate's rim to keep them gone. `config="previous"` and its `dist` gates are unchanged.
+- **Driver:** The user's review of DC-12's parts (2026-12-14): the pulley read as one pulley over
+  another, and Diff Body A's changes looked crude.
+- **Status:** `[Specified]`; DC-12 stays reopened on its own question.
+- **Re-derive:** Print `#720-001`, `#720-004` and `#730-001` from `config="revised"`. 007 §7.6 and
+  007.1 §6 carry the two extra screws and nuts.
