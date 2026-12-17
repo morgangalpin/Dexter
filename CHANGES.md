@@ -2283,3 +2283,75 @@ anything version 3 does not independently specify
 - **Status:** `[Specified]`; DC-12 stays reopened on its own question.
 - **Re-derive:** Print `#720-001`, `#720-004` and `#730-001` from `config="revised"`. 007 §7.6 and
   007.1 §6 carry the two extra screws and nuts.
+
+### CR-3A23: C-301 as welded loops, on a split Diff Body A and an adjustable L3 collar
+
+- **Affects:** [004 §Wrist and differential](specs/004-Mechanical-Architecture.md#wrist-and-differential-j4j5),
+  [004 §Differential interface](specs/004-Mechanical-Architecture.md#differential-interface),
+  [004.1](specs/004.1-Joints.md) (the joint policy, and rows 18, 18a, 21, 28b and 28e, new),
+  [007 §7.6](specs/007-Bill-of-Materials.md#0076-differential),
+  [007 §7.7](specs/007-Bill-of-Materials.md#0077-end-arm-hub) and the aggregate,
+  [007.1 §3](specs/007.1-Parts-Catalog.md#3-belts-and-pulleys),
+  [C-505](specs/007.1-Parts-Catalog.md#c-505--braided-carbon-fibre-square-tube-075),
+  [007.1 §6](specs/007.1-Parts-Catalog.md#6-fasteners),
+  [007.2](specs/007.2-Printed-Parts.md#printed-parts),
+  [008 §8.1](specs/008-Assembly.md#0081-tube-spans) steps 6–10,
+  [008 §8.6](specs/008-Assembly.md#0086-differential) steps 1, 13 and 23,
+  [008 §8.9](specs/008-Assembly.md#0089-belts) steps 7–8 (new),
+  [008 §8.12](specs/008-Assembly.md#00812-firmware-configuration-and-calibration) step 1,
+  [DC-3](specs/009-Design-Completion.md#wrist-reduction-ratio),
+  [DC-12](specs/009-Design-Completion.md#wrist-pulley-rework),
+  [DC-22](specs/009-Design-Completion.md#fastened-joints),
+  [009.2](specs/009.2-Test-Build-Manifest.md),
+  `Hardware/Models/` (`l3_clamp.scad`, `robot_assembly.scad`, `200-ArmBody/tube_collar.scad`;
+  `400-EndArm/420-001_EndArmHub.scad`, `420-002_EndArmHubCap.scad`, `420-005_L3HubCollar.scad` (new),
+  `endarm_assembly.scad`; `700-Differential/730-001_DiffBodyA.scad`, `730-006_DiffBodyALowerPlate.scad`
+  (new), `730-007_L3BodyACollar.scad` (new), `730-004_DiffCover.scad`, `diff_assembly.scad`;
+  `800-Harness/photo_shroud.scad`; both groups' `render.json`, views and clash records; `PART-INDEX.md`).
+- **Was:** C-301 was cut to 780 mm (390T) of open-length belt for a joint that did not fit it: no laced
+  link fits its run, and a welded loop could neither be fitted, since Diff Body A's lower plate, arm, top
+  plate and post closed a ring round the Diff Shaft Pulley's loop, nor tensioned, since nothing moved
+  C-301's centres. L3's tube (C-505, 242.0 mm) was held at both ends by
+  [CR-3A21](#cr-3a21-bonded-joints-replaced-with-fasteners)'s bolted sandwich: two brackets each side of
+  the tube, the hub's and the Cap's at the hub and two of Body A's own at Body A, and 2 × M3 × 30
+  ([C-625](specs/007.1-Parts-Catalog.md#6-fasteners)) on washers at each end through holes drilled in
+  the tube at its gauged span. Body A was one part, its web open at its sides beside the arm, and the
+  T-1 packages' legs ran out in a groove in its ceiling through a pass in the web. DC-12 stood reopened on
+  whether the 80T inputs are kept, and on how C-301 is closed.
+- **Now:** C-301 is two welded 368T (736 mm) loops, bought whole like C-302's
+  ([C-301](specs/007.1-Parts-Catalog.md#3-belts-and-pulleys)), their supplier open under DC-3.
+  - **Diff Body A is split** (user, 2026-12-15). Everything below the open middle's floor is the bolt-on
+    Diff Body A Lower Plate `#730-006`, after the End Arm Hub Cap's precedent, keyed by the web's foot in
+    a pocket and by each post's lap into a rebate in its rim, a knob mid-arc in each rebate standing in a
+    V-notch in the lap, and held by `#824`'s two M2 × 30 screws; it seats J4's 6703. The web is filled
+    at its sides, rounded at the chamber, and its end runs on one arc about J4 clear of the T-1 seats, so
+    the packages' legs lie along the ceiling and the pass and groove go.
+  - **L3 takes L2's flanged split clamp collar at both ends** (user, 2026-12-16), and nothing passes
+    through the tube. At the hub, the L3 Hub Collar `#420-005`, its flange screwed to the front face by
+    2 × M2 × 16 ([C-602](specs/007.1-Parts-Catalog.md#6-fasteners) 24 → 26). At Body A, the L3 Body A
+    Collar `#730-007`, its flange closed over the tube's end so that the belts' pull reaches the tube in
+    bearing, and set off Body A's step face by four captive push-pull adjusters, M2 × 12
+    ([C-601](specs/007.1-Parts-Catalog.md#6-fasteners) 2 → 6), into nuts in Body A's side bosses and the
+    lower plate's wings ([C-604](specs/007.1-Parts-Catalog.md#6-fasteners) 82 → 88, with the hub
+    collar's two). The adjusters set L3's span ±2 mm and C-301's tension together, and hold Body A
+    square to the tube. The collars' clamps take 4 × M3 × 10
+    ([C-609](specs/007.1-Parts-Catalog.md#6-fasteners) 15 → 19) and their nuts, in place of the
+    brackets' four nuts. The brackets, the M3 × 30 through-bolts (C-625 4 → 0, the claw gripper's two
+    alone) and their washers ([C-613](specs/007.1-Parts-Catalog.md#6-fasteners) 16 → 12) go, and the
+    tube is no longer drilled. C-505 is cut 237.4 mm: the stops' 243.0 mm less the collar's back wall
+    and its nominal gap.
+  - **Fitting and tension.** The loops go on with the hub's Cap and Body A's lower plate off. The upper
+    adjusters' holes and traps in the plate's wings open up to its top face, so the plate comes off J4
+    past their screws, with the adjusters in and the loops slack, and leaves the nuts on them. The four
+    adjusters tension both loops; L3's span then moves with the tension and is written into `LinkLengths` from
+    the build ([008.9](specs/008-Assembly.md#0089-belts) steps 7–8). An S-curve tensioner of a
+    screw-set outside and inside idler was built and rejected as too large and too far from the end arm,
+    and a sliding clamp tensioned by a jack against a pinned stop collar was built and superseded.
+  - DC-12 closes, the 80T inputs kept. Printed parts: 83 distinct, 125 pieces (was 80 and 122).
+- **Driver:** DC-12: C-301 had no closure, and no laced link fits its run.
+- **Status:** `[Specified]` but for the 368T loops' supplier
+  ([DC-3](specs/009-Design-Completion.md#wrist-reduction-ratio)); the adjusters' hold under load is a
+  [DC-22](specs/009-Design-Completion.md#fastened-joints) bench check.
+- **Re-derive:** Print `#420-001`, `#420-002`, `#420-005`, `#730-001`, `#730-006` and `#730-007` from
+  `config="revised"`. Cut C-505 to 237.4 mm and do not drill it. 007 §7.6 and §7.7 and 007.1 §6 carry
+  the fastener counts; `MANIFEST.csv` is regenerated with `manifest.rs`.

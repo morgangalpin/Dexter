@@ -110,15 +110,17 @@
 // cover's own section about the tool axis, which begins at the J5 station and
 // runs out to the tool, and it bounds no plate of Body A's.
 //
-// THE L3 JOINT. Body A's spigot tip stands 63.000 mm back from the J4 axis
+// THE L3 JOINT. Body A's spigot tip stands 67.600 mm back from the J4 axis
 // (the reference's, 51.000), so the spigot crosses the whole 36.000 mm between
-// the hub's tube spigot and the J4 station and reaches 27.000 mm inside a tube
-// cut stop to stop. C-505 is cut 1.0 short of that (CR-3A21), so it laps the
-// spigot 26.000 mm (the reference's 14.000). Both ends of C-505 are female over
-// the same 20 x 20 R4 male plug, solid in revised, and held by the same clamp
-// (l3_clamp.scad): two M3 bolts in line, 8 and 20 from the tube's end, between
-// a bracket on each face. Nothing is drawn for the span because nothing is
-// missing from it.
+// the hub's tube spigot and the J4 station and reaches 31.600 mm inside a tube
+// cut stop to stop. C-505 is cut short of that by the L3 Body A Collar's back
+// wall and gap (diff_l3_allow()), so it laps the spigot 26.000 mm (the
+// reference's 14.000). Both ends of C-505 are female over the same 20 x 20 R4
+// male plug, solid in revised, and held by the same collar (l3_clamp.scad):
+// L2's flanged split clamp collar, on the hub's front face at the datum end and
+// closed over the tube's end at Body A, where four adjusters set the span and
+// C-301's tension. Nothing is drawn for the span because nothing is missing
+// from it.
 //
 // THE POSE. `pose` picks one of POSES. "straight" is the CAD's: J1..J3 at
 // zero, the arm straight, and the wrist at J4 = 90, which diff_assembly.scad
@@ -531,12 +533,13 @@ L2_TUBE_Z   = L2_TUBE_AT.z;
 
 L3_TUBE_OD  = 22.00;
 L3_TUBE_ID  = 20.07;
-L3_TUBE_LEN = 242.0;
+L3_STOPS    = 243.0;                    // the hub's counterbore floor to Body A's step, stop to stop
+L3_TUBE_LEN = L3_STOPS - diff_l3_allow();   // C-505's cut (specs/007.1), 237.4
 L3_TUBE_Y0  = J3_STN.y + 28.500;        // the End Arm Hub counterbore floor
 L3_TUBE_Z   = apply(end_arm_m(), [0, 0, l3_axis_z()]).z;   // the hub's spigot axis (420-001 § THE L3 AXIS)
 
 L3_TUBE_Y1  = L3_TUBE_Y0 + L3_TUBE_LEN;
-L3_GAP      = J4_STN.y - L3_TUBE_Y1;    // 37.000: the 36.000 stop to stop, and C-505's 1.0 allowance
+L3_GAP      = J4_STN.y - L3_TUBE_Y1;    // 41.600: the 36.000 to Body A's step, and C-505's 5.6 allowance
 L3_FAR_LAP  = L3_TUBE_Y1 - ARM_TIP_Y;   // 26.000 of tube over Body A's spigot (previous 14.000), clamped there
 L3_LAP      = l3_spigot_lap();          // what C-505 laps the hub's plug by (420-001)
 
@@ -575,12 +578,9 @@ module place_stock() {
     color(CARBON_C) {
         // C-504, the L2 span, with the Arm Body's stub's section, which its socket is checked against.
         if (drawn("l2_tube")) multmatrix(pose_m(own_body("l2_tube"))) in_arm_body() armbody_l2_tube(L2_TUBE_LEN);
-        // C-505, the L3 span, drilled through the End Arm Hub's bolt holes and Body A's.
-        if (drawn("l3_tube")) multmatrix(pose_m(own_body("l3_tube"))) difference() {
+        // C-505, the L3 span, held by a collar at each end; nothing passes through it.
+        if (drawn("l3_tube")) multmatrix(pose_m(own_body("l3_tube")))
             translate([0, L3_TUBE_Y0, L3_TUBE_Z]) xrot(-90) square_tube(L3_TUBE_OD, L3_TUBE_ID, L3_TUBE_LEN);
-            if (l3_clamp_drawn()) in_end_arm() l3_tube_holes();
-            in_diff() diff_l3_tube_holes();
-        }
     }
 }
 
@@ -593,12 +593,11 @@ module place_stock() {
 // ---------------------------------------------------------------------------
 BELT_W = [9, 6, 6];   // C-303, C-302, C-301 widths (specs/007.1 § 3)
 // Each belt's length (specs/007.1 § 3 Cut lengths): C-303's the length it is
-// cut to and laced into a loop, C-302's the welded loops bought whole, and
-// C-301's the length it was cut to for a joint that does not fit it (how it is
-// closed is open, specs/009 DC-12). The two stage-1 loops differ, so C-302's
-// entry is [upper, lower].
-BELT_L    = [1194, [1034, 1100], 780];
-BELT_MADE = ["laced", "loop", "open"];
+// cut to and laced into a loop, and C-302's and C-301's the welded loops bought
+// whole. The two stage-1 loops differ, so C-302's entry is [upper, lower]; the
+// two stage-2 loops are alike.
+BELT_L    = [1194, [1034, 1100], 736];
+BELT_MADE = ["laced", "loop", "loop"];
 // BELTS[i]'s length.
 function belt_cut(i) = let(b = BELTS[i], l = BELT_L[b[1]]) is_list(l) ? l[b[0] == "belt_stage1_upper" ? 0 : 1] : l;
 // What the echo calls it.
@@ -785,6 +784,23 @@ for (i = C302) {
          str(BELTS[i][0], "'s loop fits its route ", c302_fit(i), " off the nominal span, past the jacks' ±", spacer_collar_travel()));
   assert(belt_cut(i) - c302_route(i, -spacer_collar_travel()) > 0,
          str(BELTS[i][0], "'s loop has no slack to go on with the jacks fully in"));
+}
+// C-301's two loops are bought whole too, and the L3 Body A Collar's adjusters take up each one's difference
+// from its route (../l3_clamp.scad § THE SPAN): they move Body A, and the differential's pulley at the end of
+// each stage-2 route with it, along the arm, away from the End Arm (+y) as the span grows. c301_route(i, d)
+// is BELTS[i]'s route with Body A d off its nominal span; the same two conditions hold over the adjusters'
+// travel.
+function c301_route(i, d) = let(r = BELTS[i][2]) belt_length([r[0], [r[1][0] + [0, d], r[1][1], r[1][2]]]);
+function c301_fit(i) = (belt_cut(i) - c301_route(i, 0)) / (c301_route(i, 1) - c301_route(i, 0));
+C301 = [4, 5];   // BELTS' stage-2 loops: lower, upper
+if (diff_l3_travel() > 0) for (i = C301) {
+  assert(BELT_MADE[BELTS[i][1]] == "loop", str(BELTS[i][0], " is not the welded loop this check is for"));
+  assert(abs(c301_fit(i)) < diff_l3_travel(),
+         str(BELTS[i][0], "'s loop fits its route ", c301_fit(i), " off the nominal span, past the adjusters' ±", diff_l3_travel()));
+  assert(belt_cut(i) - c301_route(i, -diff_l3_travel()) > 0,
+         str(BELTS[i][0], "'s loop has no slack to go on with Body A fully in"));
+  echo(str(BELTS[i][0], ": a ", belt_cut(i), " mm loop fits ", c301_fit(i), " past the nominal span, ",
+           belt_cut(i) - c301_route(i, -diff_l3_travel()), " mm slack with Body A fully in"));
 }
 
 // ---------------------------------------------------------------------------
@@ -988,8 +1004,8 @@ for (e = [["ENV_DIFF_COVER", ENV_DIFF_COVER], ["ENV_DIFF_CAP", ENV_DIFF_CAP],
              ? str("inside by ", box_slack(BODY_A_W, e[1]), " mm")
              : str("NOT inside, worst face ", box_slack(BODY_A_W, e[1]), " mm")));
 
-assert(abs(L3_GAP - 37.000) < 0.001,
-       "the L3 gap is C-505's stop-to-stop figure and its 1.0 allowance; if it moved, a cut length moved with it");
+assert(abs(L3_GAP - diff_l3_allow() - 36.000) < 0.001,
+       "the L3 gap is C-505's stop-to-stop figure and its allowance; if it moved, a cut length moved with it");
 // WRIST_C must lie on the J4 axis, at the J4 station. A frame edit that put it
 // on the J5 station instead would turn the differential about a line 39.500 mm
 // further out, stand its J4 axis 347.000 mm from J3 against specs/003's
@@ -1014,9 +1030,9 @@ assert(abs(ARM_AXIS.z - apply(end_arm_m(), [0, 0, l3_body_a_axis_z()]).z) < 1e-6
 assert(ARM_TIP_Y < WRIST_C.y && L3_FAR_LAP > 0,
        "C-505 must lap Body A's spigot, which must face the elbow");
 // The tube's far end laps the spigot by the length Body A states, so the
-// holes diff_l3_tube_holes() cuts land on the tube where its bolts are drawn.
+// collar clamped on its end stands where Body A draws it.
 assert(abs(L3_FAR_LAP - diff_l3_lap()) < 1e-6,
-       str("C-505 laps Body A's spigot ", L3_FAR_LAP, ", not the ", diff_l3_lap(), " its bolts are placed for"));
+       str("C-505 laps Body A's spigot ", L3_FAR_LAP, ", not the ", diff_l3_lap(), " its collar is placed for"));
 // Body A's envelope is the forearm skin (specs/004 § Differential interface).
 // Its extent is the part's own statement, which render.rs --verify holds to the
 // render, so this bounds the part as built in either configuration.
@@ -1026,9 +1042,9 @@ assert(box_inside(BODY_A_W, ENV_L3_SKIN),
 // point.
 assert(!l3_clamp_drawn() || l3_clamp_low_z() + END_ARM_Z >= ENV_L3_SKIN[0].z,
        "the L3 clamp's bolt heads hang below the forearm skin");
-// Body A's end of the clamp hangs its heads under K2, below Body A's box, and stands its tips past K1, above
-// it; both must stay inside the skin's height (the bolts lie on the arm's axis, inside its width).
-L3_FAR_BOLT_Z = [for (p = l3_clamp_drawn() ? diff_l3_bolt_ends() : []) wrist_pt(p).z];
-assert(len(L3_FAR_BOLT_Z) == 0 || (min(L3_FAR_BOLT_Z) >= ENV_L3_SKIN[0].z && max(L3_FAR_BOLT_Z) <= ENV_L3_SKIN[1].z),
-       str("Body A's L3 clamp bolts reach z ", L3_FAR_BOLT_Z, ", outside the forearm skin"));
-echo(l3_far_bolt_z = L3_FAR_BOLT_Z, skin_z = [ENV_L3_SKIN[0].z, ENV_L3_SKIN[1].z]);
+// The L3 Body A Collar stands its lugs below the tube and its ears above it; both must stay inside the
+// skin's height.
+L3_FAR_COLLAR_Z = [for (p = l3_clamp_drawn() ? diff_l3_collar_ends() : []) wrist_pt(p).z];
+assert(len(L3_FAR_COLLAR_Z) == 0 || (min(L3_FAR_COLLAR_Z) >= ENV_L3_SKIN[0].z && max(L3_FAR_COLLAR_Z) <= ENV_L3_SKIN[1].z),
+       str("the L3 Body A Collar reaches z ", L3_FAR_COLLAR_Z, ", outside the forearm skin"));
+echo(l3_far_collar_z = L3_FAR_COLLAR_Z, skin_z = [ENV_L3_SKIN[0].z, ENV_L3_SKIN[1].z]);

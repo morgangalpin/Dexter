@@ -74,10 +74,10 @@
 //
 // THE BAND, revised only. The Cap is the End Arm Hub's whole bottom face: O1 is the hub's outline, so the
 // windows, the wheel, B2 and N1 stand in a plate that runs out to the hub's front face. The hub's foot F1
-// stands in a slot from the front face, which keys the Cap in x and y; K2, the L3 clamp's lower bracket,
-// stands out of the front face under the tube; and two corner bolts J1 run up from the plain face into the
-// hub. 420-001 § THE CAP'S BAND owns all four; this file draws them in its own frame (in_hub_frame). To
-// fit or replace the stage-2 loops, the Cap comes off downward once the rods, J1 and K3 are undone (008).
+// stands in a slot from the front face, which keys the Cap in x and y, and two corner bolts J1 run up from
+// the plain face into the hub. 420-001 § THE CAP'S BAND owns the band, the slot and J1; this file draws
+// them in its own frame (in_hub_frame). To fit or replace the stage-2 loops, the Cap comes off downward
+// once the rods and J1 are undone (008).
 //
 // THE DROP, revised only. The Internal Outer Pulley's hub end, flange and band stand lower than the
 // reference's by its BAND_DROP (421-001 § THE DROP), so everything the Cap holds under that pulley drops as
@@ -87,7 +87,7 @@
 // (420-001 § THE RODS).
 
 include <../joints.scad>       // which includes print_fit.scad
-use <420-001_EndArmHub.scad>    // the rods' radius; the band, F1's slot, K2, K3 and J1 (revised)
+use <420-001_EndArmHub.scad>    // the rods' radius; the band, F1's slot and J1 (revised)
 use <421-001_InternalOuterPulley.scad>   // THE DROP and its flange's radius (revised)
 
 /* [Configuration] */
@@ -228,10 +228,7 @@ module recess_cutter() if (seat_drop() > 0)
 
 module end_arm_hub_cap() {
     difference() {
-        union() {
-            linear_extrude(HEIGHT) section_2d();
-            if (config == "revised") in_hub_frame() cap_k2();
-        }
+        linear_extrude(HEIGHT) section_2d();
         translate([0, 0, -seat_drop()]) bore_cutter();
         recess_cutter();
         if (config == "revised") { rod_nut_traps(); in_hub_frame() cap_cuts(); }

@@ -97,8 +97,7 @@
 //     F1, in the End Arm Hub Cap's slot          slip (two printed parts; B1 is the Cap's
 //                                                in revised, THE CAP'S BAND below)
 //     J1, the M3 bolt and nut                    slip (joints.scad)
-//     K1, K2, on the C-505 tube's 22.0 outside   slip
-//     K3, K4, the M3 bolt and nut                slip (joints.scad)
+//     Q1, Q2, the M2 screw and nut               slip (joints.scad)
 //     H1, on the M3 all-thread                   slip
 //
 // P1 takes the New Belt Pulley's pegs: their slip fit is drawn on the pegs
@@ -121,47 +120,30 @@
 //
 // THE L3 AXIS, revised only. The tube's far end laps Diff Body A's spigot, whose axis stands 0.4665 below
 // the reference's T2 (specs/004 § Differential interface). A straight tube cannot fit both, and Body A
-// carries the differential and its belts, so the hub gives way: T1, T2, F1's underside and the clamp
-// all stand L3_DROP lower, everything keyed to TUBE. The upper belt runs beside K1, and the lower beside
-// the tube, so neither moves. K2 under the tube keeps 1.38 to the bottom face. ../robot_assembly.scad
-// asserts that Body A's spigot lands on l3_body_a_axis_z() in either config, the axis the revised T1
-// stands on.
+// carries the differential and its belts, so the hub gives way: T1, T2, F1's underside and the collar
+// all stand L3_DROP lower, everything keyed to TUBE. The belts do not move (CLAMP keeps the collar clear
+// of them). ../robot_assembly.scad asserts that Body A's spigot lands on l3_body_a_axis_z() in either
+// config, the axis the revised T1 stands on.
 //
-// CLAMP (revised only; specs/004.1 row 18). The counterbore's floor at x 28.5
-// is L3's length datum and does not move. The clamp is ../l3_clamp.scad's, the
-// one design Diff Body A's end of the tube shares (the brackets K1 and K2, the
-// bolt holes K3 and the nut traps K4, their sizes and their walls), drawn in
-// the tube's frame (in_tube()): its end on the datum, its nut side up. Here
-// the brackets stand out of the front face along +X, K1 above the tube and K2
-// below it, and the spigot is solid (T3 is drawn in previous only):
+// CLAMP (revised only; specs/004.1 row 18). The counterbore's floor at x 28.5 is L3's length datum and
+// does not move. The tube is held by the L3 Hub Collar (#420-005), which ../l3_clamp.scad owns with its
+// screws and the cuts it asks of the hub. The collar stands in the tube's frame (in_tube()), its flange
+// flush on the front face (a face contact) and its ears up. Nothing passes through the tube, and the
+// spigot is solid (T3 is drawn in previous only). The hub takes the flange's two M2 screws above the
+// tube, in C3:
 //
-//     K1  upper bracket  the hub's, from the front face to x 53.5; its face
-//                        FIT_SLIP over the tube's top (z -14.3165), and its
-//                        root fillets concave 0.7 into the front face, its
-//                        foot at K4's mouth
-//     K2  lower bracket  revised, the Cap's (THE CAP'S BAND), drawn from here;
-//                        its face FIT_SLIP under the tube's bottom (z -36.6165)
-//                        down to the hub's bottom face (z -38.0), which is
-//                        l3_clamp.scad's K2 thickness, asserted
-//     K3  bolt holes     at x 36.5 and 48.5 on y = 0, from K2's underside up
-//                        through the spigot to K4
+//     Q1  screw holes  at y +-6.75 on z -10.6165, from the front face past the screws' tips
+//     Q2  nut traps    side slots L3C_HUB_NUT behind the front face, flats up and down: the nearest
+//                      wall is the counterbore's top under them. Each slot runs out through C3's side
+//                      into C2, its crush ribs inside C3
 //
-// The stage-2 belts leave C2 at |y| 11.70 and more (BELT_Y: the 40T's teeth,
-// strands parallel; they diverge toward the 80T), the upper belt over
-// z -12.65 .. -3.65 and the lower over z -29.07 .. -21.57 (BELT_Z), so above
-// the tube they run beside K1's sides, 0.70 clear, and nothing runs between
-// them; endarm_assembly checks the lanes at the running gap. Below, the
-// bolt's head is the lowest point (z -41.5), 1.5 inside the forearm skin's
-// envelope (robot_assembly.scad ENV_L3_SKIN, which asserts it).
+// The stage-2 strands splay out of C2 (THE STRANDS), so they pass nearest the collar beside its flange
+// at the front face and beside its sleeve where that leaves the flange; collar_walls() asserts the
+// running gap at both and echoes the margins. The sleeve's underside, 0.12 under the hub's bottom face, is
+// the collar's lowest point (l3_clamp_low_z(); ../robot_assembly.scad holds it inside the forearm skin).
 //
-// PRINT. The hub prints with its top face (z 4) on the bed. K1's top face and
-// its root fillet stand on support from the bed. The two 1.17 slots the
-// tube's walls slide in have no edge to bridge from: K1 lies under the whole
-// of the spigot's top face, and K2's face overhangs the spigot from the front
-// face alone, so each slot's ceiling is a cantilever 21 .. 26 long. Fill both
-// slots with support in a support material (soluble, or a breakaway interface)
-// and draw it out through the slots' open sides and tips; the slots' faces
-// are the tube's fits, so a same-material support scarring them will not do.
+// PRINT. The hub prints with its top face (z 4) on the bed. Each Q2 lies along X, so the flat that
+// faces the counterbore prints as a bridge the trap's depth long.
 
 include <../joints.scad>
 include <../gt2_pulley.scad>
@@ -221,53 +203,46 @@ CORNER     = ["M3", 40];                 // J1, revised: the corner bolts (007.1
 
 FITS = fit_clearances(config);
 
-// THE CLAMP in the tube's frame (../l3_clamp.scad § FRAME): its end on the counterbore's floor, its
-// nut side up. The spigot's tip is the clamp's in revised.
+// THE CLAMP in the tube's frame (../l3_clamp.scad § FRAMES): its end on the counterbore's floor. The
+// spigot's tip is the clamp's in revised. The collar's frame stands its back face on the front face.
 module in_tube() translate([TUBE[1], 0, TUBE[0]]) children();
 function spigot_tip() = config == "revised" ? TUBE[1] + L3C_SPIGOT_TIP : SPIGOT[1];
-function bracket_root() = OUTLINE[1] - LAP - TUBE[1];   // the brackets' root, in the tube's frame
-function k2_z()         = [for (z = l3c_k2_z()) TUBE[0] + z];   // K2's underside and face
+module l3_collar_frame() in_tube() l3c_collar_frame(OUTLINE[1] - TUBE[1]) children();
 
-// K1's root fillet, concave along the front face over K1's top, its foot at K4's mouth.
-function k1_root_r() = TUBE[1] + L3C_X[0] - l3c_k4_reach()[0] - OUTLINE[1];
-
-// The hub's own walls round the clamp: K1's root fillet; K2's underside on the hub's bottom face, which
-// the Cap's band and K2 share; K1's sides beside the stage-2 belts.
-module clamp_walls() {
-    in_tube() l3c_walls(bracket_root());
-    assert(k1_root_r() > 0, "K1's root fillet reaches K4's mouth");
-    assert(abs(k2_z()[0] - Z[0]) < 1e-9, "K2's underside is not the hub's bottom face");
-    assert(l3c_hw() + FIT_RUN <= BELT_Y[0], "K1 does not clear the stage-2 belts' teeth by the running gap");
+// The collar's walls in the hub (CLAMP): the strands' margins over the running gap, beside the flange at
+// the front face and beside the sleeve where it leaves the flange; Q2's wall to the counterbore's top
+// under it; and how far inside C3's side Q2's crush ribs stand. Q2's slots run Q2_SLOT past C3's side.
+Q2_SLOT = 0.500;
+function collar_strand_margins() = [strand_y(BELT_Y[0], OUTLINE[1]) - (L3C_HUB_W + FIT_RUN),
+                                    strand_y(BELT_Y[0], OUTLINE[1] + l3c_hub_t()) - (l3c_sleeve_hw() + FIT_RUN)];
+function q2_floor() = l3c_hub_holes()[0].y - nut_trap_af(L3C_SCREW[0]) / 2 - counterbore() / 2;
+function q2_ribs_in() = CHANNEL[0] - abs(l3c_hub_holes()[0].x) - joint_hex_r(nut_trap_af(L3C_SCREW[0])) - 2 * JOINT_RIB_R;
+module collar_walls() let(m = collar_strand_margins()) {
+    l3c_walls();
+    assert(m[0] >= 0, "the collar's flange does not clear the stage-2 strands by the running gap");
+    assert(m[1] >= 0, "the collar's sleeve does not clear the stage-2 strands by the running gap");
+    assert(q2_floor() >= JOINT_MIN_WALL, "Q2 is under 1 from the counterbore");
+    assert(q2_ribs_in() >= 0, "Q2's crush ribs stand outside C3");
+    echo(hub_collar_strand_margins = m, hub_q2_floor = q2_floor(), hub_q2_ribs_in_c3 = q2_ribs_in());
 }
+module collar_cut() l3_collar_frame() l3c_hub_cut(CHANNEL[0] + Q2_SLOT);
 
-module k1_root_fillet() let(r = k1_root_r(), z = TUBE[0] + l3c_k1_z()[1], w = l3c_hw() - L3C_R[1])
-    rotate([90, 0, 0]) linear_extrude(2 * w, center = true) difference() {
-        translate([OUTLINE[1] - LAP, z - LAP]) square([r + LAP, r + LAP]);
-        translate([OUTLINE[1] + r, z + r]) circle(r = r);
-    }
-
-// K1 and its fillet; K2 is the Cap's (THE CAP'S BAND, below). K3 and K4.
-module brackets() {
-    in_tube() l3c_k1(bracket_root());
-    k1_root_fillet();
-}
-module k2() in_tube() l3c_k2(bracket_root());
-module clamp_cut() in_tube() l3c_cut();
-
-// For the assemblies: whether the hub has the clamp, the bolts' x, the tube's drilled holes as a
-// cutter, the bolts, washers and nuts as K2 and K4 seat them, and the lowest point they reach.
+// For the assemblies: whether the hub has the collar; the tube's holes, none (nothing passes through
+// it); the frame the collar stands in, the collar, and its screws and nuts as the hub seats them; their
+// widest half-width beside the tube; and the lowest point they reach, the sleeve's underside. The keys
+// that turn the collar's screws are not drawn (../l3_clamp.scad has none).
 function l3_clamp_drawn() = config == "revised";
-function l3_clamp_x()     = [for (x = L3C_X) TUBE[1] + x];
-function l3_clamp_low_z() = TUBE[0] + l3c_low_z();
-function l3_bracket_half_w() = l3c_hw();   // both brackets', K2's in the hub's bottom plate's band
+module l3_tube_holes() {}
+module l3_hub_collar_placed() l3_collar_frame() l3_hub_collar();
+module l3_clamp_hardware() l3_collar_frame() l3c_hub_hardware();
+function l3_bracket_half_w() = max(L3C_HUB_W, l3c_sleeve_hw());
+function l3_clamp_low_z() = TUBE[0] - l3_bracket_half_w();
+module l3_clamp_keys() {}
 function l3_belt_lanes()  = [BELT_Y, BELT_Z];
 function l3_axis_z()      = TUBE[0];   // the L3 tube's axis (THE L3 AXIS)
 // Diff Body A's spigot axis, in either config: the revised T1 is on it, the reference's L3_DROP above it.
 function l3_body_a_axis_z() = TUBE_REF[0] - L3_DROP;
 function l3_spigot_lap()  = spigot_tip() - TUBE[1];
-module l3_tube_holes() in_tube() l3c_tube_holes();
-module l3_clamp_hardware() in_tube() l3c_hardware();
-module l3_clamp_keys() in_tube() l3c_keys();
 // The front face, for SpanGauge_L3: its x and half-width, and the bottom face's band below the cavity (in
 // revised, the Cap's).
 function hub_front_face() = [OUTLINE[1], OUTLINE[2]];
@@ -402,11 +377,11 @@ module cap_opening_2d() {
 module bottom_2d() if (config == "revised") translate([FOOT[0], -CHANNEL[0]]) square([TUBE[1] - FOOT[0], 2 * CHANNEL[0]]);
     else difference() { outline_2d(); cap_opening_2d(); }
 
-// THE CAP'S BAND, revised. The Cap (#420-002) is the hub's whole bottom face, z Z[0] .. Z[1]: the outline,
-// with K2 standing out of its front face. The hub keeps F1 under C3, which stands in the Cap's slot (cap_cuts)
-// and keys the Cap in x and y. Two corner bolts J1 hold the Cap to the hub beside the L3 tube, besides the
-// four rods and K3. The hub owns the band's geometry; the Cap draws it in its own frame (its cap_frame() in
-// endarm_assembly.scad is this frame's inverse).
+// THE CAP'S BAND, revised. The Cap (#420-002) is the hub's whole bottom face, z Z[0] .. Z[1], to the
+// outline. The hub keeps F1 under C3, which stands in the Cap's slot (cap_cuts) and keys the Cap in x and
+// y. Two corner bolts J1 hold the Cap to the hub beside the L3 tube, besides the four rods. The hub owns
+// the band's geometry; the Cap draws it in its own frame (its cap_frame() in endarm_assembly.scad is this
+// frame's inverse).
 //
 // J1. Each bolt stands as far toward the front face as its walls allow: its head inside the outline's side,
 // on the Cap's plain face, and its hole JOINT_MIN_WALL off C2's outer wall. It passes up the side wall into
@@ -445,13 +420,11 @@ module corner_cuts() let(s = CORNER[0]) on_corners() {
 }
 
 // The Cap's cuts in the band, in this frame: F1's slot at the slip fit, open through the front face, its
-// floor K2's face; K3; and J1's holes.
-module cap_cuts() let(g = FIT_SLIP, z = k2_z()[1]) {
+// floor FIT_SLIP under F1; and J1's holes.
+module cap_cuts() let(g = FIT_SLIP, z = FOOT[1] - g) {
     translate([FOOT[0] - g, -CHANNEL[0] - g, z]) cube([OUTLINE[1] + 1 - FOOT[0] + g, 2 * (CHANNEL[0] + g), Z[1] + 1 - z]);
-    clamp_cut();
     on_corners() translate([0, 0, Z[1] + 1]) bolt_hole(CORNER[0], Z[1] - Z[0] + 2, head = "none");
 }
-module cap_k2() k2();
 module hub_outline_2d() outline_2d();
 // J1's bolts and nuts, as the hub and the Cap seat them: each head on the Cap's plain face.
 module corner_hardware() let(s = CORNER[0]) on_corners() {
@@ -506,7 +479,6 @@ module end_arm_hub() {
                         translate([0, 0, z0]) linear_extrude(Z[1] - z0 + LAP) bottom_2d();
                     translate([0, 0, Z[1]]) linear_extrude(Z[2] - Z[1] + LAP) wall_2d();
                     translate([0, 0, Z[2]]) linear_extrude(Z[3] - Z[2]) top_2d();
-                    if (config == "revised") brackets();
                 }
                 seat_cutter();
                 on_diagonals() translate([PEG_HOLE[0], 0, PEG_HOLE[2]])
@@ -517,7 +489,7 @@ module end_arm_hub() {
         }
         // T3, previous only: revised, the spigot is solid (CLAMP).
         if (config != "revised") along_x(TUBE[1], spigot_tip() + 1) translate([0, TUBE[0]]) spigot_bore_2d();
-        if (config == "revised") { clamp_walls(); channel_walls(); rod_walls(); corner_walls(); clamp_cut(); corner_cuts(); }
+        if (config == "revised") { collar_walls(); channel_walls(); rod_walls(); corner_walls(); collar_cut(); corner_cuts(); }
     }
 }
 

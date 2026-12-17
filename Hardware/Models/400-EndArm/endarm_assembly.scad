@@ -27,9 +27,9 @@
 //     drawn onto the hub's face at z -30 by the rods, which run from its plain face, through the nuts
 //     it traps, the hub (H1), the pulley and the code disk, to their thin jam nuts (008.7), and by the
 //     two corner bolts J1 into nuts in the hub's top plate (420-001 § THE CAP'S BAND).
-//   - The L3 tube's end on the counterbore floor, the datum, between the hub's bracket K1 and the
-//     Cap's K2, drilled through K3; each of the two M3 bolts up from its washer under K2 through the
-//     tube and the spigot into its nut in K4 (420-001 § CLAMP).
+//   - The L3 tube's end on the counterbore floor, the datum, over the hub's spigot; the L3 Hub
+//     Collar's flange flush on the hub's front face, its two M2 screws in the hub's Q1 into nuts in
+//     its Q2, its sleeve closed on the tube by its two M3 clamp screws (420-001 § CLAMP).
 //   - The Internal Inner Pulley's band in the hub's cavity, its journal up through the hub's 6703
 //     and the pulley's three 6703s; its boss's face on the hub 6703's inner race.
 //   - The External Inner Pulley's counterbore floor on that journal's end, an MR128 in its B1 on the
@@ -193,6 +193,7 @@ module ext_inner()  color("#6a9d58") ext_inner_frame() printed("430-002");
 module ext_outer()  color("#d08c3a") ext_outer_frame() printed("430-001");
 module l2_collar()  color("#c7a76b") collar_frame() printed("410-008");
 module shim()       color("#e0d8c0") ai_frame(0) translate([0, 0, pocket_floor_z() - shim_room()]) printed("410-007");
+module l3_collar()  color("#b88a4a") l3_collar_frame() printed("420-005");
 
 // --- Fasteners, each in its sub-component's frame ----------------------------------------------
 FASTENER_COLOR = "#6f7782";
@@ -236,18 +237,15 @@ module key_sweep(k, b, stroke) let(w = k[0] / sqrt(3), ro = key_arm_r(b), r0 = T
 KEY_AT      = [300, 60];   // the windows the two poses are drawn in, the part's frame
 module ext_outer_keys() color("#c0392b") ext_outer_frame() for (i = [0 : 1]) let(p = ext_outer_key_poses()[i])
     rotate(KEY_AT[i]) translate([0, 0, ext_outer_set_nut().z]) key_sweep(ext_outer_key(), p[0], p[1]);
-// The L3 clamp's bolts are turned from below (008.1) with a 2.5 mm L-key (../l3_clamp.scad's l3c_keys):
-// on each bolt, the short leg seated on the head's face, and the long arm's full turn at its end.
-module l3_keys() color("#c0392b") l3_clamp_keys();
-// The stage-2 belts' lanes beside the hub's brackets, #421-001's belt (lower) and #421-002's, as the
-// hub's l3_belt_lanes() states them: both strands, parallel to X (the worst case), from 1.0 past the
-// front face, clear of the C2 channels' mouths, to past the brackets' tips. The clash check holds
-// the brackets and the tube the running gap off them.
+// The stage-2 belts' lanes beside the L3 Hub Collar, #421-001's belt (lower) and #421-002's, as the
+// hub's l3_belt_lanes() states them: both strands, from teeth to back, splayed toward the 80T as the
+// hub's strand_y() runs them (420-001 § THE STRANDS), from 1.0 past the front face, clear of the C2
+// channels' mouths, to past the collar's end. The clash check holds the collar the running gap off them.
 BELT_LANE_X = [hub_front_face()[0] + 1.0, 60.0];
-module belt_lane(k) color("#3a3a3a") let(y = l3_belt_lanes()[0], z = l3_belt_lanes()[1][k])
-    for (s = [-1, 1]) translate([BELT_LANE_X[0], s > 0 ? y[0] : -y[1], z[0]])
-        cube([BELT_LANE_X[1] - BELT_LANE_X[0], y[1] - y[0], z[1] - z[0]]);
-PROBES = ["ext_outer_keys", "l3_keys", "belt_lane_lower", "belt_lane_upper"];   // `part` only, not in PARTS
+module belt_lane(k) color("#3a3a3a") let(y = l3_belt_lanes()[0], z = l3_belt_lanes()[1][k], x = BELT_LANE_X)
+    for (m = [0, 1]) mirror([0, m, 0]) translate([0, 0, z[0]]) linear_extrude(z[1] - z[0])
+        polygon([for (p = [[x[0], y[0]], [x[1], y[0]], [x[1], y[1]], [x[0], y[1]]]) [p.x, strand_y(p.y, p.x)]]);
+PROBES = ["ext_outer_keys", "belt_lane_lower", "belt_lane_upper"];   // `part` only, not in PARTS
 // Each rod's washer and thin jam nut on the code disk's flat face, and its nut in the Cap's N1 trap
 // (008.7), as the Cap's rod_nut_traps() places it.
 module rod_nuts() color(FASTENER_COLOR) {
@@ -285,14 +283,10 @@ module square_tube(od, id, len) difference() {
     linear_extrude(len) offset(r = 1) offset(delta = -1) square(od, center = true);
     translate([0, 0, -1]) linear_extrude(len + 2) offset(r = 0.5) offset(delta = -0.5) square(id, center = true);
 }
-// C-505 carries the two holes drilled through the hub's K3 (420-001 § CLAMP).
-module l3_tube() color("#202020") difference() {
-    translate([L3_TUBE[2], 0, L3_TUBE[3]]) rotate([0, 90, 0]) square_tube(L3_TUBE[0], L3_TUBE[1], L3_TUBE[4]);
-    l3_tube_holes();
-}
-// The L3 clamp (specs/004.1 row 18): each M3 x 30's washer and head under K2, its nut in K4. The hub owns
-// where.
-module l3_clamp_fasteners() color(FASTENER_COLOR) l3_clamp_hardware();
+module l3_tube() color("#202020") translate([L3_TUBE[2], 0, L3_TUBE[3]]) rotate([0, 90, 0]) square_tube(L3_TUBE[0], L3_TUBE[1], L3_TUBE[4]);
+// The L3 Hub Collar's screws and nuts (specs/004.1 row 18): its two M2 screws, their nuts in the hub's Q2,
+// and its two M3 clamp screws and nuts across the ears. The hub owns where.
+module l3_collar_fasteners() color(FASTENER_COLOR) l3_clamp_hardware();
 // J1, the Cap's two corner bolts beside the L3 tube: each M3 x 40's head on the Cap's plain face, its nut in the
 // hub's top plate (420-001 § THE CAP'S BAND). The hub owns where.
 module cap_bolts() color(FASTENER_COLOR) corner_hardware();
@@ -340,7 +334,7 @@ PARTS = ["hub", "cap", "ai_a", "ai_b", "belt_pulley", "code_disk", "int_outer", 
          "spacer_a", "spacer_b", "ext_inner", "ext_outer", "shaft", "strakes_ai", "strakes_inner",
          "rods", "l3_tube", "l2_tube", "b6808_a", "b6808_b", "b6703_hub", "b6703_lower_a",
          "b6703_lower_b", "b6703_upper", "mr128_cap", "mr128_inner", "mr128_ext",
-         "l3_clamp_fasteners", "cap_bolts", "shim", "l2_collar", "ai_bolts",
+         "l3_collar", "l3_collar_fasteners", "cap_bolts", "shim", "l2_collar", "ai_bolts",
          "collar_fasteners", "int_outer_fasteners", "ext_outer_fasteners", "rod_nuts"];
 
 module draw(p) {
@@ -362,7 +356,8 @@ module draw(p) {
   if (p == "rods")          rods();
   if (p == "l3_tube")       l3_tube();
   if (p == "l2_tube")       l2_tube();
-  if (p == "l3_clamp_fasteners") l3_clamp_fasteners();
+  if (p == "l3_collar")     l3_collar();
+  if (p == "l3_collar_fasteners") l3_collar_fasteners();
   if (p == "cap_bolts")     cap_bolts();
   if (p == "shim")          shim();
   if (p == "l2_collar")     l2_collar();
@@ -372,7 +367,6 @@ module draw(p) {
   if (p == "ext_outer_fasteners") ext_outer_fasteners();
   if (p == "rod_nuts")      rod_nuts();
   if (p == "ext_outer_keys") ext_outer_keys();
-  if (p == "l3_keys")       l3_keys();
   if (p == "belt_lane_lower") belt_lane(0);
   if (p == "belt_lane_upper") belt_lane(1);
   for (b = BEARINGS) if (p == b) bearing(b);
@@ -383,11 +377,11 @@ module draw(p) {
 function endarm_parts() = PARTS;
 function endarm_l2_socket_z() = AI_Z[0] + socket_axis_z();   // the Arm Body's socket's axis, z, for ../robot_assembly.scad's check
 // The parts that turn with J3, for ../robot_assembly.scad's pose: the hub and its cap, the New Belt Pulley and
-// the code disk on it, the rods and the L3 clamp's hardware, and the bearings whose outer races the hub and
-// cap seat. The Axis Intersection Halves and what they hold stay with L2; the pulley stacks are round about J3.
-function endarm_l3_parts() = ["hub", "cap", "belt_pulley", "code_disk", "rods", "rod_nuts", "l3_clamp_fasteners",
-                              "cap_bolts", "l3_tube", "b6703_hub", "b6703_lower_a", "b6703_lower_b", "b6703_upper",
-                              "mr128_cap"];
+// the code disk on it, the rods, the L3 Hub Collar and its hardware, and the bearings whose outer races the hub
+// and cap seat. The Axis Intersection Halves and what they hold stay with L2; the pulley stacks are round about J3.
+function endarm_l3_parts() = ["hub", "cap", "belt_pulley", "code_disk", "rods", "rod_nuts", "l3_collar",
+                              "l3_collar_fasteners", "cap_bolts", "l3_tube", "b6703_hub", "b6703_lower_a",
+                              "b6703_lower_b", "b6703_upper", "mr128_cap"];
 // The belts' pulleys on J3, for ../robot_assembly.scad's belts, each [teeth, its band's centre z here]: the New
 // Belt Pulley's two bands, J3's; the External Inner and Outer Pulleys', stage 1's; and the Internal Outer
 // and Inner Pulleys' (420-001's l3_belt_lanes()), stage 2's. A part turned end for end runs its own z down.

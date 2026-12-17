@@ -3,7 +3,8 @@
 // the Ø32 top seat and a 6703 in the Ø23 bottom seat (008.6 step 1) — on
 // which the Diff Gear Shaft's Ø25 section and Ø17 rear journal turn. Its
 // arm is the L3 tube's far spigot. The reference's arm has a central belt
-// slot; "revised" fills it, and the stage-2 belts run beside the arm.
+// slot; "revised" fills it, and fills the arm between the plates out to
+// their taper (THE WEB).
 // The two stepped holes at (-25, +/-8.7) are the seats of J4's lower two T-1
 // photointerrupter packages (C-704 / C-705), each under one of #824's beam
 // bores across Body B's slotted rim; the Ø4.598 D-hole takes the package's
@@ -45,7 +46,7 @@
 // pins, the T-1 seats' axes and the pocket track are the measured ones. Two
 // features move to make room:
 //   - The chamber wall, the Ø28 relief, becomes RELIEF_R, and the arm's
-//     concave end follows it.
+//     concave end follows it. RELIEF_R also clears the T-1 seats below.
 //   - The +X rib, which stands inside an 80T pulley's radius, is replaced by
 //     two posts either side of the chamber. That leaves +X open between the
 //     plates: the window the pulley is set in through (specs/008 § 008.6).
@@ -58,38 +59,30 @@
 //   - The T-1 seats stay on #824's beam axes, where J4's slots are (DC-12 once
 //     moved them out to x -30, off the track, taking them for screws). The
 //     reference's D-hole ran up from the base through the belts' band; here
-//     it is a counterbore in the upper plate's underside, the package pushed
-//     up into it from the chamber before the pulley goes in (specs/008.6).
-//     T1_PASS opens its footprint through the arm's side wall below the
-//     ceiling, so the flange rises into it vertically, and a groove in the
-//     ceiling (T1_LEAD) leads the package's legs out past the plate's edge.
+//     it is a counterbore in the upper plate's underside, over the chamber,
+//     the package pushed up into it from there before the pulley goes in
+//     (specs/008.6). The web's end stands clear of the seat's footprint (the
+//     pulley chamber, below), so the flange rises into it vertically, and its
+//     legs lie along the ceiling's underside, with no groove.
 //   - #824's two M2 hold-down screws (824's S1) run through the whole part
-//     into nuts trapped in K1's pad, and tie both L3 brackets' pads to it
+//     into nuts trapped in K1's pad on the lower plate, and draw the plate on
 //     (THE TIE, below).
-//   - The L3 tube is held by the End Arm Hub's clamp: the spigot runs on 12.0
-//     and is solid, the belt slot filled, and two brackets stand off the
-//     spigot's faces, one each side of the tube (L3 CLAMP, below).
+//   - The L3 tube's end is held by the L3 Body A Collar (#730-007): the
+//     spigot runs on and is solid, the belt slot filled, and a boss each side
+//     of the step traps the collar's adjusters' nuts (L3 CLAMP, below).
 //
-// PRINT ("revised"). Body A prints with its base down, standing on K1's outer
-// face and its pad (z -3.9), the bearing seats' axes vertical. Support:
-//   - under the lower plate's underside, 3.9 tall, everywhere outside K1's
-//     pad (the plate faces only the End Pulley, across a running gap);
-//   - under the upper plate's underside over the open middle and the T-1
-//     seats' counterbores, as the reference already needs;
-//   - both tube slots, between K1 and the spigot's underside and between the
-//     spigot's top and K2, each 1.27 tall and 26 long: fill them with support
-//     in a support material (soluble, or a breakaway interface) and draw it
-//     out through the slots' open sides and tips. The slots' faces are the
-//     tube's fits, as at the End Arm Hub (420-001 § PRINT).
-// K2's outer face (z 23.53) is the part's top; K4's traps and the tie's two
-// traps open downward onto the bed through K1's outer face, so their lead-ins
-// print as the first layers. In this orientation each bracket's pad meets the
-// rest of the part across a layer line (z 0 and z 22), which a bracket's
-// cantilever load would peel; the tie's screws hold both in compression
-// (THE TIE).
+// PRINT ("revised"). Body A prints top face down, standing on K2's pad's face
+// (z 23.53), the bearing seats' axes vertical; the lower plate (#730-006) is
+// printed on its own. Support:
+//   - under the top face outside K2's pad, 1.53 tall;
+//   - under the split face's overhangs, the open middle's floor and the T-1
+//     seats' counterbores, as the reference already needs.
+// The adjusters' two nut traps in the bosses open on their outer faces as
+// side slots along the layers, and the web's foot (THE LOWER PLATE's key)
+// stands up from the split face last.
 
 include <diff_params.scad>
-include <../800-Harness/photo_shroud.scad>   // T1_BODY_D, the packages' body
+include <../800-Harness/photo_shroud.scad>   // T1_BODY_D, T1_LEAD: the packages' body and legs
 include <../encoder_tracks.scad>             // track_rim_r(): Body B's rim, over the top face
 use <../800-Harness/824_PhotointerrupterShroudAngle.scad>
 
@@ -120,15 +113,6 @@ PLATE_HI     = [16.0, 20.0];
 TOP_PLATE    = [20.0, H];
 
 RIB          = [16.0, 20.0, 6.0, 16.0];  // [r_in, r_out, z_low, z_high]; "previous"
-
-// The pulley chamber: the relief the arm's concave end wraps. "previous" is the
-// measured Ø28, which clears the 40T belt's back by 0.885; "revised" clears
-// the 80T belt's back by at least CHAMBER_CLEAR.
-CHAMBER_CLEAR = 1.5;
-RELIEF_R     = config == "previous" ? 14.0 : 27.5;
-assert(config == "previous"
-       || RELIEF_R - (PULLEY_TIP_D / 2 + GT2_BELT_BACK) >= CHAMBER_CLEAR,
-       "the pulley chamber does not clear the input pulley's belt");
 
 // Code-disk end-stop pockets. Not round holes: each is an annular sector
 // closed by two flat end faces, described in pocket_2d().
@@ -183,7 +167,10 @@ ARM_BLEND_R  = 3.0;
 // overall width, "revised" runs the spigot on to the L3 clamp's spigot tip,
 // L3C_SPIGOT_TIP past the tube's end (L3 CLAMP).
 ARM_STEP_X   = -36.0;           // where the outer section meets the plates
-L3_ALLOW     = 1.000;           // C-505 is cut this short of stop to stop
+// C-505 is cut this short of stop to stop: in "revised" the L3 Body A Collar's back wall, over the
+// tube's end, and its gap off the step face at the nominal span (../l3_clamp.scad § BODY A'S FLANGE).
+L3_ALLOW     = config == "previous" ? 1.000 : l3c_allow();
+function l3_allow() = L3_ALLOW;
 ARM_TIP      = config == "previous" ? -(BODY_A_LEN - TOP_D / 2) : ARM_STEP_X - L3_ALLOW - L3C_SPIGOT_TIP;
 // [width y, height z, corner radius]. The section is the spigot the L3 tube
 // slides over: measured 20 x 20 against the tube's 20.07. This is L3's
@@ -196,6 +183,65 @@ ARM_FAR_Z    = 11.0;            // centre of the rounded section
 // The arm's +Y side where it meets the lower and upper plates: from the chamfer's end the straight
 // taper onto the hub circle (arm_plate_2d()).
 ARM_TAPER    = [[-34.996, 12.229], [-9.929, 17.361]];
+
+// "revised": THE WEB. Between the plates the arm is solid out to the plates' own taper (arm_web_2d()): the
+// reference's web stood at |y| 11 inside it, the 40T belt's lane past each flank, and the 80T strands run
+// well outside the taper. Its two corners at the chamber, where each flank meets the relief, are rounded
+// on WEB_R. The round's centre stands WEB_R inside the flank and WEB_R outside the relief.
+WEB_R = 2.0;
+function web_u() = (ARM_TAPER[1] - ARM_TAPER[0]) / norm(ARM_TAPER[1] - ARM_TAPER[0]);
+function web_n() = [web_u().y, -web_u().x];   // into the web from its +Y flank
+function web_round_c() = let (u = web_u(), p = ARM_TAPER[0] + WEB_R * web_n(), b = p * u, rr = RELIEF_R + WEB_R)
+    p + (-b - sqrt(b * b - p * p + rr * rr)) * u;
+assert(config == "previous" || (web_round_c() - ARM_TAPER[0]) * web_u() > 0,
+       "the web's round at the chamber runs past the arm's chamfer");
+
+// "revised": THE LOWER PLATE. A closed C-301 loop cannot be fitted to a one-piece Body A: each lower strand
+// enters the chamber between the arm (inside the loop) and a post (outside it), and the lower plate, the
+// arm, the top plate and the post close a ring round it (specs/009 DC-12). The lower plate is therefore
+// its own part, #730-006 Diff Body A Lower Plate (730-006_DiffBodyALowerPlate.scad), as the End Arm Hub
+// Cap is the hub's bottom face (../400-EndArm/420-001_EndArmHub.scad § THE CAP'S BAND). This file owns
+// the split; the plate's file draws it, in this frame.
+//   - The plate is everything under lp_split_z(), the open middle's floor, z PLATE_LO[1], from the step at
+//     ARM_STEP_X on. It carries the 6703 seat and the four windows, K1's pad, and the L3 bosses' wings
+//     with the upper adjusters' nuts (L3 CLAMP). The spigot, the posts, the web, the plates above, the
+//     bosses above the split, K2's pad stay here.
+//   - THE KEY. The web stands down LP_KEY into a pocket in the plate's top face, as the hub's foot F1
+//     stands in the Cap's slot. The foot is the web's plan from the step on, inset JOINT_MIN_WALL + SLIP,
+//     so the pocket, at the slip fit, keeps JOINT_MIN_WALL to the plate's taper, its step face and the
+//     chamber; the pocket is SLIP deeper than the foot, so the joint seats on the floor's face. The
+//     plate's 6703 on the Diff Gear Shaft's rear journal locates it on J4; the key only clocks it.
+//   - No fastener is added. #824's two M2 tie screws (THE TIE) run from #824's boss through the whole
+//     part into their nuts in K1's pad and draw the plate on, as the rods and J1 draw the Cap on. The
+//     upper adjusters' pull on the plate's wings reaches Body A through the key and the laps, in shear.
+//   - THE POSTS' LAPS. A post is POST_W (3) between the window and the rim: a tongue in a groove there,
+//     with JOINT_MIN_WALL each side of the slip fit, would be under 1 thick. Each post is lapped instead:
+//     its outer part, from POST_LAP_R out, stands down LP_KEY into a rebate in the plate's rim, the lap's
+//     plan SLIP larger and open to the outside; its inner part butts on the plate's top face, beside the
+//     rim's inner part, JOINT_MIN_WALL thick, which stands up past the lap. The rim's step stops the post
+//     toward the chamber and its belt, and the rebate's ends stop it along its arc. Mid-arc, a triangular
+//     knob stands across the rebate, the plate's top face its top: POST_KNOB_W wide on the rim's outer
+//     face, narrowing inward into the rim's inner part, which it joins. The lap is notched round it, the
+//     knob SLIP larger, so it stands down as two lugs, one each side; pushed outward, the lugs bear on
+//     the knob's slanted faces, so the knob stops the post away from the chamber as well.
+//   - To fit the loop, the End Pulley comes off the rod, then the plate off the shaft's rear journal;
+//     the loop drops into the chamber round #720-004 (specs/008 § 008.9).
+LP_KEY = 2.0;   // the foot's and the posts' laps' depth into the plate
+POST_LAP_R = POST_IN_R + JOINT_MIN_WALL + SLIP;   // a post's lap, from here out to BODY_R
+assert(config == "previous" || BODY_R - POST_LAP_R >= JOINT_MIN_WALL, "a post's lap is under 1 thick");
+POST_KNOB_W = 3.0;   // the knob's width on the rim's outer face; its apex lies on POST_IN_R
+// The knob's half-width at radius r, and where it meets the rebate's inner face.
+function post_knob_hw(r) = POST_KNOB_W / 2 * (r - POST_IN_R) / (BODY_R - POST_IN_R);
+assert(config == "previous" || 2 * post_knob_hw(POST_LAP_R - SLIP) >= JOINT_MIN_WALL,
+       "the posts' knob is under 1 wide where it leaves the rim's inner part");
+// The split's z, over the plates from the step on.
+function lp_split_z() = PLATE_LO[1];
+assert(config == "previous" || PLATE_LO[1] - LP_KEY - SLIP - PLATE_LO[0] >= JOINT_MIN_WALL,
+       "the lower plate's floor under the key's pocket is under 1");
+assert(config == "previous" || LP_KEY >= JOINT_MIN_WALL, "the lower plate's key is under 1 deep");
+if (config != "previous")
+    echo(str("Lower plate: split at z ", lp_split_z(), ", key ", LP_KEY, " deep, its pocket's floor ",
+             PLATE_LO[1] - LP_KEY - SLIP - PLATE_LO[0], " thick"));
 
 // Belt slot, "previous" only ("revised" fills it: the spigot is solid, and the
 // stage-2 belts run beside the arm). The waist is the slot proper; over the
@@ -223,51 +269,68 @@ T1_FLANGE    = [4.598, 18.008];   // the flange's D-hole: Ø, up to this z
 T1_FLAT      = 1.800;             // its flat, this far from the axis, outboard
 T1_BODY      = config == "previous" ? 3.194 : fit_bore(T1_BODY_D, PRESS);
                                   // Ø above T1_FLANGE[1], round and coaxial
-T1_PASS      = [10.0, PLATE_HI[0]];   // "revised": z span opened to the side
-T1_LEAD      = [3.6, 1.0];            // "revised": the legs' groove, wide x deep
+// "revised": the package rises into its seat from the chamber, and its legs, bent out where they leave
+// the seat, lie along the ceiling's underside, over the 80T belt's band (diff_assembly asserts it).
+function body_a_t1_legs_z() = [PLATE_HI[0] - T1_LEAD[1], PLATE_HI[0]];
+
+// The pulley chamber: the relief the arm's concave end (the web's end, THE WEB) wraps. "previous" is the
+// measured Ø28, which clears the 40T belt's back by 0.885. "revised" stands clear of two things: the 80T
+// belt's back, by at least CHAMBER_CLEAR, and J4's lower T-1 seats, by RUN. The seats set it: each seat's
+// footprint then lies wholly over the chamber below the ceiling, so the package rises straight into it
+// past the web's end and nothing is cut through the web for it (specs/008 § 008.6 step 1).
+CHAMBER_CLEAR = 1.5;
+function t1_seat_far_r() = max([for (p = T1_POS) norm(p)]) + T1_FLANGE[0] / 2;
+RELIEF_R     = config == "previous" ? 14.0 : t1_seat_far_r() + RUN;
+assert(config == "previous"
+       || RELIEF_R - (PULLEY_TIP_D / 2 + GT2_BELT_BACK) >= CHAMBER_CLEAR,
+       "the pulley chamber does not clear the input pulley's belt");
 
 // #824's hold-down screws (THE TIE, below): each from its head on #824's boss
 // down through Body A into a nut trapped in K1's pad.
 SHROUD_BOLTS   = [for (b = angle_shroud_bolts()) [b[0] + angle_shroud_at().x, b[1]]];
 SHROUD_BOLT    = angle_shroud_bolt();          // [size, length, boss top]
 
-// L3 CLAMP ("revised"; specs/004.1 row 21). The End Arm Hub's clamp, one
-// design (../l3_clamp.scad), drawn in the tube's frame (l3_in_tube()): the
-// tube's end L3_ALLOW short of the step, at x -37, and its nut side on -Z (up
-// in the robot). The tube laps the solid spigot l3_lap() (26.0), and two
-// M3 x 30 bolts on y = 0, 8 and 20 from the tube's end (x -45 and -57), pass
-// from their heads on washers under K2 through K2, the tube, the spigot, the
-// tube and K1 into nuts trapped in K1, exactly the hub's pattern. Each
-// bracket stands from a pad on the face of the plate it roots on: the plate's
-// outline from the step inward, raised to the bracket's outer face:
+// L3 CLAMP ("revised"; specs/004.1 row 21). The L3 Body A Collar (#730-007, ../l3_clamp.scad § BODY A'S
+// FLANGE) is clamped on the tube's end, which laps the solid spigot l3_lap() (26.0) and stands L3_ALLOW
+// short of the step at the nominal span; the collar's flange, closed over the tube's end, stands the gap
+// off the step face. Four adjusters run from the flange into nuts trapped behind the step face, two
+// beside the tube on either side, one below its axis and one above. l3_in_tube() is the tube's frame,
+// l3_clamp.scad's: its nominal end, +X toward the hub, +Z down in this frame (up in the robot).
 //
-//     K1  -Z, robot up       z -3.9 .. -0.15, x -36 .. -62; its pad z -3.9 .. 0
-//                            under the lower plate, x -36 .. L3_PAD_X, which
-//                            stands radially clear of the End Pulley's flange
-//                            (diff_assembly asserts it)
-//     K2  +Z, robot down     z 22.15 .. 23.53, x -36 .. -62; its pad z 22 ..
-//                            23.53 on the top face, from the step in to an arc
-//                            of k2_pad_r() about J4, across the front of #824's
-//                            foot. The arc stands the running gap outside Body
-//                            B's rim, which turns over the top face. #824's
-//                            hold-down screws' holes (SHROUD_BOLTS) pass through
-//                            the pad; its pegs' holes (PIN_POS), which stand
-//                            under 1 outside the arc, open to it as U-slots the
-//                            hole's width, the peg located by the slot's sides
-//                            and the full hole below in the plate. #824 seats
-//                            over the pad (824's own file).
+//     L3 BOSS   Each side of the arm, from the step face back to l3_boss_x() and out to l3_boss_y(), clear
+//               of the pulley chamber, z l3_boss_z() .. H: over the web and the upper plate, and on down
+//               past the split into the lower plate (#730-006), which takes the upper adjuster. It traps
+//               both adjusters' nuts, each trap's side slot opening on its outer face (l3c_a_cut()); in the
+//               plate the upper one's hole and trap are open up to the split face, so the plate drops off
+//               J4 past the screw and leaves the nut on it, and Body A's underside closes them. The
+//               adjusters carry the belts' pull into it; the stage-2 strands pass outside it
 //
-// The tube is drilled L3C_DRILL in place, through K3, once the span gauge has
-// set its length (specs/008 § 008.1).
-L3_PAD_X = -29.000;   // K1's pad's inner end
+// The pads of the brackets the clamp had before stay, as the faces they carry still need them:
+//
+//     K1 pad    z -3.9 .. 0 under the lower plate (#730-006), x -36 .. L3_PAD_X, which stands radially
+//               clear of the End Pulley's flange (diff_assembly asserts it); the tie's nuts (THE TIE)
+//     K2 pad    z 22 .. 23.53 on the top face, from the step in to an arc of k2_pad_r() about J4, across
+//               the front of #824's foot. The arc stands the running gap outside Body B's rim, which
+//               turns over the top face. #824's hold-down screws' holes (SHROUD_BOLTS) pass through the
+//               pad; its pegs' holes (PIN_POS), which stand under 1 outside the arc, open to it as U-slots
+//               the hole's width, the peg located by the slot's sides and the full hole below in the
+//               plate. #824 seats over the pad (824's own file).
+L3_PAD_X = -29.000;              // K1's pad's inner end
+L3_PAD_Z = [-3.900, 23.5335];    // K1's pad's face and K2's: the faces the tie's nuts and #824 sit on
 function k2_pad_r() = track_rim_r("J4") + RUN;   // K2's pad's arc about J4
 function l3_tube_end_x() = ARM_STEP_X - L3_ALLOW;
 function l3_lap()        = l3_tube_end_x() - ARM_TIP;
-function l3_bracket_root() = -L3_ALLOW - L3C_LAP;           // the step, in the tube's frame
 module l3_in_tube() translate([l3_tube_end_x(), 0, ARM_FAR_Z]) rotate([0, 180, 0]) children();
-// The brackets' outer faces in this frame, -Z (K1's) and +Z (K2's).
-function l3_k1_face_z() = ARM_FAR_Z - l3c_k1_z()[1];
-function l3_k2_face_z() = ARM_FAR_Z - l3c_k2_z()[0];
+// The pads' outer faces in this frame, -Z (K1's) and +Z (K2's).
+function l3_k1_face_z() = L3_PAD_Z[0];
+function l3_k2_face_z() = L3_PAD_Z[1];
+// L3 BOSS: its back face's x, a wall past the adjusters' holes; its outer face's |y|, the collar's
+// flange's; and its foot's z, a wall past the upper adjuster's nut. An adjuster's nut's z span, its flats
+// across z.
+function l3_boss_x() = ARM_STEP_X + l3c_a_hole_depth() + JOINT_MIN_WALL;
+function l3_boss_y() = l3c_a_hw();
+function l3_adj_nut_z(y) = [for (s = [-1, 1]) ARM_FAR_Z - y + s * nut_trap_af(L3C_ADJ_SCREW[0]) / 2];
+function l3_boss_z() = l3_adj_nut_z(L3C_ADJ[1][1])[0] - JOINT_MIN_WALL;
 // The pads, for #824 and the assembly: K1's [x span, z span], its plan the lower plate's outline over the
 // span; K2's [x of the step, the arc's radius about J4, z span], its plan the top face's outline from the
 // step to the arc (l3_pad_2d()).
@@ -284,10 +347,17 @@ for (w = K2_PAD_WALLS) assert(config == "previous" || w >= JOINT_MIN_WALL,
 assert(config == "previous" || abs(l3_lap() - (L3C_SPIGOT_TIP)) < 1e-9, "the spigot's tip is not the clamp's");
 assert(config == "previous" || abs(angle_shroud_foot_z() - (l3_k2_face_z() - H)) < 1e-9,
        "#824's foot does not sit on K2's pad");
+// The boss: the lower adjuster's nut a wall inside the top face; the upper one's a wall below the split, so
+// the lower plate traps it whole; and the holes' ends a wall off the pulley chamber.
+assert(config == "previous" || l3_adj_nut_z(L3C_ADJ[1][0])[1] + JOINT_MIN_WALL <= H,
+       "the lower adjuster's nut is under 1 inside Body A's top face");
+assert(config == "previous" || l3_adj_nut_z(L3C_ADJ[1][1])[1] + JOINT_MIN_WALL <= PLATE_LO[1],
+       "the upper adjuster's nut is under 1 inside the lower plate's split face");
+assert(config == "previous" || norm([l3_boss_x() - JOINT_MIN_WALL, L3C_ADJ[0] - fastener_clear_d(L3C_ADJ_SCREW[0]) / 2]) >= RELIEF_R + JOINT_MIN_WALL,
+       "an adjuster's hole is under 1 from the pulley chamber");
 if (config != "previous")
-    echo(str("L3 clamp: tube end x ", l3_tube_end_x(), ", lap ", l3_lap(), ", bolts at x ",
-             [for (x = L3C_X) l3_tube_end_x() - x], ", K1 face z ", l3_k1_face_z(), ", K2 face z ", l3_k2_face_z(),
-             ", K1 pad x ", body_a_k1_pad()[0], ", K2 pad arc r ", k2_pad_r(), ", screw holes' walls to it ",
+    echo(str("L3 clamp: tube end x ", l3_tube_end_x(), ", lap ", l3_lap(), ", boss x ", [ARM_STEP_X, l3_boss_x()],
+             ", |y| ", l3_boss_y(), ", K2 pad arc r ", k2_pad_r(), ", screw holes' walls to it ",
              K2_PAD_WALLS, ", peg holes slotted ", [for (p = PIN_POS) peg_slotted(p)]));
 
 // A pad's plan: K1's, the lower plate's outline from the step to L3_PAD_X; K2's, the top face's outline from
@@ -311,50 +381,43 @@ module l3_pad_2d(top) let(x0 = ARM_STEP_X - epsilon) {
         lower_plate_2d();
     }
 }
-// K1 and K2, their pads, and the cuts (K3, K4).
-module l3_brackets() {
-    l3_in_tube() { l3c_k1(l3_bracket_root()); l3c_k2(l3_bracket_root()); }
-    l3_k1_root_blend();
+// L3 BOSS's plan, both sides: from inside the arm out to l3_boss_y(), its outer corners rounded, less the
+// pulley chamber.
+module l3_boss_2d() let(x = [ARM_STEP_X, l3_boss_x()], y0 = l3c_hw() - 1, r = L3C_ROUND) difference() {
+    for (s = [1, -1]) scale([1, s]) offset(r = r) offset(delta = -r)
+        translate([x[0], y0 - r]) square([x[1] - x[0], l3_boss_y() - y0 + r]);
+    circle(r = RELIEF_R, $fn = 180);
+    translate([x[0] - 1, -y0]) square([x[1] - x[0] + 2, 2 * y0]);
+}
+// The pads, the bosses, and their cuts: the adjusters' holes and traps (l3c_a_cut()), and the clamp's
+// walls.
+module l3_pads() {
     translate([0, 0, l3_k1_face_z()]) linear_extrude(PLATE_LO[0] - l3_k1_face_z() + epsilon) l3_pad_2d(false);
     translate([0, 0, H - epsilon]) linear_extrude(l3_k2_face_z() - H + epsilon) l3_pad_2d(true);
+    translate([0, 0, l3_boss_z()]) linear_extrude(H - l3_boss_z()) l3_boss_2d();
 }
-module l3_clamp_walls() l3_in_tube() l3c_walls(l3_bracket_root());
-module l3_clamp_cut() l3_in_tube() l3c_cut();
-// For the assemblies: the tube's holes, and the bolts, washers and nuts as they sit.
-function body_a_l3_bolt_z() = [ARM_FAR_Z - l3c_tip_z(), ARM_FAR_Z - l3c_low_z()];   // the tips, the heads
-module body_a_l3_tube_holes() l3_in_tube() l3c_tube_holes();
-module body_a_l3_hardware() l3_in_tube() l3c_hardware();
-module body_a_l3_keys(sweep) l3_in_tube() l3c_keys(sweep);
+module l3_clamp_cut() { l3c_walls(); l3_in_tube() l3c_a_frame(0) l3c_a_cut(l3_boss_y() + 1, ARM_FAR_Z - lp_split_z()); }
+// For the assemblies, with the span `offset` past its nominal: the L3 Body A Collar (#730-007), and its
+// hardware as it sits.
+module body_a_l3_place(offset = 0)   l3_in_tube() l3c_a_frame(offset) children();   // the collar's frame
+module body_a_l3_collar(offset = 0)   body_a_l3_place(offset) l3_body_a_collar();
+module body_a_l3_hardware(offset = 0) l3_in_tube() l3c_a_frame(offset) l3c_a_hardware(offset);
+// The collar's extent in z, this frame's: its flange's foot (down in the robot) and its ears' top (up).
+function body_a_l3_collar_z() = [ARM_FAR_Z - l3c_a_low(), ARM_FAR_Z - l3c_ear_top()];
 
-// THE TIE ("revised"). Body A prints base down (PRINT), so each bracket's pad joins Body A across a layer
-// line: K1's at the lower plate's underside (z 0), K2's on the top face (z 22). The clamp's bolts load
-// each bracket as a cantilever from its root, which would peel its pad away along that line. #824's two
-// hold-down screws (SHROUD_BOLTS) therefore run the whole height of Body A at the brackets' root: each
-// from its head on #824's boss, which stands on K2's pad, down through the pad, the arm and K1's pad
-// into an M2 nut trapped in K1's pad, the trap's mouth on K1's outer face. Tightened, they hold both
-// pads' layer lines in compression.
+// THE TIE ("revised"). #824's two hold-down screws (SHROUD_BOLTS) run the whole height of Body A beside
+// the step: each from its head on #824's boss, which stands on K2's pad, down through the pad, the arm and
+// the lower plate into an M2 nut trapped in K1's pad, the trap's mouth on K1's outer face. Tightened, they
+// hold #824 down and draw the lower plate (#730-006) on (THE LOWER PLATE).
 //   - The trap is turned with a flat toward the pad's +X end (L3_PAD_X), its nearest wall. The nut's
-//     seat is SHROUD_TRAP inside K1's face, so pad material stands between the nut and the lower plate.
+//     seat is SHROUD_TRAP inside K1's face, so pad material stands between the nut and the plate above.
 //   - An M2 x 30 is the stock length that reaches a thread through the nut (no M2 x 28 is stocked); its
-//     tip stands below K1's face, short of the clamp bolts' tips.
-//   - K1's long outer edges are rounded (../l3_clamp.scad, L3C_R) right up to the pad, which leaves the
-//     trap's lead-in under 1 from the pad's step face in the outer layer. Over TIE_ROOT from the pad,
-//     the rounds blend into the square corner (l3_k1_root_blend()).
+//     tip stands below K1's face.
 SHROUD_TRAP = nut_trap_depth(SHROUD_BOLT[0]);
-TIE_ROOT    = 1.5;
 function body_a_shroud_head_z() = H + SHROUD_BOLT[2];
 function body_a_shroud_nut_z()  = l3_k1_face_z() + SHROUD_TRAP;   // the nut's seat
 function body_a_shroud_grip()   = body_a_shroud_head_z() - body_a_shroud_nut_z();
 function body_a_shroud_tip_z()  = body_a_shroud_head_z() - SHROUD_BOLT[1];
-module l3_k1_root_blend() let(r = L3C_R[1], w = l3c_hw(), z0 = l3_k1_face_z())
-    for (s = [-1, 1]) scale([1, s, 1]) hull() {
-        translate([ARM_STEP_X - epsilon, w - r, z0]) cube([2 * epsilon, r, r]);
-        translate([ARM_STEP_X - TIE_ROOT, 0, 0]) rotate([90, 0, 90]) linear_extrude(epsilon)
-            intersection() {
-                translate([w - r, z0]) square([r, r]);
-                translate([w - r, z0 + r]) circle(r = r, $fn = 48);
-            }
-    }
 
 echo(str("Diff Body A width=", BODY_R - ARM_TIP, " mm  arm tip x=", ARM_TIP));
 // The T-1 seats on #824's beams, and the walls the tie (THE TIE) leaves. Its trap's mouth, with the
@@ -365,36 +428,35 @@ TIE_R   = joint_hex_r(TIE_AF);
 TIE_CLEAR_R = fastener_clear_d(SHROUD_BOLT[0]) / 2;
 function line_dist(p, a, b) = abs(cross(b - a, p - a)) / norm(b - a);
 // The walls, for the +Y screw (the -Y one is its mirror): the trap to the pad's +X end, to K1's side
-// face past the step, and to the pad's tapered side; the pad over the nut; the hole to the arm's flank
-// through the open middle, the pulley chamber, a peg's hole and the T-1 pass.
+// face past the step, and to the pad's tapered side; the pad over the nut; the hole to the web's flank,
+// the plates' taper (THE WEB), the pulley chamber, a peg's hole and the T-1 seat.
 TIE_WALLS = let (b = [SHROUD_BOLTS[0].x, abs(SHROUD_BOLTS[0].y)]) [
     L3_PAD_X - (b.x + TIE_AF2),
     l3c_hw() - (b.y + TIE_R / 2),
     line_dist([b.x, b.y + TIE_R], ARM_TAPER[0], ARM_TAPER[1]),
     PLATE_LO[0] - body_a_shroud_nut_z(),
-    11.0 - b.y - TIE_CLEAR_R,
+    line_dist(b, ARM_TAPER[0], ARM_TAPER[1]) - TIE_CLEAR_R,
     norm(b) - TIE_CLEAR_R - RELIEF_R,
     norm(b - PIN_POS[0]) - TIE_CLEAR_R - PIN[0] / 2,
     (T1_POS[0].x - T1_FLANGE[0] / 2) - (b.x + TIE_CLEAR_R),
 ];
-assert(config == "previous" || T1_FLANGE[1] - (T1_PASS[1] + T1_LEAD[1]) >= JOINT_MIN_WALL,
-       "the T-1 legs' groove reaches the flange's seat");
 for (w = TIE_WALLS) assert(config == "previous" || w >= JOINT_MIN_WALL, str("the tie leaves a wall of ", w, ": ", TIE_WALLS));
 assert(config == "previous"
        || body_a_shroud_tip_z() <= body_a_shroud_nut_z() - fastener_nut_h(SHROUD_BOLT[0]) - fastener_pitch(SHROUD_BOLT[0]),
        str("an ", SHROUD_BOLT[0], " x ", SHROUD_BOLT[1], " does not reach a thread through the tie's nut"));
-assert(config == "previous" || body_a_shroud_tip_z() >= body_a_l3_bolt_z()[0],
-       "the tie's screw tips stand past the L3 clamp bolts' tips, outside what the robot's skin check covers");
 if (config != "previous")
     echo(str("Tie: M2 x ", SHROUD_BOLT[1], ", head z ", body_a_shroud_head_z(), ", nut seat z ", body_a_shroud_nut_z(),
-             ", grip ", body_a_shroud_grip(), ", tip z ", body_a_shroud_tip_z(), " (clamp tips ", body_a_l3_bolt_z()[0],
-             "), walls [pad end, K1 side, pad side, over nut, flank, chamber, peg, T-1 pass] ", TIE_WALLS));
+             ", grip ", body_a_shroud_grip(), ", tip z ", body_a_shroud_tip_z(), ", walls [pad end, K1 side, pad side, over nut, flank, chamber, peg, T-1 seat] ", TIE_WALLS));
 
-// The part's extent, for the assembly: revised, K1's and K2's outer faces below and above.
+// The part's extent, for the assembly: revised, the spigot's underside below and K2's outer face above.
+// The lower plate's (#730-006, THE LOWER PLATE): K1's pad's face below, the open middle's floor above,
+// from the step on.
 function body_a_box() =
     let (w = BODY_R,
-         z = config == "previous" ? [0, H] : [l3_k1_face_z(), l3_k2_face_z()])
+         z = config == "previous" ? [0, H] : [ARM_FAR_Z - ARM_FAR[1] / 2, l3_k2_face_z()])
     [[ARM_TIP, -w, z[0]], [w, w, z[1]]];
+function body_a_lower_plate_box() =
+    [[ARM_STEP_X, -BODY_R, l3_k1_face_z()], [BODY_R, BODY_R, PLATE_LO[1]]];
 assert(ARM_TIP < min(PIN_POS[0][0], T1_POS[0][0]) - 2,
        "Body A arm is too short to carry its screw and pin features");
 
@@ -435,16 +497,65 @@ module arm_top_2d() {
 // drops the whole polygon rather than the edge — silently, leaving the mid
 // band with nothing but the rib (009 § geometry verification records the
 // same trap for exactly collinear vertices).
+//
+// "revised" (THE WEB): the flanks are the plates' taper from the chamfer at
+// ARM_TAPER[0], each meeting the relief on a round of WEB_R, walked as one
+// polygon: the -Y round, the relief between the rounds' ends (which the rounds
+// already carry, so they are left out of it), the +Y round.
 module arm_mid_2d() {
-    a0 = atan2(-11.0, -sqrt(RELIEF_R^2 - 11.0^2)) + 360;   // flank meets relief
     // Over the spigot, from the tip to ARM_STEP_X, the sides are the spigot's.
     w = ARM_FAR[0] / 2;
-    polygon(concat(
-        [[ARM_TIP, -w], [ARM_STEP_X, -w], [ARM_STEP_X, -11.0]],
-        arc_pts(RELIEF_R, a0, 360 - a0),
-        [[ARM_STEP_X, 11.0], [ARM_STEP_X, w], [ARM_TIP, w]]
-    ));
+    if (config == "previous") {
+        a0 = atan2(-11.0, -sqrt(RELIEF_R^2 - 11.0^2)) + 360;   // flank meets relief
+        polygon(concat(
+            [[ARM_TIP, -w], [ARM_STEP_X, -w], [ARM_STEP_X, -11.0]],
+            arc_pts(RELIEF_R, a0, 360 - a0),
+            [[ARM_STEP_X, 11.0], [ARM_STEP_X, w], [ARM_TIP, w]]
+        ));
+    } else {
+        c = web_round_c();
+        n = web_n();
+        t0 = atan2(-c.y, -c.x);    // the round's end on the relief
+        t1 = atan2(-n.y, -n.x);    // its end on the flank
+        a = atan2(c.y, c.x);       // the relief's end at the +Y round
+        rnd = [for (i = [0 : 12]) c + WEB_R * [cos(t0 + (t1 - t0) * i / 12), sin(t0 + (t1 - t0) * i / 12)]];
+        rel = arc_pts(RELIEF_R, 360 - a, a, 32);
+        polygon(concat(
+            [[ARM_TIP, -w], [ARM_STEP_X, -w], [ARM_STEP_X, -10.999], [ARM_TAPER[0].x, -ARM_TAPER[0].y]],
+            [for (i = [len(rnd) - 1 : -1 : 0]) [rnd[i].x, -rnd[i].y]],
+            [for (i = [1 : len(rel) - 2]) rel[i]],
+            rnd,
+            [ARM_TAPER[0], [ARM_STEP_X, 10.999], [ARM_STEP_X, w], [ARM_TIP, w]]
+        ));
+    }
 }
+
+// THE LOWER PLATE's key: the web's plan from the step on, inset so that the
+// pocket, SLIP larger, keeps JOINT_MIN_WALL to the plate's edges and the chamber.
+module lp_web_plan_2d() intersection() {
+    arm_mid_2d();
+    translate([ARM_STEP_X, -BODY_R]) square([BODY_R, 2 * BODY_R]);
+}
+module lp_foot_2d()   offset(delta = -(JOINT_MIN_WALL + SLIP)) lp_web_plan_2d();
+module lp_pocket_2d() offset(delta = -JOINT_MIN_WALL) lp_web_plan_2d();
+// THE POSTS' LAPS, both posts: the lugs, each post's plan from POST_LAP_R out less the knob SLIP larger;
+// and the plate's rebate, that plan SLIP larger less the knob.
+module lp_post_lap_2d() for (s = [1, -1]) scale([1, s]) difference() {
+    lp_post_lap_plan_2d();
+    offset(delta = SLIP) lp_post_knob_2d();
+}
+module lp_post_rebate_2d() for (s = [1, -1]) scale([1, s]) difference() {
+    offset(delta = SLIP) lp_post_lap_plan_2d();
+    lp_post_knob_2d();
+}
+module lp_post_lap_plan_2d() intersection() {
+    post_2d();
+    difference() { circle(r = BODY_R + 1); circle(r = POST_LAP_R); }
+}
+// The +Y post's knob, mid-arc: its apex on POST_IN_R, its sides run on past the rim.
+module lp_post_knob_2d() let (r1 = BODY_R + 1)
+    rotate((POST_ANG[0] + POST_ANG[1]) / 2)
+        polygon([[POST_IN_R, 0], [r1, -post_knob_hw(r1)], [r1, post_knob_hw(r1)]]);
 
 // The rib that carries the whole +X side: an annulus over exactly the half
 // plane x >= 0, measured at R16.00 and R20.00 and constant over z 6..16.
@@ -552,7 +663,44 @@ module plate(zspan, lower) {
 // The part.
 // ---------------------------------------------------------------------------
 
+// The part: in "previous" the whole of it; in "revised" all but the lower
+// plate, which is #730-006 (THE LOWER PLATE).
 module diff_body_a() {
+    if (config == "previous") body_a_whole();
+    else difference() { body_a_whole(); lp_region(true); }
+}
+
+// The arm's outer section, the spigot's, in the Y-Z plane about its centre, `grow` larger all round.
+module arm_far_2d(grow = 0) rect([ARM_FAR[1], ARM_FAR[0]] + 2 * [grow, grow], rounding = ARM_FAR[2] + grow);
+
+// #730-006, "revised": the lower plate, the key's pocket and the posts' rebates cut in its top face, and
+// its face beside the spigot's root stood SLIP back from the step, since the plate slides past the root
+// as it comes off J4.
+module diff_body_a_lower_plate() {
+    assert(config != "previous", "the lower plate is a part of \"revised\" alone");
+    difference() {
+        intersection() { body_a_whole(); lp_region(false); }
+        translate([0, 0, PLATE_LO[1] - LP_KEY - SLIP]) linear_extrude(LP_KEY + SLIP + 1) {
+            lp_pocket_2d();
+            lp_post_rebate_2d();
+        }
+        translate([ARM_STEP_X - 1, 0, ARM_FAR_Z]) yrot(90) linear_extrude(1 + SLIP) arm_far_2d(SLIP);
+    }
+}
+
+// Everything under the split (lp_split_z()), less the foot and the posts' laps
+// when `less_keys`, so that they stay with the body. The one region cuts both
+// parts, so they meet exactly.
+module lp_region(less_keys) difference() {
+    translate([ARM_STEP_X, -2 * BODY_R, -20]) cube([3 * BODY_R, 4 * BODY_R, 20 + lp_split_z()]);
+    if (less_keys) translate([0, 0, PLATE_LO[1] - LP_KEY]) linear_extrude(LP_KEY + 1) {
+        lp_foot_2d();
+        lp_post_lap_2d();
+    }
+}
+
+// The whole part, before "revised" splits off its lower plate.
+module body_a_whole() {
     difference() {
         union() {
             plate(PLATE_LO, true);
@@ -573,9 +721,8 @@ module diff_body_a() {
             translate([0, 0, RIB[2]]) linear_extrude(RIB[3] - RIB[2]) arm_mid_2d();
             // The arm's outer section, rounded in the Y-Z plane.
             translate([ARM_TIP, 0, ARM_FAR_Z]) yrot(90)
-                linear_extrude(ARM_STEP_X - ARM_TIP)
-                    rect([ARM_FAR[1], ARM_FAR[0]], rounding = ARM_FAR[2]);
-            if (config != "previous") l3_brackets();
+                linear_extrude(ARM_STEP_X - ARM_TIP) arm_far_2d();
+            if (config != "previous") l3_pads();
         }
 
         // Bearing ladder.
@@ -601,18 +748,9 @@ module diff_body_a() {
         // D-hole up from the base, as measured; see "revised" in the header.
         for (p = T1_POS) {
             translate([p[0], p[1], 0]) zrot(p[1] > 0 ? 0 : 180) {
-                z0 = config == "previous" ? -epsilon : T1_PASS[0];
+                z0 = config == "previous" ? -epsilon : PLATE_HI[0] - epsilon;
                 translate([0, 0, z0]) linear_extrude(T1_FLANGE[1] - z0)
                     d_hole_2d(T1_FLANGE[0], T1_FLAT);
-                if (config != "previous") {
-                    translate([0, 0, T1_PASS[0]]) linear_extrude(T1_PASS[1] - T1_PASS[0])
-                        hull() {
-                            d_hole_2d(T1_FLANGE[0], T1_FLAT);
-                            translate([0, 6]) d_hole_2d(T1_FLANGE[0], T1_FLAT);
-                        }
-                    translate([-T1_LEAD[0] / 2, 0, T1_PASS[1] - epsilon])
-                        cube([T1_LEAD[0], 10, T1_LEAD[1] + epsilon]);
-                }
             }
             translate([p[0], p[1], T1_FLANGE[1]])
                 cyl(d = T1_BODY, h = H - T1_FLANGE[1] + epsilon, anchor = BOTTOM);
@@ -625,7 +763,7 @@ module diff_body_a() {
                 bolted_joint(SHROUD_BOLT[0], body_a_shroud_grip(), $fn = 32);
 
         // The L3 clamp's bolt holes and nut traps.
-        if (config != "previous") { l3_clamp_walls(); l3_clamp_cut(); }
+        if (config != "previous") l3_clamp_cut();
 
         // #824's pegs' holes, revised up through K2's pad.
         for (p = PIN_POS)

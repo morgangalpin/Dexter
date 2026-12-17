@@ -277,7 +277,6 @@ READER_ANG = [-8.150, 7.560];
 // out to TI_LOBE_R. The +X packages' legs leave their base straight toward the
 // tool and must clear that sweep by RUN, so the beams stand out at READER_R.
 TI_LOBE_R  = 23.650;
-T1_LEAD    = [2.54, 0.50];                         // pitch, section
 T1_STACK   = [4.1, 1.0, 4.0];                      // body run, flange, flange Ø
 T1_SEAT    = fit_bore(T1_BODY_D, PRESS);
 APERTURE   = [0.4, 0.5];                           // depth, width; radial, out to the open window

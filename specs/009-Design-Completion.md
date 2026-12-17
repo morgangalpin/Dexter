@@ -29,7 +29,7 @@ committed but does not yet reproduce its reference geometry.
 |---|---|---|---|---|---|
 | DC-1 | [Strain-wave component set](#strain-wave-component-set) | **P1** | J1–J3 drives | — | `[Specified]` ✔ closed |
 | DC-2 | [Differential detail design](#differential-detail-design) | **P1** | J4/J5 wrist | — | `[Specified]` ✔ closed |
-| DC-3 | [Wrist reduction ratio](#wrist-reduction-ratio) | P2 | J4/J5 resolution | Reopened for C-302's welded loops: a supplier for the 517T loop | `[TBD]` |
+| DC-3 | [Wrist reduction ratio](#wrist-reduction-ratio) | P2 | J4/J5 resolution | Reopened for the welded loops: a supplier for C-302's 517T loop and for C-301's 368T loops | `[TBD]` |
 | DC-4 | [Base plate](#base-plate) | P2 | Base mounting | — | `[Specified]` ✔ closed |
 | DC-5 | [Link member lengths (L2/L3)](#link-member-lengths) | P2 | Arm Body, End Arm Hub | — | `[Specified]` ✔ closed |
 | DC-6 | [Link-length discrepancy (L4)](#link-length-discrepancy-l4) | P2 | Kinematic accuracy | — | `[Specified]` ✔ closed |
@@ -38,7 +38,7 @@ committed but does not yet reproduce its reference geometry.
 | DC-9 | [Performance characterization](#performance-characterization) | P3 | REQ-PRE/WS confirmation | The build [009.2](009.2-Test-Build-Manifest.md) specifies | `[TBD]` |
 | DC-10 | [From-scratch calibration files](#from-scratch-calibration-files) | P2 | First bring-up | Running the calibration on a build | `[Provisional]` |
 | DC-11 | [Procurement data](#procurement-data) | P2 | Ordering, printing | A coupon print | `[Provisional]` |
-| DC-12 | [Wrist pulley rework](#wrist-pulley-rework) | P2 | J4/J5 drive parts | Reopened: whether the 80T inputs, with Diff Body A's opened chamber and the separate `#720-004` ring, are the right way to carry stage 2, now that the End Arm Hub's channels have been opened for their splayed C-301 strands; and how C-301 is closed, since neither a laced link nor a welded loop fits it | `[TBD]` |
+| DC-12 | [Wrist pulley rework](#wrist-pulley-rework) | P2 | J4/J5 drive parts | — | `[Specified]` ✔ closed |
 | DC-13 | [Base height and L1](#base-height-and-l1) | P2 | Kinematic accuracy | — | `[Specified]` ✔ closed |
 | DC-14 | [Power inlet mounting](#power-inlet-mounting) | P2 | Harness assembly | A mounting home for the panel receptacle | `[Provisional]` |
 | DC-15 | [Arm Body placement](#arm-body-placement) | P2 | Arm Body fits, assembly review | Every part's placement in the Arm Body | `[Provisional]` |
@@ -51,11 +51,11 @@ committed but does not yet reproduce its reference geometry.
 | DC-22 | [Fastened joints](#fastened-joints) | P2 | Serviceable assembly; 008 without glue | The joints' bench checks and open questions; the joint coupon print | `[TBD]` |
 | DC-23 | [Encoder reader boards](#encoder-reader-boards) | P2 | Encoder readers J1–J5, harness | The boards' supplier(s); a board with an LED plug for a harness plug; one standard mounting design; J1, J3, J4 and J5's readers on the shared design | `[TBD]` |
 
-**Completion progress.** DC-1, DC-2, DC-4, DC-5, DC-6, DC-8, DC-13, DC-17, DC-19 and DC-20 are closed, and
-DC-18 is superseded by DC-19. DC-3 is reopened for C-302's welded loops alone: its ratio and tooth counts
-stay closed, and it waits on a supplier for the 517T loop. Every
+**Completion progress.** DC-1, DC-2, DC-4, DC-5, DC-6, DC-8, DC-12, DC-13, DC-17, DC-19 and DC-20 are
+closed, and DC-18 is superseded by DC-19. DC-3 is reopened for the welded loops alone: its ratio and tooth
+counts stay closed, and it waits on suppliers for C-302's 517T loop and C-301's 368T loops. Every
 other item has been narrowed to the gap named in the table above, and each of those gaps is one of two kinds
-of work: **design authored here** (DC-12, DC-14, DC-15, DC-16, DC-22, DC-23), or **a check on a physical build** (DC-7, DC-9, DC-10, DC-11, DC-21).
+of work: **design authored here** (DC-14, DC-15, DC-16, DC-22, DC-23), or **a check on a physical build** (DC-7, DC-9, DC-10, DC-11, DC-21).
 DC-11 owes the model set neither a part nor a link, and all that is left of it is a coupon printed on the
 machine that will print the robot. DC-2 — the largest single piece of work in
 the set — is authored as parametric OpenSCAD source; all seven recreated parts now render as one clean
@@ -137,16 +137,17 @@ treat printed fit (press interference, bevel backlash) as tunable via `diff_para
 `[Specified]`.
 
 ## Wrist reduction ratio
-**DC-3 · P2 · Requirement: REQ-STR-3, REQ-PRE (J4/J5) · Specified in [004](004-Mechanical-Architecture.md#wrist-and-differential-j4j5), [006](006-Firmware-and-Calibration.md#drive-constants-axiscal)** — **reopened for C-302** `[TBD]`
+**DC-3 · P2 · Requirement: REQ-STR-3, REQ-PRE (J4/J5) · Specified in [004](004-Mechanical-Architecture.md#wrist-and-differential-j4j5), [006](006-Firmware-and-Calibration.md#drive-constants-axiscal)** — **reopened for the welded loops** `[TBD]`
 
 **Reopened (2026-11-15) for C-302 alone.** No laced link can stay in a straight span of C-302 over
 J3–J5's travel ([007.1 § Where the joint runs](007.1-Parts-Catalog.md#where-the-joint-runs)), so each
 C-302 belt is a welded endless loop, 517T upper and 550T lower, tensioned by the Ex Gear Mount's jacks
-(user, 2026-11-15). One thing is open:
+(user, 2026-11-15). C-301's two belts became welded loops too, 368T, when [DC-12](#wrist-pulley-rework)
+closed (user, 2026-12-16). One thing is open:
 
-- **A supplier for the 517T loop.** None is confirmed; the 550T loop has one
+- **A supplier for the 517T loop and for the 368T loops.** None is confirmed; the 550T loop has one
   ([C-302](007.1-Parts-Catalog.md#3-belts-and-pulleys)), and 007.1 names the 516T fallback and what it
-  costs.
+  costs. No 368T stock loop was found (2026-12-17).
 
 **Both loops go into their lanes whole.** The 517T loop runs past B, which has no web
 ([008.9](008-Assembly.md#0089-belts) step 2). The 550T loop's strand from director C to D's idler runs
@@ -172,20 +173,22 @@ ratio was never the open part — it is fixed by the J4/J5 `AxisCal`
 **Definition of done — met, but for C-302:** the tooth-count decomposition chosen, together with the belt
 lengths that follow from it. `[Specified]` for the ratio and the tooth counts. Each belt's length is
 derived from the route [`robot_assembly.scad`](../Hardware/Models/robot_assembly.scad) places
-([007.1 § 3](007.1-Parts-Catalog.md#cut-lengths)): `[Specified]` for C-303, cut and laced. C-302's
-welded loops are `[TBD]` on the 517T loop's supplier. C-301's closure is [DC-12](#wrist-pulley-rework)'s. The parts that must be re-cut to realize the
+([007.1 § 3](007.1-Parts-Catalog.md#cut-lengths)): `[Specified]` for C-303, cut and laced. The welded
+loops are `[TBD]` on their suppliers: C-302's 517T loop and C-301's 368T loops. The parts that must be re-cut to realize the
 decomposition are [DC-12](#wrist-pulley-rework); resolution, range and backlash on a physical build are
 [DC-9](#performance-characterization). Print the wrist pulleys from `config="revised"` only — see DC-12.
 
 ## Wrist pulley rework
-**DC-12 · P2 · Requirement: REQ-STR-3 · Specified in [004](004-Mechanical-Architecture.md#wrist-and-differential-j4j5)** — **reopened** `[TBD]`
+**DC-12 · P2 · Requirement: REQ-STR-3 · Specified in [004](004-Mechanical-Architecture.md#wrist-and-differential-j4j5)** — ✔ **closed**
 
-**Reopened (user, 2026-11-09).** The 80T inputs change the differential's shape. Diff Body A's measured
-smooth chamber gives way to two posts either side of a side window. The Diff Gear Shaft's input becomes a
-separate ring, `#720-004`, which needs its own lock into `#720-001`. The question is whether the stage-2
-tooth counts that [DC-3](#wrist-reduction-ratio) chose, and these parts, are the right way to realize the
-13.5:1 that `AxisCal` fixes. The text below records the closure as authored. It stands until this item is
-decided.
+**Reopened (user, 2026-11-09), and closed again (user, 2026-12-16).** The 80T inputs change the
+differential's shape. Diff Body A's measured smooth chamber gives way to two posts either side of a side
+window. The Diff Gear Shaft's input becomes a separate pulley, `#720-004`, which needs its own lock onto
+`#720-001`. The question was whether the stage-2 tooth counts that [DC-3](#wrist-reduction-ratio) chose,
+and these parts, are the right way to realize the 13.5:1 that `AxisCal` fixes, and how C-301 is closed.
+The user's reviews settled both on the parts as they now stand: the 80T inputs are kept, on the cleaned-up
+pulley and Body A (2026-12-14), and C-301 is two welded loops on a Body A split to take them, tensioned at
+L3's far end (2026-12-15 to 2026-12-16). Both are recorded below.
 
 **Found in the whole-robot assembly (2026-11-14): the 80T inputs drive both C-301 belts into the End Arm
 Hub.** [`robot_assembly.scad`](../Hardware/Models/robot_assembly.scad) places the stage-2 belts from J3's
@@ -196,9 +199,9 @@ wall over its last 23.3 mm. With 40T inputs the strands run parallel and clear t
 under the 0.5 mm running fit. **The hub now carries the 80T inputs** (user, 2026-11-14 to 2026-11-19):
 `revised` opens each C2 channel's outer wall along the splayed strands, and asserts each strand's back
 the running fit or more off that wall, off the bore round the 40T and off the front block
-([`420-001_EndArmHub.scad`](../Hardware/Models/400-EndArm/420-001_EndArmHub.scad) § THE STRANDS). What
-stays open is whether the 80T inputs are kept or a smaller pair replaces them, which would let the
-channels go back toward the reference's. Two findings bear on that:
+([`420-001_EndArmHub.scad`](../Hardware/Models/400-EndArm/420-001_EndArmHub.scad) § THE STRANDS). A
+smaller pair would have let the channels go back toward the reference's; the 80T inputs are kept. Two
+findings bore on that:
 
 - **Size.** Moving the input along J4 does not change the splay, so only the tooth counts can keep the
   strands inside the reference's channels. With J3 kept at 40T, no input larger than 51T clears that wall
@@ -218,7 +221,7 @@ channels go back toward the reference's. Two findings bear on that:
   ([`421-001_InternalOuterPulley.scad`](../Hardware/Models/400-EndArm/421-001_InternalOuterPulley.scad)
   § THE DROP).
 
-**Found (2026-11-15): C-301 has no closure; how it is closed waits on the user.**
+**Found (2026-11-15): C-301 had no closure.**
 
 - **A laced link does not fit.** A link must stay inside the clear stretch of its belt's straight span
   over the belt's travel, and C-301's leaves it 2.0 mm on the lower belt and about 9 mm on the upper
@@ -226,14 +229,33 @@ channels go back toward the reference's. Two findings bear on that:
   inputs set this: they doubled C-301's belt travel, to 265.2 mm from the 132.6 mm of the previous
   version's 40T inputs. The 36T → 72T pair above would cut it to 238.7 mm and leave about 29 mm on the
   lower belt: two 5-tooth eyes and a gap of about 4 mm with no margin, too short to lace and tension.
-- **A welded loop cannot be fitted.** A 368T (736 mm) loop for each belt, tensioned by the L3 tube's lap,
-  was weighed (user, 2026-11-15). The lap at the End Arm Hub is the tube's datum; the lap at Diff Body A
-  can be set once at assembly, since the tube is drilled in place at whatever span it is held at
-  ([004.1](004.1-Joints.md#links-l2-and-l3) row 21), though moving Body A changes the J3–J4 span that
-  [003 § Link lengths](003-Kinematics.md#link-lengths) holds. The loop cannot go on, however: each runs
-  from its Internal pulley in the hub's bore out through both C2 channels, round the front block between
-  them, and that block is joined to the hub's top and bottom plates, so a closed loop would be linked with
-  the hub. Fitting one needs a part changed, which is the user's call.
+- **A welded loop could not be fitted, or tensioned.** A 368T (736 mm) loop for each belt was weighed
+  (user, 2026-11-15). Each runs from its Internal pulley in the hub's bore out through both C2 channels,
+  round the front block between them, and the Diff Shaft Pulley's loop also enters Body A's chamber
+  between the arm, inside the loop, and a post, outside it. The End Arm Hub already opens by its Cap,
+  which is its bottom face, but Body A's lower plate, arm, top plate and post closed a ring round that
+  loop. And nothing tensioned C-301: L3's tube was set by the span gauge and drilled in place.
+
+**Closed (user, 2026-12-15 to 2026-12-16): C-301 is two welded 368T loops, fitted through a split Diff
+Body A and tensioned at L3's far end.**
+
+- **Body A's lower plate.** Everything under the open middle's floor is the bolt-on Diff Body A Lower
+  Plate `#730-006`, after the End Arm Hub Cap's precedent, so that the loop goes on with the plate off
+  ([004.1](004.1-Joints.md#differential-j4-j5) row 28e; [008.9](008-Assembly.md#0089-belts) step 7). The
+  arm's web is filled out to the plates' taper, rounded where it meets the chamber, and its end runs on
+  one arc about J4, clear of the T-1 seats, so the T-1 packages' legs lie along the ceiling with no
+  groove ([`730-001_DiffBodyA.scad`](../Hardware/Models/700-Differential/730-001_DiffBodyA.scad) § THE
+  WEB).
+- **The tension.** An S-curve of a screw-set outside and inside idler was built and rejected as too large
+  and too far from the end arm. A sliding L3 clamp tensioned by a jack against a pinned stop collar was
+  built and superseded. Both ends of L3 now take L2's flanged split clamp collar, and nothing passes
+  through the tube: the L3 Hub Collar `#420-005` at the hub, and at Body A the L3 Body A Collar
+  `#730-007`, whose four push-pull adjusters set Body A's span and so tension both loops together
+  ([004.1](004.1-Joints.md#links-l2-and-l3) rows 18 and 21). The span therefore moves with the tension,
+  and L3 is recorded on the build ([008.9](008-Assembly.md#0089-belts) step 8).
+- **The loops.** Each fits its route a little past the nominal span, inside the adjusters' travel, with
+  slack to go on with them fully in ([007.1 § Where the joint runs](007.1-Parts-Catalog.md#where-the-joint-runs)
+  has the figures).
 
 **Closed by authoring.** `config="revised"` builds the tooth counts that
 [004 § Wrist and differential](004-Mechanical-Architecture.md#wrist-and-differential-j4j5) specifies.
@@ -250,14 +272,17 @@ root diameters from the tooth count.
 | `#720-003` Diff End Pulley | 40T | **80T** | [`720-003_DiffEndPulley.scad`](../Hardware/Models/700-Differential/720-003_DiffEndPulley.scad) |
 | `#720-004` Diff Shaft Pulley | — | **80T** | [`720-004_DiffShaftPulley.scad`](../Hardware/Models/700-Differential/720-004_DiffShaftPulley.scad) |
 | `#720-001` Diff Gear Shaft | 40T input band | hex key carrying `#720-004` | [`720-001_DiffGearShaft.scad`](../Hardware/Models/700-Differential/720-001_DiffGearShaft.scad) |
-| `#730-001` Diff Body A | measured chamber | opened pulley chamber | [`730-001_DiffBodyA.scad`](../Hardware/Models/700-Differential/730-001_DiffBodyA.scad) |
+| `#730-001` Diff Body A | measured chamber | opened pulley chamber; the web filled, its end on one arc about J4; the base split off | [`730-001_DiffBodyA.scad`](../Hardware/Models/700-Differential/730-001_DiffBodyA.scad) |
+| `#730-006` Diff Body A Lower Plate | — (part of `#730-001`) | Body A's base, bolted on, seating J4's 6703 | [`730-006_DiffBodyALowerPlate.scad`](../Hardware/Models/700-Differential/730-006_DiffBodyALowerPlate.scad) |
+| `#730-007` L3 Body A Collar | — | the L3 tube's far end, with C-301's four adjusters | [`730-007_L3BodyACollar.scad`](../Hardware/Models/700-Differential/730-007_L3BodyACollar.scad) |
+| `#420-005` L3 Hub Collar | — | the L3 tube's datum end | [`420-005_L3HubCollar.scad`](../Hardware/Models/400-EndArm/420-005_L3HubCollar.scad) |
 
 `#421-001` and `#421-002` stay at **40T** — the Internal pair is what the decomposition holds fixed.
 
 The Diff Gear Shaft's 80T input is the separate pulley `#720-004`: the shaft enters Diff Body A through
 the 6705's Ø25 bore, which an 80T pulley cannot pass. The pulley is set into the chamber before the shaft
-([008.6](008-Assembly.md#0086-differential)). Diff Body A's M3 screws sit outboard of the pulley. Each
-part's dimensions, clearances, and what it keeps from its reference are stated in its `.scad` file.
+([008.6](008-Assembly.md#0086-differential)). Each part's dimensions, clearances, and what it keeps from
+its reference are stated in its `.scad` file.
 
 **Cleaned up (user, 2026-12-14).** As first authored, `#720-004` was an 80T ring keyed over the shaft's
 own 40T GT2 band as a spline, so it read as one pulley over another, and Diff Body A's chamber was opened
@@ -284,10 +309,13 @@ forearm skin in both configurations.
 clean solid and previewing without warnings, Diff Body A asserting inside the envelope, the `previous`
 config and its `dist` gates untouched, and `diff_assembly.scad` placing the enlarged pulleys without
 interference. No file in this repository places the External pulleys against the elbow, so their
-clearance there is confirmed on the first build. `[Specified]`.
+clearance there is confirmed on the first build. For C-301: a closure for both belts, a way to fit it and
+a way to tension it, with [`robot_assembly.scad`](../Hardware/Models/robot_assembly.scad) § THE WELDED
+LOOPS asserting each loop inside the adjusters' travel. `[Specified]`; the 368T loops' supplier is
+[DC-3](#wrist-reduction-ratio)'s.
 
-**C-301's cut length follows these counts.** It is derived from the stage-2 route; if this item changes
-the 80T inputs, it is re-derived from the new route ([007.1 § 3](007.1-Parts-Catalog.md#cut-lengths)).
+**C-301's loops follow these counts.** They are chosen from the stage-2 route; if the 80T inputs change,
+they are re-chosen from the new route ([007.1 § 3](007.1-Parts-Catalog.md#cut-lengths)).
 
 ## Base plate
 **DC-4 · P2 · Requirement: REQ-STR-4, REQ-ENV-5 · Specified in [004](004-Mechanical-Architecture.md#base-j1)** — ✔ **closed**
@@ -950,6 +978,11 @@ CR-3A20, Diff Body B in Body A, the Split Gear's halves and the Roll Driver in t
   [004 § Differential interface](004-Mechanical-Architecture.md#differential-interface) states, against
   the spigot's slip clearance in the tube (#21), which is smaller: `robot_assembly.scad` draws Diff Body A's
   spigot overlapping the tube by the difference. Confirm the two axes on the build;
+- the L3 Body A Collar's four adjusters (#21): each screw's head has 0.15 mm of play along its axis in its
+  pocket, which the stage-2 belts' pull takes up against the flange's front wall, and nothing locks the
+  screws but their threads' friction under that pull. Bench-check that L3's span and C-301's tension hold
+  after J4 and J5 run back and forth at stall; if a screw turns, medium-strength threadlocker
+  ([C-804](007.1-Parts-Catalog.md#8-consumables-and-tooling)) on its thread is the remedy;
 - the differential's wiring path: the tool wires run through Diff Body B's channels and out of the Diff
   Gear Shaft's sides ([008.6](008-Assembly.md#0086-differential) step 14), but
   [C-506](007.1-Parts-Catalog.md#c-506--carbon-fibre-round-tube-8-mm-od--6-mm-id) and `diff_params.scad`

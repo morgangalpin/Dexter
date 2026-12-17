@@ -22,12 +22,9 @@
     {"at": [31, 0, -14], "text": "T1 tube counterbore 22.0 × 22.0 about the tube axis, z -36…-14, from x 28.5 out"},
     {"at": [40, 10, -25], "text": "T2 spigot 20.0 × 20.0, R4.0 corners, x 28.5…44.5 on z -25"},
     {"at": [40, 3, -25], "text": "T3 spigot's I-shaped bore, waist 6.0 wide over z -22…-28 (revised: filled, the spigot solid)"},
-    {"at": [45, 11, -11], "text": "Revised: K1 upper bracket |y| ≤ 11.0, the tube's width, over the tube, to x 53.5, its top's edges rounded and its root filleted; the spigot runs to x 54.5"},
-    {"at": [45, 11, -37], "text": "Revised: K2 lower bracket |y| ≤ 11.0 under the tube, z -38…-36.15, its underside's edges rounded 1.5"},
-    {"at": [36.5, 0, -38], "text": "Revised: K3 M3 bolt holes at x 36.5 and 48.5, the tube's drill guide"},
-    {"at": [51.4, 0, -10.1], "text": "Revised: K4 M3 nut traps, crush-ribbed, open at K1's top, flats to the tip"},
-    {"at": [48.5, 3.5, -25], "text": "Revised: the L3 clamp (../l3_clamp.scad), bolts at x 36.5 and 48.5 through the solid spigot"},
-    {"at": [24, 0, -33], "text": "Revised: B1 and the bottom plate go to the Cap (#420-002), with K2; F1 foot under C3, |y| ≤ 11.0, x 21.1…28.5, z -36…-30, keys the Cap"},
+    {"at": [24, 0, -33], "text": "Revised: B1 and the bottom plate go to the Cap (#420-002); F1 foot under C3, |y| ≤ 11.0, x 21.1…28.5, z -36…-30, keys the Cap"},
+    {"at": [32.5, 6.75, -10.6165], "text": "Revised: Q1 M2 screw holes ×2 at y ±6.75, z -10.62, for the L3 Hub Collar's flange (#420-005)"},
+    {"at": [25.6, 9.0, -10.6165], "text": "Revised: Q2 M2 side-slot nut traps, 6.0 behind the front face, each opening into C2"},
     {"at": [20, 14.9, -15], "text": "Revised: C2's outer wall a line from C1 at x 0.5 to 1.0 off the splayed strands' backs at the front face"},
     {"at": [21.625, 17.539, -15], "text": "Revised: J1 corner bolt holes ×2, M3 × 40 from the Cap, nuts in side slots in the top plate, open on the outline's side"}
   ],
@@ -40,6 +37,6 @@
     {"label": "Channels", "at": [24, 0, -15], "span": 30, "from": [0.8, -0.8, 1]}
   ],
   "notes": [
-    {"heading": "Comparing", "text": "Toggle the reference against either render. The reference mesh is two overlapping bodies, the hub and the spigot (an I-shaped stub of the bore's section from x 26.5 to 28.5 lies wholly inside the hub), so a parity reading near the spigot's root counts the overlap as void. dist would charge the faces inside the hub, so render.rs --verify gates the previous render against the derived reference 420-001_EndArmHub.bodies-unioned.stl, the two bodies unioned (the 420-001_EndArmHub.scad header), and holds four sections by outline against the original. The revised render presses S1 on the 6703, T2 in the C-505 tube and T1 round it, slips B1 round the End Arm Hub Cap, and adds the L3 clamp, K1 to K5 (the part's header, CLAMP). Run render.rs --verify before building this page, because the renders are its output."}
+    {"heading": "Comparing", "text": "Toggle the reference against either render. The reference mesh is two overlapping bodies, the hub and the spigot (an I-shaped stub of the bore's section from x 26.5 to 28.5 lies wholly inside the hub), so a parity reading near the spigot's root counts the overlap as void. dist would charge the faces inside the hub, so render.rs --verify gates the previous render against the derived reference 420-001_EndArmHub.bodies-unioned.stl, the two bodies unioned (the 420-001_EndArmHub.scad header), and holds four sections by outline against the original. The revised render presses S1 on the 6703, T2 in the C-505 tube and T1 round it, slips B1 round the End Arm Hub Cap, and cuts Q1 and Q2 for the L3 Hub Collar (the part's header, CLAMP). Run render.rs --verify before building this page, because the renders are its output."}
   ]
 }
