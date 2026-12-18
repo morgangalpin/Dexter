@@ -90,12 +90,13 @@ function l3c_hub_holes()  = let(x = l3c_ear_hw() + l3c_head_r() + tube_collar_he
                                     + tube_collar_head_clear() + l3c_head_r()) [[-x, y], [x, y]];
 function l3c_hub_top()    = l3c_hub_holes()[0].y + l3c_clear_r() + JOINT_MIN_WALL;
 function l3c_hub_len()    = l3c_len(l3c_hub_t());
-// Body A's flange: an adjuster's pocket [across, along z]; the flange's thickness and half-width; the four
+// Body A's flange: an adjuster's pocket [across, along z]; the flange's thickness, and its half-width, a wall
+// past the wider of the pocket and the nut's trap in Body A, whose bosses the flange's sides set; the four
 // adjusters; the gap to Body A's step face with the span `offset` past its nominal; what C-505 is cut short
 // of stop to stop (the back wall and the gap); and the collar's length.
 function l3c_pocket()     = let(s = L3C_ADJ_SCREW[0]) [fastener_head_d(s) + 2 * FIT_SLIP, fastener_head_h(s) + FIT_SLIP];
 function l3c_a_t()        = 2 * L3C_A_WALL + l3c_pocket()[1];
-function l3c_a_hw()       = L3C_ADJ[0] + l3c_pocket()[0] / 2 + JOINT_MIN_WALL;
+function l3c_a_hw()       = L3C_ADJ[0] + max(l3c_pocket()[0], nut_trap_af(L3C_ADJ_SCREW[0])) / 2 + JOINT_MIN_WALL;
 function l3c_adj()        = [for (y = L3C_ADJ[1]) for (s = [-1, 1]) [s * L3C_ADJ[0], y]];
 function l3c_gap(offset = 0) = L3C_GAP + offset;
 function l3c_allow()      = L3C_A_WALL + l3c_gap(0);
@@ -162,25 +163,22 @@ module l3_body_a_collar() let(s = L3C_ADJ_SCREW[0], p = l3c_pocket(), w = L3C_A_
 // The cuts in the parts the collars stand on, in the collar's frame.
 //   l3c_hub_cut(slot): each hub screw's clearance hole, from the front face past its tip, and its nut's trap
 //     L3C_HUB_NUT behind it, a side slot running outward along x to |x| slot.
-//   l3c_a_cut(slot, split): at Body A's step face (l3c_a_face_z()), each adjuster's clearance hole past its tip at
-//     the narrowest gap, and its nut's trap L3C_ADJ_NUT behind the face, a side slot outward to |x| slot.
-//     Body A splits at y = split: an adjuster past it, in the lower plate, has its hole and the trap's half
-//     nearer the split opened up to it, so the plate comes away square to the screw and leaves the nut on
-//     it. The trap keeps its far flat and the two faces beside it, which stop the nut turning.
+//   l3c_a_cut(top, split): at Body A's step face (l3c_a_face_z()), each adjuster's clearance hole past its tip
+//     at the narrowest gap, and its nut's trap L3C_ADJ_NUT behind the face, its slot running toward -y (up in
+//     Body A's frame), its flats on the slot's sides. Body A splits at y = split: an adjuster past it, in the
+//     lower plate, has its trap's slot and its hole open to the split, so its nut goes in from the split
+//     face and the plate comes away square to the screw, leaving the nut on it; the others' slots open on
+//     Body A's top face, at y = top. Each trap keeps its closed end and its flats, which stop the nut turning.
 module l3c_hub_cut(slot) let(s = L3C_SCREW[0]) for (h = l3c_hub_holes()) translate([h.x, h.y, 0]) {
     bolt_hole(s, L3C_SCREW[1] - l3c_hub_t() + 1, head = "none");
     mirror([sign(h.x) < 0 ? 1 : 0, 0, 0]) translate([0, 0, -L3C_HUB_NUT]) nut_trap(s, side_slot = slot - abs(h.x) + JOINT_EPS);
 }
-module l3c_a_cut(slot, split) let(s = L3C_ADJ_SCREW[0]) for (h = l3c_adj()) translate([h.x, h.y, l3c_a_face_z()])
-    let(side = slot - abs(h.x) + JOINT_EPS, open = h.y > split ? h.y - split + JOINT_EPS : 0) {
+module l3c_a_cut(top, split) let(s = L3C_ADJ_SCREW[0]) for (h = l3c_adj()) translate([h.x, h.y, l3c_a_face_z()])
+    let(plate = h.y > split, open = h.y - (plate ? split : top) + JOINT_EPS) {
     bolt_hole(s, l3c_a_hole_depth(), head = "none");
-    if (open > 0) joint_prism(-l3c_a_hole_depth() - JOINT_EPS, JOINT_EPS)
+    if (plate) joint_prism(-l3c_a_hole_depth() - JOINT_EPS, JOINT_EPS)
         translate([-fastener_clear_d(s) / 2, -open]) square([fastener_clear_d(s), open]);
-    mirror([sign(h.x) < 0 ? 1 : 0, 0, 0]) translate([0, 0, -L3C_ADJ_NUT]) {
-        nut_trap(s, side_slot = side);
-        if (open > 0) let(r = joint_hex_r(nut_trap_af(s))) joint_prism(-nut_trap_depth(s), 0)
-            translate([-r, -open]) square([r + side, open]);
-    }
+    translate([0, 0, -L3C_ADJ_NUT]) rotate(-90) nut_trap(s, side_slot = open);
 }
 
 // For the assemblies, in the collar's frame. The hub collar's: its clamp screws and nuts, and its two
@@ -196,6 +194,6 @@ module l3c_a_hardware(offset = 0) let(s = L3C_ADJ_SCREW[0], g = l3c_gap(offset))
                                 [], s, FIT_PRESS, clamp_l = tube_collar_clamp_l());
     for (h = l3c_adj()) translate([h.x, h.y, 0]) {
         translate([0, 0, l3c_adj_head_z()]) screw(s, L3C_ADJ_SCREW[1]);
-        translate([0, 0, -g - L3C_ADJ_NUT]) mirror([0, 0, 1]) nut(s);
+        translate([0, 0, -g - L3C_ADJ_NUT]) mirror([0, 0, 1]) rotate(90) nut(s);
     }
 }

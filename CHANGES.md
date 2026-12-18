@@ -2340,9 +2340,12 @@ anything version 3 does not independently specify
     alone) and their washers ([C-613](specs/007.1-Parts-Catalog.md#6-fasteners) 16 → 12) go, and the
     tube is no longer drilled. C-505 is cut 237.4 mm: the stops' 243.0 mm less the collar's back wall
     and its nominal gap.
-  - **Fitting and tension.** The loops go on with the hub's Cap and Body A's lower plate off. The upper
-    adjusters' holes and traps in the plate's wings open up to its top face, so the plate comes off J4
-    past their screws, with the adjusters in and the loops slack, and leaves the nuts on them. The four
+  - **Fitting and tension.** The loops go on with the hub's Cap and Body A's lower plate off. Each
+    adjuster's nut is trapped in a slot running up, toward Body A's top face, the nut's flats on its
+    sides: the bosses' slots open on Body A's top face, and the upper adjusters' slots and holes in the
+    plate's wings open to the plate's top face, so their nuts go in from there before the plate goes on,
+    and the plate comes off J4 past their screws, with the adjusters in and the loops slack, and leaves
+    the nuts on them. The four
     adjusters tension both loops; L3's span then moves with the tension and is written into `LinkLengths` from
     the build ([008.9](specs/008-Assembly.md#0089-belts) steps 7–8). An S-curve tensioner of a
     screw-set outside and inside idler was built and rejected as too large and too far from the end arm,

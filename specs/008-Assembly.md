@@ -89,13 +89,14 @@ be re-gauged on the finished arm.
    along it until its flange sits on the hub's front face. Drive an M2 × 16 socket-head screw through each
    of the flange's two holes into its nut with a 1.5 mm hex key. Holding the tube on its floor, tighten the
    two clamp screws with a 2.5 mm hex key ([004.1](004.1-Joints.md#links-l2-and-l3) row 18).
-8. Push an M2 nut into each of Diff Body A's four adjuster traps, two in its side bosses and two in its
-   lower plate's wings, from the trap's mouth on the outer face, past the crush ribs. Set an M2 × 12
-   socket-head screw into each of the L3 Body A Collar's (#730-007) four pockets from the flange's side,
-   its head in the pocket and its shank out through the back wall's slot. Press an M3 nut into each of its
-   two far-ear traps and start its two M3 × 10 screws, loose. Keeping the four screws in their pockets,
-   slide the collar onto the tube's far end, flange toward Body A and ears up, until the tube's end bears
-   on the back wall, and tighten the two clamp screws.
+8. Push an M2 nut into each of the two adjuster traps in Diff Body A's side bosses, down its slot from
+   Body A's top face, past the crush ribs, until it seats; the lower plate's two went in at
+   [008.6](#0086-differential) step 13. Set an M2 × 12 socket-head screw into
+   each of the L3 Body A Collar's (#730-007) four pockets from the flange's side, its head in the pocket
+   and its shank out through the back wall's slot. Press an M3 nut into each of its two far-ear traps and
+   start its two M3 × 10 screws, loose. Keeping the four screws in their pockets, slide the collar onto
+   the tube's far end, flange toward Body A and ears up, until the tube's end bears on the back wall, and
+   tighten the two clamp screws.
 9. Slide Diff Body A's spigot into the tube through the back wall until the four screws' tips meet their
    nuts. Turn each in with a 1.5 mm hex key through the flange's front wall, a turn at a time round the
    four, drawing Body A on. Lay SpanGauge_L3 beside the tube, level with its axis, its flat end on the
@@ -105,9 +106,8 @@ be re-gauged on the finished arm.
    ([004.1](004.1-Joints.md#links-l2-and-l3) row 21). This comes before 008.9.
 10. To take the tube off, first take C-301's loops off ([008.9](#0089-belts) step 7's sub-steps 1 to 3
     in reverse), fit the lower plate again, then turn the four adjusters out together until each comes
-    free of its nut, and draw
-    Body A off the spigot; then loosen each collar's clamp screws, and take the hub collar's two M2 × 16
-    out.
+    free of its nut, and draw Body A off the spigot; then loosen each collar's clamp screws, and take the
+    hub collar's two M2 × 16 out.
 
 ## 008.2 Base
 Parts: [007.2](007-Bill-of-Materials.md#0072-base).
@@ -387,10 +387,12 @@ wrist, which does not match `AxisCal` ([DC-12](009-Design-Completion.md#wrist-pu
     out 2.5 mm (or all the way, through its opening), then separate Diff Body B from Diff Body A; the
     pulley lifts out through the window.
 
-    **The lower plate.** Then fit Diff Body A's lower plate (`#730-006`). Lower it onto Body A's
-    underside, its 6703 onto the Diff Gear Shaft's rear journal, turned so that the web's foot enters the
-    pocket in its top face and each post's lap enters its rebate in the rim, the lap's V-notch over the
-    rebate's knob, and press it home until the faces meet. Nothing holds it yet: step 23's screws draw it on
+    **The lower plate.** Then fit Diff Body A's lower plate (`#730-006`). First push an M2 nut into each
+    of the two adjuster traps in its wings, down its slot from the plate's top face, past the crush ribs,
+    until it seats; Body A's underside closes them. Lower the plate onto Body A's underside, its 6703
+    onto the Diff Gear Shaft's rear journal, turned so that the web's foot enters the pocket in its top
+    face and each post's lap enters its rebate in the rim, the lap's V-notch over the rebate's knob, and
+    press it home until the faces meet. Nothing holds it yet: step 23's screws draw it on
     ([004.1](004.1-Joints.md#differential-j4-j5) row 28e), and [008.1](#0081-tube-spans) step 9's adjusters
     thread into its wings. It comes off to fit C-301's loops ([008.9](#0089-belts) step 7).
 14. Feed all 6 tool wires through Diff Body B: Red/White/Blue through the top entrance and out one side of the
@@ -728,8 +730,9 @@ link's place).
    3. Lay each loop round its Internal pulley's band in the hub's bore, out through both belt channels
       either side of the front block, and along the L3 tube. Lay the Diff Shaft Pulley's loop round that
       pulley in Body A's chamber, its strands either side of the arm.
-   4. Turn each upper adjuster's nut on its screw until a flat faces away from Body A, and fit the plate
-      again (008.6 step 13), its two wings' slots over the screws and their nuts, then `#824`'s two
+   4. Turn each upper adjuster's nut on its screw until two opposite flats lie along its wing's slot,
+      parallel to the slot's sides, a corner pointing away from Body A, and fit the plate again (008.6
+      step 13), its two wings' slots over the screws and their nuts, then `#824`'s two
       screws (step 23). The gap stays 2 mm, the inner end of the adjusters' travel.
    5. Hold the Diff End Pulley's loop round that pulley's band, slide the pulley back onto the rod's tip and
       pin it as in 008.6 step 16.

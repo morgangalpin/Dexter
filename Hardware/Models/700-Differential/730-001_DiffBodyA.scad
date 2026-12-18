@@ -77,9 +77,9 @@
 //   - under the top face outside K2's pad, 1.53 tall;
 //   - under the split face's overhangs, the open middle's floor and the T-1
 //     seats' counterbores, as the reference already needs.
-// The adjusters' two nut traps in the bosses open on their outer faces as
-// side slots along the layers, and the web's foot (THE LOWER PLATE's key)
-// stands up from the split face last.
+// The adjusters' two nut traps in the bosses open down through the top face,
+// over its support, each closed above by a corner of the hex, which needs none;
+// the web's foot (THE LOWER PLATE's key) stands up from the split face last.
 
 include <diff_params.scad>
 include <../800-Harness/photo_shroud.scad>   // T1_BODY_D, T1_LEAD: the packages' body and legs
@@ -300,10 +300,11 @@ SHROUD_BOLT    = angle_shroud_bolt();          // [size, length, boss top]
 //     L3 BOSS   Each side of the arm, from the step face back to l3_boss_x() and out to l3_boss_y(), clear
 //               of the pulley chamber, z l3_boss_z() .. H: over the web and the upper plate, and on down
 //               past the split into the lower plate (#730-006), which takes the upper adjuster. It traps
-//               both adjusters' nuts, each trap's side slot opening on its outer face (l3c_a_cut()); in the
-//               plate the upper one's hole and trap are open up to the split face, so the plate drops off
-//               J4 past the screw and leaves the nut on it, and Body A's underside closes them. The
-//               adjusters carry the belts' pull into it; the stage-2 strands pass outside it
+//               both adjusters' nuts, each trap's slot opening up, toward +Z (l3c_a_cut()): the lower one's
+//               on the top face; in the plate the upper one's, with its hole, on the split face, so its nut
+//               goes in from there and the plate drops off J4 past the screw, leaving the nut on it, and
+//               Body A's underside closes them. The adjusters carry the belts' pull into it; the stage-2
+//               strands pass outside it
 //
 // The pads of the brackets the clamp had before stay, as the faces they carry still need them:
 //
@@ -325,12 +326,11 @@ module l3_in_tube() translate([l3_tube_end_x(), 0, ARM_FAR_Z]) rotate([0, 180, 0
 function l3_k1_face_z() = L3_PAD_Z[0];
 function l3_k2_face_z() = L3_PAD_Z[1];
 // L3 BOSS: its back face's x, a wall past the adjusters' holes; its outer face's |y|, the collar's
-// flange's; and its foot's z, a wall past the upper adjuster's nut. An adjuster's nut's z span, its flats
-// across z.
+// flange's; and its foot's z, a wall under the closed end of the upper adjuster's nut's trap, a corner of
+// the hex, as the trap's slot runs up from it.
 function l3_boss_x() = ARM_STEP_X + l3c_a_hole_depth() + JOINT_MIN_WALL;
 function l3_boss_y() = l3c_a_hw();
-function l3_adj_nut_z(y) = [for (s = [-1, 1]) ARM_FAR_Z - y + s * nut_trap_af(L3C_ADJ_SCREW[0]) / 2];
-function l3_boss_z() = l3_adj_nut_z(L3C_ADJ[1][1])[0] - JOINT_MIN_WALL;
+function l3_boss_z() = ARM_FAR_Z - L3C_ADJ[1][1] - joint_hex_r(nut_trap_af(L3C_ADJ_SCREW[0])) - JOINT_MIN_WALL;
 // The pads, for #824 and the assembly: K1's [x span, z span], its plan the lower plate's outline over the
 // span; K2's [x of the step, the arc's radius about J4, z span], its plan the top face's outline from the
 // step to the arc (l3_pad_2d()).
@@ -347,12 +347,7 @@ for (w = K2_PAD_WALLS) assert(config == "previous" || w >= JOINT_MIN_WALL,
 assert(config == "previous" || abs(l3_lap() - (L3C_SPIGOT_TIP)) < 1e-9, "the spigot's tip is not the clamp's");
 assert(config == "previous" || abs(angle_shroud_foot_z() - (l3_k2_face_z() - H)) < 1e-9,
        "#824's foot does not sit on K2's pad");
-// The boss: the lower adjuster's nut a wall inside the top face; the upper one's a wall below the split, so
-// the lower plate traps it whole; and the holes' ends a wall off the pulley chamber.
-assert(config == "previous" || l3_adj_nut_z(L3C_ADJ[1][0])[1] + JOINT_MIN_WALL <= H,
-       "the lower adjuster's nut is under 1 inside Body A's top face");
-assert(config == "previous" || l3_adj_nut_z(L3C_ADJ[1][1])[1] + JOINT_MIN_WALL <= PLATE_LO[1],
-       "the upper adjuster's nut is under 1 inside the lower plate's split face");
+// The boss: the holes' ends a wall off the pulley chamber.
 assert(config == "previous" || norm([l3_boss_x() - JOINT_MIN_WALL, L3C_ADJ[0] - fastener_clear_d(L3C_ADJ_SCREW[0]) / 2]) >= RELIEF_R + JOINT_MIN_WALL,
        "an adjuster's hole is under 1 from the pulley chamber");
 if (config != "previous")
@@ -396,7 +391,7 @@ module l3_pads() {
     translate([0, 0, H - epsilon]) linear_extrude(l3_k2_face_z() - H + epsilon) l3_pad_2d(true);
     translate([0, 0, l3_boss_z()]) linear_extrude(H - l3_boss_z()) l3_boss_2d();
 }
-module l3_clamp_cut() { l3c_walls(); l3_in_tube() l3c_a_frame(0) l3c_a_cut(l3_boss_y() + 1, ARM_FAR_Z - lp_split_z()); }
+module l3_clamp_cut() { l3c_walls(); l3_in_tube() l3c_a_frame(0) l3c_a_cut(ARM_FAR_Z - H, ARM_FAR_Z - lp_split_z()); }
 // For the assemblies, with the span `offset` past its nominal: the L3 Body A Collar (#730-007), and its
 // hardware as it sits.
 module body_a_l3_place(offset = 0)   l3_in_tube() l3c_a_frame(offset) children();   // the collar's frame

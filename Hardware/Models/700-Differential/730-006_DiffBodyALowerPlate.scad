@@ -18,7 +18,8 @@
 // on support everywhere outside the pad, as Body A printed whole; the pocket,
 // the seat and the windows open upward. The tie's two nut traps open onto the
 // bed through K1's pad's face, so their lead-ins print first; the adjusters'
-// traps open on the wings' outer faces as side slots along the layers.
+// traps and holes open upward onto the split face, each trap's closed end a
+// corner of the hex at its foot.
 
 include <diff_params.scad>   // BOSL2, and $fn, so the plate's circle is faceted as Body A's is
 use <730-001_DiffBodyA.scad>

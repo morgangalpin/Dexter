@@ -148,7 +148,7 @@
        {"label": "the lower adjuster in its hole", "at": [-30.0, 15.0, 19.0], "toward": [0.0, 0.0, -1.0], "fit": "slip"}
      ]},
     {"kind": "probes", "id": "probes-730-001-l3clamp", "part": "730-001 (revised)", "stl": "out/revised/730-001.stl", "after": ["render-revised-730-001"],
-     "note": "Body A's end of L3 (the header's L3 CLAMP): the spigot solid, the reference's belt slot filled, out to its tip at x -67.6 (the step, the collar's back wall and gap, and the 26 lap); no bracket over or under the tube; the +Y boss's lower adjuster: its hole open from the step face and ending a wall short of the boss's back face, its nut's side-slot trap open across its flats (4.3) and walled past them, a wall in front of it, and opening on the boss's outer face at y 18.05; the boss whole over the upper adjuster's slots in the plate, at the split face; K2's pad from the step in to its arc, r 29.99 about J4, the running gap outside Body B's rim, and open inside it; #824's screw holes open through K2's pad, and its peg holes open to the arc as U-slots.",
+     "note": "Body A's end of L3 (the header's L3 CLAMP): the spigot solid, the reference's belt slot filled, out to its tip at x -67.6 (the step, the collar's back wall and gap, and the 26 lap); no bracket over or under the tube; the +Y boss's lower adjuster: its hole open from the step face and ending a wall short of the boss's back face, its nut's trap open across its flats (4.3), walled past them and under its closed end, a wall in front of it, and opening up through the top face; the boss out to y 18.15, whole beside the trap; the boss whole over the upper adjuster's slots in the plate, at the split face; K2's pad from the step in to its arc, r 29.99 about J4, the running gap outside Body B's rim, and open inside it; #824's screw holes open through K2's pad, and its peg holes open to the arc as U-slots.",
      "items": [
        {"label": "the spigot solid in the lap", "at": [-51.0, 0.0, 11.0], "solid": true},
        {"label": "the spigot solid in the reference's mouth", "at": [-51.0, 5.0, 5.0], "solid": true},
@@ -160,11 +160,14 @@
        {"label": "the lower adjuster's hole open in the boss", "at": [-30.0, 15.0, 18.0], "solid": false},
        {"label": "the hole open to its end", "at": [-27.5, 15.0, 18.0], "solid": false},
        {"label": "the boss walled past the hole's end", "at": [-26.9, 15.0, 18.0], "solid": true},
-       {"label": "the nut's trap open across its flats", "at": [-34.0, 16.5, 20.0], "solid": false},
-       {"label": "the trap walled past its flats", "at": [-34.0, 16.5, 20.3], "solid": true},
+       {"label": "the nut's trap open across its flats", "at": [-34.0, 17.0, 18.0], "solid": false},
+       {"label": "the trap walled past its outer flat", "at": [-34.0, 17.3, 18.0], "solid": true},
+       {"label": "the trap walled past its inner flat", "at": [-34.0, 12.6, 18.0], "solid": true},
+       {"label": "the trap walled under its closed end", "at": [-34.0, 15.0, 15.2], "solid": true},
+       {"label": "the trap open up through the top face", "at": [-34.0, 15.0, 21.9], "solid": false},
        {"label": "the wall in front of the nut", "at": [-35.4, 16.5, 19.0], "solid": true},
-       {"label": "the trap's slot open on the boss's outer face", "at": [-34.0, 17.9, 18.0], "solid": false},
-       {"label": "the boss out to its outer face", "at": [-30.0, 17.9, 20.5], "solid": true},
+       {"label": "the boss's outer wall whole beside the trap", "at": [-34.0, 18.1, 18.0], "solid": true},
+       {"label": "the boss out to its outer face", "at": [-30.0, 18.1, 20.5], "solid": true},
        {"label": "nothing past the boss's outer face", "at": [-30.0, 18.3, 20.5], "solid": false},
        {"label": "the boss whole over the upper trap's slot, at the split face", "at": [-34.0, 15.0, 6.3], "solid": true},
        {"label": "the boss whole over the upper hole's slot, at the split face", "at": [-30.0, 15.0, 6.3], "solid": true},
@@ -183,7 +186,7 @@
        {"label": "the plate off the spigot's root", "at": [-36.0, 0.0, 3.5], "toward": [-1.0, 0.0, 0.0], "fit": "slip"}
      ]},
     {"kind": "probes", "id": "probes-730-006", "part": "730-006 (revised)", "stl": "out/revised/730-006.stl", "after": ["render-revised-730-006"],
-     "note": "730-001's THE LOWER PLATE, THE TIE and L3 CLAMP, on the plate: K1's pad from the step to x -29; the tie's nut's trap, opening on K1's pad's face, open across its flats (4.3) toward the pad's +X end and walled past them, the pad's side walled past its corner, the pad solid over the nut and at the step beside the trap's mouth; and the +Y wing under the boss: down to z -1.15, a wall under the upper adjuster's nut, out to y 18.05, its hole open from the step face and ending a wall short of the wing's back face, its nut's side-slot trap open across its flats, its floor solid under them; the hole and the trap open up to the split face, so the plate drops off J4 past the screw and leaves its nut on it, the wing solid beside the hole's slot.",
+     "note": "730-001's THE LOWER PLATE, THE TIE and L3 CLAMP, on the plate: K1's pad from the step to x -29; the tie's nut's trap, opening on K1's pad's face, open across its flats (4.3) toward the pad's +X end and walled past them, the pad's side walled past its corner, the pad solid over the nut and at the step beside the trap's mouth; and the +Y wing under the boss: down to z -1.48, a wall under the upper adjuster's nut's trap, out to y 18.15, its hole open from the step face and ending a wall short of the wing's back face, its nut's trap open across its flats (4.3), walled past them and under its closed end; the hole and the trap open up to the split face, so the nut goes in from the split face and the plate drops off J4 past the screw and leaves its nut on it, the wing solid beside the hole's slot and whole outside the trap.",
      "items": [
        {"label": "K1's pad under the plate", "at": [-32.0, 0.0, -2.0], "solid": true},
        {"label": "nothing under the plate past K1's pad", "at": [-28.5, 0.0, -2.0], "solid": false},
@@ -194,19 +197,21 @@
        {"label": "the pad solid over the nut", "at": [-31.5, 8.5, -1.0], "solid": true},
        {"label": "the pad solid at the step beside the trap's mouth", "at": [-35.9, 10.6, -3.85], "solid": true},
        {"label": "the wing", "at": [-30.0, 16.5, 0.0], "solid": true},
-       {"label": "the wing down to its foot", "at": [-30.0, 16.5, -0.9], "solid": true},
-       {"label": "nothing under the wing's foot", "at": [-30.0, 16.5, -1.4], "solid": false},
-       {"label": "the wing out to its outer face", "at": [-30.0, 17.9, 5.0], "solid": true},
+       {"label": "the wing down to its foot", "at": [-30.0, 16.5, -1.4], "solid": true},
+       {"label": "nothing under the wing's foot", "at": [-30.0, 16.5, -1.6], "solid": false},
+       {"label": "the wing out to its outer face", "at": [-30.0, 18.1, 5.0], "solid": true},
        {"label": "the upper adjuster's hole open in the wing", "at": [-30.0, 15.0, 2.0], "solid": false},
        {"label": "the hole open to its end", "at": [-27.5, 15.0, 2.0], "solid": false},
        {"label": "the wing walled past the hole's end", "at": [-26.9, 15.0, 2.0], "solid": true},
-       {"label": "the nut's trap open across its flats", "at": [-34.0, 16.5, 4.0], "solid": false},
-       {"label": "the trap's floor under its flats", "at": [-34.0, 15.0, -0.5], "solid": true},
+       {"label": "the nut's trap open across its flats", "at": [-34.0, 17.0, 2.0], "solid": false},
+       {"label": "the trap walled past its outer flat", "at": [-34.0, 17.3, 2.0], "solid": true},
+       {"label": "the trap walled under its closed end", "at": [-34.0, 15.0, -0.9], "solid": true},
        {"label": "the trap open to the split face", "at": [-34.0, 15.0, 5.5], "solid": false},
+       {"label": "the trap open to the split face across its flats", "at": [-34.0, 17.0, 5.5], "solid": false},
        {"label": "the hole open to the split face", "at": [-30.0, 15.0, 5.0], "solid": false},
        {"label": "the wing solid outside the hole's slot", "at": [-30.0, 16.5, 5.0], "solid": true},
        {"label": "the wing solid inside the hole's slot", "at": [-30.0, 13.5, 5.0], "solid": true},
-       {"label": "the trap's slot open on the wing's outer face", "at": [-34.0, 17.9, 2.0], "solid": false}
+       {"label": "the wing's outer wall whole beside the trap", "at": [-34.0, 18.1, 2.0], "solid": true}
      ]},
     {"kind": "fits", "id": "fits-730-007", "part": "730-007 (revised)", "stl": "out/revised/730-007.stl", "after": ["render-revised-730-007"],
      "note": "The L3 Body A Collar in its own frame (../l3_clamp.scad § BODY A'S FLANGE): the bore on C-505 at the press fit; and the lower +X adjuster (x 15, y -7), an M2 x 12 socket head cap screw, its head in its pocket across and along the axis, its head's underside a slip clearance off the back wall, its top on the front wall, and its shank in the back wall's slot and the front wall's key hole, all at the slip fit.",
@@ -218,7 +223,7 @@
        {"label": "the key's hole in the front wall", "at": [15.0, -6.0, 4.5], "toward": [0.0, -1.0, 0.0], "fit": "slip"}
      ]},
     {"kind": "probes", "id": "probes-730-007", "part": "730-007 (revised)", "stl": "out/revised/730-007.stl", "after": ["render-revised-730-007"],
-     "note": "The collar's back wall closed over the tube's end round an opening the tube's bore (10.035 half-width), the slit carried through it; the lower +X adjuster's pocket and shank slot open to the flange's side, the front wall whole over the pocket but at the key's hole, and the back wall whole beside the slot.",
+     "note": "The collar's back wall closed over the tube's end round an opening the tube's bore (10.035 half-width), the slit carried through it; the lower +X adjuster's pocket and shank slot open to the flange's side, the front wall whole over the pocket but at the key's hole, and the back wall whole beside the slot; the flange out to its side at 18.15, a wall past the adjusters' nut traps in Body A, whose bosses its sides set.",
      "items": [
        {"label": "the back wall over the tube's end", "at": [10.5, 0.0, 0.8], "solid": true},
        {"label": "the back wall's opening, the tube's bore", "at": [9.9, 0.0, 0.8], "solid": false},
@@ -227,7 +232,8 @@
        {"label": "the pocket open to the flange's side", "at": [17.5, -7.0, 2.7], "solid": false},
        {"label": "the front wall over the pocket", "at": [17.5, -7.0, 4.5], "solid": true},
        {"label": "the shank's slot open to the flange's side", "at": [17.5, -7.0, 0.8], "solid": false},
-       {"label": "the back wall beside the slot", "at": [17.5, -5.5, 0.8], "solid": true}
+       {"label": "the back wall beside the slot", "at": [17.5, -5.5, 0.8], "solid": true},
+       {"label": "the flange out to its side, a wall past the nut traps it faces", "at": [18.1, 2.0, 4.5], "solid": true}
      ]},
     {"kind": "render", "id": "render-revised-730-004-A", "config": "revised", "scad": "730-004_DiffCover.scad", "out": "out/revised/730-004-A.stl"},
     {"kind": "render", "id": "render-revised-730-004-B", "config": "revised", "scad": "730-004_DiffCover_B.scad", "out": "out/revised/730-004-B.stl"},

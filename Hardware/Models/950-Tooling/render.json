@@ -37,17 +37,17 @@
      ]},
     {"kind": "render", "id": "render-gauge-l3", "config": "revised",
      "scad": "SpanGauge_L3.scad", "out": "out/revised/gauge-l3.stl",
-     "note": "The L3 span gauge: from the End Arm Hub's front face to an R30 arc about J4, 251.344 .. 254.244 along its inner and outer faces at Body A. Mid-span it jogs out from beside the hub's collar to pass outside the L3 Body A Collar's flange and Body A's L3 bosses (asserted in the source); placed in robot_assembly's frame it meets Body A only at the top plate's rim, line to line."},
+     "note": "The L3 span gauge: from the End Arm Hub's front face to an R30 arc about J4, 251.423 .. 254.349 along its inner and outer faces at Body A. Mid-span it jogs out from beside the hub's collar to pass outside the L3 Body A Collar's flange and Body A's L3 bosses (asserted in the source); placed in robot_assembly's frame it meets Body A only at the top plate's rim, line to line."},
     {"kind": "probes", "id": "probes-gauge-l3", "part": "gauge-l3 (revised)", "stl": "out/revised/gauge-l3.stl", "after": ["render-gauge-l3"],
      "items": [
        {"label": "bar at the near end", "at": [1.0, 16.0, 0.0], "solid": true},
        {"label": "clear of the tube beside the hub", "at": [50.0, 14.3, 0.0], "solid": false},
        {"label": "jogged out past Body A's collar: clear inside", "at": [230.0, 18.3, 0.0], "solid": false},
        {"label": "jogged out past Body A's collar: the bar", "at": [230.0, 19.0, 0.0], "solid": true},
-       {"label": "arc, inner edge", "at": [251.35, 18.6, 0.0], "solid": true},
-       {"label": "past the arc, inner edge", "at": [251.6, 18.6, 0.0], "solid": false},
-       {"label": "arc, outer edge", "at": [254.0, 21.55, 0.0], "solid": true},
-       {"label": "past the arc, outer edge", "at": [254.25, 21.55, 0.0], "solid": false}
+       {"label": "arc, inner edge", "at": [251.4, 18.65, 0.0], "solid": true},
+       {"label": "past the arc, inner edge", "at": [251.65, 18.65, 0.0], "solid": false},
+       {"label": "arc, outer edge", "at": [254.1, 21.65, 0.0], "solid": true},
+       {"label": "past the arc, outer edge", "at": [254.4, 21.65, 0.0], "solid": false}
      ]},
     {"kind": "render", "id": "render-rod-drill-jig", "config": "revised",
      "scad": "RodDrillJig.scad", "out": "out/revised/rod-drill-jig.stl",
