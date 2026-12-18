@@ -10,12 +10,14 @@
 //! `<assembly>.clash.json`; its format is `openscad-tools/specs/003-CLI.md`
 //! § The clash manifest. This script exports each listed part in assembled
 //! position, through the assembly's `part` variable, as binary STL into
-//! `out/clash/`, then runs `scadmesh clash` on them. The slip, press and
-//! running clearances are read from `print_fit.scad`, never restated here.
+//! `out/clash/<assembly>/`, then runs `scadmesh clash` on them. Each assembly
+//! has its own directory, since two in one folder, such as the claw's 2- and
+//! 4-finger builds, name their parts alike. The slip, press and running
+//! clearances are read from `print_fit.scad`, never restated here.
 //!
 //! `--set NAME=VALUE`, repeatable, overrides one of the assembly's variables
 //! (a pose, such as a gripper's `OPEN`) in every export, and keeps that pose's
-//! meshes apart in `out/clash/NAME_VALUE/`.
+//! meshes apart in `out/clash/<assembly>/NAME_VALUE/`.
 //!
 //! Parts export in parallel. `scadmesh clash` keeps each pair's result in
 //! `out/clash/pairs/`, under a digest of everything that can change it, so that
@@ -80,14 +82,21 @@ fn parse_args(args: &[String]) -> Result<Args> {
     Ok(Args { manifest: manifest.context(USAGE)?, reuse, sets, passthrough: rest })
 }
 
-/// Where a pose's meshes go: `out/clash/`, or for overridden variables a
-/// subdirectory named by them, e.g. `out/clash/OPEN_12`.
-fn mesh_dir(sets: &[String]) -> String {
+/// Where a pose's meshes go: `out/clash/<assembly>/`, or for overridden
+/// variables a subdirectory of it named by them, e.g.
+/// `out/clash/claw2_assembly/OPEN_12`. Each assembly has its own, since two in
+/// one folder name their parts alike.
+fn mesh_dir(manifest: &Path, sets: &[String]) -> Result<String> {
+    let stem = stem_of(manifest)?;
+    let dir = format!("{MESH_DIR}/{stem}");
+    if dir == PAIR_DIR {
+        bail!("{stem} would share its meshes' directory with the pair cache");
+    }
     if sets.is_empty() {
-        return MESH_DIR.to_string();
+        return Ok(dir);
     }
     let name: Vec<String> = sets.iter().map(|s| s.chars().map(|c| if c.is_ascii_alphanumeric() || c == '.' || c == '-' { c } else { '_' }).collect()).collect();
-    format!("{MESH_DIR}/{}", name.join("_"))
+    Ok(format!("{dir}/{}", name.join("_")))
 }
 
 /// The part ids a manifest lists, in order.
@@ -97,11 +106,15 @@ fn part_ids(text: &str) -> Result<Vec<String>> {
     parts.iter().map(|p| Ok(p["id"].as_str().context("a part has no id")?.to_string())).collect()
 }
 
+/// The `<stem>` of a manifest named `<stem>.clash.json`.
+fn stem_of(manifest: &Path) -> Result<&str> {
+    let name = manifest.file_name().and_then(|n| n.to_str()).context("manifest name")?;
+    name.strip_suffix(".clash.json").with_context(|| format!("{name} is not <assembly>.clash.json"))
+}
+
 /// The assembly a manifest named `<stem>.clash.json` describes.
 fn assembly_of(manifest: &Path) -> Result<String> {
-    let name = manifest.file_name().and_then(|n| n.to_str()).context("manifest name")?;
-    let stem = name.strip_suffix(".clash.json").with_context(|| format!("{name} is not <assembly>.clash.json"))?;
-    Ok(format!("{stem}.scad"))
+    Ok(format!("{}.scad", stem_of(manifest)?))
 }
 
 /// The newest modification time among the `.scad` files in `dir`.
@@ -146,9 +159,8 @@ fn export_part(ctx: &Ctx, scad: &str, id: &str, out: &str, sets: &[String]) -> R
 
 /// Export every part not already fresh, all at once, returning how many were
 /// exported.
-fn export(ctx: &Ctx, scad: &str, ids: &[String], reuse: bool, sets: &[String]) -> Result<usize> {
+fn export(ctx: &Ctx, scad: &str, ids: &[String], reuse: bool, sets: &[String], dir: &str) -> Result<usize> {
     let sources = newest_source(&ctx.dir)?;
-    let dir = mesh_dir(sets);
     let path = |id: &str| format!("{dir}/{id}.stl");
     let stale = ids.iter().filter(|id| !(reuse && fresh(&ctx.dir.join(path(id)), sources)));
     let graph = Graph::new(stale.map(|id| Job::new(id)).collect())?;
@@ -178,12 +190,12 @@ fn main() -> Result<()> {
     let manifest = std::fs::canonicalize(&args.manifest).context("reading the manifest")?;
     let dir = manifest.parent().context("manifest directory")?.to_path_buf();
     let ctx = Ctx::new(dir)?;
-    let dir = mesh_dir(&args.sets);
+    let dir = mesh_dir(&manifest, &args.sets)?;
     std::fs::create_dir_all(ctx.dir.join(&dir))?;
     let ids = part_ids(&std::fs::read_to_string(&manifest)?)?;
     let scad = assembly_of(&manifest)?;
     println!("Exporting {} parts of {scad} to {dir}/", ids.len());
-    let made = export(&ctx, &scad, &ids, args.reuse, &args.sets)?;
+    let made = export(&ctx, &scad, &ids, args.reuse, &args.sets, &dir)?;
     println!("{made} exported, {} reused", ids.len() - made);
     let name = manifest.file_name().and_then(|n| n.to_str()).context("manifest name")?;
     let cmd = clash_args(name, &dir, print_fits(&std::fs::read_to_string(ctx.dir.join("../print_fit.scad")).context("reading ../print_fit.scad")?)?, &args.passthrough);
@@ -218,11 +230,24 @@ mod tests {
         assert!(parse_args(&["a.clash.json".into(), "b.clash.json".into()]).is_err());
     }
 
+    /// Two assemblies in one folder, such as the claw's 2- and 4-finger builds, name parts alike; with one
+    /// mesh directory, `--reuse` drew each with the other's meshes.
+    #[test]
+    fn each_assembly_has_its_own_mesh_dir() {
+        let two = mesh_dir(Path::new("claw2_assembly.clash.json"), &[]).unwrap();
+        let four = mesh_dir(Path::new("claw4_assembly.clash.json"), &[]).unwrap();
+        assert_eq!(two, format!("{MESH_DIR}/claw2_assembly"));
+        assert_ne!(two, four);
+        assert_ne!(two, PAIR_DIR);
+    }
+
     #[test]
     fn each_pose_has_its_own_mesh_dir() {
-        assert_eq!(mesh_dir(&[]), MESH_DIR);
-        assert_eq!(mesh_dir(&["OPEN=12".into()]), format!("{MESH_DIR}/OPEN_12"));
-        assert_eq!(mesh_dir(&["OPEN=-2.5".into(), "ROLL=90".into()]), format!("{MESH_DIR}/OPEN_-2.5_ROLL_90"));
+        let m = Path::new("g.clash.json");
+        assert_eq!(mesh_dir(m, &[]).unwrap(), format!("{MESH_DIR}/g"));
+        assert_eq!(mesh_dir(m, &["OPEN=12".into()]).unwrap(), format!("{MESH_DIR}/g/OPEN_12"));
+        assert_eq!(mesh_dir(m, &["OPEN=-2.5".into(), "ROLL=90".into()]).unwrap(), format!("{MESH_DIR}/g/OPEN_-2.5_ROLL_90"));
+        assert!(mesh_dir(Path::new("pairs.clash.json"), &[]).is_err());
     }
 
     #[test]
