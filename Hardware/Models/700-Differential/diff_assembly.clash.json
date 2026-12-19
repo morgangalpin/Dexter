@@ -1,6 +1,8 @@
 {
   "parts": [
     {"id": "730-001",               "kind": "printed",  "side": "fixed"},
+    {"id": "730-006",               "kind": "printed",  "side": "fixed"},
+    {"id": "730-007",               "kind": "printed",  "side": "fixed"},
     {"id": "730-002",               "kind": "printed",  "side": "carrier"},
     {"id": "710-003",               "kind": "printed",  "side": "carrier"},
     {"id": "720-001",               "kind": "printed",  "side": "in_b"},
@@ -19,8 +21,7 @@
     {"id": "pulley_pin_screws",     "kind": "fastener", "side": "in_a"},
     {"id": "axle_pin_screws",       "kind": "fastener", "side": "in_a"},
     {"id": "strakes",               "kind": "bought",   "side": "out"},
-    {"id": "l3_clamp_fasteners",    "kind": "fastener", "side": "fixed"},
-    {"id": "l3_keys",               "kind": "fastener", "side": "fixed"},
+    {"id": "l3_collar_fasteners",   "kind": "fastener", "side": "fixed"},
     {"id": "l3_tube_end",           "kind": "bought",   "side": "fixed"},
     {"id": "824",                   "kind": "printed",  "side": "fixed"},
     {"id": "angle_shroud_screws",   "kind": "fastener", "side": "fixed"},
@@ -67,10 +68,10 @@
     ["710-002", "720-001"], ["710-002", "720-002"]
   ],
   "exceptions": [
-    {"pair": ["730-001", "l3_clamp_fasteners"], "at": [-45, 0, -2.55], "radius": 4, "reason": "K4's crush ribs bed into the L3 clamp bolt's M3 nut's flats line to line, as joints.scad draws a ribbed nut (the End Arm Hub's clamp, ../l3_clamp.scad)"},
-    {"pair": ["730-001", "l3_clamp_fasteners"], "at": [-57, 0, -2.55], "radius": 4, "reason": "K4's crush ribs bed into the L3 clamp bolt's M3 nut's flats line to line, as joints.scad draws a ribbed nut (the End Arm Hub's clamp, ../l3_clamp.scad)"},
-    {"pair": ["730-001", "angle_shroud_screws"], "at": [-32.8, 8.5, -2.95], "radius": 3.5, "reason": "the tie's trap's crush ribs bed into the M2 nut's flats line to line, as joints.scad draws a ribbed nut (730-001 THE TIE)"},
-    {"pair": ["730-001", "angle_shroud_screws"], "at": [-32.8, -8.5, -2.95], "radius": 3.5, "reason": "the tie's trap's crush ribs bed into the M2 nut's flats line to line, as joints.scad draws a ribbed nut (730-001 THE TIE)"},
+    {"pair": ["730-007", "l3_collar_fasteners"], "at": [-60.3, -3.1, -5.0], "radius": 4, "reason": "the clamp ear's crush ribs bed into the M3 nut's flats line to line, as joints.scad draws a ribbed nut (../l3_clamp.scad, the L3 Body A Collar)"},
+    {"pair": ["730-007", "l3_collar_fasteners"], "at": [-50.3, -3.1, -5.0], "radius": 4, "reason": "the clamp ear's crush ribs bed into the M3 nut's flats line to line, as joints.scad draws a ribbed nut (../l3_clamp.scad, the L3 Body A Collar)"},
+    {"pair": ["730-006", "angle_shroud_screws"], "at": [-32.8, 8.5, -2.95], "radius": 3.5, "reason": "the tie's trap's crush ribs bed into the M2 nut's flats line to line, as joints.scad draws a ribbed nut (730-001 THE TIE)"},
+    {"pair": ["730-006", "angle_shroud_screws"], "at": [-32.8, -8.5, -2.95], "radius": 3.5, "reason": "the tie's trap's crush ribs bed into the M2 nut's flats line to line, as joints.scad draws a ribbed nut (730-001 THE TIE)"},
     {"pair": ["730-002", "diff_cover_screws"], "at": [0.6990, 12.9311, 48.5335], "radius": 3.5, "reason": "the L slot's crush ribs stand across the nut's slide just short of its seat, a detent it is pushed past, and meet the seated M2 nut line to line, as diff_params.scad draws the cover's nut pockets"},
     {"pair": ["730-002", "diff_cover_screws"], "at": [-9.7883, 8.4791, 48.5335], "radius": 3.5, "reason": "the L slot's crush ribs stand across the nut's slide just short of its seat, a detent it is pushed past, and meet the seated M2 nut line to line, as diff_params.scad draws the cover's nut pockets"},
     {"pair": ["730-002", "diff_cover_screws"], "at": [-9.7883, -8.4791, 48.5335], "radius": 3.5, "reason": "the L slot's crush ribs stand across the nut's slide just short of its seat, a detent it is pushed past, and meet the seated M2 nut line to line, as diff_params.scad draws the cover's nut pockets"},

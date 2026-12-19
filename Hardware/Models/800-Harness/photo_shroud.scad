@@ -25,6 +25,7 @@
 // its drawn size and only a flat that keys the flange is a fit.
 
 T1_BODY_D = 3.0;      // C-704 / C-705 T-1 body
+T1_LEAD   = [2.54, 0.50];   // the packages' legs: pitch, section
 
 // Each section is written [z0, z1, kind, a, b] in the bore's local frame: the beam axis
 // on +z, local x across the part, local y pointing in towards the disk's axis

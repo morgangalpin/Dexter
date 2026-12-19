@@ -41,9 +41,8 @@ flowchart TD
 - Rubber mallet; a short aluminum strake as a bearing drift; bearing/arbor press (for strain-wave flex-spline
   pressing)
 - Wave-generator depth-setting tool (a shop-made depth gauge; confirm form during 008.3)
-- Cordless drill with small chuck (reaming; improvised reamer from cut pin stock), a 3.2 mm
-  jobber drill for the L3 tube's holes at the hub and at Diff Body A ([008.1](#0081-tube-spans) steps 6
-  and 9), and a 2.1 mm jobber drill for the differential's CF rod ([008.6](#0086-differential) step 16)
+- Cordless drill with small chuck (reaming; improvised reamer from cut pin stock), and a 2.1 mm jobber
+  drill for the differential's CF rod ([008.6](#0086-differential) step 16)
 - Soldering iron, solder, heat-shrink, wire strippers
 - Phillips and small flathead screwdrivers (the flathead spins M2 nuts too small for a wrench)
 - **Grounded anti-static wrist strap** whenever handling the FPGA board (present from 008.10 onward)
@@ -58,9 +57,9 @@ apply to every step below and are not repeated per step.
 ## 008.1 Tube Spans
 Parts: [007.1](007-Bill-of-Materials.md#0071-span-gauges). Joins each carbon tube to the parts at
 its two ends ([004.1](004.1-Joints.md) rows 9 to 12, 18 and 21). Nothing is bonded: each tube bottoms on a
-datum at one end and slides at the other, where a span gauge sets the span before a clamp closes or, at
-L3's far end, before the tube is drilled and bolted (at the spacer, the gauge sets the nominal and the
-jacks then set it against the belts' tension). The gauges
+datum at one end and slides at the other, where a span gauge sets the span before a clamp closes (at the
+spacer and at L3's far end, the gauge sets the nominal span, and screws then set it against the belts'
+tension). The gauges
 and the span each one sets are listed in [007.2 § Tooling](007.2-Printed-Parts.md#tooling--span-gauges); each
 part's header owns its screws and where they go. Every joint here comes apart for service, and a span can
 be re-gauged on the finished arm.
@@ -82,24 +81,33 @@ be re-gauged on the finished arm.
    the collar's two M3 × 10 screws (004.1 row 10). Set the External Gear Mount on the spacer as in
    [008.8](#0088-external-gear) steps 16–19 (row 12): SpanGauge_ExGear sets the nominal span there, and the
    jacks then set it against the belts' tension in [008.9](#0089-belts).
-6. Slide the L3 tube (#420-003) over the End Arm Hub's spigot, between its two brackets, until it bottoms
-   on the counterbore's floor. Holding it there, drill it from below with a 3.2 mm drill through each of
-   the lower bracket's two holes, on through the spigot and the tube's top wall into the upper bracket:
-   the hub's holes are the drill's guide, so the tube is drilled in place, seated on its datum. Wear a
-   dust mask, and vacuum the carbon dust out of the holes and the hub's channels.
-7. Press an M3 nut into each of the upper bracket's two traps from its top face, past the crush ribs. Put
-   an M3 washer on each of 2 × M3 × 30 socket-head screws, drive each up from below through the lower
-   bracket, the tube and the spigot into its nut with a 2.5 mm hex key, and tighten the two in turn
-   ([004.1](004.1-Joints.md#links-l2-and-l3) row 18).
-8. Slide Diff Body A's spigot into the L3 tube's far end, between its two brackets. Lay SpanGauge_L3 beside
-   the tube, level with its axis, its flat end on the hub's front face, and slide Body A until its top plate
-   meets the gauge's arc.
-9. Holding Body A on the gauge, drill the tube as in step 6, from below through each of Body A's lower
-   bracket's two holes: Body A's holes are the drill's guide, so the tube is drilled in place at its gauged
-   span. This comes before [008.9](#0089-belts).
-10. Fit the nuts, washers and 2 × M3 × 30 socket-head screws as in step 7, the nuts in Body A's upper
-    bracket ([004.1](004.1-Joints.md#links-l2-and-l3) row 21). To take the tube off, take the two screws
-    out.
+6. Push an M2 nut into each of the End Arm Hub's two side-slot traps above the spigot, from the belt
+   channel beside it, past the crush ribs, until it seats. Press an M3 nut into each of the L3 Hub
+   Collar's (#420-005) two far-ear traps and start its two M3 × 10 screws across the slit, loose. Slide the
+   collar onto the L3 tube (#420-003), flange toward the tube's end and ears up.
+7. Slide the tube over the End Arm Hub's spigot until it bottoms on the counterbore's floor, and the collar
+   along it until its flange sits on the hub's front face. Drive an M2 × 16 socket-head screw through each
+   of the flange's two holes into its nut with a 1.5 mm hex key. Holding the tube on its floor, tighten the
+   two clamp screws with a 2.5 mm hex key ([004.1](004.1-Joints.md#links-l2-and-l3) row 18).
+8. Push an M2 nut into each of the two adjuster traps in Diff Body A's side bosses, down its slot from
+   Body A's top face, past the crush ribs, until it seats; the lower plate's two went in at
+   [008.6](#0086-differential) step 13. Set an M2 × 12 socket-head screw into
+   each of the L3 Body A Collar's (#730-007) four pockets from the flange's side, its head in the pocket
+   and its shank out through the back wall's slot. Press an M3 nut into each of its two far-ear traps and
+   start its two M3 × 10 screws, loose. Keeping the four screws in their pockets, slide the collar onto
+   the tube's far end, flange toward Body A and ears up, until the tube's end bears on the back wall, and
+   tighten the two clamp screws.
+9. Slide Diff Body A's spigot into the tube through the back wall until the four screws' tips meet their
+   nuts. Turn each in with a 1.5 mm hex key through the flange's front wall, a turn at a time round the
+   four, drawing Body A on. Lay SpanGauge_L3 beside the tube, level with its axis, its flat end on the
+   hub's front face, and turn the four screws alike until Body A's top plate meets the gauge's arc.
+   Measure the gap between the flange's back face and Body A's step face beside each screw, set the four
+   alike, and record the gap: [008.9](#0089-belts) step 8 sets L3's span from it
+   ([004.1](004.1-Joints.md#links-l2-and-l3) row 21). This comes before 008.9.
+10. To take the tube off, first take C-301's loops off ([008.9](#0089-belts) step 7's sub-steps 1 to 3
+    in reverse), fit the lower plate again, then turn the four adjusters out together until each comes
+    free of its nut, and draw Body A off the spigot; then loosen each collar's clamp screws, and take the
+    hub collar's two M2 × 16 out.
 
 ## 008.2 Base
 Parts: [007.2](007-Bill-of-Materials.md#0072-base).
@@ -317,13 +325,13 @@ a physical build until the DC-9 checklist passes. `config="previous"` nets the p
 wrist, which does not match `AxisCal` ([DC-12](009-Design-Completion.md#wrist-pulley-rework)). The former `710-002` scale defect is resolved
 ([DC-11(f)](009-Design-Completion.md#procurement-data)).
 
-1. Insert one 6705 and one 6703 bearing into Diff Body A; press to seat. Then fit J4's lower two T-1
-   packages, an emitter (C-704) and a detector (C-705), in Body A's two seats beside the arm, lens up:
-   bend each package's legs out at a right angle just under its flange, toward the arm's side face,
-   set it in through the pulley chamber's +X window, and push it up into its seat until the flange
-   bottoms, its flat against the seat's flat and its legs lying in the groove that runs out under the
-   plate's edge. They go in before step 13 puts the pulley in the chamber, which then covers them; to
-   change one, take Body B out first.
+1. Insert one 6705 bearing into Diff Body A and one 6703 into its lower plate (`#730-006`); press each to
+   seat. Then fit J4's lower two T-1 packages, an emitter (C-704) and a detector (C-705), in Body A's two
+   seats beside the arm, lens up: bend each package's legs out at a right angle where they leave its
+   flange, toward the arm's side face, set it in through the pulley chamber from below, the lower plate
+   being off, and push it up into its seat until the flange bottoms, its flat against the seat's flat and
+   its legs lying along the chamber's ceiling. They go in before step 13 puts the pulley in the chamber,
+   which then covers them; to change one, take Body B out first.
 2. Insert one 6703 into the End Arm Hub; press to seat.
 3. Insert 2× 6703 into Diff Body B (one each side); press to seat.
 4. Insert 2× MR128 into the Diff Gear Shaft (one each end); press each to its seat's floor. The front seat
@@ -378,6 +386,15 @@ wrist, which does not match `AxisCal` ([DC-12](009-Design-Completion.md#wrist-pu
     fitted, turn the input to bring each opening to the window. To take the pulley off, back each screw
     out 2.5 mm (or all the way, through its opening), then separate Diff Body B from Diff Body A; the
     pulley lifts out through the window.
+
+    **The lower plate.** Then fit Diff Body A's lower plate (`#730-006`). First push an M2 nut into each
+    of the two adjuster traps in its wings, down its slot from the plate's top face, past the crush ribs,
+    until it seats; Body A's underside closes them. Lower the plate onto Body A's underside, its 6703
+    onto the Diff Gear Shaft's rear journal, turned so that the web's foot enters the pocket in its top
+    face and each post's lap enters its rebate in the rim, the lap's V-notch over the rebate's knob, and
+    press it home until the faces meet. Nothing holds it yet: step 23's screws draw it on
+    ([004.1](004.1-Joints.md#differential-j4-j5) row 28e), and [008.1](#0081-tube-spans) step 9's adjusters
+    thread into its wings. It comes off to fit C-301's loops ([008.9](#0089-belts) step 7).
 14. Feed all 6 tool wires through Diff Body B: Red/White/Blue through the top entrance and out one side of the
     shaft; Black/Green/Yellow through the bottom and out the other side (only 3 fit per channel). Confirm the
     wires slide freely before continuing.
@@ -437,13 +454,13 @@ wrist, which does not match `AxisCal` ([DC-12](009-Design-Completion.md#wrist-pu
     run-in at working load, check again and re-snug if the backlash has come back
     ([DC-22](009-Design-Completion.md#fastened-joints)).
 23. Fit J4's angle shroud (`#824`). Press an M2 nut into each of the two traps in the face of the pad under
-    Diff Body A's base, beside the arm (the L3 bracket's pad), past the trap's crush ribs, until it seats.
+    Diff Body A's lower plate, beside the arm, past the trap's crush ribs, until it seats.
     Press J4's upper two T-1 packages into the shroud's bores, lens down, their flats on the bores' flats.
     Set the shroud over Body B's rim, its foot on the pad on Body A's top face and its two pegs in that
     pad's slots and Body A's pin holes, and drive an M2 × 30 mm socket-head screw down through each of its
     two bosses and the whole of Body A into its nut with a 1.5 mm hex key, from above, until snug. The
-    two screws also hold the L3 brackets' pads to Body A ([004.1](004.1-Joints.md#differential-j4-j5)
-    row 28b). No nails. To take the shroud off, back both screws out; the nuts stay in their traps.
+    two screws also hold the lower plate on ([004.1](004.1-Joints.md#differential-j4-j5) rows 28b and
+    28e). No nails. To take the shroud off, back both screws out; the nuts stay in their traps.
 24. Fit the Diff Cover (`#730-004`) and its Reader Cap (`#730-005`), after step 22 and before the Tool
     Interface ([008.11](#00811-tool-interface--gripper)). Each half of the cover is screwed to Diff Body
     B's barrel by two radial socket-head screws into the nuts fitted in step 12, so the cover turns with
@@ -629,12 +646,11 @@ and their travel.
 ## 008.9 Belts
 Parts: GT2 belts and pulleys from [007.7](007-Bill-of-Materials.md#0077-end-arm-hub),
 [007.8](007-Bill-of-Materials.md#0078-external-gear) and
-[007.9](007-Bill-of-Materials.md#0079-external-gear-mount--differential-motors): C-302's two welded loops,
-and C-303 cut and laced with the [loop joint](007.1-Parts-Catalog.md#the-loop-joint), each to the length
-in [007.1 § Cut lengths](007.1-Parts-Catalog.md#cut-lengths). The driven pulleys are printed from
-`config="revised"` ([DC-12](009-Design-Completion.md#wrist-pulley-rework)). The method is the original
-build's ([Dexter HD — Belts (Part 9/11)](https://www.youtube.com/watch?v=864rJwj5mkg)). C-301's two belts
-go on once how they are closed is decided (DC-12).
+[007.9](007-Bill-of-Materials.md#0079-external-gear-mount--differential-motors): C-301's and C-302's
+welded loops, and C-303 cut and laced with the [loop joint](007.1-Parts-Catalog.md#the-loop-joint), each
+to the length in [007.1 § Cut lengths](007.1-Parts-Catalog.md#cut-lengths). The driven pulleys are printed
+from `config="revised"` ([DC-12](009-Design-Completion.md#wrist-pulley-rework)). The method is the original
+build's ([Dexter HD — Belts (Part 9/11)](https://www.youtube.com/watch?v=864rJwj5mkg)).
 
 ⚠️ **Count the pulley teeth before fitting the belts** and check them against the specified train in
 [004 § Wrist](004-Mechanical-Architecture.md#wrist-and-differential-j4j5). Parts carrying the previous
@@ -642,7 +658,8 @@ version's counts — what `config="previous"` builds — scale every commanded w
 calibration regardless.
 
 The jacks under the Ex Gear Mount tension C-302's loops, which nothing else adjusts, so they go on first;
-C-303's lacing then takes up whatever centre distance the jacks leave
+C-303's lacing then takes up whatever centre distance the jacks leave. C-301's two loops, on L3, are
+tensioned by the L3 Body A Collar's four adjusters, apart from the others (steps 7 and 8)
 ([007.1 § Where the joint runs](007.1-Parts-Catalog.md#where-the-joint-runs) owns the tension and the
 link's place).
 
@@ -697,10 +714,42 @@ link's place).
       side of the belt as it began, and pull the two ends away from each other until squeezing the two J3
       belts toward the L2 tube meets clear resistance. Tie a surgeon's (suture) knot, put a drop of
       cyanoacrylate on the knot alone, and cut the ends.
+7. **The two C-301 loops (368T)**, each from a 40T Internal pulley in the End Arm Hub's bore to an 80T
+   input at J4: the Internal Outer Pulley's to the Diff Shaft Pulley (`#720-004`) in Diff Body A's
+   chamber, and the Internal Inner Pulley's to the Diff End Pulley (`#720-003`). Each loop closes round
+   the hub's front block, between the belt channels, and the Diff Shaft Pulley's also round Body A's arm
+   ([004.1](004.1-Joints.md) rows 18a and 28e), so both ends are opened:
+   1. Take the End Arm Hub's Cap off downward with its four rods ([008.7](#0087-end-arm-hub) step 17 in
+      reverse).
+   2. Take Diff Body A's lower plate off. Turn the L3 Body A Collar's four adjusters in alike until the
+      gap beside each is 2 mm, so that any loop already fitted goes slack. Back out `#824`'s two screws
+      ([008.6](#0086-differential) step 23) and take the Diff End Pulley off the rod (008.6 step 19's
+      service). Lift the plate off the Diff Gear Shaft's rear journal: the two upper adjusters' holes and
+      traps are open toward Body A, so the plate comes away past them and leaves their nuts on the
+      screws. The collar, the adjusters and Body A stay where they are.
+   3. Lay each loop round its Internal pulley's band in the hub's bore, out through both belt channels
+      either side of the front block, and along the L3 tube. Lay the Diff Shaft Pulley's loop round that
+      pulley in Body A's chamber, its strands either side of the arm.
+   4. Turn each upper adjuster's nut on its screw until two opposite flats lie along its wing's slot,
+      parallel to the slot's sides, a corner pointing away from Body A, and fit the plate again (008.6
+      step 13), its two wings' slots over the screws and their nuts, then `#824`'s two
+      screws (step 23). The gap stays 2 mm, the inner end of the adjusters' travel.
+   5. Hold the Diff End Pulley's loop round that pulley's band, slide the pulley back onto the rod's tip and
+      pin it as in 008.6 step 16.
+   6. Fit the Cap again (008.7 step 17).
+8. **Tension C-301.** Turn the four adjusters out alike, a turn each in turn (0.4 mm a turn), until both
+   loops are taut by step 5's test. Keep the gap the same beside all four, and between 2 and 6 mm, the
+   adjusters' travel; leave the collar's clamp closed, since Body A slides on its spigot inside the tube.
+   Record the gap: L3's span is
+   [003 § Link lengths](003-Kinematics.md#link-lengths)' L3 plus the amount by which the gap has grown
+   since 008.1 step 9, and [008.12](#00812-firmware-configuration-and-calibration) step 1 writes it into
+   `LinkLengths`.
 
 **Service.** A belt comes off by cutting its lacing; the bindings come off with their eyes, and nothing
 holds the belt itself. A C-303 belt is re-laced on its old eyes while they are sound (step 6.6), and
-otherwise rebuilt from a new cut length (step 6). A C-302 loop comes off as it went on, from step 1.
+otherwise rebuilt from a new cut length (step 6). A C-302 loop comes off as it went on, from step 1, and a
+C-301 loop from step 7. Both L3 collars' clamp screws lie within the Diff End Pulley's loop's height: to
+reach one, take that loop off or push it aside.
 
 ## 008.10 Wire Harness
 Parts: [007.10](007-Bill-of-Materials.md#00710-wire-harness). Uses the previous version's Motor Control Board
@@ -905,7 +954,7 @@ from-scratch build.
 
 1. Set `Defaults.make_ins` per [006](006-Firmware-and-Calibration.md#firmware-defaults-defaultsmake_ins) —
    the `AxisCal`/`Interpolation` values (already the active defaults) and the correct `LinkLengths` for the
-   physical build.
+   physical build, L3 as [008.9](#0089-belts) step 8 recorded it.
 2. Determine whether this build needs calibration, per the policy in
    [006 § Calibration model](006-Firmware-and-Calibration.md#calibration-model). A **from-scratch build**
    runs the full [factory calibration procedure](006-Firmware-and-Calibration.md#factory-calibration-procedure);

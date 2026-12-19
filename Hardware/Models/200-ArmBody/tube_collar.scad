@@ -138,6 +138,12 @@ function tube_collar_flange_screw() = FLANGE_SCREW;
 function tube_collar_flange_screw_l() = FLANGE_SCREW_L;
 function tube_collar_flange_nut()   = FLANGE_NUT;
 function tube_collar_spacer_span()  = SPACER_SPAN;
+// For the L3 collars (../l3_clamp.scad), which are this collar on C-505: the sleeve's wall, the slit, the
+// clamp screws' length, and a flange screw's head off the sleeve, the least.
+function tube_collar_wall()       = WALL;
+function tube_collar_gap()        = GAP;
+function tube_collar_clamp_l()    = CLAMP_SCREW_L;
+function tube_collar_head_clear() = HEAD_CLEAR;
 // For #200-008 and the assemblies: the jacks' axes in this frame ([x, y], +X first), their size, the
 // lugs' front-wall depth, extent and the clamp's ear screws' axis y and z's (for `bolts` screws).
 function tube_collar_jack_axes() = [[JACK_X, JACK_Y[0]], [-JACK_X, JACK_Y[1]]];

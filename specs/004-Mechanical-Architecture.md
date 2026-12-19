@@ -284,7 +284,8 @@ end-effector wiring bundle passes through the differential's hollow bore.
   the shaft's band, which is the shaft's own 40T input in `config="previous"`
   ([DC-12](009-Design-Completion.md#wrist-pulley-rework)); the Diff Gear
   Shaft doubles as the **J4 pivot axle** (its Ø25 section rides Diff Body A's 6705, its Ø17 rear journal
-  the 6703); the Split Gear is **split along a 45° cone**, `r = z − 7` in its own frame — the Top half keeps
+  the 6703 in Body A's bolt-on lower plate `#730-006`, which comes off to fit C-301's welded loop round
+  the `#720-004` input); the Split Gear is **split along a 45° cone**, `r = z − 7` in its own frame — the Top half keeps
   what lies outside that cone and the Bottom half what lies inside it, the teeth running across the joint
   uninterrupted, which is why the halves must be clocked to each other on assembly by four Ø1.5 brads
   driven radially at **z = 12.750** — an axis the two references disagreed about by 0.5 mm and which the
@@ -323,7 +324,7 @@ spigot is what orients the differential in the arm; the transform and everything
 `Hardware/Models/robot_assembly.scad`, which owns the arm composition and the cover extents.
 
 **Body A is inside the forearm skin, inside no wrist cover body, and a mating feature outranks a cover
-extent.** The skin holds it, and the heads and tips of the L3 clamp's bolts at its end of the tube;
+extent.** The skin holds it, and the L3 Body A Collar at its end of the tube;
 `robot_assembly.scad` asserts both and echoes the margins. The three wrist boxes all end at
 or below z = 18.000 while this axis runs at z = 35.5335, and the skin begins on that same plane, so over the
 wrist the two read as the halves of one shell split there. The spigot places the part, and what the wrist
@@ -337,7 +338,7 @@ the spigot. An earlier revision compared Body A's 80.98 mm against `HDI-940-001`
 an envelope violation; the two parts do not overlap — `HDI-940` spans z −32.5 to 18.0. The
 `config="revised"` trim to 77.8 mm that violation produced was reverted on 2026-09-06 under
 [CR-3A7](../CHANGES.md); `BODY_A_LEN` is 81.0 mm. `revised` runs the spigot on to the L3 clamp's
-spigot tip, which lengthens the part to 93.0 mm (`730-001_DiffBodyA.scad` § L3 CLAMP).
+spigot tip, which lengthens the part to 97.6 mm (`730-001_DiffBodyA.scad` § L3 CLAMP).
 
 **The wrist has no axis-to-axis distance.** The J4 and J5 axes **intersect**, at the differential centre —
 inherent to a bevel differential, and the reason the measured DH set carries `a ≈ 0` on both wrist rows
@@ -364,7 +365,7 @@ of 131.7158 mm²; Body A's measures 386.245 mm² over the same bore, 131.7156 mm
 two parts in a million. In the reference that bore is the belt passage both ends of an L3 span carry.
 `revised` fills both plugs solid: nothing runs through either, the stage-2 belts run beside the tube, and
 the six conductors REQ-IF-4 routes to the gripper take the through-bore in the table above. Both ends hold
-the tube with one clamp ([004.1](004.1-Joints.md#links-l2-and-l3) rows 18 and 21). Body A's spigot axis lands
+the tube in one design of clamp collar ([004.1](004.1-Joints.md#links-l2-and-l3) rows 18 and 21). Body A's spigot axis lands
 on (x = 0, z = 35.5335) along world y. The CAD stands the hub's plug 0.4665 mm higher, at z = 36.000, which
 is the residual between the differential's own stack and the kinematic frame. A straight tube cannot fit both
 ends, so the revised hub lowers its plug, its counterbore and its clamp by that much onto Body A's axis, and
