@@ -46,12 +46,14 @@
 // features move to make room:
 //   - The chamber wall, the Ø28 relief, becomes RELIEF_R, and the arm's
 //     concave end follows it.
-//   - The +X rib, which stands inside an 80T ring's radius, is replaced by two
-//     posts either side of the chamber. That leaves +X open between the plates:
-//     the window the ring is set in through (specs/008 § 008.6). The lower plate
-//     is hulled out to the posts; the upper one carries a pad over each post
-//     instead, because a hull there would floor the end-stop pockets, which
-//     are cut through the top plate and must stay through.
+//   - The +X rib, which stands inside an 80T pulley's radius, is replaced by
+//     two posts either side of the chamber. That leaves +X open between the
+//     plates: the window the pulley is set in through (specs/008 § 008.6).
+//     The lower plate, the posts and the top plate end on one circle about J4,
+//     the measured Ø60 (ONE OUTLINE, below), and the arm's taper is blended
+//     into both plates. The upper plate stays the Ø40 hub, so the end-stop
+//     pockets, cut through the top plate, stay through; the lower plate
+//     carries the same four openings as windows under them.
 // and these are added (CR-3A21, and the L3 clamp):
 //   - The T-1 seats stay on #824's beam axes, where J4's slots are (DC-12 once
 //     moved them out to x -30, off the track, taking them for screws). The
@@ -128,9 +130,54 @@ assert(config == "previous"
        || RELIEF_R - (PULLEY_TIP_D / 2 + GT2_BELT_BACK) >= CHAMBER_CLEAR,
        "the pulley chamber does not clear the input pulley's belt");
 
-// "revised": the two posts that replace the rib, [half-length x, y_in, y_out],
-// one each side of the chamber and spanning the open middle.
-POST         = [8.0, RELIEF_R, RELIEF_R + 4.0];
+// Code-disk end-stop pockets. Not round holes: each is an annular sector
+// closed by two flat end faces, described in pocket_2d().
+POCKET       = [20.0, 27.0, 2.5, 2.0, 20.0];  // [r_in, r_out, chord, fillet, floor z]
+POCKET_ANG   = [30, -30, 90, -90];
+// The half-angle, about a pocket's centre line, at which radius r meets its end face; and where its
+// outer arc ends in the corner fillet.
+function pocket_arc_a(r) = acos(POCKET[2] / r) - 60;
+function pocket_outer_arc_end() = acos((POCKET[2] + POCKET[3]) / (POCKET[1] - POCKET[3])) - 60;
+// "revised": the lower plate carries the same four openings through it, under the pockets, so the two
+// plates match.
+LOWER_WINDOWS = true;
+
+// "revised": ONE OUTLINE. The lower plate, the posts and the top plate all end
+// on BODY_R about J4, so the part reads as one round body with the chamber cut
+// through it. The posts that replace the rib are arcs of that body, one each
+// side of the chamber, their ends rounded, standing the open middle from the
+// lower plate to the top plate (post_2d()). Each post's inner face is the
+// outer face of the ±90 deg pockets and windows beside it, R POCKET[1], so one
+// face runs from the lower plate's window up the post into the top plate's
+// pocket; its outer face is the plates'. The faces' vertices lie on those
+// surfaces' own (post_2d()), so the faces meet without a seam.
+BODY_R       = TOP_D / 2;   // the measured Ø60 top plate's
+POST_IN_R    = POCKET[1];
+POST_W       = BODY_R - POST_IN_R;              // radially; its ends are rounded on half of it
+POST_MID_R   = (POST_IN_R + BODY_R) / 2;
+// The angles of each post's end-round centres, from +X, on +Y (mirrored for -Y). Two limits bound them:
+//   +X  the window between the posts passes #720-004's flange with RUN to spare, as the pulley goes in
+//       through it (specs/008 § 008.6 step 13);
+//   -X  the post stands at least RUN off the 80T belt's strand where it leaves the pulley. Taken as
+//       leaving at 90 deg, parallel to the arm: the strands splay toward the J3 pulley, which only
+//       moves them further from the post.
+// Both ends stay on the pocket's outer arc, short of its corner fillets, so the inner face is that arc's.
+POST_ANG     = [77, 95];
+function post_window_clear() = POST_MID_R * sin(POST_ANG[0]) - POST_W / 2 - PULLEY_FLANGE_R;
+function post_strand_clear() = POST_MID_R * cos(POST_ANG[1] - 90) - POST_W / 2 - (PULLEY_TIP_D / 2 + GT2_BELT_BACK);
+function post_belt_clear()   = min(post_strand_clear(), POST_IN_R - (PULLEY_TIP_D / 2 + GT2_BELT_BACK));
+assert(config == "previous" || post_window_clear() >= RUN,
+       str("the posts leave the pulley's window ", post_window_clear(), " per side"));
+assert(config == "previous" || post_belt_clear() >= RUN,
+       str("the posts stand ", post_belt_clear(), " off the 80T belt"));
+assert(config == "previous" || max([for (a = POST_ANG) abs(a - 90)]) <= pocket_outer_arc_end(),
+       "a post runs past the window's outer arc");
+assert(config == "previous" || POST_W >= 2 * JOINT_MIN_WALL, "the posts are too thin");
+if (config != "previous")
+    echo(str("Posts: R", POST_IN_R, "..", BODY_R, " at ", POST_ANG, " deg; the pulley's window ",
+             post_window_clear(), " per side; the 80T belt ", post_belt_clear(), " off"));
+// Where the arm's taper meets the plates' circles, the corner is filleted on this radius.
+ARM_BLEND_R  = 3.0;
 
 // Arm. The tip is x = ARM_TIP; "previous" reproduces the reference's 80.984 mm
 // overall width, "revised" runs the spigot on to the L3 clamp's spigot tip,
@@ -244,12 +291,14 @@ if (config != "previous")
              K2_PAD_WALLS, ", peg holes slotted ", [for (p = PIN_POS) peg_slotted(p)]));
 
 // A pad's plan: K1's, the lower plate's outline from the step to L3_PAD_X; K2's, the top face's outline from
-// the step in to the arc.
+// the step in to the arc. Outside the arc the pad is the arm's outline alone. The Ø60 plate's edge stands
+// only 0.01 outside the arc, so the plate drawn into the pad left a ring of fins round its rim, one at each
+// place where the two circles' polygons cross.
 module l3_pad_2d(top) let(x0 = ARM_STEP_X - epsilon) {
     if (top) difference() {
         intersection() {
             translate([x0, -TOP_D / 2]) square([-x0, TOP_D]);
-            union() { circle(d = TOP_D); arm_top_2d(); }
+            arm_top_2d();
         }
         circle(r = k2_pad_r(), $fn = 360);
         for (p = PIN_POS) if (peg_slotted(p)) hull() {
@@ -259,7 +308,7 @@ module l3_pad_2d(top) let(x0 = ARM_STEP_X - epsilon) {
     }
     else intersection() {
         translate([x0, -TOP_D / 2]) square([L3_PAD_X - x0, TOP_D]);
-        arm_plate_2d(17.361);
+        lower_plate_2d();
     }
 }
 // K1 and K2, their pads, and the cuts (K3, K4).
@@ -307,12 +356,7 @@ module l3_k1_root_blend() let(r = L3C_R[1], w = l3c_hw(), z0 = l3_k1_face_z())
             }
     }
 
-// Code-disk end-stop pockets. Not round holes: each is an annular sector
-// closed by two flat end faces, described in pocket_2d().
-POCKET       = [20.0, 27.0, 2.5, 2.0, 20.0];  // [r_in, r_out, chord, fillet, floor z]
-POCKET_ANG   = [30, -30, 90, -90];
-
-echo(str("Diff Body A width=", TOP_D / 2 - ARM_TIP, " mm  arm tip x=", ARM_TIP));
+echo(str("Diff Body A width=", BODY_R - ARM_TIP, " mm  arm tip x=", ARM_TIP));
 // The T-1 seats on #824's beams, and the walls the tie (THE TIE) leaves. Its trap's mouth, with the
 // lead-in, reaches TIE_AF2 along x (a flat toward L3_PAD_X) and TIE_R along y.
 TIE_AF  = nut_trap_af(SHROUD_BOLT[0]) + 2 * JOINT_LEAD_IN;
@@ -348,9 +392,9 @@ if (config != "previous")
 
 // The part's extent, for the assembly: revised, K1's and K2's outer faces below and above.
 function body_a_box() =
-    let (w = config == "previous" ? TOP_D / 2 : max(TOP_D / 2, POST[2]),
+    let (w = BODY_R,
          z = config == "previous" ? [0, H] : [l3_k1_face_z(), l3_k2_face_z()])
-    [[ARM_TIP, -w, z[0]], [TOP_D / 2, w, z[1]]];
+    [[ARM_TIP, -w, z[0]], [w, w, z[1]]];
 assert(ARM_TIP < min(PIN_POS[0][0], T1_POS[0][0]) - 2,
        "Body A arm is too short to carry its screw and pin features");
 
@@ -444,44 +488,64 @@ module d_hole_2d(d, flat) {
 // the arcs to R20/R27 and the end planes to 2.5 mm while leaving the corners
 // rounded. The reference's inner arc ends at 18.19 deg off centre and its
 // outer arc at 19.63 deg; this construction gives both to within 0.01 mm.
+POCKET_ARC_N = 32;   // facets on each of a pocket's arcs
 module pocket_2d() {
-    ri = POCKET[0];  ro = POCKET[1];  c = POCKET[2];
-    a_in  = acos(c / ri) - 60;
-    a_out = acos(c / ro) - 60;
+    a_in  = pocket_arc_a(POCKET[0]);
+    a_out = pocket_arc_a(POCKET[1]);
     offset(r = POCKET[3]) offset(r = -POCKET[3])
-        polygon(concat(arc_pts(ri, -a_in, a_in, 32),
-                       arc_pts(ro, a_out, -a_out, 32)));
+        polygon(concat(arc_pts(POCKET[0], -a_in, a_in, POCKET_ARC_N),
+                       arc_pts(POCKET[1], a_out, -a_out, POCKET_ARC_N)));
 }
 
-// One post's footprint, on +Y; mirrored for -Y.
+// An arc of radius r from a0 to a1 whose inner vertices are those of another
+// surface's arc on the same radius, the angles phase + k * step, so the two
+// faces share their facets wherever they meet. Grid angles within 0.01 deg of
+// an end are left out, so no edge is too short to keep.
+function grid_arc(r, a0, a1, phase, step) =
+    let (lo = min(a0, a1), hi = max(a0, a1),
+         k0 = ceil((lo - phase) / step), k1 = floor((hi - phase) / step),
+         g  = k1 < k0 ? [] : [for (k = [k0 : k1]) let (a = phase + k * step) if (a > lo + 0.01 && a < hi - 0.01) a],
+         gs = a0 < a1 ? g : [for (i = [len(g) - 1 : -1 : 0]) if (i >= 0) g[i]])
+    [for (a = concat([a0], gs, [a1])) r * [cos(a), sin(a)]];
+
+// One post's footprint, on +Y; mirrored for -Y: an arc of the body, POST_IN_R
+// to BODY_R, its ends rounded. A single polygon, the two end rounds and the two
+// arcs walked in order. The outer arc's vertices are the plates' circle's
+// ($fn about J4 from 0 deg), the inner arc's the +Y pocket's outer arc's, so
+// both faces continue the surfaces above and below without a seam. Each end
+// round leaves out its two end points, which are the arcs' own: a repeated
+// vertex makes CGAL drop the polygon (see arm_mid_2d()).
 module post_2d() {
-    polygon([[-POST[0], POST[1]], [POST[0], POST[1]],
-             [POST[0], POST[2]], [-POST[0], POST[2]]]);
+    a0 = POST_ANG[0];  a1 = POST_ANG[1];  w = POST_W / 2;  n = 16;
+    a_out = pocket_arc_a(POCKET[1]);
+    // The round at angle a, from the outer arc to the inner one, turning outward from the post.
+    function end(a, from) = [for (i = [1 : n - 1])
+        POST_MID_R * [cos(a), sin(a)] + w * [cos(from + 180 * i / n), sin(from + 180 * i / n)]];
+    polygon(concat(grid_arc(BODY_R, a0, a1, 0, 360 / $fn), end(a1, a1),
+                   grid_arc(POST_IN_R, a1, a0, 90 + a_out, 2 * a_out / POCKET_ARC_N), end(a0, a0 + 180)));
 }
 
-// The plate's hub: the measured circle, or in "revised" that circle joined to
-// both posts — hulled to them, or with a pad over each where the plate lies
-// under the pocket track (POCKET[1] < POST[1] keeps the pads out of it).
-module plate_hub_2d(hub_d, hulled) {
-    if (config == "previous") circle(d = hub_d);
-    else if (hulled) hull() {
-        circle(d = hub_d);
-        post_2d();
-        mirror([0, 1]) post_2d();
-    }
-    else {
-        circle(d = hub_d);
-        post_2d();
-        mirror([0, 1]) post_2d();
+// A plate's plan: a circle about J4 and the arm's taper. "revised" fillets the
+// concave corners where the taper meets the circle on ARM_BLEND_R, by closing
+// the outline (a dilation, then an erosion that rounds only the concave
+// corners); "previous" keeps the measured sharp corners.
+module plate_2d(r, join_y) {
+    if (config == "previous") { circle(r = r); arm_plate_2d(join_y); }
+    else offset(r = -ARM_BLEND_R) offset(delta = ARM_BLEND_R) {
+        circle(r = r);
+        arm_plate_2d(join_y);
     }
 }
+// The lower plate: the measured Ø40 hub, or in "revised" the body's circle, which takes in the posts.
+module lower_plate_2d() plate_2d(config == "previous" ? HUB_D / 2 : BODY_R, 17.361);
 
-module plate(zspan, hub_d, join_y, hulled) {
+// The upper plate keeps the Ø40 hub in both configurations: wider, it would floor the end-stop pockets,
+// which are cut through the top plate and must stay through.
+module upper_plate_2d() plate_2d(HUB_D / 2, 17.361);
+
+module plate(zspan, lower) {
     translate([0, 0, zspan[0]]) linear_extrude(zspan[1] - zspan[0])
-        union() {
-            plate_hub_2d(hub_d, hulled);
-            arm_plate_2d(join_y);
-        }
+        if (lower) lower_plate_2d(); else upper_plate_2d();
 }
 
 // ---------------------------------------------------------------------------
@@ -491,18 +555,18 @@ module plate(zspan, hub_d, join_y, hulled) {
 module diff_body_a() {
     difference() {
         union() {
-            plate(PLATE_LO, HUB_D, 17.361, true);
-            plate(PLATE_HI, HUB_D, 17.361, false);
+            plate(PLATE_LO, true);
+            plate(PLATE_HI, false);
             translate([0, 0, TOP_PLATE[0]]) linear_extrude(TOP_PLATE[1] - TOP_PLATE[0])
                 union() {
-                    circle(d = TOP_D);
+                    circle(r = BODY_R);
                     arm_top_2d();
                 }
             if (config == "previous")
                 translate([0, 0, RIB[2]]) linear_extrude(RIB[3] - RIB[2]) rib_2d();
-            else
+            else    // the posts, in one piece from the lower plate to the top plate
                 translate([0, 0, PLATE_LO[1] - epsilon])
-                    linear_extrude(PLATE_HI[0] - PLATE_LO[1] + 2 * epsilon) {
+                    linear_extrude(TOP_PLATE[0] - PLATE_LO[1] + 2 * epsilon) {
                         post_2d();
                         mirror([0, 1]) post_2d();
                     }
@@ -571,6 +635,9 @@ module diff_body_a() {
         for (a = POCKET_ANG)
             zrot(a) up(POCKET[4])
                 linear_extrude(H - POCKET[4] + epsilon) pocket_2d();
+        if (config != "previous" && LOWER_WINDOWS) for (a = POCKET_ANG)
+            zrot(a) translate([0, 0, PLATE_LO[0] - epsilon])
+                linear_extrude(PLATE_LO[1] - PLATE_LO[0] + 2 * epsilon) pocket_2d();
     }
 }
 

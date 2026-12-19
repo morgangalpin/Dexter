@@ -16,7 +16,7 @@
     {"at": [0, -16, 19.5], "text": "S2 6705 seat Ø32, z 17…22"},
     {"at": [0, -30, 21], "text": "T1 top plate Ø60, z 20…22"},
     {"at": [20.35, 11.75, 20], "text": "K1 end-stop pocket ×4 at ±30° and ±90°, R20…R27, floor z 20"},
-    {"at": [20, 0, 11], "text": "R1 half-annular rib on +X, R16…R20, z 6…16 (revised: two posts)"},
+    {"at": [20, 0, 11], "text": "R1 half-annular rib on +X, R16…R20, z 6…16 (revised: two posts, R27…R30 at ±77…95°)"},
     {"at": [-50, -10, 11], "text": "A1 arm spigot 20 × 20, R4, to the tip at x -51"},
     {"at": [-51, 3, 11], "text": "S1 belt slot 6 × 6, mouth 12.7 × 15.3 at 45° (revised: filled, the spigot solid and on to x -63)"},
     {"at": [-60, 6, -3.9], "text": "L3 clamp K1 bracket (revised), z -3.9…-0.15 to x -62, on its pad x -36…-29 under the lower plate"},
@@ -34,6 +34,6 @@
     {"label": "Pockets", "at": [20, 0, 21], "span": 40, "from": [0.4, -0.8, 0.9]}
   ],
   "notes": [
-    {"heading": "Comparing", "text": "Toggle the reference against either render. The previous render is the dist-gated recreation, and the revised one draws the print fits and the pulley chamber listed in 730-001_DiffBodyA.scad's header: the press clearance on the 6703 and 6705 seats and the arm spigot, the spacer shoulder bored to the 6705's outer race, the chamber opened for the 80T ring with two posts in place of the rib, and the screws moved out along the arm. Run render.rs --verify before building this page, because the renders are its output."}
+    {"heading": "Comparing", "text": "Toggle the reference against either render. The previous render is the dist-gated recreation, and the revised one draws the print fits and the pulley chamber listed in 730-001_DiffBodyA.scad's header: the press clearance on the 6703 and 6705 seats and the arm spigot, the spacer shoulder bored to the 6705's outer race, the chamber opened for the 80T pulley with two posts in place of the rib, one Ø60 outline with the arm blended in, windows in the lower plate under the pockets, and the screws moved out along the arm. Run render.rs --verify before building this page, because the renders are its output."}
   ]
 }

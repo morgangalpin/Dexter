@@ -12,7 +12,8 @@
     {"at": [25.71, 0, 7.6], "text": "F2 top flange Ø51.4, z 7.25…8.0"},
     {"at": [0, -25.2, 4], "text": "R1 belt band 6.5 wide, z 0.75…7.25"},
     {"at": [25.2, 0, 4], "text": "P1 80T GT2 teeth, tip Ø50.4"},
-    {"at": [12.3, 0, 4], "text": "B1 spline bore: the 40T band's female, Ø24.97 tip plus the slip gap per side"},
+    {"at": [12.3, 0, 4], "text": "B1 hex bore: the shaft's 21.5 hex key plus the slip gap per side"},
+    {"at": [11.3, 0, 4], "text": "L1 lock ×3 at 0, 120 and 240°: M2 nut traps open to the top face, each with a screw hole through the teeth to a flat of the key"},
     {"at": [20, 0, 8], "text": "T1 top face z 8.0"},
     {"at": [20, 0, 0], "text": "G1 bottom face z 0, the print base"}
   ],
@@ -23,6 +24,6 @@
     {"label": "Flange and teeth", "at": [25, 0, 4], "span": 14, "from": [1, -0.8, 0.5]}
   ],
   "notes": [
-    {"heading": "Comparing", "text": "This part has no reference mesh and no previous render, because it exists only in the revised configuration: in the previous one the Diff Gear Shaft's own 40T band is the pulley. Only the revised render is shown, drawn as an 80T GT2 ring on the shaft's band, held there by an M2 × 10 set screw through a trapped nut. The dimensions are in 720-004_DiffShaftPulley.scad's header. Run render.rs --verify before building this page, because the render is its output."}
+    {"heading": "Comparing", "text": "This part has no reference mesh and no previous render, because it exists only in the revised configuration: in the previous one the Diff Gear Shaft's own 40T band is the pulley. Only the revised render is shown, drawn as one 80T GT2 pulley with a hex bore over the shaft's hex key, held there by three M2 × 10 set screws through trapped nuts. The dimensions are in 720-004_DiffShaftPulley.scad's header. Run render.rs --verify before building this page, because the render is its output."}
   ]
 }
